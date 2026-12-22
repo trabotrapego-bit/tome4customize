@@ -18,6 +18,8 @@ git lfs fsck
 
 ## 项目导览
 
+**[粒子与混战性能研究](docs/overhaul/2026-12-23-particle-performance/README.md)** 汇总了脚本缓存前后对照、32～400 名首领混战、粒子工作线程采样和四项优化建议。克隆仓库后可用浏览器打开 [交互式报告](docs/overhaul/2026-12-23-randboss-battle-profile/index.html)，按回合查看耗时分布。[混战测试方法](overhaul/benchmarks/randboss/README.md)与 [AI 高速运行实测](overhaul/ai/PERFORMANCE.md)也已收录。
+
 原版实玩可双击 [Watch-Vanilla.cmd](Watch-Vanilla.cmd) 查看本机只读面板。详见[原版战局观察、回放与数值记录](docs/vanilla/README.md)。它独立于改版程序，启动面板不会启动游戏。
 
 开发前可先读 [1.7.6 原版系统与 Overhaul 开发导读](docs/systems/README.md)。其中整理了角色属性、职业、天赋、装备和战斗结算的调用关系，并提供[数值算例](docs/systems/05-examples.md)、[职业速查](docs/systems/06-classes.md)和[天赋树反查](docs/systems/07-tree-index.md)。

@@ -1,0 +1,72 @@
+{
+  "tome": [
+    {
+      "count": 316,
+      "bytecode_bytes": 331944,
+      "max_bytes": 2443,
+      "inferno_bytes": 1010,
+      "live_gc_delta": 372409,
+      "reused_delta": 73,
+      "count_after": 316,
+      "residual": 126,
+      "reclaimed": 372297
+    },
+    {
+      "count": 316,
+      "bytecode_bytes": 331944,
+      "max_bytes": 2443,
+      "inferno_bytes": 1010,
+      "live_gc_delta": 372409,
+      "reused_delta": 73,
+      "count_after": 316,
+      "residual": 126,
+      "reclaimed": 372297
+    },
+    {
+      "count": 316,
+      "bytecode_bytes": 331944,
+      "max_bytes": 2443,
+      "inferno_bytes": 1010,
+      "live_gc_delta": 372409,
+      "reused_delta": 73,
+      "count_after": 316,
+      "residual": 126,
+      "reclaimed": 372297
+    }
+  ],
+  "all": [
+    {
+      "count": 335,
+      "bytecode_bytes": 354146,
+      "max_bytes": 2443,
+      "inferno_bytes": 1010,
+      "live_gc_delta": 396204,
+      "reused_delta": 73,
+      "count_after": 335,
+      "residual": 140,
+      "reclaimed": 396130
+    },
+    {
+      "count": 335,
+      "bytecode_bytes": 354146,
+      "max_bytes": 2443,
+      "inferno_bytes": 1010,
+      "live_gc_delta": 396204,
+      "reused_delta": 73,
+      "count_after": 335,
+      "residual": 140,
+      "reclaimed": 396130
+    },
+    {
+      "count": 335,
+      "bytecode_bytes": 354146,
+      "max_bytes": 2443,
+      "inferno_bytes": 1010,
+      "live_gc_delta": 396204,
+      "reused_delta": 73,
+      "count_after": 335,
+      "residual": 140,
+      "reclaimed": 396130
+    }
+  ]
+}
