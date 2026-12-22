@@ -1,0 +1,104 @@
+:root {
+	--border-color: #cacaca;
+	--background-color: #ffffff;
+
+	--background-box-title: #f7f7f7;
+}
+
+html, body {
+	margin: 0px;
+	padding: 0px;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	font-family: 'Roboto', sans-serif;
+}
+
+@font-face{
+	font-family: 'mapfont';
+	src: url(square.ttf); 
+}
+
+#map {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 999;
+}
+
+#map header {
+	background-color: cadetblue;
+	padding: 3px;
+	border-radius: 5px 5px 0 0;
+}
+
+#map header label {
+	font-weight: bold;
+}
+
+#map header #level {
+	width: 3em;
+}
+
+#map header #seed {
+	width: 6em;
+}
+
+.map-view {
+	margin: 0;
+	display: block;
+	font-family: mapfont,monospace;
+	font-size: 10px;
+	background-color: wheat;
+}
+/*.map-view:hover {
+	transform: scale(2);
+}
+*/
+#editor {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	font-size: 20px;
+}
+
+/* Modal */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 7;
+	left: 0;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: auto;
+	background-color: rgb(0,0,0);
+	background-color: rgba(0,0,0,0.7);
+
+}
+
+.modal-content {
+	position: relative;
+	background-color: #fefefe;
+	margin: 15% auto; /* 15% from the top and centered */
+	padding: 20px;
+	border: 1px solid #888;
+	width: 400px; /* Could be more or less, depending on screen size */
+}
+
+/* The Close Button */
+.modal .close {
+	color: #aaa;
+	float: right;
+	font-size: 28px;
+	font-weight: bold;
+	cursor:pointer;
+}
+
+@media only screen and (max-width: 768px) {
+	.modal-content {
+		width: 80%;
+	}
+}

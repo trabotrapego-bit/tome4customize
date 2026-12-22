@@ -1,0 +1,23 @@
+{
+  "protection": [
+    {"label":"转移盾 · 转入掩体","skill":"@cover","interrupt":true,"target":"nearest","maxUses":3,
+     "when":{"targetEffect":"EFF_DISPLACEMENT_SHIELD","hpAbove":0.68,"maxFoes":3}},
+    {"label":"转移盾 · 脱离射程","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":8,
+     "when":{"targetEffect":"EFF_DISPLACEMENT_SHIELD","hpAbove":0.70,"maxFoes":1}},
+    {"label":"避盾 · 沿安全邻格转位","skill":"@circle","interrupt":true,"target":"nearest","maxUses":10,
+     "when":{"targetEffect":"EFF_DISPLACEMENT_SHIELD","hpAbove":0.80,"maxFoes":1,"maxRank":3.5,"boss":false,
+             "not":{"recentLoss":{"within":2,"min":0.1}}}},
+    {"label":"避盾 · 等待敌方短时转移失效","skill":"@wait","interrupt":true,"target":"nearest","maxUses":3,
+     "when":{"targetTurns":{"EFF_DISPLACEMENT_SHIELD":{"min":1,"max":3}},"hpAbove":0.88,"minRange":2,
+             "maxFoes":1,"maxRank":3.5,"boss":false,"not":{"recentLoss":{"within":2,"min":0.03}}}},
+    {"label":"转移盾 · 停火","skill":"@stop","interrupt":true,"target":"nearest",
+     "when":{"targetEffect":"EFF_DISPLACEMENT_SHIELD"}}
+  ],
+  "skipTargets": [
+    {"name":"The Mouth","minRank":4}
+  ],
+  "fallback": [
+    {"label":"单独面对免疫直伤的首领时拉开距离","skill":"@retreat","target":"boss","when":{"name":"The Mouth","maxFoes":1},"maxUses":24},
+    {"label":"守住距离，等待可攻击的召唤物","skill":"@wait","target":"boss","when":{"name":"The Mouth","maxFoes":1,"hpAbove":0.8},"maxUses":6}
+  ]
+}

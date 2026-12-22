@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法强退出直伤后 · 闪电与法杖调谐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#1b2e34;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:38px 30px}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4.4vw,42px);line-height:1.3;letter-spacing:-1px}h2{font-size:21px}header{padding:6px 0 10px}
+small,.note{font-size:14px;color:#51666d}.tag{font-size:13px;letter-spacing:1px;font-weight:700;color:#11675c;margin-bottom:10px}
+section{background:white;border:1px solid #dce3df;border-radius:15px;padding:24px 27px;margin:14px 0 20px}a{color:#106d63;text-underline-offset:3px}
+.flex,.legend{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;font-size:14px;padding:5px 10px;background:#fff;color:inherit;border:1px solid #b7c9c6;border-radius:6px;cursor:pointer}
+input{accent-color:#007869}button:hover{background:#e7f4f0}label{font-size:14px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}.cards div{background:#f3f5f6;padding:12px 16px;border-radius:8px}
+.cards div:last-child{background:#e4f4ed;color:#006451}.cards b{display:block;font-size:29px;line-height:1.3}
+.legend{font-size:13px;margin:16px 0 0}.legend span:before{content:"";display:inline-block;width:18px;border-top:3px solid var(--ink);margin:0 7px 4px 0}
+svg{width:100%;display:block;overflow:visible}#breakdown{font-size:15px;margin:4px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0 16px}th,td{padding:7px 10px;border-bottom:1px solid #e3eae9;text-align:right;white-space:nowrap}
+th{font-weight:500;background:#f4f7f6;color:#536568}td:first-child,th:first-child{text-align:left}td:nth-child(3){color:#00695c;font-weight:650}
+.scroll{overflow-x:auto}footer{font-size:14px;color:#45636b}footer a{display:inline-block;margin:0 12px 8px 0}
+@media(max-width:620px){main{padding:20px 12px}section{padding:15px 13px}body{font-size:15px}h2{font-size:18px}.cards{gap:5px}.cards div{padding:10px 6px}.cards b{font-size:22px}small{font-size:12px}.flex,.legend{gap:10px}td,th{padding:6px 8px}}
+</style>
+<main>
+<header>
+<div class="tag">TOME4 OVERHAUL　/　数值试算　·　2026.12.22　·　未实装</div>
+<h1>法强退出直伤后，调谐能补多少？</h1>
+<p>先把闪电点满时的裸技能均伤从 274 降到约 117。一阶调谐下，Mira 在 6 级的期望伤害回到 152。普通法杖从一阶换到五阶，单靠调谐只能再增加 17.4%。</p>
+<a href="#nonstaff">查看非杖装备同时提供法强和法术增伤的试算 ↓</a>
+</header>
+<section>
+<h2>闪电单次命中</h2>
+<p class="note">取两局各等级最后一条角色快照，按零抗、包含暴击的期望计算。可试换调谐和法术等级，保留 Mira 的其余属性。两局都没有 4 级快照。</p>
+<div class="flex">
+<label>角色等级　<select id="level"></select></label>
+<label>调谐　<select id="staff"><option value="actual">按当时装备</option><option value="0">无调谐</option><option value="15">一阶　15%</option><option value="20">二阶　20%</option><option value="25">三阶　25%</option><option value="30">四阶　30%</option><option value="35">五阶　35%</option></select></label>
+<label><input type="checkbox" id="extra"> 闪电额外 +1 级</label>
+<button id="reset">复原</button>
+</div>
+<div class="cards" aria-live="polite">
+<div><small>原版 Iris</small><b id="iris"></b></div>
+<div><small>现行 Mira</small><b id="mira"></b></div>
+<div><small>新曲线试算</small><b id="trial"></b></div>
+</div>
+<p id="breakdown"></p>
+<div class="legend"><span style="--ink:#365c9c">原版 Iris</span><span style="--ink:#b26233">现行 Mira</span><span style="--ink:#007863">新曲线试算</span></div>
+<svg id="graph" role="img" aria-label="从 1 至 21 级的闪电伤害曲线，点击图表选取等级"></svg>
+<p class="note">选择固定调谐会对整条试算曲线生效，仅用于比较。实际“高级的”前缀还会提高其他已学法术等级。上图保持暴击面板不变，只测闪电本身的等级收益。</p>
+</section>
+<section>
+<h2>点满技能能得到多少基础伤害</h2>
+<p>两局最早都在 5 级达到有效等级 6.5。现行公式已移除角色面板法强，却仍按技能等级算出 79.4 的参考强度。此前的五档调谐只按旧调谐和杖身法强的增量校准。</p>
+<p>试算保留闪电的 H = 350。取 6 级 Iris 的 152.7，除以 Mira 的一阶调谐 1.15 和暴击期望 1.1332，需要裸均伤约 117。闪电伤害在上限的三分之一至上限之间，故将 5/5 的上限定为 H 的一半，即 175。</p>
+<div class="scroll"><table><thead><tr><th>投入点数</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>5 + 1</th></tr></thead>
+<tbody><tr><td>有效等级</td><td>1.3</td><td>2.6</td><td>3.9</td><td>5.2</td><td>6.5</td><td>7.8</td></tr>
+<tr><td>闪电裸均伤</td><td>42</td><td>61</td><td>79</td><td>98</td><td>117</td><td>135</td></tr></tbody></table></div>
+<p class="note">已学法术裸均伤 = 该技能在 6.5 级的裸均伤 × (0.2 + 0.8 × 有效等级 ÷ 6.5)。技能加成先加点数再乘精通。角色等级、面板法强和参考强度均不进入直伤。四个主动技能以原版 5/5 同条件的伤害比例定标，保留技能间强弱。其他加算增伤、独立增伤和暴击各按现有规则结算，调谐只乘一次。</p>
+</section>
+<section>
+<h2>沿用 Iris 的装备，复算六次行动</h2>
+<p>按角色当时的加点，用两次闪电、两次魔力冲击、一次连锁闪电、一次电击，未学的技能留空。将杖上旧闪电加成换成对应阶级的元素调谐。末列只把调谐改成 35%，保留这套装备的其他属性。</p>
+<div class="scroll"><table><thead><tr><th>角色等级</th><th>原版</th><th>新曲线</th><th>调谐</th><th>改为 35%</th></tr></thead><tbody id="route"></tbody></table></div>
+<p class="note">原版取记录的法强、暴击和增伤。改版取同一套装备对法术的直接加成，重新计算暴击和持续技，两边按精通 1.3 估算。43 级是 Iris 最后一档装备快照。此处与下表均为单体、零抗、每次行动的平均直伤，独立触发、穿透、护盾、走位及法力消耗未计。上方选择只影响闪电单次命中图。</p>
+</section>
+<section>
+<h2>按相同拾取机会重选装备</h2>
+<p>再用 Iris 的拾取机会模拟 4,096 组装备。每组都用同一批候选装备，分别按现行和新公式选装。50 级使用高峰装备池，四项主动和两项持续技能都点满。</p>
+<div class="scroll"><table><thead><tr><th>阶段</th><th>现行中位数</th><th>新中位数</th><th>新曲线第 10～90 百分位</th></tr></thead><tbody id="rolls"></tbody></table></div>
+<p>前期可以通过降低裸技能伤害解决。中后期需要单独校准装备成长。用 35% 除以 15% 会高估换杖收益，实际倍率是 1.35 ÷ 1.15。直接大幅提高通用调谐还会放大双持、混合伤害和召唤物。</p>
+<p class="note">本页只验证大法师直伤模型。治疗、护盾、控制和持续技的效用公式保持现状。炼金宝石、其他职业及召唤物需单独验证。未改动游戏或重跑主线。</p>
+</section>
+<section id="nonstaff">
+<div class="tag">装备试算　/　法杖全部属性不变</div>
+<h2>保留装备法强，同时增加法术伤害</h2>
+<p>控制和伤害分别结算。非杖装备的正法强词条同时提供法术增伤，试算按每点 1%，每件取整。法杖本身、法杖词缀和调谐保持不变。</p>
+<p><strong>法术强度 +12　·　法术伤害增加 12%</strong></p>
+<p>这枚戒指仍给控制判定提供 12 点原始法强。已有 20% 闪电增伤时，闪电法术的加算增伤合计 32%，实际伤害比原来高 10%。技能以去掉参考强度的新曲线为准，调谐单独乘一次。伤害公式不读取面板法强，魔法属性和技能提供的法强也不产生额外增伤。</p>
+<div class="flex"><label><input type="checkbox" id="artifacts" checked> 固定神器的法强词条也附带法术增伤</label></div>
+<div class="scroll"><table><thead><tr><th>Iris 等级</th><th>原版</th><th>附带增伤后</th><th>附带增伤前</th><th>新增法术 INC</th><th>非杖法强</th><th>法杖法强</th></tr></thead><tbody id="incRoute"></tbody></table></div>
+<p class="note" id="incSummary"></p>
+<p class="note">两种口径均完整保留法强，固定神器包括 Choker of Dread 的 5 点和 Aetherwalk 的 15 点。同一套装备的控制强度不变。表中伤害取六次行动的单体平均直伤。</p>
+<h2>改完词条再选装备</h2>
+<label>优先挑输出的部位　<select id="slots"><option value="focus">武器、首饰、衣服和手套</option><option value="full">全部部位</option></select></label>
+<div class="scroll"><table><thead><tr><th>等级</th><th>附带增伤前</th><th>附带后重选</th><th>附带后不换装</th><th>新增法术 INC 中位数</th></tr></thead><tbody id="incRolls"></tbody></table></div>
+<p class="note">每个阶段有 4,096 组候选，按同一批拾取机会比较中位数。随机装备池不含固定神器。选全部部位时不为生命、防御和法力预留位置。换词条后大法师也会更愿意穿戴原来带法强的装备。</p>
+<a href="iris-equipped-spellpower-input.csv">逐件法强</a>　<a href="iris-nonstaff-spell-inc.csv">Iris 同装对比</a>　<a href="nonstaff-spell-inc-gear-projection.csv">配装模拟</a>
+</section>
+<footer>
+<a href="../2026-12-22-archmage-nightmare-dreadfell.md">领主战实测</a>
+<a href="iris-mira-lightning-projection.csv">闪电明细</a>
+<a href="iris-route-six-actions-projection.csv">同装明细</a>
+<a href="archmage-six-actions-gear-projection.csv">重选明细</a>
+<a href="../../../overhaul/ai/affix_growth/spell_damage_without_power.py">复算脚本</a>
+</footer>
+</main>
+<script>
+const data = {"light": [{"level": 1, "effective": 2.6, "iris": 77.52590379859512, "mira": 139.15185243102107, "proposed": 73.95266666666666, "change_vs_iris_pct": -4.609088003941741, "staff_more_pct": 15.0, "proposed_no_attunement": 64.30666666666666}, {"level": 2, "effective": 3.9000000000000004, "iris": 98.12652512485751, "mira": 220.30903115697052, "proposed": 103.27613333333335, "change_vs_iris_pct": 5.247926798511826, "staff_more_pct": 15.0, "proposed_no_attunement": 89.80533333333335}, {"level": 3, "effective": 5.2, "iris": 123.30826349894826, "mira": 286.59944081117067, "proposed": 127.5764, "change_vs_iris_pct": 3.461354802947292, "staff_more_pct": 15.0, "proposed_no_attunement": 110.93600000000002}, {"level": 5, "effective": 6.5, "iris": 140.28352148129147, "mira": 357.14852715325765, "proposed": 151.87666666666667, "change_vs_iris_pct": 8.264081955571157, "staff_more_pct": 15.0, "proposed_no_attunement": 132.06666666666666}, {"level": 6, "effective": 6.5, "iris": 152.72068739817288, "mira": 357.52712983221863, "proposed": 152.03766666666664, "change_vs_iris_pct": -0.4472352391431289, "staff_more_pct": 15.0, "proposed_no_attunement": 132.20666666666665}, {"level": 7, "effective": 6.5, "iris": 162.07439056276888, "mira": 357.52712983221863, "proposed": 152.03766666666664, "change_vs_iris_pct": -6.192664899896805, "staff_more_pct": 15.0, "proposed_no_attunement": 132.20666666666665}, {"level": 8, "effective": 6.5, "iris": 165.19697256670253, "mira": 357.52712983221863, "proposed": 152.03766666666664, "change_vs_iris_pct": -7.9658275182509675, "staff_more_pct": 15.0, "proposed_no_attunement": 132.20666666666665}, {"level": 9, "effective": 6.5, "iris": 168.3218264880983, "mira": 357.52712983221863, "proposed": 152.03766666666664, "change_vs_iris_pct": -9.674419628866781, "staff_more_pct": 15.0, "proposed_no_attunement": 132.20666666666665}, {"level": 10, "effective": 6.5, "iris": 168.3218264880983, "mira": 357.52712983221863, "proposed": 152.03766666666664, "change_vs_iris_pct": -9.674419628866781, "staff_more_pct": 15.0, "proposed_no_attunement": 132.20666666666665}, {"level": 11, "effective": 6.5, "iris": 171.44891336170548, "mira": 357.52712983221863, "proposed": 152.03766666666664, "change_vs_iris_pct": -11.321883769590869, "staff_more_pct": 15.0, "proposed_no_attunement": 132.20666666666665}, {"level": 12, "effective": 6.5, "iris": 181.91433620772867, "mira": 370.3721859401581, "proposed": 157.5, "change_vs_iris_pct": -13.420787342372975, "staff_more_pct": 25.0, "proposed_no_attunement": 126.0}, {"level": 13, "effective": 6.5, "iris": 185.06856353561466, "mira": 370.3721859401581, "proposed": 157.5, "change_vs_iris_pct": -14.896405423446947, "staff_more_pct": 25.0, "proposed_no_attunement": 126.0}, {"level": 14, "effective": 6.5, "iris": 185.06856353561466, "mira": 370.3721859401581, "proposed": 157.5, "change_vs_iris_pct": -14.896405423446947, "staff_more_pct": 25.0, "proposed_no_attunement": 126.0}, {"level": 15, "effective": 6.5, "iris": 218.74855455244747, "mira": 370.3721859401581, "proposed": 157.5, "change_vs_iris_pct": -27.99952423811899, "staff_more_pct": 25.0, "proposed_no_attunement": 126.0}, {"level": 16, "effective": 6.5, "iris": 218.74855455244747, "mira": 370.3721859401581, "proposed": 157.5, "change_vs_iris_pct": -27.99952423811899, "staff_more_pct": 25.0, "proposed_no_attunement": 126.0}, {"level": 17, "effective": 6.5, "iris": 222.4190627386088, "mira": 370.3721859401581, "proposed": 157.5, "change_vs_iris_pct": -29.187724262152358, "staff_more_pct": 25.0, "proposed_no_attunement": 126.0}, {"level": 18, "effective": 6.5, "iris": 222.4190627386088, "mira": 427.0374842903981, "proposed": 181.5968, "change_vs_iris_pct": -18.353760795487172, "staff_more_pct": 20.0, "proposed_no_attunement": 151.33066666666667}, {"level": 19, "effective": 6.5, "iris": 226.09190224212523, "mira": 427.0374842903981, "proposed": 181.5968, "change_vs_iris_pct": -19.68009548368289, "staff_more_pct": 20.0, "proposed_no_attunement": 151.33066666666667}, {"level": 20, "effective": 6.5, "iris": 230.17654612587526, "mira": 435.834101961848, "proposed": 185.33754332751653, "change_vs_iris_pct": -19.4802657147518, "staff_more_pct": 20.0, "proposed_no_attunement": 154.44795277293045}, {"level": 21, "effective": 6.5, "iris": 279.20179859458744, "mira": 444.5464286088227, "proposed": 189.0424420725865, "change_vs_iris_pct": -32.291825115681306, "staff_more_pct": 20.0, "proposed_no_attunement": 157.5353683938221}], "route": [{"level": "3", "stage": "巨魔沼泽", "iris_original": 67.43670982311582, "converted_staff_more_pct": 15.0, "proposed": 63.71473088355432, "replace_only_more_with_35": 74.79555364591161, "uniform_more_to_match_iris_pct": 21.717874691048134}, {"level": "12", "stage": "迷宫", "iris_original": 127.07306455420087, "converted_staff_more_pct": 15.0, "proposed": 96.17195646609218, "replace_only_more_with_35": 112.89751411236911, "uniform_more_to_match_iris_pct": 51.950765698370894}, {"level": "20", "stage": "恐惧王座", "iris_original": 196.8405884540246, "converted_staff_more_pct": 25.0, "proposed": 152.91164979594097, "replace_only_more_with_35": 165.14458177961623, "uniform_more_to_match_iris_pct": 60.91039230554569}, {"level": "27", "stage": "瑞库纳", "iris_original": 313.0057816952722, "converted_staff_more_pct": 25.0, "proposed": 195.80157395095847, "replace_only_more_with_35": 211.4656998670351, "uniform_more_to_match_iris_pct": 99.82333094885479}, {"level": "36", "stage": "四傲慢", "iris_original": 453.5900195940335, "converted_staff_more_pct": 30.0, "proposed": 257.30440745143477, "replace_only_more_with_35": 267.2007308149515, "uniform_more_to_match_iris_pct": 129.1709774087492}, {"level": "43", "stage": "高峰", "iris_original": 665.9492056802196, "converted_staff_more_pct": 30.0, "proposed": 323.8059999984244, "replace_only_more_with_35": 336.2600769214407, "uniform_more_to_match_iris_pct": 167.36192886743854}], "rolls": [{"level": 3, "stage": "巨魔沼泽", "draws": 4096, "current": 138.2209641962673, "same_gear": 65.51797798403227, "reselected_p10": 63.71473088355432, "reselected_median": 65.51797798403227, "reselected_p90": 67.92230745133621, "same_kit_no_attunement": 56.97215476872372, "reference_target": 32, "uniform_more_to_target_pct": -43.83221043700598}, {"level": 12, "stage": "迷宫", "draws": 4096, "current": 275.2519563375972, "same_gear": 122.81297548930912, "reselected_p10": 115.45112663946745, "reselected_median": 122.827793787539, "reselected_p90": 133.46019106904313, "same_kit_no_attunement": 100.28960178854358, "reference_target": 75, "uniform_more_to_target_pct": -25.21657413882812}, {"level": 20, "stage": "恐惧王座", "draws": 4096, "current": 419.9699241047791, "same_gear": 182.22537783048747, "reselected_p10": 167.57913610455222, "reselected_median": 182.32332625150116, "reselected_p90": 201.80889909809832, "same_kit_no_attunement": 146.19335439746231, "reference_target": 151, "uniform_more_to_target_pct": 3.287868742288813}, {"level": 27, "stage": "瑞库纳", "draws": 4096, "current": 527.6960071537003, "same_gear": 228.95311093122115, "reselected_p10": 208.71841107373174, "reselected_median": 229.14344173065106, "reselected_p90": 254.4761017784574, "same_kit_no_attunement": 182.17845277222557, "reference_target": 219, "uniform_more_to_target_pct": 20.211801487748794}, {"level": 36, "stage": "四傲慢", "draws": 4096, "current": 729.6728465841886, "same_gear": 309.6112426691201, "reselected_p10": 275.6005084173297, "reselected_median": 310.1842912106242, "reselected_p90": 351.76941732732837, "same_kit_no_attunement": 229.91218240972717, "reference_target": 349, "uniform_more_to_target_pct": 51.7970889328718}, {"level": 46, "stage": "高峰", "draws": 4096, "current": 829.9343328056087, "same_gear": 348.91219287811316, "reselected_p10": 312.042833417455, "reselected_median": 350.0735793859458, "reselected_p90": 399.05542649513313, "same_kit_no_attunement": 259.14765419297373, "reference_target": 597, "uniform_more_to_target_pct": 130.3705977424921}, {"level": 50, "stage": "高峰", "draws": 4096, "current": 955.437496982825, "same_gear": 393.6184915543366, "reselected_p10": 353.0466404775587, "reselected_median": 395.0584761333174, "reselected_p90": 450.12272577084326, "same_kit_no_attunement": 292.36360529440634, "reference_target": "", "uniform_more_to_target_pct": ""}], "paired": [{"level": 3, "iris_original": 67.43670982311582, "before": 63.71473088355432, "staff_power_kept": 3.0, "nonstaff_power_kept": 0.0, "extra_spell_inc": 0.0, "fixed_artifact_inc": 0, "lightning_inc": 0.0, "arcane_inc": 0.0, "after": 63.71473088355432, "random_only": 63.71473088355432, "change_vs_original_pct": -5.519217870094972, "iris_panel_power": 26.0}, {"level": 12, "iris_original": 127.07306455420087, "before": 96.17195646609218, "staff_power_kept": 6.0, "nonstaff_power_kept": 0.0, "extra_spell_inc": 0.0, "fixed_artifact_inc": 0, "lightning_inc": 0.0, "arcane_inc": 0.0, "after": 96.17195646609218, "random_only": 96.17195646609218, "change_vs_original_pct": -24.317590983200333, "iris_panel_power": 40.0}, {"level": 20, "iris_original": 196.8405884540246, "before": 152.91164979594097, "staff_power_kept": 9.0, "nonstaff_power_kept": 0.0, "extra_spell_inc": 0.0, "fixed_artifact_inc": 0, "lightning_inc": 0.0, "arcane_inc": 0.0, "after": 152.91164979594097, "random_only": 152.91164979594097, "change_vs_original_pct": -22.31701246328268, "iris_panel_power": 44.0}, {"level": 27, "iris_original": 313.0057816952722, "before": 195.80157395095847, "staff_power_kept": 9.0, "nonstaff_power_kept": 27.0, "extra_spell_inc": 27.0, "fixed_artifact_inc": 5.0, "lightning_inc": 38.901847946486, "arcane_inc": 33.0, "after": 243.98761032823916, "random_only": 235.06427025837237, "change_vs_original_pct": -22.050126676006876, "iris_panel_power": 64.0}, {"level": 36, "iris_original": 453.5900195940335, "before": 257.30440745143477, "staff_power_kept": 27.0, "nonstaff_power_kept": 63.0, "extra_spell_inc": 63.0, "fixed_artifact_inc": 20.0, "lightning_inc": 74.901847946486, "arcane_inc": 94.0, "after": 393.5423098129748, "random_only": 350.29218207915267, "change_vs_original_pct": -13.23832253513908, "iris_panel_power": 73.0}, {"level": 43, "iris_original": 665.9492056802196, "before": 323.8059999984244, "staff_power_kept": 27.0, "nonstaff_power_kept": 103.0, "extra_spell_inc": 103.0, "fixed_artifact_inc": 20.0, "lightning_inc": 135.901847946486, "arcane_inc": 145.0, "after": 568.5449790544797, "random_only": 521.022847198935, "change_vs_original_pct": -14.626374773771001, "iris_panel_power": 87.0}], "bonusRolls": [{"mode": "focus", "level": 3, "draws": 4096, "before": 65.51797798403227, "unchanged_gear": 65.51797798403227, "after": 65.51797798403227, "p10": 63.71473088355432, "p90": 67.92230745133621, "extra_inc_median": 0.0, "has_inc_pct": 0.0}, {"mode": "focus", "level": 12, "draws": 4096, "before": 122.827793787539, "unchanged_gear": 125.58216639596618, "after": 129.39152348640414, "p10": 118.52397663641727, "p90": 145.53707252536373, "extra_inc_median": 5.0, "has_inc_pct": 77.0751953125}, {"mode": "focus", "level": 20, "draws": 4096, "before": 182.32332625150116, "unchanged_gear": 188.84447596334914, "after": 201.7114195015164, "p10": 180.20610086058525, "p90": 230.28824310678684, "extra_inc_median": 12.0, "has_inc_pct": 91.0400390625}, {"mode": "focus", "level": 27, "draws": 4096, "before": 229.14344173065106, "unchanged_gear": 242.3299324495356, "after": 260.6802023566053, "p10": 231.60655466780463, "p90": 301.21145716204137, "extra_inc_median": 20.0, "has_inc_pct": 96.8017578125}, {"mode": "focus", "level": 36, "draws": 4096, "before": 310.1842912106242, "unchanged_gear": 359.9105202732416, "after": 399.26875979989114, "p10": 345.99961414379976, "p90": 472.85760321011645, "extra_inc_median": 47.0, "has_inc_pct": 100.0}, {"mode": "focus", "level": 46, "draws": 4096, "before": 350.0735793859458, "unchanged_gear": 434.90026618826704, "after": 484.2809891354325, "p10": 417.0780062445857, "p90": 566.5844380260685, "extra_inc_median": 63.0, "has_inc_pct": 100.0}, {"mode": "focus", "level": 50, "draws": 4096, "before": 395.0584761333174, "unchanged_gear": 488.04988338972896, "after": 545.0069449014047, "p10": 470.3628738607988, "p90": 635.2604528941929, "extra_inc_median": 62.0, "has_inc_pct": 100.0}, {"mode": "full", "level": 3, "draws": 4096, "before": 65.51797798403227, "unchanged_gear": 65.51797798403227, "after": 65.51797798403227, "p10": 63.71473088355432, "p90": 67.92230745133621, "extra_inc_median": 0.0, "has_inc_pct": 0.0}, {"mode": "full", "level": 12, "draws": 4096, "before": 126.9796768366154, "unchanged_gear": 131.14323713757244, "after": 138.9443786874117, "p10": 124.78725361178437, "p90": 159.55336156555256, "extra_inc_median": 10.0, "has_inc_pct": 91.2353515625}, {"mode": "full", "level": 20, "draws": 4096, "before": 208.91140497151105, "unchanged_gear": 222.14187870882358, "after": 249.87972837578775, "p10": 216.02672844837713, "p90": 297.62055563632816, "extra_inc_median": 27.0, "has_inc_pct": 99.12109375}, {"mode": "full", "level": 27, "draws": 4096, "before": 284.0451390007746, "unchanged_gear": 313.7598455730649, "after": 360.1982817430355, "p10": 307.2542150084784, "p90": 433.5518110232259, "extra_inc_median": 46.0, "has_inc_pct": 99.8779296875}, {"mode": "full", "level": 36, "draws": 4096, "before": 418.69018373863605, "unchanged_gear": 509.66908447780673, "after": 600.015864256454, "p10": 499.4181892618687, "p90": 730.22382608862, "extra_inc_median": 82.0, "has_inc_pct": 99.9755859375}, {"mode": "full", "level": 46, "draws": 4096, "before": 519.0451886963774, "unchanged_gear": 676.8228975704376, "after": 808.1377603425829, "p10": 670.9319721599227, "p90": 981.7926950140918, "extra_inc_median": 109.0, "has_inc_pct": 100.0}, {"mode": "full", "level": 50, "draws": 4096, "before": 586.7391078882436, "unchanged_gear": 761.8207752446241, "after": 908.4554885115501, "p10": 756.802387339322, "p90": 1099.4874734180992, "extra_inc_median": 109.0, "has_inc_pct": 100.0}]};
+const el = id => document.getElementById(id);
+const fixed = v => v.toFixed(1);
+const rows = data.light;
+for (const r of rows) el("level").add(new Option(r.level+" 级", r.level));
+const fill = (id, array) => el(id).innerHTML=array.map(a=>"<tr>"+a.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("");
+fill("route",data.route.map(r=>[r.level+" 级",fixed(r.iris_original),fixed(r.proposed),r.converted_staff_more_pct+"%",fixed(r.replace_only_more_with_35)]));
+fill("rolls",data.rolls.map(r=>[r.level+" · "+(r.level===50?"六项满级":r.stage),fixed(r.current),fixed(r.reselected_median),fixed(r.reselected_p10)+" – "+fixed(r.reselected_p90)]));
+const late=data.paired.at(-1);
+function showBonus(){
+  const all=el("artifacts").checked;
+  const delta=r=>all?0:r.fixed_artifact_inc;
+  fill("incRoute",data.paired.map(r=>[r.level+" 级",fixed(r.iris_original),fixed(all?r.after:r.random_only),fixed(r.before),
+       "+"+(r.extra_spell_inc-delta(r))+"%",r.nonstaff_power_kept,r.staff_power_kept]));
+  el("incSummary").textContent="43 级时，闪电法术的总 INC 为 "+fixed(late.lightning_inc-delta(late))+"%，奥术法术为 "+fixed(late.arcane_inc-delta(late))+"%。调谐单独乘算。";
+  fill("incRolls",data.bonusRolls.filter(r=>r.mode===el("slots").value).map(r=>[r.level+" 级",fixed(r.before),
+       fixed(r.after),fixed(r.unchanged_gear),"+"+r.extra_inc_median+"%"]));
+}
+el("artifacts").onchange=showBonus;
+el("slots").onchange=showBonus;
+showBonus();
+function draw(){
+  const lv=+el("level").value, staff=el("staff").value, add=el("extra").checked?1.3:0;
+  const rate=r=>staff==="actual"?r.staff_more_pct:+staff;
+  const trial=r=>r.proposed_no_attunement*(1+rate(r)/100)*(1+.8*add/(.2*6.5+.8*r.effective));
+  const row=rows.find(r=>r.level===lv);
+  el("iris").textContent=fixed(row.iris);
+  el("mira").textContent=fixed(row.mira);
+  el("trial").textContent=fixed(trial(row));
+  const gap=100*(trial(row)/row.iris-1);
+  el("breakdown").textContent="有效等级 "+fixed(row.effective+add)+"　·　调谐 "+rate(row)+"%　·　相比原版"+(gap<0?"低 ":"高 ")+fixed(Math.abs(gap))+"%";
+  const svg=el("graph"), w=svg.clientWidth, h=w<520?218:272;
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const x=l=>36+(w-48)*(l-1)/20, y=d=>h-28-(h-48)*d/500;
+  let s='<g fill="#56676d" font-size="12">';
+  for(let i=0;i<=500;i+=100) s+='<path d="M36 '+y(i)+'H'+(w-12)+'" stroke="#dfe6e5"/><text x="27" text-anchor="end" y="'+(y(i)+4)+'">'+i+'</text>';
+  for(const i of [1,3,6,9,12,15,18,21]) s+='<text x="'+x(i)+'" y="'+(h-7)+'" text-anchor="middle">'+i+'</text>';
+  s+='</g><path stroke="#6f8689" stroke-dasharray="4 4" d="M'+x(lv)+' 20V'+(h-28)+'"/>';
+  for(const [value,color] of [[r=>r.mira,"#b26233"],[r=>r.iris,"#365c9c"],[trial,"#007863"]]){
+    s+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" points="'+rows.map(r=>x(r.level)+","+y(value(r))).join(" ")+'"/>';
+    for(const r of rows) s+='<circle fill="'+color+'" cx="'+x(r.level)+'" cy="'+y(value(r))+'" r="'+(lv===r.level?5:2.4)+'"><title>'+r.level+' 级　'+fixed(value(r))+'</title></circle>';
+  }
+  svg.innerHTML=s;
+}
+function reset(){el("level").value="6";el("staff").value="actual";el("extra").checked=false;draw()}
+for(const id of ["level","staff","extra"])el(id).onchange=draw;
+el("reset").onclick=reset;
+el("graph").onclick=e=>{
+  const box=el("graph").getBoundingClientRect(), l=1+20*(e.clientX-box.left-36)/(box.width-48);
+  el("level").value=rows.reduce((a,b)=>Math.abs(l-a.level)<Math.abs(l-b.level)?a:b).level;draw();
+};
+window.addEventListener("resize",draw);reset();
+</script>
+</html>

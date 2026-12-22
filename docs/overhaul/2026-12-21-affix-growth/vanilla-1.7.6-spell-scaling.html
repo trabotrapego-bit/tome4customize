@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原版法术怎样成长 · ToME 1.7.6</title>
+<style>
+:root{--paper:#f5f4ee;--ink:#173239;--sub:#526972;--a:#006d61;--b:#a54420;--line:#d5dfd9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto;padding:26px 24px 52px}
+header,.row,.form{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}header{border-top:4px solid var(--ink);padding-top:12px;font-size:13px}
+a,.a{color:var(--a)}.b{color:var(--b)}h1,h2,p{margin:8px 0}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:19px}p,small{color:var(--sub)}small{font-size:13px}
+section{border:1px solid var(--line);border-radius:10px;background:#fffefa;padding:20px;margin-top:16px}
+.form{justify-content:flex-start;align-items:flex-end;margin-bottom:14px}label{display:grid;gap:4px;font-size:13px}select,button{font:inherit;font-size:15px;border-radius:6px;border:1px solid #a8bcb4;color:inherit;background:white;padding:5px 9px;max-width:100%}button{cursor:pointer}input{accent-color:var(--a);height:30px;margin:0;width:220px;max-width:100%}output{font-weight:bold;color:var(--a)}
+.plot{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(220px,1fr);gap:24px;align-items:center}svg{display:block;width:100%}svg text{fill:var(--sub);font-size:13px}
+aside{background:#eff5f1;padding:12px 16px;border-radius:8px}strong{font-size:26px;display:block}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}td,th{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#eef2ee}td:first-child,th:first-child{text-align:left}tr:last-child{font-weight:600}
+.scroller{overflow:auto}code{font:15px/1.65 Consolas,monospace;overflow-wrap:anywhere}.formula{background:#eff5f1;padding:11px 15px;margin:10px 0;border-radius:6px}
+@media(max-width:710px){main{padding:14px 10px}section{padding:13px}.plot{display:block}svg text{font-size:15px}.form{gap:12px 16px}td,th{padding:6px;font-size:13px}}
+</style>
+<main>
+<header><b>ToME 1.7.6　/　法术基础伤害</b><a href="poe2-v2-spell-curves.html">查看 50 级职业与地形对照</a></header>
+<h1>同一个法术，多投一点能涨多少？</h1>
+<p>从原版 51 项直击样本中选一个技能。原版固定有效法强，改版按技能等级查参考强度。两条线都显示伤害函数的返回值，暂不计算随机区间、分段、地形、额外威力、装备增伤和暴击。</p>
+<section>
+<div class="form">
+<label>技能<select id="skill"></select></label>
+<label>技能系精通<select id="mastery"><option>1.0</option><option selected>1.3</option><option>1.5</option><option>1.55</option><option>1.65</option></select></label>
+<label><span>原版有效法强　<output id="pv"></output></span><input type="range" min="0" max="150" step="0.1" value="79.4" id="power"></label>
+<button id="reset">恢复示例</button>
+</div>
+<div class="row"><h2 id="title"></h2><a id="source">原版技能源码</a></div>
+<small id="note"></small>
+<div class="plot">
+<div><div class="row"><b class="a">━━ 原版固定法强</b><b class="b">┄┄ 改版参考强度</b></div>
+<svg viewBox="0 0 520 244" id="chart" role="img" aria-label="技能投入一至五点和额外一级的基础伤害"></svg></div>
+<aside><b>5/5 后再加 1 级</b><strong id="old" class="a"></strong><small>原版，保持角色法强不变</small><strong id="now" class="b"></strong><small id="change"></small></aside>
+</div>
+<div class="scroller"><table><thead><tr><th>投入</th><th>有效等级</th><th>原版伤害</th><th>原版逐级增幅</th><th>改版参考强度</th><th>改版伤害</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section><h2>50 项直击共用一条公式</h2>
+<div class="formula"><code>D = [ H × (B + P) / (B + 100) × (0.2 + 0.8√L) / (0.2 + 0.8√5) ] ^ 1.04</code></div>
+<p>有效等级 L 等于已学技能的修正等级乘精通。P 为这次技能使用的有效强度。B 影响法强的相对收益，H 决定整体伤害尺度。固定 P 和精通，普通技能从一点到五点的相对增幅相同。两项技能的 B 也相同且共享 P 时，基础伤害比始终为 (H₁ / H₂) ^ 1.04。</p>
+<p>51 项中 40 项直接使用法强，8 项使用悖论修正，2 项炸弹将法强与宝石强度取平均。光暗狂潮单独计算。下拉选项按这些类别分组。分类来自原版技能的直击表达式，未包含持续、武器和召唤物等其他条目。</p>
+<p><a href="../../../original/lua-1.7.6/game/modules/tome/class/interface/Combat.lua#L1822">原版公式</a>　<a href="../../../original/lua-1.7.6/game/modules/tome/class/interface/Combat.lua#L1477">法强递减</a>　<a href="../../../overhaul/game/modules/tome/class/combat/CombatScaling.lua#L51">改版参考强度</a>　<a href="spell-balance.md">实测与比较范围</a></p></section>
+</main>
+<script>
+const data=[["FLEE_THE_SUN","阴走","普通",28,200,"data/talents/celestial/darkside.lua",101],["MOONLIGHT_RAY","月光射线","普通",14,230,"data/talents/celestial/star-fury.lua",36],["SHADOW_BLAST","阴影爆炸","普通",10,120,"data/talents/celestial/star-fury.lua",71],["TWILIGHT_SURGE","光暗狂潮","自定义",0,0,"data/talents/celestial/star-fury.lua",120],["STARFALL","星沉地动","普通",28,170,"data/talents/celestial/star-fury.lua",156],["SUN_BEAM","阳光烈焰","普通",20,220,"data/talents/celestial/sun.lua",47],["SEARING_LIGHT","灼热之矛","普通",15,170,"data/talents/celestial/sunlight.lua",36],["SUN_FLARE","日珥闪耀","普通",10,250,"data/talents/celestial/sunlight.lua",87],["SUNBURST","日炎爆发","普通",10,250,"data/talents/celestial/sunlight.lua",203],["MIND_BLAST","心灵震爆","普通",1,100,"data/talents/celestial/twilight.lua",172],["REPULSION_BLAST","排斥冲击","悖论",20,210,"data/talents/chronomancy/gravity.lua",37],["GRAVITY_SPIKE","重力钉刺","悖论",25,230,"data/talents/chronomancy/gravity.lua",122],["DUST_TO_DUST","土归土","悖论",20,230,"data/talents/chronomancy/matter.lua",39],["STOP","时间静止","悖论",20,220,"data/talents/chronomancy/stasis.lua",88],["RETHREAD","重组","悖论",20,230,"data/talents/chronomancy/timeline-threading.lua",37],["TEMPORAL_BOLT","时空之箭","悖论",15,150,"data/talents/chronomancy/timetravel.lua",36],["TIME_SKIP","时间跳跃","悖论",25,250,"data/talents/chronomancy/timetravel.lua",133],["ECHOES_FROM_THE_PAST","往昔回响","悖论",20,220,"data/talents/chronomancy/timetravel.lua",324],["CORRUPTED_NEGATION","能量腐蚀","普通",28,120,"data/talents/corruptions/blight.lua",70],["BLOOD_SPRAY","鲜血喷射","普通",10,190,"data/talents/corruptions/blood.lua",62],["BLOOD_GRASP","鲜血支配","普通",10,190,"data/talents/corruptions/blood.lua",91],["BONE_SPEAR","白骨之矛","普通",20,250,"data/talents/corruptions/bone.lua",31],["BONE_GRAB","白骨之握","普通",5,140,"data/talents/corruptions/bone.lua",73],["DRAIN","枯萎吸收","普通",25,200,"data/talents/corruptions/sanguisuge.lua",37],["DARKFIRE","黑暗之炎","普通",28,220,"data/talents/corruptions/shadowflame.lua",66],["SOUL_ROT","灵魂腐蚀","普通",20,250,"data/talents/corruptions/vim.lua",36],["SHADOW_GRASP","影之抓握","普通",1,450,"data/talents/cunning/ambush.lua",66],["DISSOLVING_ACID","酸液溶解","普通",25,320,"data/talents/spells/acid-alchemy.lua",136],["LIGHTNING","闪电术","普通",20,350,"data/talents/spells/air.lua",38],["CHAIN_LIGHTNING","连锁闪电","普通",28,330,"data/talents/spells/air.lua",80],["MANATHRUST","奥术射线","普通",20,230,"data/talents/spells/arcane.lua",43],["DIG","粉碎钻击","普通",20,230,"data/talents/spells/earth.lua",43],["MUDSLIDE","山崩地裂","普通",10,250,"data/talents/spells/earth.lua",147],["THUNDERCLAP","闪电霹雳","普通",10,250,"data/talents/spells/energy-alchemy.lua",95],["THROW_BOMB","炸弹投掷","宝石",15,150,"data/talents/spells/explosives.lua",54],["SHOCKWAVE_BOMB","烈性炸弹","宝石",15,120,"data/talents/spells/explosives.lua",228],["FLAME","火球术","普通",25,290,"data/talents/spells/fire.lua",41],["FIREFLASH","爆裂火球","普通",28,330,"data/talents/spells/fire.lua",156],["FLASH_FREEZE","极速冻结","普通",10,250,"data/talents/spells/frost-alchemy.lua",89],["BLACK_ICE","黑冰","普通",20,250,"data/talents/spells/grave.lua",38],["CHILL_OF_THE_TOMB","极寒坟墓","普通",28,280,"data/talents/spells/grave.lua",85],["FREEZE","冻结","普通",30,300,"data/talents/spells/ice.lua",33],["FROZEN_GROUND","冻结大地","普通",10,280,"data/talents/spells/ice.lua",80],["INVOKE_DARKNESS","黑夜降临","普通",20,200,"data/talents/spells/nightfall.lua",38],["ILLUMINATE","照明术","普通",28,210,"data/talents/spells/phantasm.lua",40],["EARTHEN_MISSILES","岩石飞弹","普通",20,200,"data/talents/spells/stone.lua",36],["NOVA","闪电新星","普通",28,200,"data/talents/spells/storm.lua",35],["SHOCK","闪电之击","普通",25,280,"data/talents/spells/storm.lua",82],["ELEMENTAL_ARRAY_BURST","元素阵爆发","普通",28,370,"data/talents/spells/thaumaturgy.lua",235],["ICE_SHARDS","寒冰箭","普通",18,200,"data/talents/spells/water.lua",37],["BLASTWAVE","火焰新星","普通",28,180,"data/talents/spells/wildfire.lua",40]];
+const el=id=>document.getElementById(id),sel=el('skill'),f=n=>n.toFixed(2),pct=(a,b)=>'+'+f((b/a-1)*100)+'%';
+for(const k of ['普通','悖论','宝石','自定义']){
+ const g=document.createElement('optgroup'),rs=data.filter(r=>r[2]===k);g.label=k+' · '+rs.length+' 项';
+ for(const r of rs)g.append(new Option(r[1],r[0]));
+ sel.append(g);
+}
+function ref(l){return l<=1.3?20+10*l/1.3:l<=3.9?30+(l-1.3)*11:58.6+(l-3.9)*8}
+function formula(l,p,k,b,h){
+ if(k==='自定义')return 10+.2*p*(1+4*(Math.sqrt(l)-1)/(Math.sqrt(5)-1));
+ if(k==='宝石')p=(p+70)/2;
+ return (h*(b+p)/(b+100)*(.2+.8*Math.sqrt(l))/(.2+.8*Math.sqrt(5)))**1.04;
+}
+function draw(){
+ const [id,name,k,b,h,path,line]=data.find(r=>r[0]===sel.value),p=+el('power').value,m=+el('mastery').value;
+ el('pv').textContent=p.toFixed(1);
+ el('title').textContent=name+'　'+(k==='自定义'?'每段单独计算':'B = '+b+' · H = '+h);
+ el('source').href='../../../original/lua-1.7.6/game/modules/tome/'+path+'#L'+line;
+ el('note').textContent={普通:'普通法术取角色有效法强。表内仅列共用函数返回值，例如闪电术随机均值还要乘 2/3。',悖论:'按悖论 300、无强化计算。此时原版使用的修正系数为 1。',宝石:'用五阶宝石强度 70 计算，列出品种威力与爆破专家生效前的结果。',自定义:'光暗狂潮每段取 10 + 0.2 × 强度 × combatTalentScale(t,1,5)，实际光暗各一段。'}[k];
+ const levels=[1,2,3,4,5,6].map(x=>x*m),a=levels.map(l=>formula(l,p,k,b,h)),v=levels.map(l=>formula(l,ref(l),k,b,h));
+ el('old').textContent=pct(a[4],a[5]);el('now').textContent=pct(v[4],v[5]);el('change').textContent='改版，参考强度从 '+f(ref(levels[4]))+' 升至 '+f(ref(levels[5]));
+ const tag=i=>i===5?'满投 +1':i+1+' 点';
+ el('rows').innerHTML=levels.map((l,i)=>'<tr>'+[tag(i),f(l),f(a[i]),i?pct(a[i-1],a[i]):'—',f(ref(l)),f(v[i])].map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('');
+ const max=Math.ceil(Math.max(...a,...v)/40)*40,x=i=>57+i*85,y=n=>207-n/max*185;
+ let svg='';
+ for(let j=0;j<=4;j++){const val=max*j/4;svg+='<path stroke="#d5dfd9" d="M48 '+y(val)+' H495"/><text text-anchor="end" x="42" y="'+(y(val)+5)+'">'+val+'</text>'}
+ levels.forEach((l,i)=>{svg+='<text text-anchor="middle" x="'+x(i)+'" y="231">'+tag(i)+'</text>'});
+ for(const [lineData,color,dash] of [[a,'#006d61',''],[v,'#a54420','6 5']]){
+   svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'" points="'+lineData.map((n,i)=>x(i)+','+y(n)).join(' ')+'"/>';
+   lineData.forEach((n,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(n)+'" fill="'+(dash?'#fffefa':color)+'" r="4" stroke-width="2" stroke="'+color+'"><title>'+tag(i)+'　'+f(n)+'</title></circle>'});
+ }
+ el('chart').innerHTML=svg;
+}
+function reset(){sel.value='MANATHRUST';el('mastery').value='1.3';el('power').value='79.4';draw()}
+for(const id of ['power','mastery','skill'])el(id).oninput=draw;
+el('reset').onclick=reset;reset();
+</script>
+</html>

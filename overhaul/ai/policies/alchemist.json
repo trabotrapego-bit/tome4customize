@@ -1,0 +1,219 @@
+{
+  "subclass": "Alchemist",
+  "supplies": {
+    "alchemy": {"craftAt":18,"tier":1,"refit":true},
+    "extractQuality": ["normal","ego"],
+    "share": ["head","belt","feet","hands","cloak","cloth","arrow","longbow","sling","shot","light","mindstar","heavy","massive","shield","dagger","mace","waraxe","battleaxe","greatmaul","greatsword","longsword"],
+    "purge": ["EFF_DEEP_WOUND","EFF_BURNING","EFF_STUNNED"],
+    "tools": [{"name":"totem of healing","when":{"hpBelow":0.78,"without":"EFF_FROZEN"}}],
+    "extract": ["greatsword","greatmaul","battleaxe","sword","longsword","mace","waraxe","dagger","heavy","massive","shield"],
+    "preserve": ["staff","alchemist-gem","gem"],
+    "partyReserve": {"backupWeapons":["staff"],"recoverCapacity":true},
+    "trimAt": 0.76,
+    "reserve": 0.64
+  },
+  "battle": {
+    "danger": 0.45,
+    "plan": {
+      "name": "炼金术士 · 安全投弹",
+      "subclass": "Alchemist",
+      "stall": 20,
+      "rules": [
+        {"label":"近战加速","skill":"T_SHALOREN_SPEED","self":true,"interrupt":true,"when":{"maxRange":3,"without":"EFF_SPEED"}},
+        {
+          "label": "优先解除控制",
+          "skill": "@cleanse",
+          "interrupt": true
+        },
+        {
+          "label": "烧伤时用野性减伤",
+          "skill": "@wild",
+          "interrupt": true,
+          "recover": true,
+          "when": {"effect":"EFF_BURNING","hpBelow":0.9,"without":"EFF_PAIN_SUPPRESSION"}
+        },
+        {
+          "label": "受重击或低血量时治疗",
+          "skill": "@healing",
+          "interrupt": true,
+          "when": {
+            "any": [
+              {
+                "hpBelow": 0.8
+              },
+              {
+                "recentLoss": {
+                  "within": 2,
+                  "min": 0.23
+                },
+                "hpBelow": 0.9
+              }
+            ]
+          },
+          "recover": true
+        },
+        {
+          "label": "首领进入视野先开盾，留出修理傀儡的时间",
+          "skill": "@shield",
+          "interrupt": true,
+          "when": {"boss":true,"noShield":true}
+        },
+        {
+          "label": "首领战提速",
+          "skill": "T_SHALOREN_SPEED", "self": true,
+          "when": {"boss":true, "minRange":2}
+        },
+        {
+          "label": "避开来袭飞弹，保持与首领的距离",
+          "skill": "@sidestep", "target": "boss", "interrupt": true, "maxUses": 5,
+          "when": {"minRank":4,"minRange":3,"shieldBelow":40}
+        },
+        {
+          "label": "远程首领破盾后先躲进掩体",
+          "skill": "@cover", "target": "boss", "interrupt": true, "maxUses": 2,
+          "when": {"minRank":4,"minRange":3,"noShield":true,"hpBelow":0.94}
+        },
+        {
+          "label": "危急时补盾",
+          "skill": "@shield",
+          "interrupt": true,
+          "when": {
+            "hpBelow": 0.68,
+            "noShield": true
+          }
+        },
+        {
+          "label": "留出持续恢复时间",
+          "skill": "@regeneration",
+          "interrupt": true,
+          "when": {
+            "hpBelow": 0.79,
+            "without": "EFF_REGENERATION"
+          },
+          "recover": true
+        },
+        {"label":"避开高反射盾并拉开距离","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":3,"when":{"minReflect":35,"maxFoes":3}},
+        {"label":"等待反射盾消退","skill":"@wait","interrupt":true,"target":"nearest","maxUses":2,"when":{"minReflect":35,"minRange":2,"hpAbove":0.72,"maxFoes":2}},
+        {"label":"高反射盾仍在，暂停强攻","skill":"@stop","interrupt":true,"target":"nearest","when":{"minReflect":35}},
+        {
+          "label": "法力不足时补充",
+          "skill": "T_RUNE:_MANASURGE_3",
+          "self": true,
+          "when": {
+            "resource": {
+              "mana": {
+                "maxPct": 0.3
+              }
+            },
+            "without": "EFF_MANASURGE"
+          }
+        },
+        {
+          "label": "修理受重创的可见傀儡，保留至少三枚宝石",
+          "skill": "T_REFIT_GOLEM",
+          "self": true,
+          "target": "golem",
+          "once": true,
+          "when": {
+            "hpAbove": 0.72,
+            "foeBelow": 0.56,
+            "resource": {"mana":{"min":25},"gems":{"min":5}}
+          }
+        },
+        {
+          "label": "避开自己和友军投弹",
+          "skill": "T_THROW_BOMB",
+          "target": "cluster",
+          "avoidFriends": true,
+          "when": {
+            "minRange": 3,
+            "resource": {
+              "mana": {
+                "min": 10
+              }
+            }
+          }
+        },
+        {
+          "label": "近身受压时向外移动",
+          "skill": "@retreat",
+          "interval": 2,
+          "when": {
+            "maxRange": 1,
+            "any": [
+              {
+                "hpBelow": 0.85
+              },
+              {
+                "recentLoss": {
+                  "min": 0.1,
+                  "within": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "label": "法杖击杀近处敌人",
+          "skill": "T_CHANNEL_STAFF",
+          "target": "nearest",
+          "when": {
+            "resource": {
+              "mana": {
+                "min": 5
+              }
+            }
+          }
+        },
+        {
+          "label": "贴身攻击",
+          "skill": "@melee",
+          "target": "nearest"
+        },
+        {
+          "label": "进入法杖射程",
+          "skill": "@approach",
+          "rangeSkill": "T_CHANNEL_STAFF"
+        },
+        {
+          "label": "单个远敌被击退后等它靠近",
+          "skill": "@wait",
+          "once": true,
+          "when": {
+            "minRange": 9,
+            "maxFoes": 1,
+            "hpAbove": 0.8,
+            "boss": false
+          }
+        },
+        {
+          "label": "等待法力恢复",
+          "skill": "@wait",
+          "when": {
+            "resource": {
+              "mana": {
+                "max": 5
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "dialogs": {"escortStats":["mag","con","wil","cun","dex"]},
+  "level": {
+    "stats": [
+      "mag",
+      "mag",
+      "con"
+    ],
+    "talents": {
+      "T_EXTRACT_GEMS": 1,
+      "T_THROW_BOMB": 4,
+      "T_ALCHEMIST_PROTECTION": 3,
+      "T_GOLEM_POWER": 3,
+      "T_CHANNEL_STAFF": 4,
+      "T_STAFF_MASTERY": 2
+    }
+  }
+}

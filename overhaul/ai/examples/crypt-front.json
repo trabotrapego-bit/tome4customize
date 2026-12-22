@@ -1,0 +1,24 @@
+{
+  "subclass":"Necromancer",
+  "dialogs":{
+    "escortStats":["mag","con","wil","cun","dex"],
+    "answers":[
+      {
+        "speaker":"Blood Master",
+        "area":"ring-of-blood:3",
+        "prompt":"turned at the wrong corner",
+        "choices":["So it would seem. What is going on here?"],
+        "answer":"So it would seem. What is going on here?"
+      },
+      {
+        "speaker":"Blood Master",
+        "area":"ring-of-blood:3",
+        "prompt":"This is my Ring of Blood!",
+        "choices":["Slavers? This is so wrong! [attack]","Game? I like playing, what's this about?"],
+        "answer":"Slavers? This is so wrong! [attack]",
+        "minSummons":1,
+        "minLife":0.97
+      }
+    ]
+  }
+}

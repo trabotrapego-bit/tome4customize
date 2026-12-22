@@ -1,0 +1,609 @@
+:root {
+	--border-color: #cacaca;
+	--background-color: #ffffff;
+
+	--background-box-title: #f7f7f7;
+}
+
+html, body {
+	margin: 0px;
+	padding: 0px;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	font-family: 'Roboto', sans-serif;
+}
+
+header {
+	height: 66px;
+	border-bottom: 1px solid var(--border-color);
+	padding-left: 20px;
+}
+header h2 {
+	margin: 0px;
+	line-height: 66px;
+}
+header a {
+	color: black;
+}
+.them-edit-link {
+	position: absolute;
+	top: 10px;
+	right: 100px;
+	color: black;
+	font-size: 40px;
+}
+.them-edit-link a {
+	text-decoration: none;
+}
+
+.github-link{
+	position: absolute;
+	top: 10px;
+	right: 20px;
+	color: black;
+}
+
+.wrapper {
+	width: 100%;
+	height: 100%;
+	display: flex;
+}
+
+.col {
+	overflow: auto;
+	width: 300px;
+	height: 100%;
+	border-right: 1px solid var(--border-color);
+}
+
+.drag-drawflow {
+	line-height: 50px;
+	border-bottom: 1px solid var(--border-color);
+	padding-left: 20px;
+	cursor: move;
+	user-select: none;
+}
+.menu {
+	position: absolute;
+	height: 40px;
+	display: block;
+	background: white;
+	width: 100%;
+}
+.menu ul {
+	padding: 0px;
+	margin: 0px;
+	line-height: 40px;
+}
+
+.menu ul li {
+	display: inline-block;
+margin-left: 10px;
+border-right: 1px solid var(--border-color);
+padding-right: 10px;
+line-height: 40px;
+cursor: pointer;
+}
+
+.menu ul li.selected {
+	font-weight: bold;
+}
+
+.btn-load {
+	float: left;
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	color: white;
+	font-weight: bold;
+	border: 1px solid #0e5ba3;
+	background: #4ea9ff;
+	padding: 5px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	z-index: 5;
+}
+.btn-load a {
+	color: unset;
+	text-decoration: unset;
+}
+
+.btn-export {
+	float: left;
+	position: absolute;
+	top: 10px;
+	left: 85px;
+	color: white;
+	font-weight: bold;
+	border: 1px solid #0e5ba3;
+	background: #4ea9ff;
+	padding: 5px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	z-index: 5;
+}
+
+.btn-clear {
+	float: right;
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	color: white;
+	font-weight: bold;
+	border: 1px solid #96015b;
+	background: #e3195a;
+	padding: 5px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	z-index: 5;
+}
+.swal-wide{
+		width:80% !important;
+}
+
+.btn-lock {
+	float: right;
+	position: absolute;
+	bottom: 10px;
+	right: 140px;
+	display: flex;
+	font-size: 24px;
+	color: white;
+	padding: 5px 10px;
+	background: #555555;
+	border-radius: 4px;
+	border-right: 1px solid var(--border-color);
+	z-index: 5;
+	cursor: pointer;
+}
+
+.bar-zoom {
+	float: right;
+	position: absolute;
+	bottom: 10px;
+	right: 10px;
+	display: flex;
+	font-size: 24px;
+	color: white;
+	padding: 5px 10px;
+	background: #555555;
+	border-radius: 4px;
+	border-right: 1px solid var(--border-color);
+	z-index: 5;
+}
+.bar-zoom svg {
+	cursor: pointer;
+	padding-left: 10px;
+}
+.bar-zoom svg:nth-child(1) {
+	padding-left: 0px;
+}
+
+#drawflow {
+	position: relative;
+	width: calc(100vw - 301px);
+	height: 100%;
+	/*top: 40px;*/
+	background: var(--background-color);
+	background-size: 25px 25px;
+	background-image:
+	 linear-gradient(to right, #f1f1f1 1px, transparent 1px),
+	 linear-gradient(to bottom, #f1f1f1 1px, transparent 1px);
+}
+
+@media only screen and (max-width: 768px) {
+	.col {
+		width: 50px;
+	}
+	.col .drag-drawflow span {
+		display:none;
+	}
+	#drawflow {
+		width: calc(100vw - 51px);
+	}
+}
+
+
+
+/* Editing Drawflow */
+
+.drawflow .drawflow-node {
+	background: var(--background-color);
+	border: 1px solid var(--border-color);
+	-webkit-box-shadow: 0 2px 15px 2px var(--border-color);
+	box-shadow: 0 2px 15px 2px var(--border-color);
+	padding: 0px;
+	min-width: 200px;
+	max-width: 500px;
+	width: auto;
+}
+
+.drawflow .drawflow-node.selected  {
+	background: white;
+	border: 1px solid #4ea9ff;
+	-webkit-box-shadow: 0 2px 20px 2px #4ea9ff;
+	box-shadow: 0 2px 20px 2px #4ea9ff;
+}
+
+.drawflow .drawflow-node.selected .title-box {
+	color: #22598c;
+	/*border-bottom: 1px solid #4ea9ff;*/
+}
+
+.drawflow .connection .main-path {
+	/*stroke: url(#gradient);*/
+	stroke: #4ea9ff;
+	stroke-width: 3px;
+}
+
+.drawflow .drawflow-node .input, .drawflow .drawflow-node .output {
+	height: 1em;
+	width: 1em;
+	border: none;
+	font-size: 1.3em;
+}
+
+.drawflow .drawflow-node .input:hover, .drawflow .drawflow-node .output:hover {
+	background: rgb(99 102 50);
+	color: rgb(179 190 21);
+}
+
+.drawflow .drawflow-node .output {
+	right: 10px;
+	background: white;
+	color: rgb(111 217 120);
+}
+
+.drawflow .drawflow-node .input {
+	left: -10px;
+	background: white;
+	color: rgb(143 111 217);
+}
+
+.drawflow > .drawflow-delete {
+	border: 2px solid #43b993;
+	background: white;
+	color: #43b993;
+	-webkit-box-shadow: 0 2px 20px 2px #43b993;
+	box-shadow: 0 2px 20px 2px #43b993;
+}
+
+.drawflow-delete {
+	border: 2px solid #4ea9ff;
+	background: white;
+	color: #4ea9ff;
+	-webkit-box-shadow: 0 2px 20px 2px #4ea9ff;
+	box-shadow: 0 2px 20px 2px #4ea9ff;
+}
+
+.drawflow-node .title-box {
+	/*height: 50px;*/
+	line-height: 1.5em;
+	background: var(--background-box-title);
+	border-bottom: 1px solid #e9e9e9;
+	border-radius: 4px 4px 0px 0px;
+	padding-left: 10px;
+}
+.drawflow .title-box svg {
+	position: initial;
+}
+.drawflow-node .box {
+	padding: 10px 20px 20px 20px;
+	font-size: 14px;
+	color: #555555;
+
+}
+.drawflow-node .box p {
+	margin-top: 5px;
+	margin-bottom: 5px;
+}
+
+.drawflow-node.welcome {
+	width: 250px;
+}
+
+.drawflow-node.slack .title-box {
+	border-radius: 4px;
+}
+
+.drawflow-node input:not([type=checkbox]), .drawflow-node select, .drawflow-node textarea {
+	border-radius: 4px;
+	border: 1px solid var(--border-color);
+	height: 30px;
+	line-height: 30px;
+	font-size: 16px;
+	width: 158px;
+	color: #555555;
+}
+
+.drawflow-node textarea {
+	height: 100px;
+	line-height: unset;
+	min-width: 500px;
+	font-size: 0.9em;
+}
+
+
+.drawflow-node.personalized {
+	background: red;
+	height: 200px;
+	text-align: center;
+	color: white;
+}
+.drawflow-node.personalized .input {
+	background: yellow;
+}
+.drawflow-node.personalized .output {
+	background: green;
+}
+
+.drawflow-node.personalized.selected {
+	background: blue;
+}
+
+.drawflow .connection .point {
+	stroke: var(--border-color);
+	stroke-width: 2;
+	fill: white;
+	transform: translate(-9999px, -9999px);
+}
+
+.drawflow .connection .point.selected, .drawflow .connection .point:hover {
+	fill: #4ea9ff;
+}
+
+
+/* Modal */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 7;
+	left: 0;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: auto;
+	background-color: rgb(0,0,0);
+	background-color: rgba(0,0,0,0.7);
+
+}
+
+.modal-content {
+	position: relative;
+	background-color: #fefefe;
+	margin: 15% auto; /* 15% from the top and centered */
+	padding: 20px;
+	border: 1px solid #888;
+	width: 400px; /* Could be more or less, depending on screen size */
+}
+
+/* The Close Button */
+.modal .close {
+	color: #aaa;
+	float: right;
+	font-size: 28px;
+	font-weight: bold;
+	cursor:pointer;
+}
+
+@media only screen and (max-width: 768px) {
+	.modal-content {
+		width: 80%;
+	}
+}
+
+
+
+pre.editable {
+	cursor: pointer;
+	background: rgb(60,60,60);
+	color: white;
+	border-radius: 2px;
+	box-shadow: 0 0 4px black;
+	white-space: pre-wrap;
+}
+
+div.answer {
+	position: relative;
+}
+
+a.remove-answer {
+	position: absolute;
+	left: -14px;
+	top: 0;
+	color: rgb(159, 93, 35);
+}
+
+a.add-answer {
+	color: rgb(44, 123, 21);
+}
+
+#modal-load li.file {
+	cursor: pointer;
+}
+#modal-load li.file:hover {
+	text-decoration: underline;
+}
+#modal-load li.module {
+	margin: 2px;
+	list-style-type: none;
+}
+#modal-load li.module div span.add-new {
+	float: right;
+	cursor: pointer;
+}
+#modal-load li.module div {
+	border: 1px dashed;
+	background-color: rgb(213 218 255);
+	border-radius: 4px;
+	padding: 2px;
+	font-size: 1.1em;
+	font-weight: bold;
+	list-style-type: none;
+}
+
+.modal {
+	max-height: 90%;
+}
+
+.modal a.close-modal {
+	top: 2px !important;
+	right: 2px !important;
+}
+
+div.entry-selector div.title-box {
+	background-color: rgb(75 164 227);
+}
+
+div.entry-selector div.answers div.answer {
+	height: 2em;
+}
+
+div.title-box input.inverse {
+	float: right;	
+}
+
+div.chat div.title-box {
+	background-color: rgb(211 244 244);
+}
+
+div.swap-actor img {
+	position: absolute;
+	top: 0;
+	right: 0;
+}
+
+div.quest-give div.box, div.quest-set div.box, div.quest-cond div.box {
+	display: flex;
+	flex-direction: column;
+}
+
+.input svg, .output svg {
+	pointer-events: none;
+}
+
+div.chat .input_1 {
+	position: absolute !important;
+	top: 46px !important;
+}
+
+div.or .input_2 {
+	position: absolute !important;
+	top: -10px !important;
+	left: 107px !important;
+	color: rgb(105 157 236) !important;
+}
+
+div.or .input_3 {
+	position: absolute !important;
+	top: 78px !important;
+	left: 107px !important;
+	color: rgb(105 157 236) !important;
+}
+
+div.list-items {
+	padding-left: 20px;
+}
+div.list-items.conditions {
+	background-color: rgb(255 248 228);
+}
+div.list-items.actions {
+	background-color: rgb(255 248 228);
+}
+div.list-items.logic {
+	background-color: rgb(255 248 228);
+}
+
+div.list-items strong {
+	display: block;
+	width: 100%;
+	padding-top: 12px;
+	cursor: pointer;
+}
+
+div.list-items strong span {
+	display: block;
+	float: right;
+	margin-right: 7px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.not-inverser input[type=checkbox] {
+	visibility: hidden;
+}
+
+/* SLIDE THREE */
+.not-inverser {
+	display: inline-block;
+	width: 80px;
+	height: 24px;
+	/*background: #333;*/
+	float: right;
+
+	border-radius: 50px;
+	position: relative;
+
+	/*box-shadow: inset 0px 1px 1px rgba(0,0,0,0.5), 0px 1px 0px rgba(255,255,255,0.2);*/
+}
+
+.not-inverser:after {
+	font: 12px/24px Arial, sans-serif;
+	content: 'NOT';
+	color: rgb(255 33 33);
+	position: absolute;
+	right: 10px;
+	z-index: 0;
+	font-weight: bold;
+	text-shadow: 1px 1px 0px rgba(255,255,255,.15);
+}
+
+.not-inverser:before {
+	content: '';
+	color: #000;
+	position: absolute;
+	left: 10px;
+	z-index: 0;
+	font-weight: bold;
+}
+
+.not-inverser label {
+	display: block;
+	width: 34px;
+	height: 18px;
+
+	border-radius: 50px;
+
+	transition: all .4s ease;
+	cursor: pointer;
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	z-index: 1;
+
+	box-shadow: 0px 2px 5px 0px rgba(0,0,0,0.3);
+	background: #fcbaba;
+
+	background: linear-gradient(top, #fcfff4 0%, #dfe5d7 40%, #b3bead 100%);
+}
+
+.not-inverser input[type=checkbox]:not(:checked) + label {
+	left: 43px;
+	background: #c2f4a9;
+}

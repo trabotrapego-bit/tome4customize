@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战局观察 · ToME 4</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+  <img src="/mark.svg" alt="" width="42" height="44">
+  <div class="brand"><h1>战局观察</h1><small>TALES OF MAJ’EYAL</small></div>
+  <span class="version">ToME 4 &nbsp; / &nbsp; 1.7.6</span>
+  <div class="spacer"></div>
+  <div id="linkState" role="status"><i></i><span>连接中</span></div>
+  <button class="icon" id="freeze" aria-label="暂停面板刷新" title="暂停面板刷新"><b data-i="pause"></b></button>
+  <button class="outline" id="ruleBtn"><b data-i="shield"></b>只读规则</button>
+</div></header>
+<main class="wrap">
+  <section class="toolbar">
+    <div class="select runselect"><b data-i="flag"></b><select id="run" aria-label="切换局次"><option>正在加载</option></select></div>
+    <div class="modes"><span>普通难度</span><em>◆</em><span id="mode">读取中</span></div>
+    <div class="spacer"></div>
+    <span class="muted stamp" id="stamp"></span>
+  </section>
+  <div id="warning" role="alert" hidden></div>
+  <div class="grid">
+    <article class="card profile">
+      <div class="scene">
+        <svg aria-hidden="true" preserveAspectRatio="xMaxYMid slice" viewBox="0 0 440 162" id="landscape">
+          <defs>
+            <linearGradient id="sky" x2=".2" y2="1">
+              <stop stop-color="#112127"/><stop offset=".54" stop-color="#2a5455"/><stop offset="1" stop-color="#b8a469"/>
+            </linearGradient>
+            <radialGradient id="dawn"><stop stop-color="#f9d38e" stop-opacity=".85"/><stop offset="1" stop-color="#ffdb96" stop-opacity="0"/></radialGradient>
+            <linearGradient id="mist"><stop stop-color="#0e1a1c"/><stop offset=".3" stop-color="#0e1a1c" stop-opacity=".72"/><stop offset=".8" stop-color="#0e1a1c" stop-opacity="0"/></linearGradient>
+            <path id="fir" d="M0 0 -4 12 -2 11 -8 20 -4 18 -11 29 -6 26 -14 37 -8 34 -17 46 -2 42 -2 55 2 55 2 42 17 46 8 34 14 37 6 26 11 29 4 18 8 20 2 11 4 12Z"/>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h440v162H0z"/>
+          <circle cx="333" cy="70" r="127" fill="url(#dawn)"/>
+          <circle cx="333" cy="70" r="39" fill="#ffdf9b"/>
+          <g id="stars"></g>
+          <path fill="#cabb8d" fill-opacity=".5" d="m162 68 84-10 18-7 59 6-80 3Zm180 3 52-11 42 5z"/>
+          <path fill="#5a7770" d="m79 133 74-15 42-35 17 6 32-23 11 4 16-14 15 17 16 7 30 19 27-12 29-28 30 12 22-29v120H79z"/>
+          <path fill="#375954" d="m132 114 40-28 24 8 31-12 46 24 18-7 25 6 59-19 40-27 25 8v95H80z"/>
+          <g id="forest"></g>
+          <g fill="#0d1a1b">
+            <path d="m224 162 23-16 35-5 19-8 28-1 9-7 20-3 15 6 17-3 24 8 26-4v33Z"/>
+            <use href="#fir" transform="translate(422 31) scale(2.3)"/>
+            <use href="#fir" transform="translate(395 83) scale(1.1)"/>
+            <use href="#fir" transform="translate(243 68) scale(1.65)"/>
+            <use href="#fir" transform="translate(268 100) scale(1)"/>
+            <!-- A traveller watching the pass. -->
+            <path d="M344 124 339 106 344 86 335 79 324 77 318 73 316 76 321 81 333 84 336 91 328 101 316 134 324 133 334 110 339 103 348 128 355 127Z"/>
+            <path d="M336 76 333 71 332 67 337 58 344 57 350 64 350 72 346 76 354 81 357 92 361 101 377 114 369 113 378 119 363 115 356 111 358 118 347 108 341 91Z"/>
+            <path fill="#6d4728" d="M333 77 348 71 354 77 348 76Z"/>
+            <path fill="none" stroke="#111c1a" stroke-width="2.3" d="M317 54q-19 20-7 45m8-23-1-22m1 23-8 22m8-22-16-2m42 6 15-26m-11 29 15-24"/>
+            <path d="m300 75 7-3-1 5zm57-16 1-7 3 4-3 5zm4 3 2-6 3 4-4 5z"/>
+          </g>
+          <path fill="url(#mist)" d="M0 0h440v162H0z"/>
+        </svg>
+        <div class="persona">
+          <div class="eyebrow" id="className">科纳克人 · 弓箭手</div>
+          <div class="name"><strong id="name">—</strong><span id="level">LV —</span></div>
+          <div id="place"><b data-i="place"></b><span>—</span></div>
+        </div>
+      </div>
+      <div class="resources" id="resources"></div>
+      <button class="preview" id="proof"><b data-i="image"></b><span>查看记录画面</span><b data-i="expand"></b></button>
+    </article>
+    <article class="card output">
+      <div class="heading">
+        <h2><b data-i="chart"></b>等级与输出</h2>
+        <div class="spacer"></div>
+        <div class="switch" id="units"><button aria-pressed="true" data-value="dps">日历秒均</button><button aria-pressed="false" data-value="turn">标准回合均</button></div>
+      </div>
+      <div class="metrics">
+        <div><span id="metricName">当前等级秒均输出</span><strong id="rate">—</strong></div>
+        <div><span>计时伤害</span><strong id="damage">—</strong></div>
+        <div><span>计时时长<small> / 日历秒</small></span><strong id="seconds">—</strong></div>
+        <div><span>本局击杀</span><strong id="kills">—</strong></div>
+      </div>
+      <div class="legend"><span id="legend"></span><label id="compareLabel"><input type="checkbox" id="compare" checked>对照第 1 局</label></div>
+      <div id="plot" role="img" aria-label="玩家等级与平均伤害曲线，左右键查看每级数据" tabindex="0"><svg id="chart"></svg><div id="tip" hidden></div></div>
+      <div class="hint"><b data-i="info"></b>1 标准回合约为 100 个游戏日历秒。计入过量伤害，无计时样本时留空。</div>
+    </article>
+    <article class="card stream">
+      <div class="heading">
+        <h2><b data-i="scroll"></b>战局动态</h2><div class="spacer"></div>
+        <div class="switch" id="logMode"><button aria-pressed="true" data-value="all">全部</button><button aria-pressed="false" data-value="combat">战斗</button></div>
+      </div>
+      <div id="feed" tabindex="0"></div>
+    </article>
+    <article class="card enemies">
+      <div class="heading">
+        <h2><b data-i="target"></b>敌人生命分布</h2>
+        <span class="badge" id="samples"></span>
+        <div class="spacer"></div>
+        <button class="link" id="export"><b data-i="download"></b>导出 CSV</button>
+      </div>
+      <div id="filters">
+        <label class="search"><b data-i="search"></b><input placeholder="搜索单位名称" type="search" id="query" aria-label="搜索单位名称"></label>
+        <div class="select"><select id="enemyLv" aria-label="敌人等级"></select></div>
+        <div class="select"><select id="rank" aria-label="位阶"></select></div>
+        <button class="link" id="reset">重置</button>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr>
+            <th><button data-sort="0">等级</button></th>
+            <th><button data-sort="2">单位</button></th>
+            <th>位阶</th>
+            <th class="num"><button data-sort="3">样本</button></th>
+            <th class="num"><button data-sort="5">中位生命</button></th>
+            <th class="range">最小值 — 最大值</th>
+          </tr></thead>
+          <tbody id="body"></tbody>
+        </table>
+      </div>
+      <div class="foot"><span id="totals"></span><div class="spacer"></div><button class="icon" id="prev" aria-label="上一页"><b data-i="left"></b></button><span id="page"></span><button class="icon" id="next" aria-label="下一页"><b data-i="right"></b></button></div>
+    </article>
+  </div>
+  <footer><span>ToME 4 &nbsp;·&nbsp; 原版实玩记录</span><span id="adapter"></span></footer>
+</main>
+<dialog id="modal"><div class="heading"><h2 id="title"></h2><div class="spacer"></div><button id="close" class="icon" aria-label="关闭"><b data-i="close"></b></button></div><div id="content"></div></dialog>
+</body>
+</html>

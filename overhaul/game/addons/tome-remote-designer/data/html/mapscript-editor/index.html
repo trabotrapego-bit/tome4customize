@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>TE4 MapScript Editor</title>
+</head>
+<body>
+
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/jquery-ui/jquery-ui.min.js"></script>
+<script src="js/jquery.initialize.min.js"></script>
+<script src="js/jquery.modal.min.js"></script>
+<script src="js/jgrowl/jquery.jgrowl.min.js"></script>
+<script src="js/drawflow.min.js"></script>
+<script src="js/datalist.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" integrity="sha256-KzZiKy0DWYsnwMF+X1DvQngQ2/FxF7MF3Ff72XcpuPs=" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="js/jgrowl/jquery.jgrowl.min.css">
+<link rel="stylesheet" href="js/jquery-ui/jquery-ui.min.css">
+<link rel="stylesheet" href="css/drawflow.min.css">
+<link rel="stylesheet" type="text/css" href="css/beautiful.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery.modal.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" integrity="sha256-h20CPZ0QyXlBuAw7A+KluUYx/3pK+c7lYEpqLTlxjYQ=" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/js/highlight/styles/monokai-sublime.css">
+<script src="/js/highlight/highlight.pack.js"></script>
+<script src="/js/ace/ace.js" type="text/javascript" charset="utf-8"></script>
+
+<div id="wrapper">
+<div id="editor">
+local wfclava = WaveFunctionCollapse.new{
+	mode="overlapping", async=true,
+	sample=self:getFile("!caverns.tmx", "samples"),
+	size={self.mapsize.w, self.mapsize.h},
+	n=3, symmetry=8, periodic_out=false, periodic_in=false, has_foundation=false
+}
+
+-- Wait for all generators to finish
+if not WaveFunctionCollapse:waitAll(wfclava) then print("[inner_outer] a WFC failed") return self:redo() end
+
+-- Make the smaller paths into pools of lava
+local smalls = wfclava:findGroupsNotOf{'='}
+for _, g in ipairs(smalls) do if g:area() < 100 then
+	g:submap(wfclava):fillAll('=', '#')
+end end
+
+-- Merge them all
+local tm = Tilemap.new(self.mapsize)
+tm:merge(1, 1, wfclava, merge_order)
+
+-- Add some "land" to walk aruond the lava
+local paths = tm:findGroupsOf{'='}
+for _, group in ipairs(paths) do
+	local border = tm:getBorderGroup(group)
+	border:submap(tm):fillAll('.', '#')
+end
+
+-- Ensure conenctivity
+if tm:eliminateByFloodfill{'#'} < 1000 then return self:redo() end
+
+-- Place eggs
+for i = 1, rng.range(40, 50) do
+	local spot = tm:locateTile('=')
+	if spot then tm:put(spot, '*') end
+end
+
+-- Find start & exit
+local stop = tm:locateTile('.', nil, 1, 1, tm.data_w, 1)
+local start = tm:locateTile('.', nil, 1, tm.data_h, tm.data_w, tm.data_h)
+if not start or not stop then return self:redo() end
+
+tm:put(start, '<')
+
+if level.level == 2 then
+	self:defineTile("D", "LAVA_RIVER", nil, "FATIGUED_FIRE_WYRM", nil, nil, {type="boss", subtype="boss", check_connectivity="entrance"})
+	self:defineTile("d", "LAVA_RIVER", nil, "FIRE_DRAKE_HATCHLING")
+
+	-- Place the boss in a pool of lava
+	local found = {}
+	local groups = tm:findGroupsOf{'='}
+	for i, g in ipairs(groups) do
+		local spot = g:pickSpot("has-neighbours", 8)
+		if spot then found[#found+1] = spot end
+	end
+	if #found == 0 then return self:redo() end
+	local spot = rng.table(found)
+	tm:put(spot, 'D')
+	tm:countNeighbours(spot, '=', 'd')
+else
+	tm:put(stop, '>')
+end
+
+if level.level == 1 then
+	self:defineTile("B", "SOLAR_BOOK")
+	local where = tm:findRandomArea(nil, nil, 1, 2, '.')
+	if not where then return self:redo() end
+	tm:put(where + tm:point(0, 1), 'B')
+end
+return tm
+</div>
+<div id='map'>
+	<header>
+		<label>Level: <input type="number" id='level' value="1"></label>
+		<label>Seed: <input type="number" id='seed' value="777"></label>
+		<div class="btn-load"><a href="#modal-load" rel="modal:open">Load</a></div>
+	</header>
+	<pre class="map-view" id="mainmap"></pre>
+</div>
+</div>
+
+<div id="modal-load" class="modal">
+	<ul>
+	</ul>
+</div>
+
+
+<script src="ace/src-noconflict/ace.js" type="text/javascript" charset="utf-8"></script>
+<script src='js/mapscript-editor.js'></script>
+
+</body>
+</html>

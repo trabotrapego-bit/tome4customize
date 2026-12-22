@@ -1,0 +1,11 @@
+<div class='entity-field'>
+	<span class='field-name' title='Autolevel scheme for stats, right click to change'>{{name}}</span>
+	<span class='field-data field-data-editable status-{{status}}' data-path='{{path}}' data-type='{{type}}' wtitle='Click to edit'>{{findEntry game_data.autolevel_schemes "name" field "name"}}</span>
+	<span class='field-data-edit hide'>
+		<select>
+		{{#each game_data.autolevel_schemes}}
+			<option value="{{name}}" {{#ifEqual name @root.field}}selected="selected"{{/ifEqual}}>{{name}}</option>
+		{{/each}}
+		</select>
+	</span>
+</div>

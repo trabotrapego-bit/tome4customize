@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>装备词条与直击成长 · ToME Overhaul</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#172f36;--quiet:#51676d;--line:#d8e0db;--teal:#006e65;--red:#b14d24;--card:#fffefa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:32px 28px 64px}
+header{border-top:4px solid var(--ink);padding-top:19px}h1{font-size:clamp(28px,4vw,42px);line-height:1.24;letter-spacing:-.04em;margin:8px 0}h2{font-size:21px;margin:0 0 8px}p{margin:6px 0;color:var(--quiet)}a{color:var(--teal)}.eyebrow{font-weight:700;letter-spacing:.15em;font-size:12px;color:var(--teal)}
+nav,.line,.controls,.legend,.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{margin:22px 0 12px}button,input,select{background:#fffefa;color:inherit;padding:8px 13px;border-radius:7px;border:1px solid #b8c8c6;font:inherit;font-size:14px;cursor:pointer;max-width:100%}button:disabled{opacity:.42;cursor:auto}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc9542}button:hover:enabled{border-color:var(--teal)}input{cursor:text;width:255px}
+.panel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}.line{justify-content:space-between}.fine,.legend,small,label{font-size:13px;color:var(--quiet)}label{display:flex;align-items:center;gap:7px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);padding-top:17px;margin-top:18px}.stats b{display:block;font-size:30px;letter-spacing:-.04em}.m{color:var(--teal)}.b{color:var(--red)}.stats>div+div{border-left:1px solid var(--line);padding-left:20px}
+.legend span{display:flex;gap:6px;align-items:center}.legend i{display:inline-block;width:22px;border-top:3px solid}.legend .dashed{border-top:2px dashed #899292}
+svg{display:block;width:100%;min-width:590px;font-family:inherit;overflow:visible}#plot{overflow:auto;padding-top:7px}svg text{font-size:13px;fill:var(--quiet)}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{border-bottom:1px solid #e4e7e1;white-space:nowrap;padding:10px 9px}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:var(--quiet);background:#f4f6f1}tbody tr:hover{background:#f4f8f7}td.num{font-weight:600}.select{background:#e7f2ec}.select button{color:var(--teal);font-weight:bold}.stage{font:inherit;padding:0;border:0;background:none}
+#kits td,#kits th,#list td,#list th{text-align:left}#kits td:last-child,#list td:last-child{white-space:normal;overflow-wrap:anywhere;min-width:250px;font:13px/1.5 Consolas,monospace}#list td:nth-child(3){white-space:normal;min-width:160px}summary{cursor:pointer;font-weight:600;font-size:16px}.pager{justify-content:space-between;margin:14px 0}.sub{padding:10px 0}.controls{margin:12px 0}footer{margin-top:18px}footer a{margin-right:13px;display:inline-block}#notes{padding:10px 14px;border-left:3px solid #769584;background:#f2f6f1}
+@media(max-width:720px){main{padding:20px 12px}.panel{padding:14px}.stats{gap:6px}.stats b{font-size:23px}.stats>div+div{padding-left:8px}.stats small{font-size:12px}.controls label{display:block}.controls select{display:block;margin-top:4px}nav{gap:6px}}
+@media(max-width:650px){svg{min-width:0}svg text{font-size:12px}.stats{gap:4px}.stats>div+div{padding-left:6px}.eyebrow{letter-spacing:.06em}.panel{padding:12px}.legend{gap:8px}}
+</style>
+<main>
+<header>
+<div class="eyebrow">TOME OVERHAUL　 /　 POE2-V2　 ·　 2026.12.21</div>
+<h1>装备词条与直击成长</h1>
+<p><a href="poe2-v2-spell-curves.html">全职业法术伤害曲线</a>　<a href="spell-balance.md">INC、MORE 与炼金炸弹实测</a>　<a href="global-review.md">97 系词条池复评</a></p>
+<p>用改版引擎重新生成装备，沿用两局噩梦主线的拾取机会。曲线显示模拟配装的单体期望伤害中位数，未计持续伤害、触发、群伤与走位。</p>
+</header>
+<details id="attunement" class="panel">
+<summary>已实装 · 法杖按主题调谐，展开对比七个阶段的伤害</summary>
+<p>一至五阶普通法杖让主题内的每种伤害额外提高 15%、20%、25%、30%、35%。“高级的”让所有已学法术等级 +1。本表用同一批 9,248 把法杖比较上一版与当前规则。下方原曲线和随机词条试验保留历史规则。</p>
+<div class="scroll"><table><thead><tr><th>大法师</th><th>旧版调谐</th><th>主题调谐 · 原装备</th><th>主题调谐 · 重选</th><th>重选增幅</th></tr></thead>
+<tbody>__ATTUNEMENT__</tbody></table></div>
+<p class="fine">按 Iris 的拾取机会模拟 4,096 次，表中为开局六次行动平均直击的中位数。旧版选闪电，新版选元素。50 级沿用高峰装备池并把六项技能都点到 5/5。<a href="poe2-v2-staff-themes.md">七个主题、词条与靶测</a>　<a href="poe2-v2-staff-themes-growth.csv">下载明细</a></p>
+</details>
+<nav><button id="goChart" aria-pressed="true">成长曲线</button><button id="goList" aria-pressed="false">词条与组合查询</button><button id="goTrial" aria-pressed="false">全系加级对照</button><button id="goStaff" aria-pressed="false">随机技能系</button></nav>
+<section id="staff" hidden>
+<div class="panel">
+<h2>全职业共用技能系池后，主线能见到指定强化吗？</h2>
+<p>12 个职业共用 97 系。高阶前缀抽中一系后，再等概率选精通或等级。用 Iris 的 95 次拾取机会和新池 12,480 件实物估算。气系代表事先指定的任意单系。</p>
+<p><a href="poe2-v2-spell-curves.html">比较 12 个职业与 388 项技能</a>　<a href="global-review.md">全系独立复评</a></p>
+<div class="controls">
+<label>候选技能系<select id="treeCount"><option value="1">指定气系</option><option value="8">8 系</option><option value="10">10 系</option><option value="16">16 系 · 原试算</option><option value="32">32 系</option><option value="97" selected>97 系 · 全职业</option></select></label>
+<label>拾取进度<select id="staffLevel"></select></label></div>
+<div class="stats" id="staffOdds"></div>
+<p class="fine sub" id="staffRepeat"></p>
+<div class="scroll"><table id="oddsTable"></table></div>
+<p class="fine">各列均为累计至少一次的概率。只指定一种强化方式时，精通和等级概率相同，两种方式可能分别出现在不同武器上。五阶一栏额外要求杖的材料阶，点伤一栏要求同一把杖。两倍和三倍试算按同样的拾取机会独立重复，未模拟商店、仓库或重铸。</p>
+</div>
+<div class="panel">
+<h2>见到、穿上与伤害的区别</h2>
+<p>此表固定用下列候选池，各模拟 4,096 趟。每次重新选装，取高峰零抗单体六行动平均伤害的中位数。上方控件只调整获取概率表。</p>
+<div class="scroll sub"><table id="staffTable"></table></div>
+<p class="fine">同批关闭保留了前缀位置，只关闭这条前缀的效果。模拟见到率与上方按分组直接计算的概率会有抽样差异。伤害未计群攻、控场、防御与续航。</p>
+<p class="sub"><a href="independent-review.md">独立数值评审</a>　<a href="staff-brief.md">交接说明</a>　<a href="staff-odds.csv">概率数据</a>　<a href="staff-prefix.csv">配装数据</a></p>
+</div></section>
+<section id="weapons" hidden>
+<div class="panel">
+<h2>武器自带技能等级，附加点伤占用随机后缀</h2>
+<p>独立试验档 · 两组各 12,672 件武器 · 每种方案 4,096 次配装 · 正式规则未改动</p>
+<p class="sub">法杖提升已学法术，灵晶提升已学精神技能。四阶起双手杖 +1，短杖与单枚灵晶各得半份。表中 +2 同样按双手合计。高峰新武器这档只提高末段新生成的五阶武器，保留旧装备的原有等级。</p>
+<div class="scroll"><table id="trialTable"></table></div>
+<p class="fine">前两列为法师开局六行动的每行动直击中位数。闪电、心灵光束均为高峰单目标单次施放。心灵光束仅换两枚灵晶，原始等级 5，精通 1.3，不含其他装备。不能用这一列比较两个职业的每行动伤害。</p>
+</div>
+<div class="panel">
+<h2>后缀的独立贡献</h2>
+<p>同一批武器保留随机后缀的位置，只切换该后缀的伤害效果，每次重新选装。两种武器均按四阶起双手合计 +1 级计算。</p>
+<div class="scroll"><table id="trialFlat"></table></div>
+<p class="fine">五阶双手法杖掷 20–40 点，短杖与单枚灵晶各掷 10–20 点。选用率为最终配装中至少一件携带该后缀的比例。词条竞争和本次拾取次数都会影响选用率。</p>
+<p class="sub">等级加成在精通之前计算。以 1.3 精通为例，投入 3 点的强化护盾加 1 后从有效 3.9 级升至 5.2 级，跨过护盾额外持续一回合的门槛。5 点奥术重组的基础治疗从 649 提至 785。</p>
+<a href="talent-trial.csv">查看六档与对照数据</a></div>
+</section>
+<section id="chart">
+<span class="fine" id="sample"></span>
+<div class="panel">
+<div class="controls">
+<label>配装<select id="mode">
+<option value="focus">武器、首饰、衣服、手套</option><option value="core">武器和首饰</option><option value="white">仅白板武器</option><option value="ordinary">全身，不用稀有和随机神器</option><option value="full">全身优先输出</option></select></label>
+<label>指标<select id="metric"><option value="turn">零抗靶 · 每行动</option><option value="defended">减伤靶 · 每行动</option><option value="pct">每行动占参考生命</option></select></label>
+<label>拾取路线<select id="route"><option value="own">各自路线</option><option value="Iris">都用 Iris</option><option value="Rowan">都用 Rowan</option></select></label>
+</div>
+<p id="modeInfo" class="fine"></p>
+<div class="stats" id="stats"></div>
+<div id="plot"></div>
+<div class="line"><div class="legend"><span class="m"><i></i>雷电大法师</span><span class="b"><i></i>弓箭手</span><span id="target"><i class="dashed"></i>弓手原提案</span></div>
+<label><input id="band" type="checkbox" checked style="width:auto">显示 P10–P90 配装区间</label></div>
+</div>
+<div class="panel"><h2>六个检查点</h2><p class="fine" id="explain"></p>
+<div class="scroll"><table id="numbers"></table></div>
+<p id="notes" class="fine"></p>
+<p class="fine">大法师按开局六次行动取平均，依次施放闪电、奥术射线、连锁闪电、闪电、奥术射线、Shock。未学技能的位置记零。弓手按两次普通射击加一次稳固射击取平均，命中率 90%。</p>
+<p class="fine">勾选区间后，色带显示配装之间的差异。单次伤害的随机浮动、暴击和命中已折算为期望。法师未模拟持续耗蓝和护盾消耗，弓手未模拟装填。</p>
+</div>
+<details class="panel" id="outfit"><summary>查看接近中位数的配装</summary>
+<div class="controls"><select id="hero" aria-label="角色"><option value="mage">Iris · 雷电大法师</option><option value="bow">Rowan · 弓箭手</option></select>
+<select id="level" aria-label="配装等级"></select><select id="kitmode" aria-label="样本配装"><option value="focus">武器、首饰、衣服、手套</option><option value="full">全身优先输出</option></select></div>
+<p id="kitinfo" class="fine"></p><div class="scroll"><table id="kits"></table></div>
+<p class="fine">只列提供直击收益的装备。i. 表示增伤，r. 是远程点伤，p. 是穿透，m. 是技能系精通。未列出的部位可以保留生存装。</p></details>
+</section>
+<section id="search" hidden>
+<div class="panel"><h2>查询词条与实物</h2>
+<p>普通前后缀中 710 条能生成。4,638 种候选组合中，4,472 种生成了实物，166 种受到奥术与反魔冲突限制。随机能力按装备池分别记录，共享条目有重复。</p>
+<div class="controls"><select id="kind" aria-label="条目种类"><option value="both">普通与高阶词条</option><option value="ego">普通词条</option><option value="greater">高阶词条</option><option value="power">随机装备能力</option><option value="addon">工具自带能力</option><option value="disabled">无权重或缺少等级</option><option value="single">单词条实物</option><option value="pair">双词条实物</option><option value="arcane/antimagic">冲突组合</option></select>
+<select id="pool" aria-label="装备池"></select><input type="search" id="query" aria-label="搜索" placeholder="搜索名称或字段，如 LIGHTNING"></div>
+<p class="fine" id="listhelp"></p>
+<div class="pager"><span id="count"></span><div><button id="prev">上一页</button> <button id="next">下一页</button></div></div>
+<div class="scroll"><table id="list"></table></div></div>
+</section>
+<footer class="fine"><a href="README.md">口径与结论</a><a href="growth.csv">成长数据</a><a href="metrics.csv">技能与属性</a><a href="catalog.csv">词条表</a><a href="pairs.csv">组合与实物</a><a href="kits.csv">配装记录</a><a href="budget.csv">拾取次数</a></footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__, $=id=>document.getElementById(id), levels=[3,12,20,27,36,46];
+const fmt=n=>Number(n).toFixed(1).replace(/\.0$/,''), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+$('sample').textContent=data.sample.toLocaleString('en-US')+' 件随机样本　·　每组 '+data.draws.toLocaleString('en-US')+' 次配装';
+let index=5;
+function openPage(id){
+  for(const [btn,panel] of [['goChart','chart'],['goList','search'],['goTrial','weapons'],['goStaff','staff']]){
+    $(panel).hidden=panel!==id;$(btn).setAttribute('aria-pressed',panel===id);
+  }
+}
+$('goChart').onclick=()=>openPage('chart');$('goList').onclick=()=>openPage('search');$('goTrial').onclick=()=>openPage('weapons');
+$('goStaff').onclick=()=>openPage('staff');
+const point=(key,txt)=>'<option value="'+esc(key)+'">'+esc(txt)+'</option>';
+const td=(s,c='')=>'<td class="'+c+'">'+s+'</td>';
+function table(id,head,rows){$(id).innerHTML='<thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>'}
+function staffReport(){
+  if(!data.staff){$('goStaff').hidden=true;return}
+  $('staffLevel').innerHTML=levels.map((v,i)=>point(v,v+' · '+data.stages[i])).join('');
+  $('staffLevel').value=46;
+  const pct=x=>Number(x).toFixed(2)+'%';
+  const card=(label,value,desc)=>'<div><small>'+label+'</small><b class="m">'+pct(value)+'</b><small>'+desc+'</small></div>';
+  function show(){
+    const wanted=$('staffLevel').value, pool=$('treeCount').value;
+    const s=data.odds.find(v=>v.level===wanted&&v.pool_size===pool);
+    $('staffOdds').innerHTML=card('指定气系',s.any_target_pct,'两种方式均可')+card('气系加等级',s.one_branch_pct,'限定一种方式')+card('气系兼有点伤',s.target_with_flat_pct,'同杖前缀和后缀');
+    $('staffRepeat').textContent='累计 '+s.staffs+' 次法杖拾取。若把相同的拾取机会增加到两倍、三倍，见到气系前缀的概率分别为 '+pct(s.double_loot_pct)+' 和 '+pct(s.triple_loot_pct)+'。';
+    table('oddsTable',['候选池','指定气系','指定一种方式','五阶气系杖','气系兼有点伤'],data.odds.filter(v=>v.level===wanted).map(v=>'<tr class="'+(v.pool_size===pool?'select':'')+'">'+td(v.pool_size==='1'?'指定气系':v.pool_size+' 系')+td(pct(v.any_target_pct),'num m')+td(pct(v.one_branch_pct))+td(pct(v.t5_pct))+td(pct(v.target_with_flat_pct))+'</tr>'));
+  }
+  $('treeCount').onchange=$('staffLevel').onchange=show;show();
+  const names={slot_only:'同批关闭',global97_tuned:'97 系，五阶精通 +0.25～0.35',global97:'97 系，五阶精通 +0.30～0.40',fixed16:'原试算 16 系',fixed16_rare2:'16 系随机，五阶小概率 +2',known:'只抽已投点系',target_air:'直接指定气系'};
+  table('staffTable',['分支','捡到气系','选用气系','同杖兼有点伤并选用','每行动中位数'],Object.entries(names).map(([k,v])=>{
+    const r=data.staff.find(x=>x.mode===k&&x.level==='46');
+    return '<tr class="'+(k==='global97_tuned'?'select':'')+'">'+td(v)+td(pct(r.air_seen_pct))+td(pct(r.air_used_pct))+td(pct(r.air_with_flat_pct))+td(fmt(r.turn_median),'m num')+'</tr>';
+  }));
+  if(location.hash==='#staff')openPage('staff');
+}
+function weapons(){
+  if(!data.trial){$('goTrial').hidden=true;return}
+  const entry=(mode,build='Iris',level=46)=>data.trial.find(r=>r.mode===mode&&r.build===build&&+r.level===level);
+  const labels={current:'原词条池对照',flat:'仅随机点伤',rank1:'仅技能 +1',flat_rank1:'随机点伤，加 1 级',flat_rank2:'随机点伤，五阶升到 +2',flat_late2:'随机点伤，高峰新武器升到 +2'};
+  table('trialTable',['方案','四傲慢','高峰','跨阶段增长','闪电单次','心灵光束单次'],Object.entries(labels).map(([m,name])=>{
+    const a=entry(m,'Iris',36).turn_median,b=entry(m);
+    return '<tr'+(m==='flat_rank1'?' class="select"':'')+'>'+td(name)+td(fmt(a))+td(fmt(b.turn_median),'m num')+td(fmt(100*(b.turn_median/a-1))+'%')+td(fmt(b.single_median))+td(fmt(entry(m,'Mind Sear').single_median),'b num')+'</tr>';
+  }));
+  table('trialFlat',['指标','关闭点伤','启用点伤','后缀选用率'],['Iris','Mind Sear'].map(build=>{
+    const a=entry('mute_rank1',build),b=entry('flat_rank1',build),k=build==='Iris'?'turn_median':'single_median';
+    return '<tr>'+td(build==='Iris'?'大法师每行动':'心灵光束单次')+td(fmt(a[k]))+td(fmt(b[k]))+td(fmt(b.suffix_used_pct)+'%')+'</tr>';
+  }));
+  if(location.hash==='#weapons')openPage('weapons');
+}
+function draw(){
+  const mode=$('mode').value, metric=$('metric').value, pct=metric==='pct', def=metric==='defended';
+  if(!['focus','full'].includes(mode))$('route').value='own';
+  $('route').disabled=!['focus','full'].includes(mode);
+  const route=$('route').value;
+  const seq=(hero,who)=>levels.map((l,i)=>data.r[[hero,route==='own'?who:route,mode,i+1].join('/')]);
+  const m=seq('mage','Iris'), b=seq('bow','Rowan');
+  const vals=(ss,who)=>ss.map((v,i)=>v[def?'defended':'turn'].map(x=>pct?100*x/data.hp[who][i]:x));
+  const M=vals(m,'Iris'), B=vals(b,'Rowan'), T=b.map((v,i)=>v.target*(pct?100/data.hp.Rowan[i]:1));
+  const median=v=>v.map(x=>x[1]), unit=pct?'%':'';
+  const f=v=>fmt(v)+unit, step=(v,i)=>fmt(100*(v[i][1]/v[i-1][1]-1))+'%';
+  const names={focus:'衣服、手套、主武器、双戒与项链优先直击。弓手另算箭袋。其他位置不计输出。',core:'只优化武器与首饰，弓手包含箭袋。',white:'同一批拾取机会，只保留白板武器的基础值和法杖调谐。',ordinary:'全身可选白板和普通前后缀，包含高阶词条。排除稀有与随机神器。',full:'所有纳入部位均选直击收益，包含稀有与随机神器。这是偏进攻的情景。'};
+  $('modeInfo').textContent=names[mode]+' 所有方案均排除固定神器。';
+  const card=(caption,value,info,cls='')=>'<div><small>'+caption+'</small><b class="'+cls+'">'+value+'</b><small>'+info+'</small></div>';
+  const prev=v=>index?'较上一档 '+step(v,index):'起始检查点';
+  const small=window.innerWidth<=650;
+  $('stats').innerHTML=card(data.stages[index]+(small?'':' · 参考等级'),'Lv '+levels[index],small?'点击节点':'点击图中节点切换')+card('大法师中位数',f(M[index][1]),prev(M),'m')+card('弓箭手中位数',f(B[index][1]),prev(B),'b');
+  const showBand=$('band').checked;
+  const max=Math.max(...[...M,...B].map(t=>t[showBand?2:1]),...(def?[0]:T)),gap=Math.ceil(max/5/(pct?10:25))*(pct?10:25);
+  const first=small?44:68, dx=small?66:176, x=i=>first+i*dx,y=v=>308-265*v/(gap*5);
+  const pts=v=>v.map((k,i)=>x(i)+','+y(k));
+  let svg='<svg viewBox="0 0 '+(small?405:1010)+' 365" role="img" aria-label="六档配装伤害中位数趋势">';
+  for(let i=0;i<6;i++)svg+='<path d="M'+first+' '+y(i*gap)+'H'+x(5)+'" stroke="#dee5df"/><text x="'+(first-7)+'" text-anchor="end" y="'+(y(i*gap)+5)+'">'+f(i*gap)+'</text>';
+  svg+='<path d="M'+x(index)+' 23V308" stroke="#81938c" stroke-dasharray="3 4"/>';
+  function curve(v,color){
+    const a=pts(v.map(d=>d[0])),c=pts(v.map(d=>d[2]));
+    if(showBand)svg+='<polygon points="'+a.concat(c.reverse()).join(' ')+'" fill="'+color+'" opacity=".11"/>';
+    svg+='<polyline points="'+pts(median(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3.5"/>';
+    v.forEach((d,i)=>{svg+='<circle cx="'+x(i)+'" cy="'+y(d[1])+'" r="'+(i===index?7:4.5)+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>'});
+  }
+  $('target').style.display=def?'none':'flex';
+  if(!def)svg+='<polyline points="'+pts(T).join(' ')+'" fill="none" stroke="#879491" stroke-dasharray="7 5" stroke-width="2"/>';
+  curve(M,'#006e65');curve(B,'#b14d24');
+  levels.forEach((lv,i)=>{
+    svg+='<text text-anchor="middle" x="'+x(i)+'" y="333">'+data.stages[i]+'</text><text text-anchor="middle" x="'+x(i)+'" y="353">Lv '+lv+'</text>';
+    svg+='<rect data-id="'+i+'" x="'+(x(i)-dx*.45)+'" y="15" width="'+dx*.9+'" height="344" fill="transparent" style="cursor:pointer"><title>'+data.stages[i]+'　大法师 '+f(M[i][1])+'　弓箭手 '+f(B[i][1])+'</title></rect>';
+  });
+  $('plot').innerHTML=svg+'</svg>';
+  $('explain').textContent=def?'测试靶有 25% 全抗，物理有效护甲 240。使用原配装与对应穿透，暴击和非暴击分别减伤。':pct?'分母为各自原版噩梦地图普通敌人的生命中位数。伤害未截断，多余伤害不会转给下一只。':'按零抗、无护甲单体计算。区间是同一批拾取机会反复抽取后的第 10 至 90 百分位。';
+  const range=v=>f(v[0])+' – '+f(v[2]);
+  table('numbers',['等级与地图','法师','法师区间','弓手','弓手区间',def?'弓手零抗值':'弓手原提案'],levels.map((v,i)=>'<tr class="'+(index===i?'select':'')+'">'+td('<button class="stage" data-id="'+i+'">'+v+' · '+data.stages[i]+'</button>')+td(f(M[i][1]),'num m')+td(range(M[i]))+td(f(B[i][1]),'num b')+td(range(B[i]))+td(f(def?b[i].turn[1]:T[i]))+'</tr>'));
+  document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{index=Number(el.dataset.id);$('level').value=levels[index];draw();showKit()});
+  const s=m[index],a=b[index];
+  $('notes').textContent='本档零抗单次闪电 '+fmt(s.bolt[1])+'，法暴 '+fmt(s.crit[1])+'%，计入部位额外提供约 '+fmt(s.mana[1])+' 点法力上限。弓手普通射击 '+fmt(a.shot[1])+'，稳固射击 '+fmt(a.steady[1])+'，'+a.reach+'% 的模拟配装达到原提案的每行动目标。';
+}
+for(const k of ['mode','route','band','metric'])$(k).onchange=draw;
+
+const slots={staff:'法杖',longbow:'长弓',arrow:'箭袋',ring:'戒指一',ring2:'戒指二',body:'衣服',hands:'手套',head:'头部',neck:'项链',cloak:'披风',feet:'靴子',belt:'腰带',lite:'光源',tool:'工具'};
+$('level').innerHTML=levels.map((lv,i)=>point(lv,lv+' · '+data.stages[i])).join('');
+$('level').value=46;
+function showKit(){
+  const k=data.kits[[$('hero').value,$('kitmode').value,$('level').value].join('/')];
+  $('kitinfo').textContent='按角色各自路线选取，整套零抗靶每行动 '+fmt(k[0][3])+'。此处可独立切换样本。';
+  table('kits',['部位','实物名称','参与分析的装备属性'],k.map(r=>'<tr>'+td(slots[r[0]])+td(esc(r[1]))+td(esc(r[2]))+'</tr>'));
+}
+for(const k of ['hero','level','kitmode'])$(k).onchange=showKit;
+let page=0;
+const typeName={greater:'高阶',ego:'普通',power:'随机能力',addon:'自带',disabled:'无权重',prefix:'前缀',suffix:'后缀',single:'单条',pair:'双条','arcane/antimagic':'奥术与反魔冲突'};
+const groups={'ammo':'弹药','bow':'弓','staves':'法杖','amulets':'项链','rings':'戒指','robe':'长袍','gloves':'手套','digger':'挖掘工具','helm':'头盔','shield':'盾牌','shields':'盾牌','lite':'光源','boots':'重靴','light-boots':'轻靴','belt':'腰带','cloak':'披风','light-armor':'轻甲','heavy-armor':'重甲','massive-armor':'板甲','wizard-hat':'法师帽','weapon':'武器','mindstars':'灵晶','sling':'投石索','torques':'项圈','totems':'图腾','wands':'魔杖','melee':'近战','ranged':'远程','generic':'通用'};
+function pools(){
+  const k=$('kind').value;
+  const list=['pair','single','arcane/antimagic'].includes(k)?data.pairs:data.catalog;
+  const filtered=list.filter(v=>k==='both'?['ego','greater'].includes(v[1]):v[1]===k);
+  const active=$('pool').value,opts=[...new Set(filtered.map(v=>v[0]))].sort();
+  $('pool').innerHTML=point('','所有装备池')+opts.map(p=>point(p,(groups[p]?groups[p]+' · ':'')+p)).join('');
+  if(opts.includes(active))$('pool').value=active;
+  page=0;query();
+}
+function query(){
+  const k=$('kind').value,p=$('pool').value,q=$('query').value.trim().toLowerCase();
+  const sample=['pair','single','arcane/antimagic'].includes(k);
+  const rows=(sample?data.pairs:data.catalog).filter(v=>(k==='both'?['ego','greater'].includes(v[1]):v[1]===k)&&(!p||v[0]===p)&&(!q||v.join(' ').toLowerCase().includes(q)));
+  $('listhelp').textContent=sample?'每条是高峰档同一组合的一次掷值。只显示模型读取的属性，空白处可能有触发、主动或防御效果。':'展示引擎定义。rarity 是稀有度参数，不能直接当作概率。fn 表示需执行函数才能确定的内容。';
+  $('count').textContent=rows.length+' 条记录 · 第 '+(page+1)+' / '+Math.max(1,Math.ceil(rows.length/20))+' 页';
+  $('prev').disabled=page===0;$('next').disabled=(page+1)*20>=rows.length;
+  table('list',sample?['装备池','组合','名称','基底','一次生成的属性']:['装备池','类型','名称','rarity','字段与生成参数'],rows.slice(20*page,20*(page+1)).map(v=>{
+    const [group,kind,a,b,c,d]=v;
+    return '<tr>'+td(esc(group))+td(typeName[kind]+(!sample&&b&&b!=='addon'?' '+typeName[b]:''))+td(esc(a+(sample&&b?' + '+b:'')))+td(esc(c||'—'))+td(esc(d||'—'))+'</tr>';
+  }));
+}
+$('kind').onchange=pools;$('query').oninput=$('pool').onchange=()=>{page=0;query()};
+$('prev').onclick=()=>{page--;query()};$('next').onclick=()=>{page++;query()};
+window.matchMedia('(max-width:650px)').addEventListener('change',draw);
+draw();showKit();pools();weapons();staffReport();
+</script></html>

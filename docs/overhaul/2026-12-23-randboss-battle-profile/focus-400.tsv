@@ -1,0 +1,1221 @@
+START	400	50127	1920	1080	65	40	48	48	32	9
+SETTINGS	100	60
+BOSS	1	15177	Wyrmic	dwarf	22	18	50	3.2	1719.4	11	tactical
+BOSS	2	15195	Archmage	thalore	25	14	50	3.2	1599.4	15	tactical
+BOSS	3	15215	Sun Paladin	thalore	30	15	50	3.2	2030.7560090218	10	tactical
+BOSS	4	15242	Arcane Blade	halfling	37	11	50	3.2	1664.4	9	tactical
+BOSS	5	15262	Shadowblade	shalore	41	15	50	3.2	1599.4	9	tactical
+BOSS	6	15286	Cursed	dwarf	28	14	50	3.2	1599.4	6	tactical
+BOSS	7	15306	Paradox Mage	human	25	15	50	3.2	1831.4	17	tactical
+BOSS	8	15324	Skirmisher	shalore	38	20	50	3.2	1836.4	12	tactical
+BOSS	9	15354	Wyrmic	halfling	22	19	50	3.2	2325.1669551814	11	tactical
+BOSS	10	15372	Bulwark	halfling	18	16	50	3.2	1974.4	6	tactical
+BOSS	11	15398	Brawler	dwarf	26	11	50	3.2	1615.4	13	tactical
+BOSS	12	15417	Summoner	halfling	23	25	50	3.2	1631.4	15	tactical
+BOSS	13	15443	Berserker	dwarf	41	26	50	3.2	1974.4	9	tactical
+BOSS	14	15463	Bulwark	ogre	18	28	50	3.2	2053.4	13	tactical
+BOSS	15	15487	Rogue	dwarf	23	18	50	3.2	1599.4	7	tactical
+BOSS	16	15511	Reaver	human	46	17	50	3.2	1599.4	12	tactical
+BOSS	17	15537	Alchemist	shalore	28	19	50	3.2	1879.4	10	tactical
+BOSS	18	15606	Marauder	ogre	26	27	50	3.2	1647.4	12	tactical
+BOSS	19	15636	Reaver	dwarf	18	13	50	3.2	1655.4	5	tactical
+BOSS	20	15660	Reaver	ogre	24	16	50	3.2	1679.4	8	tactical
+BOSS	21	15686	Rogue	halfling	22	17	50	3.2	1599.4	7	tactical
+BOSS	22	15712	Alchemist	ogre	45	21	50	3.2	1879.4	9	tactical
+BOSS	23	15795	Archmage	thalore	21	14	50	3.2	1599.4	15	tactical
+BOSS	24	15810	Arcane Blade	shalore	32	18	50	3.2	1599.4	11	tactical
+BOSS	25	15830	Temporal Warden	thalore	23	17	50	3.2	1599.4	10	tactical
+BOSS	26	15858	Shadowblade	dwarf	17	28	50	3.2	1599.4	12	tactical
+BOSS	27	15884	Wyrmic	shalore	42	14	50	3.2	2005.1092821397	15	tactical
+BOSS	28	15904	Shadowblade	ogre	34	13	50	3.2	1599.4	12	tactical
+BOSS	29	15930	Solipsist	halfling	22	24	50	3.2	893.8	12	tactical
+BOSS	30	15981	Rogue	ogre	29	13	50	3.2	1631.4	9	tactical
+BOSS	31	16007	Anorithil	dwarf	40	20	50	3.2	1599.4	12	tactical
+BOSS	32	16025	Sun Paladin	halfling	38	12	50	3.2	1599.4	12	tactical
+SPAWN	32	1092.5484999977
+BOSS	33	16048	Rogue	dwarf	27	15	50	3.2	1599.4	9	tactical
+BOSS	34	16074	Summoner	human	33	19	50	3.2	1631.4	12	tactical
+BOSS	35	16100	Marauder	ogre	44	19	50	3.2	1885.4	12	tactical
+BOSS	36	16130	Anorithil	shalore	46	27	50	3.2	1599.4	14	tactical
+BOSS	37	16148	Bulwark	dwarf	28	20	50	3.2	1928.4	11	tactical
+BOSS	38	16172	Arcane Blade	halfling	28	12	50	3.2	1646.4	14	tactical
+BOSS	39	16190	Anorithil	shalore	32	22	50	3.2	1647.4	13	tactical
+BOSS	40	16210	Necromancer	shalore	33	27	50	3.2	1500.4	10	tactical
+BOSS	41	16228	Mindslayer	human	46	14	50	3.2	1651.4	11	tactical
+BOSS	42	16255	Doomed	thalore	29	11	50	3.2	1645.4	9	tactical
+BOSS	43	16281	Skirmisher	ogre	22	23	50	3.2	1599.4	11	tactical
+BOSS	44	16309	Marauder	human	45	19	50	3.2	1599.4	8	tactical
+BOSS	45	16339	Berserker	ogre	26	19	50	3.2	1887.4	12	tactical
+BOSS	46	16354	Skirmisher	halfling	19	11	50	3.2	1599.4	9	tactical
+BOSS	47	16384	Brawler	thalore	33	20	50	3.2	1747.4	10	tactical
+BOSS	48	16405	Necromancer	ogre	41	25	50	3.2	1500.4	11	tactical
+BOSS	49	16425	Rogue	dwarf	36	11	50	3.2	1599.4	10	tactical
+BOSS	50	16449	Reaver	human	21	15	50	3.2	1599.4	10	tactical
+BOSS	51	16471	Skirmisher	dwarf	39	21	50	3.2	1599.4	9	tactical
+BOSS	52	16501	Corruptor	dwarf	33	15	50	3.2	1815.4	14	tactical
+BOSS	53	16519	Alchemist	thalore	46	13	50	3.2	1968.4	13	tactical
+BOSS	54	16608	Doomed	halfling	32	23	50	3.2	1599.4	10	tactical
+BOSS	55	16632	Doomed	ogre	35	25	50	3.2	1599.4	7	tactical
+BOSS	56	16656	Shadowblade	human	34	28	50	3.2	1647.4	12	tactical
+BOSS	57	16682	Corruptor	major	19	14	50	3.2	1807.4	11	tactical
+BOSS	58	16702	Skirmisher	human	27	27	50	3.2	1753.4	11	tactical
+BOSS	59	16730	Cursed	halfling	34	18	50	3.2	1663.4	8	tactical
+BOSS	60	16750	Bulwark	halfling	31	19	50	3.2	1863.4	8	tactical
+BOSS	61	16776	Corruptor	major	40	16	50	3.2	1783.4	15	tactical
+BOSS	62	16794	Sun Paladin	dwarf	41	14	50	3.2	1751.4	8	tactical
+BOSS	63	16821	Cursed	dwarf	25	18	50	3.2	1599.4	8	tactical
+BOSS	64	16841	Archmage	ogre	34	19	50	3.2	1647.4	17	tactical
+SPAWN	64	2138.4941000007
+BOSS	65	16857	Skirmisher	halfling	44	12	50	3.2	1599.4	13	tactical
+BOSS	66	16882	Reaver	halfling	36	13	50	3.2	1599.4	9	tactical
+BOSS	67	16908	Summoner	dwarf	19	13	50	3.2	1599.4	11	tactical
+BOSS	68	16934	Alchemist	ogre	34	23	50	3.2	1879.4	9	tactical
+BOSS	69	17036	Wyrmic	halfling	44	25	50	3.2	2029.8843088534	14	tactical
+BOSS	70	17052	Marauder	shalore	32	27	50	3.2	1607.4	9	tactical
+BOSS	71	17082	Wyrmic	halfling	30	14	50	3.2	2081.0092611127	10	tactical
+BOSS	72	17102	Necromancer	ogre	26	13	50	3.2	1520.4	11	tactical
+BOSS	73	17122	Brawler	human	31	26	50	3.2	1599.4	12	tactical
+BOSS	74	17139	Anorithil	shalore	26	21	50	3.2	1599.4	11	tactical
+BOSS	75	17157	Archmage	human	44	21	50	3.2	1655.4	15	tactical
+BOSS	76	17177	Rogue	dwarf	35	14	50	3.2	1599.4	6	tactical
+BOSS	77	17201	Rogue	halfling	23	21	50	3.2	1655.4	9	tactical
+BOSS	78	17227	Shadowblade	shalore	19	27	50	3.2	1631.4	12	tactical
+BOSS	79	17253	Doomed	shalore	18	23	50	3.2	1713.4	12	tactical
+BOSS	80	17279	Skirmisher	thalore	45	23	50	3.2	1599.4	9	tactical
+BOSS	81	17311	Skirmisher	shalore	25	12	50	3.2	1599.4	11	tactical
+BOSS	82	17341	Archer	shalore	18	14	50	3.2	1599.4	11	tactical
+BOSS	83	17367	Cursed	dwarf	46	28	50	3.2	1655.4	7	tactical
+BOSS	84	17387	Paradox Mage	thalore	40	14	50	3.2	1913.4	12	tactical
+BOSS	85	17405	Brawler	ogre	28	26	50	3.2	1650.4	11	tactical
+BOSS	86	17426	Mindslayer	thalore	17	18	50	3.2	1599.4	9	tactical
+BOSS	87	17455	Alchemist	thalore	29	24	50	3.2	1879.4	9	tactical
+BOSS	88	17558	Alchemist	dwarf	25	19	50	3.2	1879.4	9	tactical
+BOSS	89	17647	Bulwark	halfling	46	24	50	3.2	1939.4	9	tactical
+BOSS	90	17673	Oozemancer	human	36	12	50	3.2	1726.4	13	tactical
+BOSS	91	17699	Arcane Blade	halfling	29	22	50	3.2	1599.4	11	tactical
+BOSS	92	17719	Anorithil	ogre	44	17	50	3.2	1599.4	11	tactical
+BOSS	93	17739	Archer	dwarf	34	21	50	3.2	1599.4	8	tactical
+BOSS	94	17765	Berserker	shalore	46	22	50	3.2	1879.4	11	tactical
+BOSS	95	17783	Brawler	ogre	32	11	50	3.2	1615.4	12	tactical
+BOSS	96	17804	Sun Paladin	ogre	25	27	50	3.2	2238.9865864131	10	tactical
+SPAWN	96	3182.9778000005
+BOSS	97	17831	Cursed	ogre	37	20	50	3.2	1599.4	8	tactical
+BOSS	98	17849	Corruptor	thalore	35	21	50	3.2	1791.4	13	tactical
+BOSS	99	17869	Brawler	human	26	23	50	3.2	1747.4	11	tactical
+BOSS	100	17888	Bulwark	halfling	37	25	50	3.2	1882.4	14	tactical
+BOSS	101	17910	Archer	halfling	41	22	50	3.2	1667.4	10	tactical
+BOSS	102	17938	Archer	halfling	41	23	50	3.2	1599.4	12	tactical
+BOSS	103	17964	Rogue	dwarf	27	21	50	3.2	1599.4	5	tactical
+BOSS	104	17990	Summoner	halfling	22	11	50	3.2	1599.4	17	tactical
+BOSS	105	18016	Doomed	halfling	41	17	50	3.2	1599.4	12	tactical
+BOSS	106	18042	Bulwark	dwarf	39	12	50	3.2	1897.4	8	tactical
+BOSS	107	18066	Bulwark	shalore	35	15	50	3.2	1839.4	10	tactical
+BOSS	108	18092	Skirmisher	ogre	28	21	50	3.2	1599.4	9	tactical
+BOSS	109	18124	Summoner	ogre	44	27	50	3.2	1599.4	14	tactical
+BOSS	110	18148	Summoner	ogre	42	24	50	3.2	1607.4	12	tactical
+BOSS	111	18174	Doomed	halfling	37	27	50	3.2	1680.4	7	tactical
+BOSS	112	18200	Oozemancer	thalore	35	13	50	3.2	2015.2446505216	14	tactical
+BOSS	113	18226	Anorithil	halfling	17	25	50	3.2	1599.4	12	tactical
+BOSS	114	18246	Solipsist	thalore	45	26	50	3.2	938.8	9	tactical
+BOSS	115	18293	Arcane Blade	halfling	39	22	50	3.2	1599.4	12	tactical
+BOSS	116	18311	Cursed	shalore	40	19	50	3.2	1647.4	6	tactical
+BOSS	117	18329	Alchemist	human	28	18	50	3.2	1879.4	12	tactical
+BOSS	118	18413	Sun Paladin	human	46	19	50	3.2	2030.7560090218	11	tactical
+BOSS	119	18440	Arcane Blade	ogre	31	21	50	3.2	1645.4	14	tactical
+BOSS	120	18460	Oozemancer	halfling	19	15	50	3.2	2027.6305470553	13	tactical
+BOSS	121	18484	Skirmisher	shalore	42	20	50	3.2	1639.4	11	tactical
+BOSS	122	18516	Wyrmic	halfling	31	22	50	3.2	2092.4361424697	12	tactical
+BOSS	123	18536	Berserker	shalore	21	26	50	3.2	1879.4	12	tactical
+BOSS	124	18554	Shadowblade	thalore	34	12	50	3.2	1599.4	11	tactical
+BOSS	125	18580	Paradox Mage	human	39	17	50	3.2	1839.4	17	tactical
+BOSS	126	18598	Arcane Blade	halfling	29	18	50	3.2	1599.4	10	tactical
+BOSS	127	18616	Rogue	shalore	20	21	50	3.2	1741.4	6	tactical
+BOSS	128	18642	Necromancer	dwarf	21	24	50	3.2	1500.4	10	tactical
+SPAWN	128	4165.1239
+BOSS	129	18662	Summoner	human	36	16	50	3.2	1599.4	10	tactical
+BOSS	130	18688	Alchemist	halfling	37	15	50	3.2	1879.4	13	tactical
+BOSS	131	18775	Brawler	dwarf	22	14	50	3.2	1711.4	9	tactical
+BOSS	132	18796	Summoner	ogre	21	28	50	3.2	1599.4	12	tactical
+BOSS	133	18820	Mindslayer	ogre	32	26	50	3.2	1599.4	11	tactical
+BOSS	134	18847	Berserker	thalore	30	27	50	3.2	1919.4	12	tactical
+BOSS	135	18865	Solipsist	dwarf	36	25	50	3.2	979.8	10	tactical
+BOSS	136	18918	Corruptor	thalore	34	15	50	3.2	1791.4	13	tactical
+BOSS	137	18938	Summoner	human	36	24	50	3.2	1599.4	11	tactical
+BOSS	138	18964	Rogue	shalore	36	17	50	3.2	1599.4	9	tactical
+BOSS	139	18990	Mindslayer	thalore	25	28	50	3.2	1599.4	14	tactical
+BOSS	140	19017	Wyrmic	thalore	34	25	50	3.2	1719.4	10	tactical
+BOSS	141	19035	Rogue	thalore	27	17	50	3.2	1661.4	10	tactical
+BOSS	142	19055	Sun Paladin	human	26	25	50	3.2	2030.7560090218	10	tactical
+BOSS	143	19082	Corruptor	major	45	24	50	3.2	1795.4	15	tactical
+BOSS	144	19102	Sun Paladin	shalore	36	27	50	3.2	1681.4	13	tactical
+BOSS	145	19127	Skirmisher	human	39	19	50	3.2	1717.4	9	tactical
+BOSS	146	19157	Paradox Mage	thalore	42	28	50	3.2	1883.4	16	tactical
+BOSS	147	19177	Reaver	human	20	11	50	3.2	1816.4	9	tactical
+BOSS	148	19203	Sun Paladin	human	21	11	50	3.2	1599.4	9	tactical
+BOSS	149	19228	Marauder	halfling	19	12	50	3.2	1771.4	9	tactical
+BOSS	150	19260	Doomed	human	43	14	50	3.2	1599.4	9	tactical
+BOSS	151	19284	Corruptor	human	23	22	50	3.2	1783.4	16	tactical
+BOSS	152	19304	Arcane Blade	dwarf	32	24	50	3.2	1647.4	9	tactical
+BOSS	153	19324	Rogue	halfling	40	23	50	3.2	1818.4	11	tactical
+BOSS	154	19348	Summoner	ogre	20	14	50	3.2	1666.4	12	tactical
+BOSS	155	19374	Reaver	dwarf	21	16	50	3.2	1719.4	10	tactical
+BOSS	156	19400	Mindslayer	shalore	43	27	50	3.2	1735.4	12	tactical
+BOSS	157	19429	Sun Paladin	dwarf	29	16	50	3.2	1599.4	9	tactical
+BOSS	158	19454	Corruptor	shalore	45	15	50	3.2	1823.4	13	tactical
+BOSS	159	19474	Bulwark	human	41	20	50	3.2	1996.4	11	tactical
+BOSS	160	19500	Arcane Blade	halfling	38	17	50	3.2	1599.4	9	tactical
+SPAWN	160	5274.9420999996
+BOSS	161	19520	Doomed	dwarf	45	28	50	3.2	1635.4	8	tactical
+BOSS	162	19544	Marauder	ogre	33	23	50	3.2	1599.4	9	tactical
+BOSS	163	19574	Temporal Warden	ogre	18	21	50	3.2	1599.4	11	tactical
+BOSS	164	19603	Bulwark	ogre	33	16	50	3.2	1879.4	8	tactical
+BOSS	165	19627	Brawler	dwarf	27	19	50	3.2	1637.4	7	tactical
+BOSS	166	19648	Skirmisher	halfling	32	19	50	3.2	1639.4	9	tactical
+BOSS	167	19680	Necromancer	halfling	44	28	50	3.2	1633.4	12	tactical
+BOSS	168	19698	Mindslayer	halfling	43	13	50	3.2	1599.4	12	tactical
+BOSS	169	19723	Arcane Blade	thalore	25	13	50	3.2	1599.4	11	tactical
+BOSS	170	19741	Skirmisher	thalore	34	16	50	3.2	1657.4	10	tactical
+BOSS	171	19773	Arcane Blade	dwarf	34	26	50	3.2	1599.4	8	tactical
+BOSS	172	19793	Arcane Blade	human	38	11	50	3.2	1599.4	14	tactical
+BOSS	173	19813	Rogue	thalore	28	15	50	3.2	1630.4	8	tactical
+BOSS	174	19839	Bulwark	halfling	30	18	50	3.2	1895.4	8	tactical
+BOSS	175	19863	Reaver	human	34	22	50	3.2	1791.4	8	tactical
+BOSS	176	19889	Skirmisher	shalore	22	25	50	3.2	1786.4	11	tactical
+BOSS	177	19919	Temporal Warden	human	46	15	50	3.2	1661.4	12	tactical
+BOSS	178	19945	Necromancer	shalore	30	11	50	3.2	1500.4	12	tactical
+BOSS	179	19965	Rogue	dwarf	23	13	50	3.2	1599.4	5	tactical
+BOSS	180	19991	Arcane Blade	dwarf	31	23	50	3.2	1639.4	11	tactical
+BOSS	181	20009	Archmage	dwarf	17	11	50	3.2	1599.4	15	tactical
+BOSS	182	20029	Mindslayer	dwarf	39	15	50	3.2	1599.4	13	tactical
+BOSS	183	20054	Corruptor	human	23	27	50	3.2	1855.4	12	tactical
+BOSS	184	20074	Paradox Mage	shalore	38	23	50	3.2	1863.4	14	tactical
+BOSS	185	20094	Mindslayer	dwarf	31	24	50	3.2	1691.4	11	tactical
+BOSS	186	20121	Summoner	ogre	27	24	50	3.2	1599.4	12	tactical
+BOSS	187	20147	Necromancer	shalore	42	22	50	3.2	1500.4	11	tactical
+BOSS	188	20167	Wyrmic	shalore	18	19	50	3.2	2073.0092611127	9	tactical
+BOSS	189	20187	Archmage	thalore	44	20	50	3.2	1639.4	16	tactical
+BOSS	190	20205	Doomed	shalore	29	12	50	3.2	1639.4	8	tactical
+BOSS	191	20231	Alchemist	shalore	42	21	50	3.2	1879.4	10	tactical
+BOSS	192	20303	Skirmisher	ogre	19	28	50	3.2	1941.4	10	tactical
+SPAWN	192	6214.5498999991
+BOSS	193	20333	Archer	dwarf	34	14	50	3.2	1599.4	11	tactical
+BOSS	194	20359	Reaver	thalore	21	13	50	3.2	1599.4	7	tactical
+BOSS	195	20383	Alchemist	halfling	17	26	50	3.2	1879.4	9	tactical
+BOSS	196	20457	Arcane Blade	ogre	37	17	50	3.2	1599.4	11	tactical
+BOSS	197	20477	Cursed	halfling	20	18	50	3.2	1599.4	8	tactical
+BOSS	198	20497	Summoner	ogre	40	26	50	3.2	1599.4	12	tactical
+BOSS	199	20519	Rogue	ogre	26	16	50	3.2	1637.4	8	tactical
+BOSS	200	20543	Berserker	halfling	33	13	50	3.2	1879.4	11	tactical
+BOSS	201	20563	Necromancer	dwarf	27	12	50	3.2	1500.4	12	tactical
+BOSS	202	20581	Shadowblade	human	17	12	50	3.2	1599.4	11	tactical
+BOSS	203	20607	Shadowblade	halfling	18	27	50	3.2	1599.4	10	tactical
+BOSS	204	20633	Berserker	ogre	23	15	50	3.2	1954.4	12	tactical
+BOSS	205	20651	Wyrmic	ogre	35	12	50	3.2	1955.4	12	tactical
+BOSS	206	20671	Berserker	thalore	35	26	50	3.2	1903.4	9	tactical
+BOSS	207	20689	Reaver	ogre	31	11	50	3.2	1599.4	9	tactical
+BOSS	208	20715	Cursed	halfling	17	23	50	3.2	1599.4	5	tactical
+BOSS	209	20735	Archmage	thalore	43	15	50	3.2	1599.4	15	tactical
+BOSS	210	20755	Archer	ogre	35	24	50	3.2	1653.4	13	tactical
+BOSS	211	20783	Temporal Warden	ogre	41	21	50	3.2	1844.4	14	tactical
+BOSS	212	20812	Shadowblade	dwarf	21	17	50	3.2	1599.4	11	tactical
+BOSS	213	20836	Brawler	halfling	21	23	50	3.2	1653.4	11	tactical
+BOSS	214	20857	Necromancer	shalore	18	24	50	3.2	1495.4	15	tactical
+BOSS	215	20877	Skirmisher	dwarf	27	28	50	3.2	1679.4	9	tactical
+BOSS	216	20907	Alchemist	shalore	29	23	50	3.2	1879.4	12	tactical
+BOSS	217	20995	Reaver	halfling	35	11	50	3.2	1751.4	12	tactical
+BOSS	218	21016	Corruptor	dwarf	23	26	50	3.2	1887.4	16	tactical
+BOSS	219	21036	Oozemancer	human	46	25	50	3.2	2095.0381453156	12	tactical
+BOSS	220	21062	Oozemancer	human	23	14	50	3.2	1972.2446505216	14	tactical
+BOSS	221	21086	Rogue	dwarf	21	22	50	3.2	1756.4	9	tactical
+BOSS	222	21112	Anorithil	human	43	18	50	3.2	1599.4	14	tactical
+BOSS	223	21130	Berserker	shalore	24	12	50	3.2	1985.4	10	tactical
+BOSS	224	21150	Mindslayer	shalore	45	18	50	3.2	1599.4	8	tactical
+SPAWN	224	7144.0887999982
+BOSS	225	21179	Arcane Blade	shalore	42	11	50	3.2	1629.4	11	tactical
+BOSS	226	21199	Brawler	thalore	30	22	50	3.2	1695.4	10	tactical
+BOSS	227	21216	Wyrmic	ogre	19	19	50	3.2	2649.5445263256	10	tactical
+BOSS	228	21232	Archmage	dwarf	45	22	50	3.2	1599.4	12	tactical
+BOSS	229	21252	Bulwark	shalore	24	28	50	3.2	1863.4	10	tactical
+BOSS	230	21278	Summoner	dwarf	33	12	50	3.2	1599.4	14	tactical
+BOSS	231	21302	Rogue	human	40	13	50	3.2	1689.4	6	tactical
+BOSS	232	21328	Bulwark	halfling	39	16	50	3.2	1831.4	12	tactical
+BOSS	233	21354	Rogue	thalore	29	20	50	3.2	1623.4	10	tactical
+BOSS	234	21380	Corruptor	major	36	22	50	3.2	1783.4	14	tactical
+BOSS	235	21400	Alchemist	halfling	45	13	50	3.2	1903.4	12	tactical
+BOSS	236	21504	Paradox Mage	halfling	41	12	50	3.2	1907.4	15	tactical
+BOSS	237	21522	Archmage	ogre	22	28	50	3.2	1599.4	14	tactical
+BOSS	238	21540	Reaver	dwarf	20	13	50	3.2	1639.4	9	tactical
+BOSS	239	21564	Necromancer	human	42	16	50	3.2	1524.4	12	tactical
+BOSS	240	21582	Reaver	human	32	16	50	3.2	1679.4	10	tactical
+BOSS	241	21606	Mindslayer	halfling	42	18	50	3.2	1599.4	11	tactical
+BOSS	242	21635	Reaver	human	18	11	50	3.2	1599.4	7	tactical
+BOSS	243	21657	Marauder	dwarf	23	11	50	3.2	1599.4	11	tactical
+BOSS	244	21687	Reaver	human	32	20	50	3.2	1599.4	10	tactical
+BOSS	245	21709	Shadowblade	dwarf	38	21	50	3.2	1599.4	11	tactical
+BOSS	246	21731	Arcane Blade	dwarf	33	22	50	3.2	1599.4	13	tactical
+BOSS	247	21749	Paradox Mage	halfling	20	28	50	3.2	1823.4	15	tactical
+BOSS	248	21769	Berserker	human	17	24	50	3.2	1879.4	8	tactical
+BOSS	249	21789	Berserker	shalore	21	21	50	3.2	1879.4	6	tactical
+BOSS	250	21809	Wyrmic	dwarf	22	27	50	3.2	2085.8843088534	10	tactical
+BOSS	251	21829	Paradox Mage	ogre	36	19	50	3.2	1839.4	13	tactical
+BOSS	252	21849	Reaver	human	33	18	50	3.2	1599.4	9	tactical
+BOSS	253	21875	Archmage	shalore	19	18	50	3.2	1599.4	15	tactical
+BOSS	254	21895	Bulwark	dwarf	32	14	50	3.2	1972.4	8	tactical
+BOSS	255	21919	Summoner	dwarf	28	13	50	3.2	1599.4	16	tactical
+BOSS	256	21945	Temporal Warden	halfling	39	11	50	3.2	1599.4	12	tactical
+SPAWN	256	8213.1352999993
+BOSS	257	21973	Skirmisher	dwarf	40	24	50	3.2	1599.4	7	tactical
+BOSS	258	22003	Cursed	dwarf	38	24	50	3.2	1756.4	8	tactical
+BOSS	259	22023	Archer	thalore	41	28	50	3.2	1599.4	15	tactical
+BOSS	260	22049	Mindslayer	shalore	24	11	50	3.2	1804.4	12	tactical
+BOSS	261	22078	Summoner	halfling	25	23	50	3.2	1628.4	11	tactical
+BOSS	262	22102	Archmage	shalore	26	28	50	3.2	1669.4	16	tactical
+BOSS	263	22122	Alchemist	human	26	24	50	3.2	1879.4	12	tactical
+BOSS	264	22197	Shadowblade	human	33	21	50	3.2	1744.4	8	tactical
+BOSS	265	22223	Archer	shalore	41	24	50	3.2	1599.4	12	tactical
+BOSS	266	22251	Anorithil	ogre	28	24	50	3.2	1647.4	15	tactical
+BOSS	267	22269	Mindslayer	shalore	42	12	50	3.2	1655.4	10	tactical
+BOSS	268	22298	Arcane Blade	ogre	43	19	50	3.2	1865.4	13	tactical
+BOSS	269	22316	Oozemancer	thalore	20	25	50	3.2	1662.4	9	tactical
+BOSS	270	22340	Anorithil	shalore	27	11	50	3.2	1639.4	14	tactical
+BOSS	271	22358	Bulwark	human	38	16	50	3.2	2051.4	11	tactical
+BOSS	272	22384	Archmage	halfling	28	17	50	3.2	1668.4	17	tactical
+BOSS	273	22404	Berserker	dwarf	32	25	50	3.2	1935.4	9	tactical
+BOSS	274	22422	Cursed	halfling	17	20	50	3.2	1599.4	6	tactical
+BOSS	275	22440	Bulwark	halfling	17	15	50	3.2	1863.4	10	tactical
+BOSS	276	22464	Summoner	ogre	36	23	50	3.2	1599.4	18	tactical
+BOSS	277	22490	Corruptor	ogre	43	25	50	3.2	1783.4	15	tactical
+BOSS	278	22508	Corruptor	dwarf	29	14	50	3.2	1783.4	11	tactical
+BOSS	279	22528	Summoner	shalore	29	27	50	3.2	1599.4	14	tactical
+BOSS	280	22552	Archmage	dwarf	29	19	50	3.2	1599.4	14	tactical
+BOSS	281	22570	Sun Paladin	human	21	25	50	3.2	2273.2684497641	10	tactical
+BOSS	282	22595	Brawler	dwarf	46	23	50	3.2	1645.4	7	tactical
+BOSS	283	22616	Cursed	ogre	37	24	50	3.2	1599.4	8	tactical
+BOSS	284	22636	Brawler	ogre	33	26	50	3.2	1599.4	10	tactical
+BOSS	285	22657	Wyrmic	thalore	17	14	50	3.2	1830.4	13	tactical
+BOSS	286	22677	Archer	shalore	39	20	50	3.2	1599.4	12	tactical
+BOSS	287	22703	Wyrmic	dwarf	18	22	50	3.2	2429.3015638402	8	tactical
+BOSS	288	22723	Marauder	thalore	31	28	50	3.2	1623.4	13	tactical
+SPAWN	288	9197.7303999998
+BOSS	289	22753	Archer	dwarf	37	16	50	3.2	1657.4	9	tactical
+BOSS	290	22779	Archer	dwarf	22	15	50	3.2	1599.4	10	tactical
+BOSS	291	22805	Bulwark	human	21	12	50	3.2	1895.4	13	tactical
+BOSS	292	22827	Wyrmic	shalore	26	17	50	3.2	1977.31	10	tactical
+BOSS	293	22847	Cursed	ogre	35	22	50	3.2	1599.4	6	tactical
+BOSS	294	22865	Anorithil	human	37	23	50	3.2	1599.4	11	tactical
+BOSS	295	22883	Cursed	thalore	32	15	50	3.2	1636.4	7	tactical
+BOSS	296	22903	Anorithil	ogre	42	13	50	3.2	1631.4	15	tactical
+BOSS	297	22923	Necromancer	thalore	19	24	50	3.2	1475.4	10	tactical
+BOSS	298	22943	Necromancer	halfling	31	20	50	3.2	1500.4	11	tactical
+BOSS	299	22963	Marauder	shalore	17	21	50	3.2	1599.4	9	tactical
+BOSS	300	22991	Archer	halfling	18	12	50	3.2	1638.4	11	tactical
+BOSS	301	23019	Mindslayer	thalore	44	18	50	3.2	1599.4	14	tactical
+BOSS	302	23048	Archer	thalore	44	26	50	3.2	1599.4	14	tactical
+BOSS	303	23076	Marauder	halfling	27	22	50	3.2	1599.4	8	tactical
+BOSS	304	23108	Archer	shalore	31	16	50	3.2	1641.4	11	tactical
+BOSS	305	23136	Oozemancer	shalore	38	18	50	3.2	2027.2446505216	10	tactical
+BOSS	306	23160	Temporal Warden	dwarf	20	15	50	3.2	1664.4	13	tactical
+BOSS	307	23187	Skirmisher	human	33	24	50	3.2	1599.4	12	tactical
+BOSS	308	23217	Cursed	human	29	26	50	3.2	1599.4	9	tactical
+BOSS	309	23237	Reaver	dwarf	36	21	50	3.2	1599.4	7	tactical
+BOSS	310	23263	Sun Paladin	thalore	39	26	50	3.2	1639.4	10	tactical
+BOSS	311	23290	Anorithil	thalore	25	20	50	3.2	1599.4	12	tactical
+BOSS	312	23308	Doomed	human	28	23	50	3.2	1690.4	9	tactical
+BOSS	313	23334	Berserker	shalore	25	24	50	3.2	1879.4	10	tactical
+BOSS	314	23352	Necromancer	dwarf	24	23	50	3.2	1500.4	11	tactical
+BOSS	315	23370	Cursed	thalore	37	26	50	3.2	1599.4	9	tactical
+BOSS	316	23388	Marauder	halfling	41	27	50	3.2	1599.4	10	tactical
+BOSS	317	23420	Solipsist	dwarf	35	20	50	3.2	893.8	8	tactical
+BOSS	318	23473	Rogue	shalore	42	25	50	3.2	1652.4	9	tactical
+BOSS	319	23499	Bulwark	dwarf	39	14	50	3.2	1863.4	10	tactical
+BOSS	320	23525	Shadowblade	ogre	46	21	50	3.2	1655.4	10	tactical
+SPAWN	320	10308.851299997
+BOSS	321	23549	Rogue	halfling	46	11	50	3.2	1657.4	10	tactical
+BOSS	322	23575	Corruptor	thalore	24	14	50	3.2	1902.4	15	tactical
+BOSS	323	23593	Arcane Blade	thalore	35	17	50	3.2	1599.4	16	tactical
+BOSS	324	23613	Berserker	dwarf	26	26	50	3.2	1879.4	7	tactical
+BOSS	325	23633	Shadowblade	dwarf	27	25	50	3.2	1599.4	11	tactical
+BOSS	326	23657	Temporal Warden	dwarf	35	16	50	3.2	1599.4	10	tactical
+BOSS	327	23683	Necromancer	ogre	38	15	50	3.2	1500.4	13	tactical
+BOSS	328	23703	Shadowblade	human	32	21	50	3.2	1599.4	12	tactical
+BOSS	329	23727	Archmage	human	24	20	50	3.2	1599.4	16	tactical
+BOSS	330	23747	Temporal Warden	ogre	20	19	50	3.2	1599.4	15	tactical
+BOSS	331	23768	Shadowblade	thalore	21	27	50	3.2	1663.4	9	tactical
+BOSS	332	23794	Sun Paladin	ogre	46	20	50	3.2	1663.4	12	tactical
+BOSS	333	23817	Bulwark	thalore	25	17	50	3.2	1831.4	9	tactical
+BOSS	334	23841	Skirmisher	thalore	37	13	50	3.2	1599.4	10	tactical
+BOSS	335	23869	Archmage	halfling	19	17	50	3.2	1599.4	13	tactical
+BOSS	336	23887	Sun Paladin	dwarf	24	15	50	3.2	1698.4	12	tactical
+BOSS	337	23910	Wyrmic	shalore	43	22	50	3.2	2077.4116989668	14	tactical
+BOSS	338	23930	Marauder	halfling	19	20	50	3.2	1599.4	11	tactical
+BOSS	339	23960	Arcane Blade	ogre	26	14	50	3.2	1703.4	12	tactical
+BOSS	340	23978	Temporal Warden	shalore	38	13	50	3.2	1599.4	12	tactical
+BOSS	341	24004	Necromancer	shalore	36	14	50	3.2	1500.4	14	tactical
+BOSS	342	24024	Alchemist	thalore	39	28	50	3.2	1903.4	11	tactical
+BOSS	343	24110	Anorithil	ogre	18	15	50	3.2	1655.4	11	tactical
+BOSS	344	24128	Sun Paladin	thalore	28	11	50	3.2	1639.4	8	tactical
+BOSS	345	24155	Reaver	thalore	44	23	50	3.2	1695.4	9	tactical
+BOSS	346	24181	Wyrmic	dwarf	19	26	50	3.2	1731.4	11	tactical
+BOSS	347	24201	Rogue	dwarf	30	12	50	3.2	1599.4	12	tactical
+BOSS	348	24225	Mindslayer	thalore	30	16	50	3.2	1599.4	13	tactical
+BOSS	349	24252	Anorithil	halfling	36	28	50	3.2	1599.4	8	tactical
+BOSS	350	24272	Reaver	halfling	40	12	50	3.2	1671.4	10	tactical
+BOSS	351	24296	Skirmisher	halfling	33	28	50	3.2	1647.4	10	tactical
+BOSS	352	24326	Corruptor	major	32	13	50	3.2	1831.4	12	tactical
+SPAWN	352	11321.8035
+BOSS	353	24344	Anorithil	dwarf	40	18	50	3.2	1635.4	12	tactical
+BOSS	354	24364	Brawler	dwarf	31	13	50	3.2	1797.4	7	tactical
+BOSS	355	24385	Paradox Mage	ogre	24	13	50	3.2	1871.4	13	tactical
+BOSS	356	24405	Archer	ogre	27	13	50	3.2	1845.4	10	tactical
+BOSS	357	24431	Berserker	thalore	38	25	50	3.2	1879.4	8	tactical
+BOSS	358	24449	Cursed	human	31	18	50	3.2	1645.4	7	tactical
+BOSS	359	24469	Anorithil	human	34	27	50	3.2	1599.4	15	tactical
+BOSS	360	24489	Shadowblade	human	35	28	50	3.2	1599.4	12	tactical
+BOSS	361	24515	Arcane Blade	thalore	43	26	50	3.2	1599.4	12	tactical
+BOSS	362	24535	Necromancer	ogre	29	28	50	3.2	1500.4	15	tactical
+BOSS	363	24555	Oozemancer	shalore	32	12	50	3.2	2071.0381453156	11	tactical
+BOSS	364	24579	Berserker	dwarf	36	15	50	3.2	2127.4	6	tactical
+BOSS	365	24594	Mindslayer	ogre	43	23	50	3.2	1664.4	11	tactical
+BOSS	366	24621	Archer	halfling	23	20	50	3.2	1872.4	11	tactical
+BOSS	367	24647	Corruptor	major	27	16	50	3.2	1838.4	13	tactical
+BOSS	368	24667	Alchemist	dwarf	21	18	50	3.2	1907.4	10	tactical
+BOSS	369	24756	Archmage	thalore	28	28	50	3.2	1599.4	16	tactical
+BOSS	370	24776	Brawler	dwarf	31	15	50	3.2	1599.4	11	tactical
+BOSS	371	24795	Skirmisher	halfling	33	17	50	3.2	1599.4	10	tactical
+BOSS	372	24825	Necromancer	human	22	12	50	3.2	1516.4	10	tactical
+BOSS	373	24843	Sun Paladin	dwarf	26	18	50	3.2	2311.359409043	9	tactical
+BOSS	374	24870	Arcane Blade	shalore	20	12	50	3.2	1871.4	12	tactical
+BOSS	375	24890	Shadowblade	halfling	42	27	50	3.2	1631.4	11	tactical
+BOSS	376	24914	Wyrmic	human	24	27	50	3.2	1719.4	13	tactical
+BOSS	377	24932	Summoner	ogre	22	26	50	3.2	1599.4	12	tactical
+BOSS	378	24958	Brawler	shalore	17	16	50	3.2	1599.4	7	tactical
+BOSS	379	24979	Summoner	dwarf	41	11	50	3.2	1684.4	14	tactical
+BOSS	380	25003	Shadowblade	thalore	30	21	50	3.2	1599.4	10	tactical
+BOSS	381	25024	Archmage	dwarf	18	17	50	3.2	1669.4	13	tactical
+BOSS	382	25044	Archer	human	39	24	50	3.2	1666.4	11	tactical
+BOSS	383	25072	Cursed	thalore	37	22	50	3.2	1599.4	8	tactical
+BOSS	384	25090	Summoner	ogre	40	15	50	3.2	1599.4	15	tactical
+SPAWN	384	12404.650899999
+BOSS	385	25114	Sun Paladin	human	43	12	50	3.2	2162.8046678553	9	tactical
+BOSS	386	25141	Wyrmic	thalore	35	19	50	3.2	1984.4	12	tactical
+BOSS	387	25157	Rogue	ogre	45	17	50	3.2	1599.4	11	tactical
+BOSS	388	25183	Archmage	ogre	23	12	50	3.2	1599.4	15	tactical
+BOSS	389	25203	Alchemist	shalore	44	16	50	3.2	1899.4	12	tactical
+BOSS	390	25308	Bulwark	human	30	17	50	3.2	1831.4	13	tactical
+BOSS	391	25334	Arcane Blade	shalore	28	25	50	3.2	1599.4	9	tactical
+BOSS	392	25352	Rogue	dwarf	17	17	50	3.2	1599.4	6	tactical
+BOSS	393	25378	Cursed	human	24	18	50	3.2	1599.4	7	tactical
+BOSS	394	25398	Brawler	human	42	19	50	3.2	1753.4	7	tactical
+BOSS	395	25417	Rogue	human	39	25	50	3.2	1751.4	16	tactical
+BOSS	396	25441	Brawler	thalore	23	16	50	3.2	1711.4	8	tactical
+BOSS	397	25460	Mindslayer	shalore	25	26	50	3.2	1599.4	17	tactical
+BOSS	398	25487	Archmage	human	42	15	50	3.2	1668.4	14	tactical
+BOSS	399	25505	Bulwark	ogre	18	18	50	3.2	1831.4	9	tactical
+BOSS	400	25527	Solipsist	ogre	44	22	50	3.2	893.8	10	tactical
+READY	400	25	4375	159600	13058.9822	40	22	425
+ROUND	1	387	475	1047	1412	8	4780.8387000002	0.4304	4609.375	7531.25	126834
+WORKERS	1	2578.125	0.49819999999997	0.746000000001	0.057300000000001	15	15
+COST	1	simulation/decision	348.94480006024	2715
+COST	1	simulation/ai_checks	47.176799952984	4390
+COST	1	simulation/particle_init	173.40519982204	5320
+COST	1	simulation/tactics	177.27340003848	4878
+COST	1	render/image	32.429600007832	18
+COST	1	simulation/particle_image	97.429500009865	89
+COST	1	simulation/image	35.592699993402	49
+COST	1	simulation/other	11.653299991041	0
+COST	1	simulation/melee	33.709599990398	249
+COST	1	render/particle_lists	4.6526000462472	1615
+COST	1	simulation/shader	8.3306999914348	75
+COST	1	simulation/particle_native	5.9150000959635	5320
+COST	1	simulation/ground	335.54700028151	10
+COST	1	simulation/particle_lists	4.6405000686646	1132
+COST	1	render/hud	2.4664000086486	8
+COST	1	simulation/mitigate	22.579300060868	4214
+COST	1	simulation/move	3.114400036633	265
+COST	1	render/overlay	41.934199977666	328
+COST	1	render/minimap	0.85320000350475	8
+COST	1	render/tooltip	0.011999990791082	8
+COST	1	render/flyers	13.28560000658	8
+COST	1	simulation/flyers	441.7437999621	4317
+COST	1	simulation/vision	343.29890004173	1302
+COST	1	simulation/offence	187.59869989008	5853
+COST	1	render/other	0.18470000103116	0
+COST	1	render/messages	0.27179998904467	16
+COST	1	render/particle_draw	62.487799946219	160
+COST	1	render/map	0.46059998869896	8
+COST	1	simulation/death	7.2861000001431	36
+COST	1	render/map_tiles	203.48650002852	8
+COST	1	simulation/upkeep	114.10999989137	1066
+COST	1	simulation/map_update	146.17439995334	7843
+COST	1	simulation/log	164.89619981498	28128
+COST	1	simulation/hit	113.83840016648	4233
+COST	1	simulation/candidates	30.621499989182	4855
+COST	1	simulation/conditions	113.5321998857	11432
+COST	1	render/log_layout	62.831900004297	8
+COST	1	simulation/particle_shader	78.680100027472	939
+COST	1	simulation/targeting	4.103700004518	198
+COST	1	simulation/path	21.234399944544	113
+COST	1	simulation/ailments	177.59029977024	25901
+COST	1	simulation/condition_hooks	42.842800054699	15853
+COST	1	simulation/damage	182.23969995975	5853
+COST	1	simulation/projection	667.15390019491	3044
+COST	1	simulation/talents	192.72910009697	751
+COST	1	simulation/projectile	14.245299957693	82
+ROUND	2	183	252	1215	1896	18	9387.1893000007	2.3958	8000	32500	150508
+WORKERS	2	23796.875	352.24239999999	2.2932000000029	0.1569	15	15
+COST	2	simulation/decision	643.47880005464	5644
+COST	2	render/particle_native	111.14269999787	2
+COST	2	simulation/ai_checks	76.376400094479	8340
+COST	2	simulation/particle_init	308.81679971144	10058
+COST	2	simulation/tactics	284.78490002081	8385
+COST	2	render/image	78.564099997282	45
+COST	2	simulation/particle_image	178.50870001689	166
+COST	2	simulation/image	48.054899998009	60
+COST	2	simulation/other	34.35329997167	0
+COST	2	simulation/melee	59.347799953073	502
+COST	2	render/particle_lists	33.458099972457	4269
+COST	2	simulation/shader	8.6275999955833	106
+COST	2	simulation/particle_native	251.72790012881	10058
+COST	2	simulation/ground	461.94310020283	20
+COST	2	simulation/particle_lists	19.244400076568	2886
+COST	2	render/hud	11.717800017446	18
+COST	2	simulation/mitigate	37.38180006668	8017
+COST	2	simulation/move	6.0192000456154	452
+COST	2	render/overlay	186.04909999669	738
+COST	2	render/particle_init	0.10730000212789	2
+COST	2	render/minimap	2.5565000027418	18
+COST	2	render/tooltip	0.029599990695715	18
+COST	2	render/flyers	17.409600000829	18
+COST	2	simulation/flyers	662.40759991482	6545
+COST	2	simulation/vision	580.06280008703	2596
+COST	2	simulation/offence	267.35209989175	11774
+COST	2	render/other	0.52520002424717	0
+COST	2	render/messages	1.3881999738514	36
+COST	2	render/particle_draw	342.67409999669	360
+COST	2	render/map	18.471099991351	18
+COST	2	simulation/death	86.984299957752	325
+COST	2	render/map_tiles	866.75900003687	18
+COST	2	simulation/upkeep	196.22299995646	2014
+COST	2	simulation/map_update	242.30210012943	16412
+COST	2	simulation/log	250.5006996952	49395
+COST	2	simulation/hit	212.5283000581	8199
+COST	2	simulation/candidates	48.258199892938	8361
+COST	2	simulation/conditions	197.4872004427	22157
+COST	2	render/log_layout	129.1108000055	18
+COST	2	simulation/particle_shader	106.63840010762	1385
+COST	2	simulation/targeting	11.289499975741	547
+COST	2	simulation/path	74.358599953353	359
+COST	2	simulation/ailments	287.9726994969	46038
+COST	2	simulation/condition_hooks	79.869699697942	28155
+COST	2	simulation/damage	307.30720023811	11771
+COST	2	simulation/projection	1124.4955003858	5167
+COST	2	simulation/talents	317.92379989102	2109
+COST	2	simulation/projectile	104.98469989002	1561
+ROUND	3	114	159	1095	2096	28	12034.056199998	2.9098	10171.875	44546.875	120971
+WORKERS	3	33421.875	422.78269999996	6.3799000000004	0.24049999999999	15	15
+COST	3	simulation/decision	741.0121001564	6906
+COST	3	render/particle_native	181.48550000042	3
+COST	3	simulation/ai_checks	88.782300125808	9968
+COST	3	simulation/particle_init	374.50189982355	12588
+COST	3	simulation/tactics	315.65270002559	9642
+COST	3	render/image	86.241599995643	51
+COST	3	simulation/particle_image	211.60250002518	198
+COST	3	simulation/image	48.653599999845	61
+COST	3	simulation/other	49.913100011647	0
+COST	3	simulation/melee	66.931399963796	597
+COST	3	render/particle_lists	55.466899976134	6030
+COST	3	simulation/shader	8.6866999939084	113
+COST	3	simulation/particle_native	254.49390005693	12588
+COST	3	simulation/ground	765.38470032066	30
+COST	3	simulation/particle_lists	35.00150006637	4230
+COST	3	render/hud	33.743500020355	28
+COST	3	simulation/mitigate	45.247600011528	9478
+COST	3	simulation/move	11.449300058186	683
+COST	3	render/overlay	214.84999997169	1148
+COST	3	render/particle_init	0.1490999981761	3
+COST	3	render/minimap	3.6825999990106	28
+COST	3	render/tooltip	0.044899981468916	28
+COST	3	render/flyers	20.861500006169	28
+COST	3	simulation/flyers	768.11649990454	7574
+COST	3	simulation/vision	632.08510009199	3136
+COST	3	simulation/offence	517.66409982368	16010
+COST	3	render/other	0.78750003129244	0
+COST	3	render/messages	2.3686999678612	56
+COST	3	render/particle_draw	522.51919998601	560
+COST	3	render/map	19.088699996471	28
+COST	3	simulation/death	107.45449998602	442
+COST	3	render/map_tiles	1376.9396000654	28
+COST	3	simulation/upkeep	229.24789993465	2476
+COST	3	simulation/map_update	278.84330014512	18699
+COST	3	simulation/log	297.66619985923	58402
+COST	3	simulation/hit	267.60099997371	9741
+COST	3	simulation/candidates	56.855199810117	9642
+COST	3	simulation/conditions	234.41210027784	25782
+COST	3	render/log_layout	232.95790001377	28
+COST	3	simulation/particle_shader	110.84860012308	1502
+COST	3	simulation/targeting	14.016499999911	669
+COST	3	simulation/path	114.06669989601	532
+COST	3	simulation/ailments	335.91469941661	53914
+COST	3	simulation/condition_hooks	93.008199732751	32292
+COST	3	simulation/damage	418.67980038747	16007
+COST	3	simulation/projection	1249.0682002902	6053
+COST	3	simulation/talents	393.02899992093	2780
+COST	3	simulation/projectile	135.70639978349	2861
+ROUND	4	67	100	993	2106	38	13430.992999997	3.8633	11234.375	52593.75	134316
+WORKERS	4	40312.5	474.09449999994	7.6379999999977	0.28729999999998	15	15
+COST	4	simulation/decision	790.64710022882	7723
+COST	4	render/particle_native	181.48550000042	3
+COST	4	simulation/ai_checks	96.631300088018	10889
+COST	4	simulation/particle_init	412.69279984012	14278
+COST	4	simulation/tactics	328.23230003938	10312
+COST	4	render/image	92.612599994987	55
+COST	4	simulation/particle_image	238.47770002857	224
+COST	4	simulation/image	48.653599999845	61
+COST	4	simulation/other	66.033299919218	0
+COST	4	simulation/melee	71.683499950916	671
+COST	4	render/particle_lists	73.347499977797	7350
+COST	4	simulation/shader	8.690099991858	114
+COST	4	simulation/particle_native	307.90689999983	14278
+COST	4	simulation/ground	849.29720035195	40
+COST	4	simulation/particle_lists	50.131800059229	5859
+COST	4	render/hud	37.823100011796	38
+COST	4	simulation/mitigate	48.57779994607	10333
+COST	4	simulation/move	14.470300052315	838
+COST	4	render/overlay	250.75249994174	1558
+COST	4	render/particle_init	0.1490999981761	3
+COST	4	render/minimap	5.0309999994934	38
+COST	4	render/tooltip	0.061799984425306	38
+COST	4	render/flyers	24.414899997413	38
+COST	4	simulation/flyers	817.95989990607	8157
+COST	4	simulation/vision	655.01150007918	3492
+COST	4	simulation/offence	566.7955997251	19890
+COST	4	render/other	1.0817000381649	0
+COST	4	render/messages	3.088899962604	76
+COST	4	render/particle_draw	635.77059997246	760
+COST	4	render/map	19.969399999827	38
+COST	4	simulation/death	115.95679996535	520
+COST	4	render/map_tiles	1710.4665001072	38
+COST	4	simulation/upkeep	250.53599999472	2777
+COST	4	simulation/map_update	301.8582001105	20447
+COST	4	simulation/log	317.46069964767	63563
+COST	4	simulation/hit	299.12450002506	10622
+COST	4	simulation/candidates	61.634799737483	10336
+COST	4	simulation/conditions	258.32130036876	27957
+COST	4	render/log_layout	320.24910001829	38
+COST	4	simulation/particle_shader	114.50880012661	1566
+COST	4	simulation/targeting	15.273000016809	734
+COST	4	simulation/path	153.07649993151	655
+COST	4	simulation/ailments	352.04649923369	59781
+COST	4	simulation/condition_hooks	98.520299807191	34722
+COST	4	simulation/damage	467.40190070122	19887
+COST	4	simulation/projection	1303.8267003484	6549
+COST	4	simulation/talents	417.75259992108	3151
+COST	4	simulation/projectile	162.44149985164	4012
+ROUND	5	44	69	931	1789	47	14788.326199997	4.2441	12343.75	58140.625	116344
+WORKERS	5	44531.25	474.22109999992	8.7966999999953	0.34039999999998	15	15
+COST	5	simulation/decision	815.69740017876	8173
+COST	5	render/particle_native	181.48550000042	3
+COST	5	simulation/ai_checks	101.95090010017	11386
+COST	5	simulation/particle_init	446.74549974874	15764
+COST	5	simulation/tactics	336.01730006933	10695
+COST	5	render/image	96.201899994165	58
+COST	5	simulation/particle_image	251.70020002872	241
+COST	5	simulation/image	49.343200001866	62
+COST	5	simulation/other	73.126099873334	0
+COST	5	simulation/melee	75.386699933559	722
+COST	5	render/particle_lists	85.196899995208	8595
+COST	5	simulation/shader	8.7086999937892	115
+COST	5	simulation/particle_native	309.56810005009	15764
+COST	5	simulation/ground	981.86710029095	50
+COST	5	simulation/particle_lists	61.833000104874	7035
+COST	5	render/hud	45.803000014275	47
+COST	5	simulation/mitigate	51.577199969441	10924
+COST	5	simulation/move	15.828100074083	877
+COST	5	render/overlay	273.36659989879	1927
+COST	5	render/particle_init	0.1490999981761	3
+COST	5	render/minimap	6.2598999962211	47
+COST	5	render/tooltip	0.075399979948997	47
+COST	5	render/flyers	27.210099995136	47
+COST	5	simulation/flyers	892.80239991099	8586
+COST	5	simulation/vision	662.44750008732	3694
+COST	5	simulation/offence	755.32119970396	23299
+COST	5	render/other	1.3155000470579	0
+COST	5	render/messages	3.6449999585748	94
+COST	5	render/particle_draw	735.95799995959	940
+COST	5	render/map	20.57100000605	47
+COST	5	simulation/death	119.68549995497	562
+COST	5	render/map_tiles	1992.051800143	47
+COST	5	simulation/upkeep	267.49100000039	2960
+COST	5	simulation/map_update	326.5032000877	21896
+COST	5	simulation/log	334.13219973072	66682
+COST	5	simulation/hit	335.64149999246	11256
+COST	5	simulation/candidates	64.254299715161	10727
+COST	5	simulation/conditions	270.6090003401	29195
+COST	5	render/log_layout	400.63840001822	47
+COST	5	simulation/particle_shader	115.12980012223	1594
+COST	5	simulation/targeting	16.490700032562	779
+COST	5	simulation/path	190.08219991252	722
+COST	5	simulation/ailments	369.7485992834	64413
+COST	5	simulation/condition_hooks	102.91619982198	36092
+COST	5	simulation/damage	529.61610065028	23295
+COST	5	simulation/projection	1343.6144003868	6875
+COST	5	simulation/talents	427.55869991332	3333
+COST	5	simulation/projectile	181.35639991984	5044
+ROUND	6	27	42	795	1824	56	15758.241599999	5.0596	13171.875	63000	117614
+WORKERS	6	48437.5	499.7613999999	9.6081999999935	0.37739999999997	15	15
+COST	6	simulation/decision	831.79510015249	8501
+COST	6	render/particle_native	181.48550000042	3
+COST	6	simulation/ai_checks	105.30520007014	11731
+COST	6	simulation/particle_init	463.04229973257	17002
+COST	6	simulation/tactics	340.05950009078	10946
+COST	6	render/image	96.201899994165	58
+COST	6	simulation/particle_image	259.208300028	248
+COST	6	simulation/image	49.343200001866	62
+COST	6	simulation/other	80.257699854672	0
+COST	6	simulation/melee	79.321599937975	742
+COST	6	render/particle_lists	94.655899915844	9715
+COST	6	simulation/shader	8.7086999937892	115
+COST	6	simulation/particle_native	336.20750001818	17002
+COST	6	simulation/ground	1072.9296003766	60
+COST	6	simulation/particle_lists	72.55980014056	8227
+COST	6	render/hud	55.924000024796	56
+COST	6	simulation/mitigate	53.189899969846	11231
+COST	6	simulation/move	17.268100075424	906
+COST	6	render/overlay	307.36669990793	2296
+COST	6	render/particle_init	0.1490999981761	3
+COST	6	render/minimap	7.2536999955773	56
+COST	6	render/tooltip	0.090799983590841	56
+COST	6	render/flyers	29.726899992675	56
+COST	6	simulation/flyers	919.07179988548	8875
+COST	6	simulation/vision	667.32960009202	3842
+COST	6	simulation/offence	880.90029964224	26484
+COST	6	render/other	1.5864000357687	0
+COST	6	render/messages	4.1783999539912	112
+COST	6	render/particle_draw	831.01180003956	1120
+COST	6	render/map	28.422100011259	56
+COST	6	simulation/death	122.20429992676	595
+COST	6	render/map_tiles	2202.2808001228	56
+COST	6	simulation/upkeep	278.02979994193	3090
+COST	6	simulation/map_update	342.88840004429	23200
+COST	6	simulation/log	344.90129972622	68634
+COST	6	simulation/hit	348.92750000954	11575
+COST	6	simulation/candidates	65.911599736661	10992
+COST	6	simulation/conditions	278.95380024984	30058
+COST	6	render/log_layout	471.24070002511	56
+COST	6	simulation/particle_shader	115.66040012613	1611
+COST	6	simulation/targeting	17.78970002383	852
+COST	6	simulation/path	208.37009989843	777
+COST	6	simulation/ailments	378.1204989776	68380
+COST	6	simulation/condition_hooks	105.58169985935	37015
+COST	6	simulation/damage	570.80410096422	26480
+COST	6	simulation/projection	1364.4927004203	7143
+COST	6	simulation/talents	436.35169997439	3497
+COST	6	simulation/projectile	195.87830004096	6006
+ROUND	7	22	36	684	2056	62	16335.625599999	5.3196	13656.25	65812.5	116345
+WORKERS	7	50671.875	499.84589999989	11.426899999992	0.40079999999997	15	15
+COST	7	simulation/decision	839.63950014859	8681
+COST	7	render/particle_native	181.48550000042	3
+COST	7	simulation/ai_checks	106.66220008582	11933
+COST	7	simulation/particle_init	475.37129977345	17962
+COST	7	simulation/tactics	341.97190009058	11089
+COST	7	render/image	97.992899991572	59
+COST	7	simulation/particle_image	263.97020003572	259
+COST	7	simulation/image	50.279300000519	64
+COST	7	simulation/other	84.903699789196	0
+COST	7	simulation/melee	80.642299931496	763
+COST	7	render/particle_lists	99.552199877799	10277
+COST	7	simulation/shader	8.7137999907136	116
+COST	7	simulation/particle_native	337.08499996364	17962
+COST	7	simulation/ground	1128.0575005487	70
+COST	7	simulation/particle_lists	80.590700097382	9302
+COST	7	render/hud	62.995300028473	62
+COST	7	simulation/mitigate	53.895399965346	11378
+COST	7	simulation/move	17.992900054902	922
+COST	7	render/overlay	319.9787999168	2542
+COST	7	render/particle_init	0.1490999981761	3
+COST	7	render/minimap	7.8640999905765	62
+COST	7	render/tooltip	0.10609997808933	62
+COST	7	render/flyers	30.583899989724	62
+COST	7	simulation/flyers	931.63399987668	8974
+COST	7	simulation/vision	669.22960007936	3934
+COST	7	simulation/offence	982.58739975467	29233
+COST	7	render/other	1.7014000453055	0
+COST	7	render/messages	4.5994999557734	124
+COST	7	render/particle_draw	918.74960009009	1240
+COST	7	render/map	28.769400011748	62
+COST	7	simulation/death	122.79809992388	605
+COST	7	render/map_tiles	2297.303300105	62
+COST	7	simulation/upkeep	280.96579993516	3175
+COST	7	simulation/map_update	367.23640002683	26879
+COST	7	simulation/log	349.14509962872	69525
+COST	7	simulation/hit	354.78829999268	11725
+COST	7	simulation/candidates	66.554999742657	11135
+COST	7	simulation/conditions	282.19460035488	30592
+COST	7	render/log_layout	517.9865000248	62
+COST	7	simulation/particle_shader	116.82030013204	1629
+COST	7	simulation/targeting	18.362300030887	881
+COST	7	simulation/path	209.09039989486	796
+COST	7	simulation/ailments	383.26679906622	71600
+COST	7	simulation/condition_hooks	106.89489976689	37587
+COST	7	simulation/damage	596.5096007064	29229
+COST	7	simulation/projection	1376.1140004061	7338
+COST	7	simulation/talents	441.04279999807	3594
+COST	7	simulation/projectile	204.78130017966	6797
+ROUND	8	18	29	540	1857	67	16766.763	5.5565	14046.875	67984.375	120653
+WORKERS	8	52375	499.91549999988	14.132799999991	0.40709999999997	15	15
+COST	8	simulation/decision	844.78610014915	8803
+COST	8	render/particle_native	181.48550000042	3
+COST	8	simulation/ai_checks	107.5952001065	12046
+COST	8	simulation/particle_init	495.49719981849	18832
+COST	8	simulation/tactics	342.94010011107	11159
+COST	8	render/image	97.992899991572	59
+COST	8	simulation/particle_image	266.67590003461	266
+COST	8	simulation/image	51.598899997771	66
+COST	8	simulation/other	90.556999929249	0
+COST	8	simulation/melee	81.425299931318	774
+COST	8	render/particle_lists	104.4784998931	10890
+COST	8	simulation/shader	8.7498999908566	119
+COST	8	simulation/particle_native	338.51329991221	18832
+COST	8	simulation/ground	1158.9381006733	80
+COST	8	simulation/particle_lists	87.631900109351	10207
+COST	8	render/hud	64.403900042176	67
+COST	8	simulation/mitigate	54.429699968547	11489
+COST	8	simulation/move	18.34510005638	931
+COST	8	render/overlay	330.66879989952	2747
+COST	8	render/particle_init	0.1490999981761	3
+COST	8	render/minimap	8.3887999877334	67
+COST	8	render/tooltip	0.11289998143911	67
+COST	8	render/flyers	31.119099985808	67
+COST	8	simulation/flyers	943.74889988825	9051
+COST	8	simulation/vision	670.31190007553	3984
+COST	8	simulation/offence	1006.71229982	31766
+COST	8	render/other	1.862600043416	0
+COST	8	render/messages	4.7879999540746	134
+COST	8	render/particle_draw	980.07500008494	1340
+COST	8	render/map	29.088600002229	67
+COST	8	simulation/death	123.36479992047	615
+COST	8	render/map_tiles	2387.8057001121	67
+COST	8	simulation/upkeep	283.28239988163	3239
+COST	8	simulation/map_update	411.61129982024	33043
+COST	8	simulation/log	353.08969958872	70151
+COST	8	simulation/hit	360.4728000313	11845
+COST	8	simulation/candidates	66.899699740112	11210
+COST	8	simulation/conditions	284.74660032243	30959
+COST	8	render/log_layout	541.26170003042	67
+COST	8	simulation/particle_shader	117.07200013101	1638
+COST	8	simulation/targeting	18.697400037199	903
+COST	8	simulation/path	209.63129986823	813
+COST	8	simulation/ailments	388.81089909002	74537
+COST	8	simulation/condition_hooks	107.82149978727	37991
+COST	8	simulation/damage	615.00820052251	31762
+COST	8	simulation/projection	1388.2282004021	7510
+COST	8	simulation/talents	443.59399999306	3641
+COST	8	simulation/projectile	225.6569002606	7469
+ROUND	9	15	24	397	1754	72	17147.547000002	5.7958	14359.375	69875	123018
+WORKERS	9	53890.625	499.97039999987	14.60509999999	0.42889999999997	15	15
+COST	9	simulation/decision	849.54480016604	8918
+COST	9	render/particle_native	181.48550000042	3
+COST	9	simulation/ai_checks	108.33290009573	12162
+COST	9	simulation/particle_init	504.96689972281	19526
+COST	9	simulation/tactics	343.98350010812	11241
+COST	9	render/image	97.992899991572	59
+COST	9	simulation/particle_image	268.23840003461	269
+COST	9	simulation/image	51.598899997771	66
+COST	9	simulation/other	95.064300000668	0
+COST	9	simulation/melee	81.86039993912	782
+COST	9	render/particle_lists	108.77389989048	11602
+COST	9	simulation/shader	8.7498999908566	119
+COST	9	simulation/particle_native	339.1687999703	19526
+COST	9	simulation/ground	1178.1823007055	90
+COST	9	simulation/particle_lists	93.525200106204	11146
+COST	9	render/hud	82.195200048387	72
+COST	9	simulation/mitigate	54.82509995997	11571
+COST	9	simulation/move	18.621500059962	941
+COST	9	render/overlay	338.43409993872	2952
+COST	9	render/particle_init	0.1490999981761	3
+COST	9	render/minimap	8.894099984318	72
+COST	9	render/tooltip	0.12019997835159	72
+COST	9	render/flyers	31.558099985123	72
+COST	9	simulation/flyers	952.58709988743	9122
+COST	9	simulation/vision	671.39320008084	4038
+COST	9	simulation/offence	1025.0966998264	33411
+COST	9	render/other	1.9603000506759	0
+COST	9	render/messages	4.9691999517381	144
+COST	9	render/particle_draw	1036.2745000757	1440
+COST	9	render/map	29.350899990648	72
+COST	9	simulation/death	123.80129993707	624
+COST	9	render/map_tiles	2488.5018000938	72
+COST	9	simulation/upkeep	285.42709984258	3303
+COST	9	simulation/map_update	437.05209968239	36449
+COST	9	simulation/log	356.30809956044	70633
+COST	9	simulation/hit	365.10160004348	11944
+COST	9	simulation/candidates	67.267199732363	11295
+COST	9	simulation/conditions	286.32030038536	31270
+COST	9	render/log_layout	585.96550002694	72
+COST	9	simulation/particle_shader	117.19390013069	1647
+COST	9	simulation/targeting	18.818600039929	913
+COST	9	simulation/path	210.16839987412	826
+COST	9	simulation/ailments	392.82109906524	76545
+COST	9	simulation/condition_hooks	108.41569978744	38324
+COST	9	simulation/damage	622.45990052074	33407
+COST	9	simulation/projection	1397.6404003836	7695
+COST	9	simulation/talents	445.81319999322	3662
+COST	9	simulation/projectile	233.32220033929	7999
+ROUND	10	13	20	268	1430	77	17459.930300005	6.0292	14640.625	71453.125	129199
+WORKERS	10	55109.375	500.01119999986	15.064799999989	0.45309999999997	15	15
+COST	10	simulation/decision	852.76280012354	9006
+COST	10	render/particle_native	181.48550000042	3
+COST	10	simulation/ai_checks	108.96600010619	12250
+COST	10	simulation/particle_init	512.19279974699	20047
+COST	10	simulation/tactics	344.93330011889	11307
+COST	10	render/image	97.992899991572	59
+COST	10	simulation/particle_image	269.76240003482	272
+COST	10	simulation/image	51.598899997771	66
+COST	10	simulation/other	99.683899942786	0
+COST	10	simulation/melee	82.178699936718	788
+COST	10	render/particle_lists	112.8414998576	12175
+COST	10	simulation/shader	8.7498999908566	119
+COST	10	simulation/particle_native	339.64009993151	20047
+COST	10	simulation/ground	1187.9364007749	100
+COST	10	simulation/particle_lists	97.671499997377	12367
+COST	10	render/hud	116.59080005065	77
+COST	10	simulation/mitigate	55.089599967003	11636
+COST	10	simulation/move	18.729600071907	948
+COST	10	render/overlay	343.54119993746	3157
+COST	10	render/particle_init	0.1490999981761	3
+COST	10	render/minimap	9.3946999870241	77
+COST	10	render/tooltip	0.12649997323751	77
+COST	10	render/flyers	31.982899989933	77
+COST	10	simulation/flyers	958.39949989691	9163
+COST	10	simulation/vision	672.05180007592	4074
+COST	10	simulation/offence	1031.8329998516	34424
+COST	10	render/other	2.0591000467539	0
+COST	10	render/messages	5.293599948287	154
+COST	10	render/particle_draw	1096.232700102	1540
+COST	10	render/map	29.627199988812	77
+COST	10	simulation/death	123.96199993417	629
+COST	10	render/map_tiles	2550.8278001025	77
+COST	10	simulation/upkeep	287.11109983549	3351
+COST	10	simulation/map_update	462.82619973272	39673
+COST	10	simulation/log	357.85019960254	70958
+COST	10	simulation/hit	367.44370004535	12014
+COST	10	simulation/candidates	67.607299726456	11363
+COST	10	simulation/conditions	287.56890035048	31515
+COST	10	render/log_layout	618.78670002893	77
+COST	10	simulation/particle_shader	117.24700012803	1650
+COST	10	simulation/targeting	19.128900054842	932
+COST	10	simulation/path	210.49959986657	838
+COST	10	simulation/ailments	395.51929906756	77812
+COST	10	simulation/condition_hooks	108.87959978729	38584
+COST	10	simulation/damage	626.23570046574	34419
+COST	10	simulation/projection	1404.8292004094	7860
+COST	10	simulation/talents	446.7541000098	3683
+COST	10	simulation/projectile	240.05250037462	8381
+ROUND	11	11	18	123	828	82	17703.182900004	6.259	14859.375	72359.375	119613
+WORKERS	11	55796.875	500.04609999985	15.392499999989	0.47489999999996	15	15
+COST	11	simulation/decision	857.98230012134	9083
+COST	11	render/particle_native	181.48550000042	3
+COST	11	simulation/ai_checks	109.98830011487	12328
+COST	11	simulation/particle_init	532.32549971342	20411
+COST	11	simulation/tactics	347.14550011605	11395
+COST	11	render/image	97.992899991572	59
+COST	11	simulation/particle_image	271.2038000375	275
+COST	11	simulation/image	51.598899997771	66
+COST	11	simulation/other	102.60250002146	0
+COST	11	simulation/melee	82.98899993673	792
+COST	11	render/particle_lists	114.1145998612	12422
+COST	11	simulation/shader	8.7498999908566	119
+COST	11	simulation/particle_native	339.98739993572	20411
+COST	11	simulation/ground	1198.078700833	110
+COST	11	simulation/particle_lists	98.931499995291	12831
+COST	11	render/hud	120.49950005487	82
+COST	11	simulation/mitigate	55.325099974871	11672
+COST	11	simulation/move	18.839500077069	952
+COST	11	render/overlay	349.84739995375	3362
+COST	11	render/particle_init	0.1490999981761	3
+COST	11	render/minimap	9.8704999871552	82
+COST	11	render/tooltip	0.13389996811748	82
+COST	11	render/flyers	32.302399989218	82
+COST	11	simulation/flyers	971.60139990598	9203
+COST	11	simulation/vision	673.02960006893	4106
+COST	11	simulation/offence	1039.6957998574	34949
+COST	11	render/other	2.1895000487566	0
+COST	11	render/messages	5.4482999481261	164
+COST	11	render/particle_draw	1128.8401001133	1640
+COST	11	render/map	29.795699983835	82
+COST	11	simulation/death	124.19499993324	632
+COST	11	render/map_tiles	2589.3530000709	82
+COST	11	simulation/upkeep	289.25999983773	3395
+COST	11	simulation/map_update	482.20639961213	42765
+COST	11	simulation/log	359.33689962327	71174
+COST	11	simulation/hit	368.51140005141	12050
+COST	11	simulation/candidates	69.630499731749	11457
+COST	11	simulation/conditions	289.38830031455	31688
+COST	11	render/log_layout	644.89840003103	82
+COST	11	simulation/particle_shader	117.29300012812	1652
+COST	11	simulation/targeting	20.601900063455	968
+COST	11	simulation/path	210.99139985815	847
+COST	11	simulation/ailments	398.42139907554	78512
+COST	11	simulation/condition_hooks	109.25499978662	38764
+COST	11	simulation/damage	631.00980038568	34944
+COST	11	simulation/projection	1415.7697003968	8021
+COST	11	simulation/talents	449.99220001325	3699
+COST	11	simulation/projectile	246.09860043973	8634
+ROUND	12	11	17	56	671	86	17836.616800006	6.4297	15000	72703.125	126213
+WORKERS	12	55953.125	500.06219999985	15.516599999988	0.47489999999996	15	15
+COST	12	simulation/decision	860.40170008689	9156
+COST	12	render/particle_native	181.48550000042	3
+COST	12	simulation/ai_checks	110.73570011556	12415
+COST	12	simulation/particle_init	535.29099971801	20603
+COST	12	simulation/tactics	347.98260013759	11471
+COST	12	render/image	97.992899991572	59
+COST	12	simulation/particle_image	279.83500003815	281
+COST	12	simulation/image	51.598899997771	66
+COST	12	simulation/other	104.5320000276	0
+COST	12	simulation/melee	83.367499947548	798
+COST	12	render/particle_lists	114.77619988471	12706
+COST	12	simulation/shader	8.7498999908566	119
+COST	12	simulation/particle_native	340.15789995715	20603
+COST	12	simulation/ground	1201.0926008858	120
+COST	12	simulation/particle_lists	99.391999926418	13164
+COST	12	render/hud	125.86830005422	86
+COST	12	simulation/mitigate	55.451299972832	11694
+COST	12	simulation/move	18.861900072545	953
+COST	12	render/overlay	350.88659994677	3526
+COST	12	render/particle_init	0.1490999981761	3
+COST	12	render/minimap	10.22899999097	86
+COST	12	render/tooltip	0.13979997113347	86
+COST	12	render/flyers	32.561299987137	86
+COST	12	simulation/flyers	974.86429991573	9228
+COST	12	simulation/vision	673.42990006506	4136
+COST	12	simulation/offence	1042.4851998352	35330
+COST	12	render/other	2.2638000398874	0
+COST	12	render/messages	5.5968999415636	172
+COST	12	render/particle_draw	1146.5547000952	1720
+COST	12	render/map	29.905599985272	86
+COST	12	simulation/death	124.23389993235	633
+COST	12	render/map_tiles	2605.4616000764	86
+COST	12	simulation/upkeep	290.27729981765	3436
+COST	12	simulation/map_update	496.7695995979	45615
+COST	12	simulation/log	360.07419962063	71332
+COST	12	simulation/hit	368.97180004045	12072
+COST	12	simulation/candidates	70.010199733078	11536
+COST	12	simulation/conditions	290.12090031803	31780
+COST	12	render/log_layout	676.38940003514	86
+COST	12	simulation/particle_shader	117.41440012679	1660
+COST	12	simulation/targeting	20.805300064385	981
+COST	12	simulation/path	214.22199986503	856
+COST	12	simulation/ailments	399.19129903615	78984
+COST	12	simulation/condition_hooks	109.50619979948	38865
+COST	12	simulation/damage	632.76730041951	35325
+COST	12	simulation/projection	1419.9061003923	8100
+COST	12	simulation/talents	451.2001000233	3724
+COST	12	simulation/projectile	247.99090047181	8750
+FRAME	1	1	56.53029999882	0	2
+FRAME	2	2	67.293800000101	509.71949999779	2
+FRAME	3	3	45.278099998832	277.37700000033	2
+FRAME	4	4	44.343000002205	102.0848999992	2
+FRAME	5	6	38.744200002402	75.172299999744	1
+FRAME	6	7	72.088700000197	46.79790000245	7
+FRAME	7	8	50.90720000118	115.97969999909	6
+FRAME	8	9	50.181099999696	117.15639999881	6
+FRAME	9	10	188.35199999809	2161.3463000022	24
+FRAME	10	11	195.9728000015	898.1270999983	24
+FRAME	11	12	214.83490000293	791.60009999946	26
+FRAME	12	13	139.08210000023	469.92480000108	25
+FRAME	13	14	204.31780000031	464.77450000122	26
+FRAME	14	15	129.38529999927	398.74069999903	14
+FRAME	15	16	80.304900001734	164.26929999888	13
+FRAME	16	17	74.162399999797	196.27769999951	13
+FRAME	17	18	30.488900002092	177.24139999971	14
+FRAME	18	19	117.72279999778	182.49180000275	13
+FRAME	19	20	131.55430000275	862.89599999785	10
+FRAME	20	21	128.95399999991	400.29830000177	9
+FRAME	21	22	109.91200000048	298.50109999999	10
+FRAME	22	23	101.74309999868	199.08100000024	9
+FRAME	23	24	80.293900001794	138.51239999756	8
+FRAME	24	25	78.976300001144	122.25560000166	8
+FRAME	25	26	81.665699999779	118.42660000175	8
+FRAME	26	27	88.278000000864	148.37469999865	8
+FRAME	27	28	74.080899998546	109.51790000126	7
+FRAME	28	29	75.783199999481	106.89209999889	8
+FRAME	29	30	61.113600000739	0	8
+FRAME	30	31	45.992400001734	216.35190000013	8
+FRAME	31	32	92.69830000028	144.25760000199	8
+FRAME	32	33	79.723200000823	134.84589999914	8
+FRAME	33	34	51.346700001508	104.19069999829	8
+FRAME	34	35	61.978499997407	107.95460000262	6
+FRAME	35	36	64.082499999553	89.190299998969	5
+FRAME	36	37	34.385699998587	102.9664000012	5
+FRAME	37	38	59.515399999917	65.28539999947	5
+FRAME	38	39	54.306200001389	90.640899997205	5
+FRAME	39	40	66.163100000471	341.68450000137	5
+FRAME	40	41	76.922299999744	220.28759999946	5
+FRAME	41	42	62.389100000262	114.22040000185	5
+FRAME	42	43	65.034699998796	93.388799998909	4
+FRAME	43	44	60.922499999404	86.357700001448	5
+FRAME	44	45	58.274900000542	82.412499997765	4
+FRAME	45	47	29.186900001019	93.870900001377	4
+FRAME	46	48	46.528799999505	43.525699999183	5
+FRAME	47	49	48.214899998158	66.649100001901	4
+FRAME	48	50	54.791799999774	556.71799999848	5
+FRAME	49	51	30.641400001943	121.62739999965	4
+FRAME	50	52	53.125200003386	92.97349999845	5
+FRAME	51	53	53.000799998641	62.49110000208	4
+FRAME	52	54	47.699499998242	62.314899999648	4
+FRAME	53	55	42.626899998635	54.200500000268	5
+FRAME	54	57	45.625999998301	57.872800000012	4
+FRAME	55	58	50.026300001889	56.02479999885	5
+FRAME	56	59	64.134800001979	80.150499999523	4
+FRAME	57	60	49.18730000034	382.45380000025	4
+FRAME	58	61	56.891199998558	90.988900002092	4
+FRAME	59	62	42.576099999249	88.976999998093	3
+FRAME	60	64	31.8732999973	54.148000001907	3
+FRAME	61	67	41.236800000072	45.61459999904	3
+FRAME	62	68	36.489499997348	49.879700001329	3
+FRAME	63	70	27.381000000983	0	3
+FRAME	64	71	52.022500000894	105.85469999909	3
+FRAME	65	72	48.05719999969	82.377900000662	3
+FRAME	66	73	30.21400000155	64.113600000739	4
+FRAME	67	74	36.197000000626	38.577199999243	3
+FRAME	68	80	63.080599997193	140.57890000194	4
+FRAME	69	81	57.145399998873	118.61050000042	3
+FRAME	70	82	41.733300000429	68.79999999702	3
+FRAME	71	84	36.038499999791	49.668800000101	4
+FRAME	72	89	34.950899999589	47.83370000124	3
+FRAME	73	90	60.696200001985	105.95369999856	3
+FRAME	74	91	50.797899998724	109.53550000116	4
+FRAME	75	92	34.102699998766	60.793600000441	3
+FRAME	76	97	30.825299996883	44.048500001431	3
+FRAME	77	99	23.890200000256	33.762999996543	4
+FRAME	78	100	21.319400001317	61.300500001758	3
+FRAME	79	101	30.847399998456	42.325300000608	3
+FRAME	80	102	29.504900000989	71.901299998164	4
+FRAME	81	104	15.130400002003	36.099500000477	3
+FRAME	82	108	13.19089999795	31.729600001127	2
+FRAME	83	110	25.547200001776	54.989799998701	2
+FRAME	84	111	13.182799998671	47.15680000186	2
+FRAME	85	113	20.629599999636	24.02690000087	2
+FRAME	86	119	13.984499998391	31.897999998182	2
+STEP	1	1	1372.2540999986
+STEP	2	2	452.30470000207
+STEP	3	3	209.42760000005
+STEP	4	4	56.596400000155
+STEP	5	5	11.944099999964
+STEP	6	6	18.795600000769
+STEP	7	7	7.9719000011683
+STEP	8	8	43.804999999702
+STEP	9	9	66.138799998909
+STEP	10	10	2110.0628999993
+STEP	11	11	709.62050000206
+STEP	12	12	595.43910000101
+STEP	13	13	254.85179999843
+STEP	14	14	325.47829999775
+STEP	15	15	194.32009999827
+STEP	16	16	34.7928000018
+STEP	17	17	115.39959999919
+STEP	18	18	102.38889999688
+STEP	19	19	151.49020000175
+STEP	20	20	744.63509999961
+STEP	21	21	268.5971999988
+STEP	22	22	169.34560000151
+STEP	23	23	88.996800001711
+STEP	24	24	36.611200001091
+STEP	25	25	41.863299999386
+STEP	26	26	39.357899997383
+STEP	27	27	66.617099996656
+STEP	28	28	21.148500002921
+STEP	29	29	32.685300000012
+STEP	30	30	928.79179999977
+STEP	31	31	155.13900000229
+STEP	32	32	97.665300000459
+STEP	33	33	42.061700001359
+STEP	34	34	24.378499999642
+STEP	35	35	56.496299996972
+STEP	36	36	27.11969999969
+STEP	37	37	38.794700000435
+STEP	38	38	30.809699997306
+STEP	39	39	31.039900001138
+STEP	40	40	286.5513000004
+STEP	41	41	154.03700000048
+STEP	42	42	37.106000002474
+STEP	43	43	30.91270000115
+STEP	44	44	21.239099998027
+STEP	45	45	21.401299998164
+STEP	46	46	10.249899998307
+STEP	47	47	5.8388000018895
+STEP	48	48	14.249099999666
+STEP	49	49	20.004499997944
+STEP	50	50	508.09190000221
+STEP	51	51	66.743200000376
+STEP	52	52	61.760700002313
+STEP	53	53	9.2749000005424
+STEP	54	54	9.2310999967158
+STEP	55	55	6.4030000008643
+STEP	56	56	2.472800001502
+STEP	57	57	12.660000000149
+STEP	58	58	10.31799999997
+STEP	59	59	29.993099998683
+STEP	60	60	317.78830000013
+STEP	61	61	41.717300001532
+STEP	62	62	32.00510000065
+STEP	63	63	5.5650999993086
+STEP	64	64	5.9156999997795
+STEP	65	65	4.8139999993145
+STEP	66	66	0.47899999842048
+STEP	67	67	8.3570999987423
+STEP	68	68	8.5674999989569
+STEP	69	69	3.9787000007927
+STEP	70	70	207.03660000116
+STEP	71	71	78.380000002682
+STEP	72	72	30.267099998891
+STEP	73	73	15.965900000185
+STEP	74	74	8.2710000015795
+STEP	75	75	1.4629999995232
+STEP	76	76	0.7728000022471
+STEP	77	77	1.9357999972999
+STEP	78	78	2.1083000004292
+STEP	79	79	3.3168999999762
+STEP	80	80	94.179600000381
+STEP	81	81	55.441700000316
+STEP	82	82	11.570199999958
+STEP	83	83	2.3899000026286
+STEP	84	84	5.4354000017047
+STEP	85	85	2.2423000000417
+STEP	86	86	1.2005999982357
+STEP	87	87	1.9849000014365
+STEP	88	88	2.8786000013351
+STEP	89	89	3.382800001651
+STEP	90	90	60.707299999893
+STEP	91	91	48.753400001675
+STEP	92	92	9.908900000155
+STEP	93	93	2.4778999984264
+STEP	94	94	3.6790999993682
+STEP	95	95	0.25740000233054
+STEP	96	96	0.85520000010729
+STEP	97	97	2.5691999979317
+STEP	98	98	0.55509999766946
+STEP	99	99	2.2919999994338
+STEP	100	100	30.683400001377
+STEP	101	101	20.920600000769
+STEP	102	102	40.965499997139
+STEP	103	103	1.6777000017464
+STEP	104	104	4.8264999985695
+STEP	105	105	0.91220000013709
+STEP	106	106	7.500300001353
+STEP	107	107	0.51280000060797
+STEP	108	108	7.5826000012457
+STEP	109	109	1.6336000002921
+STEP	110	110	39.814799997956
+STEP	111	111	21.509800001979
+STEP	112	112	5.0997000001371
+STEP	113	113	5.660499997437
+STEP	114	114	3.6756999976933
+STEP	115	115	0.074799999594688
+STEP	116	116	0.96079999953508
+STEP	117	117	2.1594999991357
+STEP	118	118	0.41210000216961
+STEP	119	119	3.8950999975204
+STEP	120	120	16.214999999851
+SUMMARY	17836.617100004	6.4297	15000	72703.125	564.53699999303	86	120
+DONE	120

@@ -1,0 +1,465 @@
+/***************************** DARK UI *******************************/
+body.darkui {
+	background-image: url(/images/dark-ui/default_bg.png);
+	color: #eee;
+	font-family: "salsa", "Helvetica neue", Helvetica, Arial, Verdana, sans-serif;
+	font-size: 16px;
+}
+
+/**********************************************************
+ ** Global
+ **********************************************************/
+.darkui {
+	/*cursor: url(/images/dark-ui/mouse.png), auto;*/
+	color: #eee;
+}
+
+
+/**********************************************************
+ ** Tooltip - qtip2
+ **********************************************************/
+.darkuitooltip {
+	color: #eee;
+	max-width: 350px;
+	max-height: 100vh;
+	font-size: 0.95em;
+	line-height: 1.1em;
+	border-style: solid;
+	border-width: 16px;
+	border-image: url(/images/dark-ui/tooltip.png) 16 fill repeat;
+	box-shadow: 0px 0px 10px black;
+}
+.darkuitooltip .qtip-content {
+	padding: 0px;
+}
+
+/**********************************************************
+ ** Scrollbars
+ **********************************************************/
+/*::-webkit-scrollbar {
+    width: 12px;
+}
+ 
+::-webkit-scrollbar-track {
+    border-radius: 10px;
+}
+ 
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+}*/
+
+/**********************************************************
+ ** Misc forms
+ **********************************************************/
+.darkui label {
+	font-weight: bold;
+}
+
+.darkui input {
+	color: #eee;
+	font-size: 0.95em;
+	font-family: inherit;	
+}
+.darkui input:-webkit-autofill {
+	-webkit-text-fill-color: #eee;
+}
+
+.darkui h2 {
+	font-size: 1.3em;
+}
+
+.darkui a {
+	color: #eee;
+	text-decoration: underline;
+}
+.darkui a:hover {
+	color: #eee;
+	text-shadow: 0 0 15px rgb(127, 255, 212);
+}
+
+.darkui .preview .node {
+	background: #444;
+}
+
+/**********************************************************
+ ** Submit Buttons
+ **********************************************************/
+.darkui input[type=submit] {
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-button.png) 8 fill repeat;
+}
+.darkui input[type=submit]:hover {
+	border-image: url(/images/dark-ui/border-button-sel.png) 8 fill repeat;
+}
+.darkui div.buy-dlc-button {
+	padding: 3px;
+	display: block;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-button.png) 8 fill repeat;
+}
+.darkui div.buy-dlc-button:hover {
+	border-image: url(/images/dark-ui/border-button-sel.png) 8 fill repeat;
+}
+
+.darkui .donate-oneshot-select-confirms .div.buy-dlc-button-red {
+	right: unset !important;
+	margin: 0 auto !important;
+}
+
+/**********************************************************
+ ** Inputs
+ **********************************************************/
+.darkui input[type=text], .darkui input[type=password] {
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-textbox.png) 8 fill repeat;
+}
+.darkui input[type=text]:focus, .darkui input[type=password]:focus {
+	border-image: url(/images/dark-ui/border-textbox-sel.png) 8 fill repeat;
+}
+
+.darkui textarea {
+	color: #eee;
+	font-family: inherit;
+	font-size: 1em;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-textbox.png) 8 fill repeat;
+}
+.darkui textarea:focus {
+	border-image: url(/images/dark-ui/border-textbox-sel.png) 8 fill repeat;
+}
+.darkui .grippie {
+	background-color: #0d1010;
+	border: 1px solid #343737;
+}
+
+.darkui fieldset {
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-textbox.png) 8 fill repeat;
+}
+.darkui fieldset:focus {
+	border-image: url(/images/dark-ui/border-textbox-sel.png) 8 fill repeat;
+}
+.darkui fieldset legend {
+	text-shadow: 0 0 10px #0d1010;
+	top: -3px;
+	position: relative;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-heading.png) 8 fill repeat;
+	font-weight: bold;
+}
+
+/**********************************************************
+ ** Checkboxes
+ **********************************************************/
+.darkui input[type=checkbox] {
+	display:none;
+}
+.darkui input[type=checkbox] + label {
+	display: inline-block;
+}
+.darkui input[type=checkbox] + label span {
+	display:inline-block;
+	width:1.2em;
+	height:1.2em;
+	margin:3px 3px 0 3px;
+	vertical-align:bottom;
+	cursor:pointer;
+	background:url(/images/dark-ui/checkbox.png);
+	background-size: 1.2em;
+}
+.darkui input[type=checkbox]:checked + label span {
+	background: url(/images/dark-ui/checkbox-ok.png), url(/images/dark-ui/checkbox.png);
+	background-size: 1.2em;
+}
+
+/**********************************************************
+ ** Selects
+ **********************************************************/
+.darkui select {
+	color: #eee;
+	font-size: inherit;
+	padding-right: 3px;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-textbox.png) 8 fill repeat;
+}
+.darkui select:focus {
+	border-image: url(/images/dark-ui/border-textbox-sel.png) 8 fill repeat;
+}
+.darkui select option {
+	font-family: inherit;
+	font-size: inherit;
+	background-color: #0d1010;
+}
+
+.darkui select option:checked {
+	font-style: italic;
+}
+
+/**********************************************************
+ ** HR
+ **********************************************************/
+.darkui hr {
+	border: 0;
+	height: 20px;
+	position: relative;
+	margin-left: 16px;
+	margin-right: 16px;
+	background: url(/images/dark-ui/border_hor_middle.png) repeat-x 0 0;
+}
+.darkui hr:before {
+	content: '';
+	position: absolute;
+	width: 48px;
+	height: 24px;
+	background: url(/images/dark-ui/border_hor_left.png);
+	display: block;
+	top: 0px;
+	left: -20px;
+}
+.darkui hr:after {
+	content: '';
+	width: 48px;
+	height: 24px;
+	background: url(/images/dark-ui/border_hor_right.png);
+	display: block;
+	position: absolute;
+	top: 0px;
+	right: -20px;
+}
+.darkui hr.underline_tabs {
+	top: -9px;
+}
+.darkui hr.news_separator {
+	top: 14px;
+}
+.darkui hr.simple {
+	margin-left: 32px;
+	margin-right: 23px;
+}
+.darkui hr.simple:after { content: none !important; }
+.darkui hr.simple:before { content: none !important; }
+
+
+/**********************************************************
+ ** Tabs
+ **********************************************************/
+.darkui ul.tabs {
+	border: 0;
+}
+.darkui ul.tabs li a {
+	padding: 0;
+	margin: 0 0.2em;
+	background: none;
+	border: none;
+}
+.darkui ul.tabs li a:hover {
+	background: none;
+	border: none;
+}
+.darkui ul.tabs li.active a {
+	background: none;
+	border: none;
+}
+.darkui ul.tabs li {
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-heading.png) 8 fill repeat;
+}
+.darkui ul.tabs li:hover {
+	border-image: url(/images/dark-ui/border-heading-sel.png) 8 fill repeat;
+}
+.darkui ul.tabs li.active a {
+	color: #eee;
+	text-shadow: 0 0 15px #006CFF, 0 0 15px #006CFF, 0 0 15px #006CFF;
+	font-style: italic;
+}
+.darkui ul.tabs.primary {
+	line-height: 37px;
+	white-space: normal;
+}
+
+/**********************************************************
+ ** Top Links
+ **********************************************************/
+.darkui #header-bottom {
+	border: 0;
+	background: url(/images/dark-ui/dragonbar-middle.png) repeat-x;
+	height: 46px;
+	margin-left: 56px;
+	margin-right: 56px;
+	position: relative;
+	top: -7px;
+	text-align: center;
+}
+.darkui #header-bottom:before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -56px;
+	width: 92px;
+	height: 46px;
+	display: inline-block;
+	background: url(/images/dark-ui/dragonbar-left.png);
+}
+.darkui #header-bottom:after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: -56px;
+	width: 92px;
+	height: 46px;
+	display: inline-block;
+	background: url(/images/dark-ui/dragonbar-right.png);
+}
+.darkui ul.primary-links {
+	margin-left: 32px;
+	margin-right: 32px;
+	padding: 0;
+	position: relative;
+	top: 12px;
+}
+.darkui ul.primary-links li a {
+	color: #BACDEF;
+	text-shadow: 0 0 2px black, 0 0 2px black, 0 0 2px black, 0 0 2px black, 0px 0px 5px rgb(176, 196, 222);
+	padding: 0;
+	margin: 0 0.2em;
+	background: none;
+	border: none;
+	text-decoration: none;
+}
+.darkui ul.primary-links li a:hover {
+	background: none;
+	border: none;
+}
+.darkui ul.primary-links li.active a {
+	background: none;
+	border: none;
+}
+.darkui ul.primary-links li {
+}
+.darkui ul.primary-links li a:hover {
+	text-shadow: 0 0 15px rgb(127, 255, 212);
+}
+.darkui ul.primary-links li.active a {
+	color: #eee;
+	text-shadow: 0 0 15px #006CFF, 0 0 3px black, 0 0 3px black, 0 0 3px black, 0 0 3px black, 0 0 3px black;
+	font-weight: bold;
+}
+.darkui li a.active {
+	color: #eee;
+	text-shadow: 0 0 15px #006CFF, 0 0 3px black, 0 0 3px black, 0 0 3px black, 0 0 3px black, 0 0 3px black;
+	font-weight: bold;
+}
+
+/**********************************************************
+ ** Table
+ **********************************************************/
+.darkui tr.even {
+	background-color: #181B1B;	
+}
+.darkui tr.odd {
+	background-color: #202323;
+}
+.darkui table tr th {
+	border-bottom: 3px solid #5B5E5E;
+}
+.darkui table tr td {
+	border-bottom: 1px solid #5B5E5E;
+}
+.darkui table tbody {
+	border-top: 1px solid #5B5E5E;
+	border-left: 1px solid #5B5E5E;
+	border-right: 1px solid #5B5E5E;
+	border-radius: 5px;
+}
+.darkui table {
+	width: 100%;
+}
+.darkui table.sticky-header thead {
+	background-color: black;
+}
+
+/**********************************************************
+ ** Header
+ **********************************************************/
+.darkui #site-name {
+	background: url(/themes/tome_mimic/images/tome-logo-centered.png);
+	width: 333px; 
+	height: 95px;
+	background-size: 333px 95px;
+	text-transform: uppercase;
+	background-repeat: no-repeat;
+	position: relative;
+	top: -81px;
+	left: 59px;
+}
+.darkui #site-name a {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.darkui #slogan {
+	position: relative;
+	top: -84px;
+	left: 15px;
+}
+
+.darkui .breadcrumb-container {
+	text-align: center;
+	width: 100%;
+}
+.darkui .breadcrumb {
+	text-align: center;
+	position: relative;
+	top: -21px;
+	border-style: solid;
+	border-width: 8px;
+	border-image: url(/images/dark-ui/border-textbox.png) 8 fill repeat;
+	display: inline-block;
+	z-index: -10;
+}
+
+/**********************************************************
+ ** Sidebar
+ **********************************************************/
+.darkui .sidebar {
+	position: relative;
+	border-style: solid;
+	border-width: 64px;
+	border-image: url(/images/dark-ui/border-dialog.png) 64 fill repeat;
+	width: 100px !important;
+	box-shadow: 0 0 20px black;
+}
+.darkui .sidebar .sidebar-wrapper {
+	position: relative;
+	top: -90px;
+	left: -59px;
+	width: 190px;
+}
+.darkui .sidebar#sidebar-left {
+	left: -28px;
+}
+.darkui .sidebar#sidebar-right {
+	left: unset;
+	right: -28px;
+}
+.darkui .sidebar a {
+	text-decoration: none !important;
+}
+.darkui .sidebar h2 {
+	color: #759022;
+	margin-top: 0px;
+	margin-bottom: 7px;
+	margin-left: 10px;
+	text-shadow: 0 0 2px black, 0 0 2px black, 0 0 2px black;
+}
+.darkui ul li.expanded {
+	list-style-type: disc !important;
+}

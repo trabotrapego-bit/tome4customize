@@ -1,0 +1,13 @@
+<div class='entity-field'>
+	<span class='field-name' title='Entity base template, right click to change'>{{name}}</span>
+	<span class='field-data field-data-editable status-{{status}}' data-path='{{path}}' data-type='{{type}}' wtitle='Click to edit'>{{field}}</span>
+	<span class='field-data-edit hide'>
+		<select>
+		{{#eachlua list}}
+			{{#if val.define_as}}{{#ifNotEqual val.define_as @root.env.define_as}}
+				<option value="{{val.define_as}}" {{#ifEqual val.define_as @root.field}}selected="selected"{{/ifEqual}}>{{val.define_as}}</option>
+			{{/ifNotEqual}}{{/if}}
+		{{/eachlua}}
+		</select>
+	</span>
+</div>

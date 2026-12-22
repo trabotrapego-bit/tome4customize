@@ -1,0 +1,126 @@
+﻿tree,name,class,class_zh,access,mastery,points
+celestial/chants,赞歌,Anorithil,星月术士,开放,1.3,通用
+celestial/chants,赞歌,Sun Paladin,太阳骑士,开放,1.3,通用
+celestial/circles,法阵,Anorithil,星月术士,锁定,1.3,职业
+celestial/combat,战斗,Sun Paladin,太阳骑士,开放,1.3,职业
+celestial/crusader,十字军,Sun Paladin,太阳骑士,锁定,1.3,职业
+celestial/dark-sun,无光之阳,Sun Paladin,太阳骑士,职业进阶,1.3,职业
+celestial/darkside,背光面,Sun Paladin,太阳骑士,职业进阶,1.3,职业
+celestial/dirge,挽歌,Sun Paladin,太阳骑士,职业进阶,1.3,通用
+celestial/eclipse,日蚀,Anorithil,星月术士,开放,1.3,职业
+celestial/glyphs,圣印,Anorithil,星月术士,锁定,1.3,职业
+celestial/guardian,守护,Sun Paladin,太阳骑士,锁定,1.3,职业
+celestial/hymns,圣诗,Anorithil,星月术士,开放,1.3,通用
+celestial/light,光系,Anorithil,星月术士,开放,1.3,通用
+celestial/light,光系,Sun Paladin,太阳骑士,开放,1.3,通用
+celestial/radiance,光辉,Sun Paladin,太阳骑士,锁定,1.3,职业
+celestial/star-fury,星怒,Anorithil,星月术士,开放,1.3,职业
+celestial/sun,太阳,Sun Paladin,太阳骑士,开放,1.3,职业
+celestial/sunlight,阳光,Anorithil,星月术士,开放,1.3,职业
+celestial/twilight,黄昏,Anorithil,星月术士,开放,1.3,职业
+chronomancy/blade-threading,螺旋灵刃,Temporal Warden,时空守卫,开放,1.3,职业
+chronomancy/bow-threading,螺旋灵弓,Temporal Warden,时空守卫,开放,1.3,职业
+chronomancy/chronomancy,时空,Paradox Mage,时空法师,开放,1.3,通用
+chronomancy/chronomancy,时空,Temporal Warden,时空守卫,开放,1.3,通用
+chronomancy/energy,能量,Paradox Mage,时空法师,锁定,1.3,通用
+chronomancy/fate-weaving,命运编织,Paradox Mage,时空法师,开放,1.3,通用
+chronomancy/fate-weaving,命运编织,Temporal Warden,时空守卫,锁定,1.0,通用
+chronomancy/flux,波动,Paradox Mage,时空法师,锁定,1.3,职业
+chronomancy/gravity,重力,Paradox Mage,时空法师,开放,1.3,职业
+chronomancy/guardian,时空守卫,Temporal Warden,时空守卫,开放,1.3,职业
+chronomancy/matter,物质,Paradox Mage,时空法师,开放,1.3,职业
+chronomancy/spacetime-folding,时空折叠,Paradox Mage,时空法师,开放,1.3,职业
+chronomancy/spacetime-folding,时空折叠,Temporal Warden,时空守卫,开放,1.3,职业
+chronomancy/spacetime-weaving,时空编织,Paradox Mage,时空法师,开放,1.3,通用
+chronomancy/spacetime-weaving,时空编织,Temporal Warden,时空守卫,开放,1.3,通用
+chronomancy/speed-control,速度控制,Paradox Mage,时空法师,开放,1.3,职业
+chronomancy/speed-control,速度控制,Temporal Warden,时空守卫,开放,1.3,职业
+chronomancy/spellbinding,时空增效,Paradox Mage,时空法师,锁定,1.3,职业
+chronomancy/stasis,静态时空,Paradox Mage,时空法师,锁定,1.3,职业
+chronomancy/stasis,静态时空,Temporal Warden,时空守卫,锁定,1.0,职业
+chronomancy/temporal-combat,时空格斗,Temporal Warden,时空守卫,开放,1.3,职业
+chronomancy/temporal-hounds,时空猎犬,Temporal Warden,时空守卫,锁定,1.3,职业
+chronomancy/threaded-combat,螺旋战斗,Temporal Warden,时空守卫,锁定,1.3,职业
+chronomancy/timeline-threading,时空螺旋,Paradox Mage,时空法师,锁定,1.3,职业
+chronomancy/timetravel,时空旅行,Paradox Mage,时空法师,开放,1.3,职业
+corruption/blight,枯萎,Corruptor,腐化者,开放,1.3,职业
+corruption/blood,血,Corruptor,腐化者,开放,1.3,职业
+corruption/bone,骨,Corruptor,腐化者,锁定,1.3,职业
+corruption/bone,骨,Reaver,收割者,开放,1.3,职业
+corruption/curses,诅咒,Corruptor,腐化者,开放,1.3,通用
+corruption/curses,诅咒,Reaver,收割者,锁定,1.3,通用
+corruption/hexes,邪术,Corruptor,腐化者,开放,1.3,通用
+corruption/hexes,邪术,Reaver,收割者,锁定,1.3,通用
+corruption/plague,瘟疫,Corruptor,腐化者,开放,1.3,职业
+corruption/plague,瘟疫,Reaver,收割者,开放,1.3,职业
+corruption/reaving-combat,掠夺格斗,Reaver,收割者,开放,1.3,职业
+corruption/rot,腐烂,Reaver,收割者,锁定,1.3,职业
+corruption/sanguisuge,水蛭,Corruptor,腐化者,开放,1.3,职业
+corruption/sanguisuge,水蛭,Reaver,收割者,开放,1.0,职业
+corruption/scourge,鞭笞,Reaver,收割者,开放,1.3,职业
+corruption/shadowflame,暗影烈焰,Corruptor,腐化者,锁定,1.3,职业
+corruption/torment,折磨,Corruptor,腐化者,开放,1.3,通用
+corruption/torment,折磨,Reaver,收割者,开放,1.3,通用
+corruption/vile-life,邪恶生命,Reaver,收割者,锁定,1.0,通用
+corruption/vim,活力,Corruptor,腐化者,开放,1.3,职业
+corruption/vim,活力,Reaver,收割者,开放,1.0,职业
+cunning/ambush,伏击,Shadowblade,影舞者,锁定,1.3,职业
+cunning/shadow-magic,影之秘法,Shadowblade,影舞者,开放,1.3,职业
+spell/acid-alchemy,酸性炼金,Alchemist,炼金术师,开放,1.3,职业
+spell/advanced-golemancy,高级傀儡,Alchemist,炼金术师,锁定,1.3,职业
+spell/aegis,防护,Arcane Blade,奥术之刃,开放,1.0,通用
+spell/aegis,防护,Archmage,元素法师,开放,1.3,通用
+spell/aether,以太,Archmage,元素法师,锁定,1.3,职业
+spell/age-of-dusk,黄昏纪,Necromancer,死灵法师,锁定,1.3,职业
+spell/air,大气,Arcane Blade,奥术之刃,开放,1.3,职业
+spell/air,大气,Archmage,元素法师,开放,1.3,职业
+spell/animus,魂魄,Necromancer,死灵法师,开放,1.3,职业
+spell/arcane,奥术,Archmage,元素法师,开放,1.3,职业
+spell/conveyance,传送,Arcane Blade,奥术之刃,开放,1.0,通用
+spell/conveyance,传送,Archmage,元素法师,开放,1.3,通用
+spell/conveyance,传送,Shadowblade,影舞者,开放,1.0,通用
+spell/death,死亡,Necromancer,死灵法师,开放,1.3,职业
+spell/deeprock,深岩形态,Stone Warden,岩石守卫,锁定,1.3,职业
+spell/divination,侦查,Archmage,元素法师,开放,1.3,通用
+spell/divination,侦查,Shadowblade,影舞者,锁定,1.0,通用
+spell/dreadmaster,梦魇之王,Necromancer,死灵法师,开放,1.3,职业
+spell/earth,土,Arcane Blade,奥术之刃,开放,1.3,职业
+spell/earth,土,Archmage,元素法师,开放,1.3,职业
+spell/earth,土,Stone Warden,岩石守卫,开放,1.3,职业
+spell/eldritch-shield,魔力盾牌,Stone Warden,岩石守卫,开放,1.3,职业
+spell/eldritch-stone,魔法岩石,Stone Warden,岩石守卫,锁定,1.3,职业
+spell/energy-alchemy,能量炼金,Alchemist,炼金术师,锁定,1.3,职业
+spell/enhancement,附魔,Arcane Blade,奥术之刃,开放,1.3,职业
+spell/eradication,根除,Necromancer,死灵法师,锁定,1.3,职业
+spell/explosives,爆炸,Alchemist,炼金术师,开放,1.3,职业
+spell/fire,火焰,Arcane Blade,奥术之刃,开放,1.3,职业
+spell/fire,火焰,Archmage,元素法师,开放,1.3,职业
+spell/fire-alchemy,火焰炼金,Alchemist,炼金术师,开放,1.3,职业
+spell/frost-alchemy,冰霜炼金,Alchemist,炼金术师,开放,1.3,职业
+spell/glacial-waste,冰封大地,Necromancer,死灵法师,开放,1.3,职业
+spell/golemancy,傀儡,Alchemist,炼金术师,开放,1.3,职业
+spell/grave,坟墓,Necromancer,死灵法师,开放,1.3,职业
+spell/ice,寒冰,Archmage,元素法师,锁定,1.3,职业
+spell/master-necromancer,死灵大师,Necromancer,死灵法师,锁定,1.3,职业
+spell/master-of-bones,白骨之主,Necromancer,死灵法师,开放,1.3,职业
+spell/master-of-flesh,血肉之主,Necromancer,死灵法师,开放,1.3,职业
+spell/meta,超魔,Archmage,元素法师,锁定,1.3,职业
+spell/necrosis,死灵,Necromancer,死灵法师,开放,1.3,通用
+spell/nightfall,黄昏,Necromancer,死灵法师,开放,1.3,职业
+spell/phantasm,幻术,Archmage,元素法师,开放,1.3,职业
+spell/phantasm,幻术,Shadowblade,影舞者,开放,1.0,职业
+spell/rime-wraith,远古冰魂,Necromancer,死灵法师,锁定,1.3,职业
+spell/spectre,游魂,Necromancer,死灵法师,开放,1.3,通用
+spell/staff-combat,法杖格斗,Alchemist,炼金术师,开放,1.3,通用
+spell/stone,石,Arcane Blade,奥术之刃,锁定,1.3,职业
+spell/stone,石,Archmage,元素法师,锁定,1.3,职业
+spell/stone,石,Stone Warden,岩石守卫,锁定,1.3,职业
+spell/stone-alchemy,岩石炼金,Alchemist,炼金术师,开放,1.3,通用
+spell/stone-alchemy,岩石炼金,Stone Warden,岩石守卫,锁定,1.3,通用
+spell/storm,风暴,Archmage,元素法师,锁定,1.3,职业
+spell/temporal,时空,Archmage,元素法师,开放,1.3,职业
+spell/temporal,时空,Shadowblade,影舞者,锁定,1.0,职业
+spell/thaumaturgy,奇术,Archmage,元素法师,职业进阶,1.3,职业
+spell/water,水,Archmage,元素法师,开放,1.3,职业
+spell/wildfire,焱,Archmage,元素法师,锁定,1.3,职业
+technique/magical-combat,魔法格斗,Arcane Blade,奥术之刃,开放,1.3,职业

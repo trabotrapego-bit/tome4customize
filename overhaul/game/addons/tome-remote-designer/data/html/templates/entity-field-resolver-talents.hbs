@@ -1,0 +1,8 @@
+{{#each talents}}
+	<div class='entity-field entity-field-talent' data-path='{{path}}' data-type='talent'>
+		<img class='entity-talent-icon-small' src="/tome-images/{{image}}"/>
+		<span class='field-data'>{{name}}<br/><small>Base: {{valueOr base "--"}} / Every: {{valueOr every "--"}} / Max: {{valueOr max "--"}} / Last: {{valueOr last "--"}}</small></span>
+		<div data-path='{{path}}' class='entity-field-talent-edit' title='{{name}}'>
+		</div>
+	</div>
+{{/each}}

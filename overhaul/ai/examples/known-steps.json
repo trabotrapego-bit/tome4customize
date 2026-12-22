@@ -1,0 +1,79 @@
+[
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 7
+   }
+  ]
+ },
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 7
+   }
+  ]
+ },
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 8
+   }
+  ]
+ },
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 7
+   }
+  ]
+ },
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 8
+   }
+  ]
+ },
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 8
+   }
+  ]
+ },
+ {
+  "minLife": 0.7,
+  "maxLoss": 0.15,
+  "choices": [
+   {
+    "label": "沿已知地面移动",
+    "verb": "move",
+    "dir": 7
+   }
+  ]
+ }
+]

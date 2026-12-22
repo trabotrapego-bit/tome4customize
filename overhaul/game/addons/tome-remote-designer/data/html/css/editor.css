@@ -1,0 +1,285 @@
+.hide {
+	display: none !important;
+}
+
+div#statusbar-margin {
+	height: 45px;
+}
+div#statusbar {
+	position: fixed;
+	width: calc(100% - 32px);
+	height: 15px;
+	background-color: green;
+	left: 0;
+	bottom: 0;
+
+	color: #eee;
+	font-size: 0.95em;
+	line-height: 1.1em;
+	border-style: solid;
+	border-width: 16px;
+	border-image: url(/images/dark-ui/tooltip.png) 16 fill repeat;
+	box-shadow: 0px 0px 10px black;
+}
+
+fieldset legend {
+	cursor: pointer;
+}
+fieldset.reduced {
+	height: 10px;
+}
+fieldset.reduced div.fieldset-content {
+	height: 0px;
+	overflow: hidden;
+}
+
+fieldset.entities-list {
+	width: 250px;
+	position: fixed;
+}
+
+fieldset.entities-list h1 {
+	display: inline-block;
+	font-size: 1.5em;
+	width: 100%;
+	text-align: center;
+}
+
+fieldset.entities-list ul {
+	list-style: none;
+	padding-left: 0;
+	margin-left: 0;
+}
+
+fieldset.entities-list ul li {
+	background-color: #202323;
+	padding: 3px;
+	border-top: 1px solid #aaaaaa;
+	cursor: pointer;
+}
+fieldset.entities-list ul li:nth-child(2) {
+	background-color: #181B1B;
+}
+
+fieldset.entities-list ul li.selected {
+	background-color: #003813;
+}
+fieldset.entities-list ul li.selected a {
+	color: lightgreen;
+}
+fieldset.entities-list ul li:hover a {
+	text-shadow: 0 0 15px rgb(127, 255, 212);
+}
+
+div#mainpane {
+	margin-left: 300px;
+}
+
+span.entity-define {
+	font-weight: bold;
+}
+span.entity-define:before {
+	content: '[';
+}
+span.entity-define:after {
+	content: ']';
+}
+
+span.entity-base {
+	font-style: italic;
+}
+span.entity-base:before {
+	content: '<';
+}
+span.entity-base:after {
+	content: '>';
+}
+
+div.entity-field {
+	display: inline-block;
+	width: 450px;
+	height: 25px;
+	background-color: #222;
+	border: 1px dashed #555;
+	margin: 2px 0 0 0;
+	position: relative;
+}
+div.entity-field:hover {
+	border: 1px solid #888;
+}
+div.entity-field[data-type=function] {
+	width: 100%;
+}
+div.entity-field-talent {
+	height: 50px;
+	cursor: pointer;
+}
+div.entity-field-talent span.field-data {
+	left: 55px !important;
+	font-family: unset !important;
+}
+div.entity-field-long {
+	height: unset !important;
+}
+div.entity-field-long span.field-data {
+	transform: unset !important;
+	top: 0 !important;
+	position: relative !important;
+}
+
+div.entity-field span.field-name {
+	display: inline-block;
+	width: 140px;
+	text-align: right;
+	white-space: nowrap;
+	overflow: hidden;
+	position: absolute;
+	top: 50%;
+	left: 0;
+	transform: translateY(-50%);
+}
+div.entity-field span.field-name-long {
+	display: inline-block;
+	text-align: right;
+	white-space: nowrap;
+	overflow: hidden;
+	position: absolute;
+	top: 50%;
+	left: 0;
+	transform: translateY(-50%);
+}
+div.entity-field span.field-data {
+	display: inline-block;
+	cursor: pointer;
+	width: 300px;
+	font-family: monospace;
+	position: absolute;
+	top: 50%;
+	left: 145px;
+	transform: translateY(-50%);
+}
+div.entity-field span.field-data-edit {
+	position: absolute;
+	top: 50%;
+	left: 145px;
+	transform: translateY(-50%);
+	z-index: 20;
+}
+div.entity-field span.field-data-edit-short {
+	position: relative;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 20;
+}
+div.entity-field span.field-data-edit-short input {
+	width: 100px;
+}
+div.entity-field span.field-data-edit input {
+	width: 285px;
+}
+div.entity-field span.field-data:hover {
+	text-shadow: 0 0 4px lightblue;
+}
+
+div.entity-field-long span.field-data-edit {
+	transform: unset !important;
+	top: 0 !important;
+	position: absolute !important;
+}
+
+div.entity-field span.field-data-edit div.percent-slider {
+	width: 202px;
+}
+
+
+pre code.language-lua {
+	font-family: monospace;
+	font-size: 16px;
+}
+
+div.entity-field span.status-new {
+}
+div.entity-field span.status-inherit {
+	color: lightblue;
+}
+div.entity-field span.status-overload {
+	color: lightgreen;
+}
+
+div.entity-field-display-char {
+	display: block;
+	width: 64px;
+	height: 64px;
+	border-style: solid;
+	border-width: 16px;
+	border-image: url(/images/dark-ui/tooltip.png) 16 fill repeat;
+	box-shadow: 0px 0px 10px black;
+	font-size: 64px;
+	text-align: center;
+}
+
+div.entity-field-image {
+	display: block;
+	width: 64px;
+	height: 64px;
+	border-style: solid;
+	border-width: 16px;
+	border-image: url(/images/dark-ui/tooltip.png) 16 fill repeat;
+	box-shadow: 0px 0px 10px black;
+	font-size: 64px;
+	text-align: center;
+}
+
+div.entity-visuals {
+	float: right;
+}
+
+img.entity-talent-icon-small {
+	display: inline-block;
+	width: 50px;
+	height: 50px;
+}
+
+fieldset#npc-misc div.fieldset-content {
+	column-width: 350px;
+}
+
+/* Code editor stuff */
+#code-editor {
+	position: absolute;
+	padding: 0;
+	top: 0;
+	left:0;
+	bottom:0;
+	right: 0;
+	font-size: 18px;
+}
+
+/* Dialogs stuff */
+.te4-dialog.ui-dialog {
+	border: none;
+	background-color: transparent !important;
+	border-style: solid;
+	border-width: 3px;
+	border-image: url(/images/dark-ui/tooltip.png) 16 fill repeat;
+	box-shadow: 0 0 20px black;
+}
+
+.te4-dialog .ui-dialog-titlebar {
+	border: none;
+	background-color: transparent !important;
+}
+
+.te4-dialog .ui-dialog-title {
+	color: #999;
+}
+
+.te4-custom-slider-handle {
+	width: 2.5em !important;
+	height: 1.6em !important;
+	top: 50% !important;
+	margin-top: -.8em !important;
+	text-align: center !important;
+	line-height: 1.6em !important;
+	font-size: 0.8em !important;
+}

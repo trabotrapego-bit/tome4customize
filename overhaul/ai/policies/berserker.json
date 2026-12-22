@@ -1,0 +1,273 @@
+{
+  "subclass": "Berserker",
+  "growth": {"fillRareSlots":["HANDS","FEET","BELT","CLOAK","HEAD"]},
+  "weights": {
+    "bonuses.movement_speed":18, "bonuses.stun_immune":25, "bonuses.pin_immune":10,
+    "bonuses.combat_mindpower":0, "bonuses.max_hate":0, "bonuses.combat_mindcrit":0,
+    "bonuses.ignore_direct_crits":0.25, "bonuses.combat_apr":1, "bonuses.stamina_regen":4
+  },
+  "travel": {"breakIce":{"maxTurns":5,"minLife":0.62,"retreatOnRepeat":true}},
+  "supplies": {
+    "preserve": ["greatsword","greatmaul","battleaxe"],
+    "stash": {"unused":["sling","longbow","arrow","shot","mindstar","dagger"],"unusedBasicWeapons":["mindstar"],"spareArmor":true,"tier":1,"target":0.88}
+  },
+  "battle": {
+    "danger": 0.45,
+    "plan": {
+      "name": "狂战士 · 突击与震慑",
+      "subclass": "Berserker",
+      "stall": 20,
+      "pursue": 8,
+      "rules": [
+        {
+          "label": "优先解除控制",
+          "skill": "@cleanse",
+          "interrupt": true
+        },
+        {
+          "label": "烧伤时用野性减伤",
+          "skill": "@wild",
+          "interrupt": true,
+          "recover": true,
+          "when": {"effect":"EFF_BURNING","hpBelow":0.9,"without":"EFF_PAIN_SUPPRESSION"}
+        },
+        {
+          "label":"林地精灵受围时先用森林恩赐",
+          "skill":"T_THALOREN_WRATH","self":true,"interrupt":true,"recover":true,
+          "when":{"without":"EFF_REGENERATION","any":[{"hpBelow":0.72},{"hpBelow":0.94,"boss":true},
+                   {"hpBelow":0.90,"foes":3},{"hpBelow":0.87,"effect":"EFF_AGONY"}]}
+        },
+        {
+          "label": "受重击或低血量时治疗",
+          "skill": "@healing",
+          "interrupt": true,
+          "when": {
+            "any": [
+              {
+                "hpBelow": 0.8
+              },
+              {
+                "recentLoss": {
+                  "within": 2,
+                  "min": 0.23
+                },
+                "hpBelow": 0.9
+              }
+            ]
+          },
+          "recover": true
+        },
+        {
+          "label": "危急时补盾",
+          "skill": "@shield",
+          "interrupt": true,
+          "when": {
+            "hpBelow": 0.68,
+            "noShield": true
+          }
+        },
+        {
+          "label": "留出持续恢复时间",
+          "skill": "@regeneration",
+          "interrupt": true,
+          "when": {
+            "hpBelow": 0.79,
+            "without": "EFF_REGENERATION"
+          },
+          "recover": true
+        },
+        {"label":"避开高反射盾并拉开距离","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":3,"when":{"minReflect":35,"maxFoes":3}},
+        {"label":"等待反射盾消退","skill":"@wait","interrupt":true,"target":"nearest","maxUses":2,"when":{"minReflect":35,"minRange":2,"hpAbove":0.72,"maxFoes":2}},
+        {"label":"高反射盾仍在，暂停强攻","skill":"@stop","interrupt":true,"target":"nearest","when":{"minReflect":35}},
+        {
+          "label": "仅遭一名普通敌人时等待短时阴郁混乱消退",
+          "skill": "@wait",
+          "interrupt": true,
+          "self": true,
+          "maxUses": 3,
+          "when": {
+            "hpAbove": 0.8,
+            "boss": false,
+            "maxFoes": 1,
+            "maxRank": 3,
+            "effectTurns": {"EFF_GLOOM_CONFUSED": {"min": 1, "max": 3}},
+            "not": {"recentLoss": {"within": 2, "min": 0.2}}
+          }
+        },
+        {
+          "label": "强敌贴身且治疗尚未就绪时拉开距离",
+          "skill": "@retreat",
+          "interrupt": true,
+          "when": {
+            "hpBelow": 0.7,
+            "maxRange": 1,
+            "foeAbove": 0.4,
+            "cooldown": {
+              "T_STUNNING_BLOW_ASSAULT": {
+                "min": 1
+              },
+              "T_INFUSION:_HEALING_3": {
+                "min": 1
+              }
+            },
+            "any": [
+              {
+                "recentLoss": {
+                  "within": 3,
+                  "min": 0.2
+                }
+              },
+              {
+                "foes": 2
+              }
+            ]
+          }
+        },
+        {
+          "label": "等近战敌人靠近，让震慑和治疗冷却",
+          "skill": "@wait",
+          "when": {
+            "minRange": 2,
+            "maxRange": 4,
+            "unitType": "undead",
+            "subtype": "skeleton",
+            "name": "skeleton warrior",
+            "hpBelow": 0.7,
+            "foeAbove": 0.4,
+            "cooldown": {
+              "T_STUNNING_BLOW_ASSAULT": {
+                "min": 1
+              },
+              "T_INFUSION:_HEALING_3": {
+                "min": 1
+              }
+            }
+          }
+        },
+        {
+          "label": "被围时战吼",
+          "skill": "T_WARSHOUT_BERSERKER",
+          "self": true,
+          "when": {
+            "foes": 3,
+            "maxRange": 3,
+            "resource": {
+              "stamina": {
+                "min": 32
+              }
+            }
+          }
+        },
+        {
+          "label": "贴身群攻",
+          "skill": "T_DEATH_DANCE_ASSAULT",
+          "self": true,
+          "avoidFriends": true,
+          "when": {
+            "cluster": 2,
+            "maxRange": 1
+          }
+        },
+        {
+          "label": "击晕后追击",
+          "when": {
+            "maxRange": 1,
+            "ready": "T_STUNNING_BLOW_ASSAULT",
+            "resource": {
+              "stamina": {
+                "min": 12
+              }
+            },
+            "not": {
+              "targetEffect": "EFF_STUNNED"
+            }
+          },
+          "combo": [
+            {
+              "skill": "T_STUNNING_BLOW_ASSAULT"
+            },
+            {
+              "skill": "@melee"
+            }
+          ],
+          "cancelWhen": {
+            "hpBelow": 0.57
+          }
+        },
+        {
+          "skill": "T_FEARLESS_CLEAVE",
+          "label": "近敌横扫",
+          "when": {
+            "minAdjacentFoes": 2,
+            "maxAdjacentAllies": 0,
+            "maxRange": 1,
+            "stamina": 25
+          }
+        },
+        {
+          "label": "清掉身边残血",
+          "skill": "@melee",
+          "target": "weakest",
+          "when": {
+            "maxRange": 1
+          }
+        },
+        {
+          "label": "换位挡在友军身前",
+          "skill": "@guard",
+          "target": "nearest",
+          "maxUses": 1,
+          "when": {"minRange":2,"maxRange":2,"hpAbove":0.85,"maxRank":2,"maxFoes":2,"boss":false,
+                   "not":{"recentLoss":{"within":3,"min":0.05}}}
+        },
+        {
+          "label": "绕行接近目标",
+          "skill": "@approach"
+        },
+        {
+          "label": "暂时无法接近时等敌人靠近",
+          "skill": "@wait",
+          "when": {
+            "any": [
+              {
+                "effect": "EFF_DAZED"
+              },
+              {
+                "maxStep": 8,
+                "hpAbove": 0.65
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "dialogs": {"escortStats":["str","con","wil","dex","cun"]},
+  "level": {
+    "stats": [
+      "str",
+      "str",
+      "con"
+    ],
+    "talents": {
+      "T_STUNNING_BLOW_ASSAULT": 3,
+      "T_FEARLESS_CLEAVE": 1,
+      "T_WARSHOUT_BERSERKER": 2,
+      "T_BERSERKER_RAGE": 1,
+      "T_WEAPONS_MASTERY": 3,
+      "T_VITALITY": 2,
+      "T_WEAPON_COMBAT": 2,
+      "T_QUICK_RECOVERY": 2,
+      "T_FAST_METABOLISM": 2,
+      "T_UNFLINCHING_RESOLVE": 3,
+      "T_THICK_SKIN": 3,
+      "T_DEATH_DANCE_ASSAULT": 3,
+      "T_SPELL_SHIELD": 2,
+      "T_UNENDING_FRENZY": 2,
+      "T_ARMOUR_TRAINING": 3,
+      "T_THALOREN_WRATH": 2,
+      "T_UNSHACKLED": 1,
+      "T_GUARDIAN_OF_THE_WOOD": 2
+    }
+  }
+}

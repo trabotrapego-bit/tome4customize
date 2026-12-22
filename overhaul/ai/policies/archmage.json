@@ -1,0 +1,50 @@
+{
+  "subclass": "Archmage",
+  "sustains": ["T_ARCANE_POWER"],
+  "supplies": {
+    "exclude": ["battleaxe","greatsword","greatmaul","longsword","waraxe","mace","dagger","sling","shield","massive","heavy","arrow","longbow"],
+    "preserve": ["staff"],
+    "purge": ["EFF_SILENCED","EFF_BURNING","EFF_HURRICANE","EFF_SPYDRIC_POISON","EFF_PSIONIC_BIND"],
+    "tools": [{"name":"wand of shielding","when":{"noShield":true,"hpBelow":0.85}}]
+  },
+  "battle": {
+    "danger": 0.5, "heal": 0.85,
+    "plan": {
+      "name":"大法师 · 控制射线和法力储备","subclass":"Archmage","stall":16,"rest":{"mana":0.8},
+      "rules":[
+        {"label":"解除控制","skill":"@cleanse","interrupt":true,"recover":true},
+        {"label":"侧移前使用时间护盾","skill":"T_TIME_SHIELD","onProjectile":true,"disabled":true,"self":true,"when":{"noShield":true,"without":"EFF_TIME_SHIELD","resource":{"mana":{"minPct":0.6}}}},
+        {"label":"恢复生命","skill":"@healing","interrupt":true,"recover":true,"when":{"hpBelow":0.8}},
+        {"label":"危险时开启护盾符文","skill":"@shield","interrupt":true,"when":{"noShield":true,"any":[{"boss":true},{"foes":3},{"hpBelow":0.86}]}},
+        {"label":"强敌或近身威胁提前开时间护盾","skill":"T_TIME_SHIELD","self":true,"interrupt":true,"when":{"noShield":true,"without":"EFF_TIME_SHIELD","any":[{"boss":true},{"minRank":3},{"foes":2,"maxRange":4},{"hpBelow":0.86}]}},
+        {"label":"低法力提前激活回蓝符文","skill":"@manasurge","interrupt":true,"recover":true,"when":{"resource":{"mana":{"maxPct":0.51}}}},
+        {"label":"首领和近身强敌前开启矮人减伤","skill":"T_DWARF_RESILIENCE","self":true,"interrupt":true,"when":{"any":[{"boss":true},{"minRank":3.2,"maxRange":3},{"foes":3,"maxRange":1}]}},
+        {"label":"受重创用野性减伤","skill":"@wild","interrupt":true,"when":{"any":[{"hpBelow":0.74},{"hpBelow":0.86,"recentLoss":{"within":2,"min":0.18}}],"without":"EFF_PAIN_SUPPRESSION"}},
+        {"label":"奥术重组治疗","skill":"T_HEAL","self":true,"interrupt":true,"recover":true,"when":{"hpBelow":0.76}},
+        {"label":"受围重创撤回","skill":"@withdraw","interrupt":true,"when":{"hpBelow":0.76,"noShield":true,"foes":3,"recentLoss":{"within":2,"min":0.23}}},
+        {"label":"提前恢复","skill":"@regeneration","interrupt":true,"recover":true,"when":{"hpBelow":0.84,"without":"EFF_REGENERATION"}},
+        {"label":"避开反射","skill":"@cover","target":"nearest","when":{"minReflect":30},"maxUses":2},
+        {"label":"暂停强攻反射盾","skill":"@stop","target":"nearest","when":{"minReflect":30}},
+        {"label":"躲避可见投射物","skill":"@sidestep","maxUses":2,"when":{"minRange":3}},
+        {"label":"冰片打密集目标","skill":"T_ICE_SHARDS","avoidFriends":true,"avoidLine":true,"friendBuffer":1,"target":"cluster","when":{"cluster":2,"resist":{"COLD":{"max":45}}}},
+        {"label":"奥术射线优先收割近敌","skill":"T_MANATHRUST","avoidLine":true,"friendBuffer":1,"target":"nearest","prefer":[{"foeBelow":0.35,"maxRange":3},{"minRank":3.2,"maxRange":4}],"when":{"resist":{"ARCANE":{"max":55}}}},
+        {"label":"闪电射线","skill":"T_LIGHTNING","avoidLine":true,"friendBuffer":1,"target":"nearest","when":{"resist":{"LIGHTNING":{"max":55}}}},
+        {"label":"火焰压制","skill":"T_FLAME","avoidLine":true,"friendBuffer":1,"target":"strongest","when":{"resist":{"FIRE":{"max":55}}}},
+        {"label":"冰片补击","skill":"T_ICE_SHARDS","avoidFriends":true,"avoidLine":true,"friendBuffer":1,"target":"nearest","when":{"resist":{"COLD":{"max":60}}}},
+        {"label":"射线受阻时寻找掩体","skill":"@cover","target":"nearest","maxUses":2,"when":{"lineBlocked":true,"minRange":4,"recentLoss":{"within":2,"min":0.08}}},
+        {"label":"射线受阻时侧移","skill":"@flank","target":"nearest","maxUses":3,"when":{"minRange":3,"hpAbove":0.8}},
+        {"label":"保持距离等待队友清掉挡路小怪","skill":"@wait","target":"nearest","maxUses":5,"when":{"lineBlocked":true,"hpAbove":0.95,"minRange":3,"maxFoes":1,"maxRank":2,"boss":false,"not":{"recentLoss":{"within":2,"min":0.01}}}},
+        {"label":"贴身拉开距离","skill":"@retreat","target":"nearest","maxUses":3,"when":{"maxRange":2}},
+        {"label":"接近魔力冲击射程","skill":"@approach","target":"nearest","rangeSkill":"T_MANATHRUST"},
+        {"label":"等候施法窗口","skill":"@wait","target":"nearest","maxUses":4,"when":{"hpAbove":0.8,"minRange":2}},
+        {"label":"贴身攻击","skill":"@melee","target":"nearest","when":{"hpAbove":0.75,"maxRank":2,"foeBelow":0.15}}
+      ]
+    }
+  },
+  "dialogs": {"escortStats":["mag","wil","con","cun","dex"]},
+  "level": {
+    "stats":["mag","mag","mag","con","wil"],
+    "talents":{"T_HEAL":1,"T_MANATHRUST":5,"T_ICE_SHARDS":1,"T_CONGEAL_TIME":1,"T_TIME_SHIELD":2,"T_LIGHTNING":4,"T_FLAME":5,"T_ARCANE_POWER":2,"T_SHIELDING":3,"T_ARCANE_SHIELD":2,"T_PHASE_DOOR":5,"T_TELEPORT":1,"T_KEEN_SENSES":1,"T_STONESKIN":1,"T_POWER_IS_MONEY":3}
+  },
+  "weights":{"stats.4":4,"stats.5":2,"stats.3":3,"bonuses.max_life":0.55,"bonuses.combat_spellpower":3,"bonuses.combat_spellcrit":2,"bonuses.fatigue":-1,"resists.all":5,"damage.ARCANE":2,"damage.LIGHTNING":1.4,"damage.FIRE":1}
+}

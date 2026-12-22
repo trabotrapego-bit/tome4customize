@@ -1,0 +1,26 @@
+﻿pool,base,rule,inactive,prefix,suffix,greater,single,pair,conflict
+ammo,quiver of dragonbone arrows,pair,2,20,12,12,32,212,28
+amulets,voratun amulet,pair,0,18,14,16,32,248,4
+belt,drakeskin leather belt,pair,0,12,15,15,27,174,6
+boots,pair of voratun boots,pair,0,15,12,20,27,180,0
+bow,dragonbone longbow,pair,0,15,10,15,25,136,14
+cloak,elven-silk cloak,pair,0,11,14,16,25,154,0
+digger,voratun pickaxe,one,0,10,8,15,18,0,0
+gloves,drakeskin leather gloves,pair,0,19,14,17,33,249,17
+heavy-armor,voratun mail armour,pair,0,10,16,13,26,154,6
+helm,drakeskin leather cap,pair,0,16,14,19,30,222,2
+light-armor,drakeskin leather armour,pair,0,12,20,20,32,233,7
+light-boots,pair of drakeskin leather boots,pair,0,16,12,20,28,192,0
+lite,dwarven lantern,pair,0,10,8,12,18,77,3
+massive-armor,voratun plate armour,pair,0,10,17,14,27,164,6
+mindstars,living mindstar,pair,0,21,12,22,33,252,0
+rings,voratun ring,pair,0,16,24,14,40,384,0
+robe,elven-silk robe,pair,0,16,17,16,33,264,8
+shield,voratun shield,pair,0,16,18,17,34,280,8
+sling,drakeskin leather sling,pair,0,15,10,15,25,137,13
+staves,dragonbone staff,pair,0,16,12,17,28,192,0
+torques,voratun torque,pair,0,22,0,11,22,0,0
+totems,dragonbone totem,pair,0,22,0,11,22,0,0
+wands,dragonbone wand,one,0,23,0,12,23,0,0
+weapon,voratun dagger,pair,2,19,18,19,37,306,36
+wizard-hat,elven-silk wizard hat,pair,0,15,18,11,33,262,8

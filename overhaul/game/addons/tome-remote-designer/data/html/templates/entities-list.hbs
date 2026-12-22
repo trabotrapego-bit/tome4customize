@@ -1,0 +1,12 @@
+<legend>Entities</legend>
+<div class='fieldset-content'>
+	<ul class="entities-list">
+	{{#eachlua list}}
+		<li data-entity-loader data-entity-id="{{key}}">{{#if val.name}}
+			<a>{{val.name}}</a>{{!-- <span class='entity-define'>{{val.define_as}}</span> --}}
+			{{else}}
+			<a><span class='entity-base'>{{val.define_as}}</span></a>
+		{{/if}}</li>
+	{{/eachlua}}
+	</ul>
+</div>

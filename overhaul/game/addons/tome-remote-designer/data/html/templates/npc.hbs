@@ -1,0 +1,44 @@
+<fieldset id="npc-identity"><legend>Identity</legend><div class='fieldset-content'>
+	<div class="entity-visuals">
+		<div class="entity-field-image"><img src="{{npcImage}}"/></div>
+		{{entityDisplay .}}
+	</div>
+	{{entityField "Base Template ID" . "base"}}
+	{{entityField "Define ID" . "define_as"}}
+	{{entityField "Type" . "typesubtype"}}
+	{{entityField "Name" . "name"}}
+	{{entityField "Description" . "desc"}}
+	{{entityField "Rank" . "rank"}}
+	{{entityField "Size Category" . "size_category"}}
+	{{entityField "Faction" . "faction"}}
+</div></fieldset>
+
+{{!-- All named fields must be listed first so that the findResolver/entityNumericFields/entityRemainingFields can do their work. The fieldsets are sorted by code later on --}}
+<fieldset id="npc-callbacks" class="callback-functions"><legend>Callbacks & Events</legend><div class='fieldset-content'>
+	{{entityField "On Act" . "on_act"}}
+	{{entityField "On Act Base" . "on_act_base"}}
+	{{entityField "On Move" . "on_move"}}
+	{{entityField "On Die" . "on_die"}}
+	{{entityField "On Take Hit" . "on_takehit"}}
+	{{entityField "On Acquire Target" . "on_acquire_target"}}
+	{{entityField "On Added To Level" . "on_added_to_level"}}
+</div></fieldset>
+
+<fieldset id="npc-talents"><legend>Talents</legend><div class='fieldset-content'>
+	{{#findResolver . "talents"}}{{entityTalents env key}}{{/findResolver}}<br/>
+	{{#findResolver . "sustains_at_birth"}}{{entitySustainsAtBirth env key}}{{else}}{{entitySustainsAtBirth env null}}{{/findResolver}}<br/>
+</div></fieldset>
+
+<fieldset id="npc-resolvers" class="unbound-resolvers"><legend>Unbound Resolvers</legend><div class='fieldset-content'>
+	{{#entityNumericFields .}}
+		{{entityField "--auto--" env key}}<br/>
+	{{/entityNumericFields}}
+</div></fieldset>
+
+
+<fieldset id="npc-misc"><legend>Misc &amp; Custom</legend><div class='fieldset-content'>
+	{{#entityRemainingFields .}}
+		{{entityField "--auto--" env key}}<br/>
+	{{/entityRemainingFields}}
+</div></fieldset>
+

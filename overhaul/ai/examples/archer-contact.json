@@ -1,0 +1,7 @@
+{
+  "minLife": 0.82, "maxLoss": 0.13, "minBossDistance": 3,
+  "choices": [
+    {"label":"优先射击可用爆头的近敌","verb":"skill","skill":"T_HEADSHOT","aim":"nearest"},
+    {"label":"近敌普通射击","verb":"skill","skill":"T_SHOOT","aim":"nearest"}
+  ]
+}

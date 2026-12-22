@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远征记录 · ToME 4</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="brand">
+<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+<path d="M24 2 42 12v22L24 46 6 34V12Z M9 14l15 27 15-27-15 8Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="m24 6-6 11 6 3 6-3Z M24 25l-5-2 5 11 5-11Z" fill="currentColor"/></svg>
+<div><strong>远征记录</strong><small>MAJ'EYAL　 /　 1.7.6</small></div></div>
+<div id="connection" role="status">正在连接</div>
+<select id="runs" aria-label="战局"></select>
+<div id="controls"><button data-cmd="pause">Ⅱ　暂停</button><button data-cmd="step">单步</button><button class="main" data-cmd="resume">▷　继续</button>
+<button data-cmd="show" id="show">游戏画面</button><button data-cmd="manual">手动接管</button><button data-cmd="save">存档</button></div>
+</header>
+<div id="alert" role="alert" hidden></div>
+<section id="patrol-question" aria-label="巡逻队遭遇" hidden>
+ <div><strong id="patrol-name"></strong><small>是否迎战？跳过会移除这支巡逻队，不获得经验或战利品。</small></div>
+ <button id="patrol-fight">迎战</button><button id="patrol-skip" class="main">跳过并移除</button>
+</section>
+<nav id="nav" aria-label="监控页面"></nav>
+<main>
+<section class="title"><div><small id="strap">战役监控</small><h1 id="title">战局总览</h1></div><div id="exports">
+<select id="table" aria-label="导出内容"><option value="events">全部事件</option><option value="units">单位档案</option><option value="damage">逐次伤害</option><option value="survey">楼层记录</option></select>
+<a id="csv" download="expedition.csv">↓ CSV</a><a id="jsonl" download="expedition.jsonl">↓ JSONL</a></div></section>
+<section id="filters" hidden><input id="hero" placeholder="职业，如 Archer" aria-label="职业"><input id="zone" placeholder="区域，如 trollmire" aria-label="区域">
+<input type="number" min="1" id="level" placeholder="等级" aria-label="等级"><input id="search" placeholder="敌人名称" aria-label="敌人名称">
+<select id="gear-kind" aria-label="装备事件" hidden><option value="gear">全部装备记录</option><option value="replaced">只看换装后转化</option><option value="recycle">全部转化</option><option value="transfer">转交队友</option><option value="store">暂存装备</option><option value="wear">穿戴</option><option value="pickup">拾取</option><option value="drop">掉落</option></select>
+<button id="apply">筛选</button><button id="clear">清除</button></section>
+<section id="voyage" hidden aria-label="连续远征">
+<div class="voyage-line"><strong>连续远征</strong><span id="voyage-status" role="status"></span>
+<a id="voyage-replay" href="/api/replay" target="_blank" rel="noopener" hidden>查看回放 ↗</a>
+<button id="voyage-route" aria-expanded="false">规划路线</button>
+<button id="voyage-start" class="main">清理当前区域</button></div>
+<div id="voyage-editor" hidden>
+<div class="voyage-line"><select id="voyage-point" aria-label="已发现的入口"></select>
+<button id="voyage-add">加入路线</button><button id="voyage-reset">清空</button>
+<select id="voyage-mode" aria-label="路线完成条件"><option value="clear">清完后保存</option><option value="return">清完后返回世界地图</option><option value="arrive">抵达末站保存</option></select></div>
+<textarea id="voyage-names" placeholder="每行一个入口名称，按顺序访问" aria-label="依次访问的入口" rows="3" maxlength="1440"></textarea>
+<small>地城默认先清理当前区域，再按顺序前往下一处。世界地图需要指定入口。到访城镇请选择抵达模式。陌生选择和高风险战斗会暂停，使用顶部暂停或手动接管可中断整条路线。</small>
+</div>
+<div class="voyage-line" id="voyage-times"></div>
+</section>
+<div id="stats"></div>
+<section id="fitting" hidden aria-label="换装模拟器"></section>
+<div id="page"></div>
+<section id="studio" hidden></section>
+<footer><span>本机离线监控　·　后台数据包含未发现单位，仅供观察</span><span id="clock"></span></footer>
+</main>
+<dialog id="details"><form method="dialog"><button>关闭 ×</button></form><div id="inspect"></div></dialog>
+<script src="/tactics.js"></script><script src="/campaign.js"></script><script src="/fitting.js"></script><script src="/app.js"></script>
+</body></html>

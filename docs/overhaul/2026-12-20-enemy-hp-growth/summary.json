@@ -1,0 +1,67 @@
+{
+  "run": "6cfbbc9cd5ac4328a5595ef977148168",
+  "event_id_through": 771388,
+  "first_damaged_units": 4876,
+  "rejected": {
+    "first_hit_not_full": 537
+  },
+  "winner": "full",
+  "normal_observations": 2610,
+  "nightmare_observations": 4339,
+  "normal_ranks": {
+    "critter": 645,
+    "normal": 1535,
+    "boss": 23,
+    "elite": 282,
+    "rare": 78,
+    "unique": 39,
+    "elite_boss": 8
+  },
+  "nightmare_ranks": {
+    "critter": 1314,
+    "normal": 2203,
+    "boss": 33,
+    "rare": 243,
+    "elite": 496,
+    "elite_boss": 8,
+    "unique": 42
+  },
+  "matched": {
+    "critter": {
+      "matched_groups": 111,
+      "names": 45,
+      "normal_samples": 218,
+      "nightmare_samples": 297,
+      "ratio": {
+        "n": 111,
+        "p25": 0.95153055,
+        "median": 1.0086835,
+        "p75": 1.04655645
+      }
+    },
+    "normal": {
+      "matched_groups": 205,
+      "names": 85,
+      "normal_samples": 443,
+      "nightmare_samples": 445,
+      "ratio": {
+        "n": 205,
+        "p25": 0.9518583,
+        "median": 0.9978033,
+        "p75": 1.0415948
+      }
+    },
+    "elite": {
+      "matched_groups": 30,
+      "names": 16,
+      "normal_samples": 40,
+      "nightmare_samples": 92,
+      "ratio": {
+        "n": 30,
+        "p25": 0.9501248250000001,
+        "median": 0.9774888500000001,
+        "p75": 1.03190625
+      }
+    }
+  }
+}

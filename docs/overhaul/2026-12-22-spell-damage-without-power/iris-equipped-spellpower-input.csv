@@ -1,0 +1,23 @@
+event,level,slot,subtype,item,raw_spellpower,fixed_artifact
+3458,3,MAINHAND,staff,elm magestaff,3,0
+37381,12,MAINHAND,staff,surging elm magestaff of wizardry,6,0
+98822,20,MAINHAND,staff,yew magestaff 'Velonor',9,0
+158479,27,MAINHAND,staff,yew magestaff 'Velonor',9,0
+158479,27,BODY,cloth,spellwoven woollen robe of Angolwen,11,0
+158479,27,NECK,amulet,Choker of Dread,5,1
+158479,27,FINGER,ring,Branyroddakhad,11,0
+312640,36,MAINHAND,staff,Scorchseam,27,0
+312640,36,HEAD,head,Lisalaith the elven-silk wizard hat,5,0
+312640,36,BODY,cloth,stargazer's silk robe of Linaniil,27,0
+312640,36,NECK,amulet,Choker of Dread,5,1
+312640,36,FINGER,ring,Branyroddakhad,11,0
+312640,36,FEET,feet,Aetherwalk,15,1
+426371,43,TOOL,totem,Lightningterror,20,0
+426371,43,MAINHAND,staff,Scorchseam,27,0
+426371,43,HEAD,head,Lisalaith the elven-silk wizard hat,5,0
+426371,43,CLOAK,cloak,marshal's elven-silk cloak of conjuring,5,0
+426371,43,BODY,cloth,stargazer's silk robe of Linaniil,27,0
+426371,43,NECK,amulet,Choker of Dread,5,1
+426371,43,FINGER,ring,Branyroddakhad,11,0
+426371,43,FINGER,ring,Delochik the Tidetouch,15,0
+426371,43,FEET,feet,Aetherwalk,15,1

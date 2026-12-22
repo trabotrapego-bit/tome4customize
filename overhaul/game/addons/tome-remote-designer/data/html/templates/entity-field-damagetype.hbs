@@ -1,0 +1,11 @@
+<div class='entity-field'>
+	<span class='field-name' title='DamageType, right click to change'>{{name}}</span>
+	<span class='field-data field-data-editable status-{{status}}' data-path='{{path}}' data-type='damagetype' wtitle='Click to edit'>{{findEntry game_data.damage_types "type" field.__damage_type "name"}}</span>
+	<span class='field-data-edit hide'>
+		<select>
+		{{#each game_data.damage_types}}
+			<option value="{{type}}" {{#ifEqual type @root.field.__damage_type}}selected="selected"{{/ifEqual}}>{{name}} - {{type}}</option>
+		{{/each}}
+		</select>
+	</span>
+</div>

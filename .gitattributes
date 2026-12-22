@@ -1,0 +1,5 @@
+# Preserve source and upstream archive bytes on all platforms.
+* -text
+original/t-engine4-src-1.7.6/game/addons/tome-remote-designer.teaa filter=lfs diff=lfs merge=lfs -text
+original/t-engine4-src-1.7.6/game/engines/te4-1.7.6.teae filter=lfs diff=lfs merge=lfs -text
+original/t-engine4-src-1.7.6/game/modules/tome-1.7.6-gfx.team filter=lfs diff=lfs merge=lfs -text

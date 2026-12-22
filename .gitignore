@@ -1,0 +1,9 @@
+/.win/
+/logs/
+/docs/vanilla/20??-??-??-*/
+/overhaul/bin/
+/overhaul/obj/
+/overhaul/te4_log.txt
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,10 @@
+{
+  "subclass":"Berserker",
+  "level":{
+    "stats":["str","str","con"],
+    "talents":{
+      "T_STUNNING_BLOW_ASSAULT":3,"T_FEARLESS_CLEAVE":1,"T_WARSHOUT_BERSERKER":2,
+      "T_BERSERKER_RAGE":1,"T_WEAPONS_MASTERY":3,"T_VITALITY":2,"T_WEAPON_COMBAT":2
+    }
+  }
+}

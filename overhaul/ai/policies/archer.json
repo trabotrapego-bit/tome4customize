@@ -1,0 +1,106 @@
+{
+  "subclass": "Archer",
+  "travel": {"breakIce":{"maxTurns":5,"minLife":0.75,"retreatOnRepeat":true},"protectedTumble":true},
+  "sustains": ["T_TRAINED_REACTIONS","T_INTUITIVE_SHOTS","T_AIM","T_CONCEALMENT"],
+  "supplies": {
+    "inscriptions": {"upgrade":["healing","regeneration"],"ratio":1.1,
+      "shatter":{"level":10,"limit":1,"after":"technique/sniper"}},
+    "purge": ["EFF_DISARMED","EFF_HURRICANE","EFF_PACIFICATION_HEX","EFF_WEAKNESS_DISEASE","EFF_CURSE_DEFENSELESSNESS"],
+    "exclude": ["battleaxe","greatsword","greatmaul","longsword","waraxe","mace","dagger","staff","sling","shield","massive","heavy"],
+    "preserve": ["longbow","arrow"],
+    "tools": [{"name":"wand of shielding","when":{"noShield":true,"any":[{"hpBelow":0.68},{"minRank":3.2,"hpBelow":0.87}]}},
+              {"name":"totem of healing","when":{"hpBelow":0.62,"without":"EFF_FROZEN"}}]
+  },
+  "battle": {
+    "danger": 0.47, "heal": 0.82,
+    "plan": {
+      "name": "弓箭手 · 机动齐射", "subclass": "Archer", "scope": "normal", "stall": 18,
+      "rules": [
+        {"label":"解除缴械","skill":"@wild","interrupt":true,"when":{"effect":"EFF_DISARMED"}},
+        {"label":"缴械时先脱离近战","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":3,"when":{"effect":"EFF_DISARMED","maxRange":3,"hpAbove":0.55}},
+        {"label":"优先解除控制","skill":"@cleanse","interrupt":true},
+        {"label":"烧伤时用野性减伤","skill":"@wild","interrupt":true,"recover":true,"when":{"effect":"EFF_BURNING","hpBelow":0.9,"without":"EFF_PAIN_SUPPRESSION"}},
+        {"label":"受重击或低血量时治疗","skill":"@healing","recover":true,"interrupt":true,"when":{"any":[{"hpBelow":0.8},{"recentLoss":{"within":2,"min":0.23},"hpBelow":0.9}]}},
+        {"label":"危急时补盾","skill":"@shield","interrupt":true,"when":{"hpBelow":0.68,"noShield":true}},
+        {"label":"贴身强敌重击后先减伤","skill":"@wild","interrupt":true,"recover":true,"when":{"minRank":3.2,"maxRange":1,"hpBelow":0.82,"noShield":true,"without":"EFF_PAIN_SUPPRESSION","recentLoss":{"within":3,"min":0.23}}},
+        {"label":"受围重伤后撤回上一层","skill":"@withdraw","interrupt":true,"when":{"foes":3,"hpBelow":0.72,"noShield":true,"recentLoss":{"within":3,"min":0.18}}},
+        {"label":"近敌压制或箭袋将空时脱离","skill":"@disengage","target":"nearest","interrupt":true,"maxUses":1,"when":{"maxRange":2,"hpAbove":0.60,"stamina":16,"ready":"T_DISENGAGE","any":[{"foes":3},{"resource":{"ammo":{"max":2}}},{"hpBelow":0.79}]}},
+        {"label":"远程围攻时借墙断开射线","skill":"@cover","target":"farthest","interrupt":true,"once":true,
+         "when":{"foes":2,"minEnemyDistance":4,"hpBelow":0.74,"hpAbove":0.55,"noShield":true,
+                 "effect":"EFF_PAIN_SUPPRESSION","boss":false}},
+        {"label":"留出持续恢复时间","skill":"@regeneration","recover":true,"interrupt":true,"when":{"hpBelow":0.79,"without":"EFF_REGENERATION"}},
+        {"label":"避开高反射盾并拉开距离","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":3,"when":{"minReflect":35,"maxFoes":3}},
+        {"label":"等待反射盾消退","skill":"@wait","interrupt":true,"target":"nearest","maxUses":2,"when":{"minReflect":35,"minRange":2,"hpAbove":0.72,"maxFoes":2}},
+        {"label":"高反射盾仍在，暂停强攻","skill":"@stop","interrupt":true,"target":"nearest","when":{"minReflect":35}},
+        {"label":"稀有敌人贴身时闪避","skill":"T_EVASION","self":true,"interrupt":true,"when":{"minRank":3.2,"maxRange":3,"stamina":40,"without":"EFF_EVASION"}},
+        {"label":"强敌面前及时减伤","skill":"@wild","interrupt":true,"when":{"minRank":3.2,"hpBelow":0.70,"without":"EFF_PAIN_SUPPRESSION"}},
+        {"label":"空箭袋装填","skill":"@reload"},
+        {"label":"标记强敌后缴械和沉默","skill":"T_CALLED_SHOTS","target":"boss","when":{"minRank":3.2,"marked":true,"ammo":3,"stamina":30,"foeAbove":0.3}},
+        {"label":"标记后爆头","skill":"T_HEADSHOT","target":"wounded","when":{"marked":true}},
+        {"label":"齐射覆盖密集目标","skill":"T_VOLLEY","target":"cluster","when":{"cluster":2,"stamina":25}},
+        {"label":"近敌定身追射","when":{"maxRange":3,"ready":"T_PIN_DOWN","stamina":18,"ammo":2},"cancelWhen":{"hpBelow":0.6},"combo":[{"skill":"T_PIN_DOWN","prefer":[{"maxRange":1,"foeBelow":0.55},{"maxRange":1,"minRank":3},{"maxRange":1}]},{"skill":"T_SHOOT"}]},
+        {"label":"受压时拉开距离","skill":"@retreat","interval":4,"when":{"maxRange":1,"hpBelow":0.7}},
+        {"label":"常规射击，优先解决残血或高位阶的贴身敌人","skill":"T_SHOOT","prefer":[{"maxRange":1,"foeBelow":0.55},{"maxRange":1,"minRank":3},{"maxRange":1}]},
+        {"label":"接近当前弓箭射程","skill":"@approach","rangeSkill":"T_SHOOT"},
+        {"label":"单个远敌暂不可达时等待靠近","skill":"@wait","maxUses":2,"when":{"minRange":6,"maxFoes":1,"maxRank":3,"hpAbove":0.85,"boss":false,"ammo":1}}
+      ]
+    },
+    "bossPlan": {
+      "name": "弓箭手 · 控制与标记", "subclass": "Archer", "stall": 18,
+      "rules": [
+        {"label":"解除缴械","skill":"@wild","interrupt":true,"when":{"effect":"EFF_DISARMED"}},
+        {"label":"缴械时先脱离近战","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":3,"when":{"effect":"EFF_DISARMED","maxRange":3,"hpAbove":0.55}},
+        {"label":"解除冰封、混乱或致盲", "skill":"@cleanse","interrupt":true},
+        {"label":"烧伤时用野性减伤", "skill":"@wild","interrupt":true,"recover":true,"when":{"effect":"EFF_BURNING","hpBelow":0.9,"without":"EFF_PAIN_SUPPRESSION"}},
+        {"label":"生命不足，瞬间治疗", "skill":"@healing","recover":true,"interrupt":true, "when":{"hpBelow":0.80}},
+        {"label":"低血量补盾", "skill":"@shield","interrupt":true, "when":{"hpBelow":0.68,"noShield":true}},
+        {"label":"首领战遭围攻重伤时撤回上一层","skill":"@withdraw","interrupt":true,"when":{"foes":3,"hpBelow":0.72,"noShield":true,"recentLoss":{"within":3,"min":0.18}}},
+        {"label":"首领战被包围时拉开射程","skill":"@disengage","target":"nearest","interrupt":true,"maxUses":1,"when":{"maxRange":2,"hpAbove":0.60,"stamina":16,"ready":"T_DISENGAGE","any":[{"foes":2},{"resource":{"ammo":{"max":3}}},{"hpBelow":0.80}]}},
+        {"label":"受围或低血量时提前持续回血", "skill":"@regeneration","recover":true,"interrupt":true, "when":{"any":[{"hpBelow":0.76},{"foes":3,"hpBelow":0.86}],"without":"EFF_REGENERATION"}},
+        {"label":"避开高反射盾并拉开距离","skill":"@retreat","interrupt":true,"target":"nearest","maxUses":3,"when":{"minReflect":35,"maxFoes":3}},
+        {"label":"等待反射盾消退","skill":"@wait","interrupt":true,"target":"nearest","maxUses":2,"when":{"minReflect":35,"minRange":2,"hpAbove":0.72,"maxFoes":2}},
+        {"label":"高反射盾仍在，暂停强攻","skill":"@stop","interrupt":true,"target":"nearest","when":{"minReflect":35}},
+        {"label":"首领近身或多敌时提前闪避", "skill":"T_EVASION", "self":true,"interrupt":true, "when":{"any":[{"maxRange":3},{"foes":3}],"stamina":35,"without":"EFF_EVASION"}},
+        {"label":"强敌重击后缓冲下一击","skill":"@wild","interrupt":true,"when":{"hpBelow":0.72,"without":"EFF_PAIN_SUPPRESSION","any":[{"recentLoss":{"within":2,"min":0.20}},{"foes":3}]}},
+        {"label":"优先击倒残血首领","skill":"T_SHOOT","target":"boss","when":{"minRank":4,"foeBelow":0.18,"ammo":1}},
+        {"label":"强敌开精准射击", "skill":"T_TRUESHOT", "self":true, "when":{"foeAbove":0.45,"stamina":52,"without":"EFF_TRUESHOT"}},
+        {"label":"空箭袋装填", "skill":"@reload"},
+        {"label":"定身后追射触发标记", "skill":"T_SHOOT", "prefer":[{"foeBelow":0.28,"maxRank":3},{"minRank":3.5},{"minRank":3},{"maxRange":1}], "when":{"targetEffect":"EFF_PIN_DOWN"}},
+        {"label":"标记后沉默和缴械", "skill":"T_CALLED_SHOTS", "prefer":[{"foeBelow":0.28,"maxRank":3},{"minRank":3.5},{"minRank":3},{"maxRange":1}], "when":{"marked":true,"foeAbove":0.45,"stamina":40,"ammo":3}},
+        {"label":"消耗标记爆头", "skill":"T_HEADSHOT", "prefer":[{"foeBelow":0.28,"maxRank":3},{"minRank":3.5},{"minRank":3},{"maxRange":1}], "when":{"marked":true}},
+        {"label":"齐射覆盖首领和护卫", "skill":"T_VOLLEY", "when":{"cluster":2,"stamina":28}},
+        {"label":"定身并准备追射", "skill":"T_PIN_DOWN", "prefer":[{"foeBelow":0.28,"maxRank":3},{"minRank":3.5},{"minRank":3},{"maxRange":1}], "when":{"foeAbove":0.18,"stamina":20}},
+        {"label":"破片射击压低攻速", "skill":"T_FRAGMENTATION_SHOT", "when":{"minRange":3,"foeAbove":0.30,"stamina":30}},
+        {"label":"常规射击，先收割残血护卫再集火首领", "skill":"T_SHOOT", "prefer":[{"foeBelow":0.28,"maxRank":3},{"minRank":3.5},{"minRank":3},{"maxRange":1}]},
+        {"label":"射程不足，沿已见地形接近", "skill":"@approach","rangeSkill":"T_SHOOT"}
+      ]
+    }
+  },
+  "dialogs": {"escortStats":["dex","cun","con","str","wil"]},
+  "level": {
+    "trees": {"technique/sniper": 10, "technique/conditioning": 20},
+    "milestones": [
+      {"level":20,"stat":"con","to":28},
+      {"level":20,"stat":"str","to":22,"loadAt":0.89},
+      {"level":22,"stat":"con","to":36}
+    ],
+    "stats": ["dex","dex","dex","con","cun","con","cun"],
+    "talents": {
+      "T_MASTER_MARKSMAN":5, "T_HEADSHOT":2,
+      "T_VOLLEY":3, "T_STEADY_SHOT":5, "T_PIN_DOWN":1, "T_CALLED_SHOTS":1,
+      "T_BULLSEYE":1, "T_CONCEALMENT":1, "T_SHADOW_SHOT":1, "T_AIM":5,
+      "T_SHOOT_DOWN":1, "T_INTUITIVE_SHOTS":1, "T_FIRST_BLOOD":2,
+      "T_QUICK_RECOVERY":1, "T_FAST_METABOLISM":1, "T_SPELL_SHIELD":2,
+      "T_THICK_SKIN":5, "T_WEAPON_COMBAT":3, "T_LIGHT_ARMOUR_TRAINING":3,
+      "T_ARMOUR_TRAINING":1, "T_HEIGHTENED_SENSES":2, "T_DEVICE_MASTERY":1,
+      "T_TRACK":1, "T_EVASION":2, "T_TUMBLE":1, "T_TRAINED_REACTIONS":2,
+      "T_VITALITY":2, "T_UNFLINCHING_RESOLVE":3,
+      "T_SENTINEL":1, "T_ESCAPE":1, "T_SNIPE":2, "T_TRUESHOT":3, "T_FRAGMENTATION_SHOT":2
+    }
+  },
+  "weights": {
+    "stats.2":3, "stats.3":1, "stats.5":1.5, "combat.dam":4, "combat.apr":1,
+    "bonuses.max_life":0.3, "bonuses.combat_armor":2, "bonuses.combat_def":2,
+    "resists.all":4, "resists.FIRE":0.7, "resists.COLD":0.5, "damage.PHYSICAL":2
+  }
+}

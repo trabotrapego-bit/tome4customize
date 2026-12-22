@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>分支试跑 · ToME 4</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1620;--panel:#14232f;--ink:#f1f4ef;--line:#304351;--muted:#a0b5c2;--good:#7fe1c3;--warn:#ffc381;--red:#ff958b}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);min-width:990px;max-width:1500px;font:15px/1.55 "Microsoft YaHei UI",sans-serif;margin:auto;padding:32px 40px;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:29px;font-weight:650;letter-spacing:1px}h2{font-size:18px}small,.muted{color:var(--muted);font-size:13px}
+header,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{margin-bottom:21px}.tag{color:var(--good);font:600 13px/1.8 Consolas;letter-spacing:2px}
+select,button,a{font:inherit;color:var(--ink);background:#1d3141;border:1px solid #385162;padding:8px 14px;border-radius:7px;cursor:pointer;text-decoration:none}
+select{min-width:320px}button:hover,a:hover,select:hover{border-color:var(--good)}button:disabled{opacity:.36;cursor:auto}
+button.on{color:var(--good);border-color:#448c81;background:#183c3e}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--warn)}
+nav,.toolbar{display:flex;gap:8px;align-items:center}nav{padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}article,section,aside{padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+article strong{display:block;font-size:26px;font-weight:560;line-height:1.55}article{padding:13px 19px}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--red)}
+#steps{flex:1;min-width:0;overflow:auto;padding:2px}.line{margin-bottom:8px}
+.candidate{padding:13px 0;border-top:1px solid var(--line);margin-top:14px}.candidate:last-child{padding-bottom:0}
+strong{font-weight:600}.candidate strong{font-size:17px}code{font:14px Consolas;color:#b7c9d2}
+.detail{margin-top:8px;display:flex;gap:20px;color:#c5d4dd;flex-wrap:wrap}
+.track{height:6px;margin:12px 0 7px;background:#283d49;border-radius:6px;overflow:hidden}.track div{height:100%;background:var(--good)}.track div.stop{background:var(--warn)}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px}td,th{padding:9px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-weight:400;color:var(--muted)}tr:last-child td{border:none}td:last-child,th:last-child{text-align:right}
+footer{padding:16px 0;color:var(--muted);font-size:13px}#bottom{margin-top:16px}
+</style></head>
+<body>
+<header><div><div class="tag">TOME 4  /  AI</div><h1>分支试跑回放</h1></div>
+<div class="toolbar"><label for="run">试跑记录</label><select id="run"></select><a href="FIELD.html">正式远征回放</a></div></header>
+<div id="summary" class="grid"></div>
+<nav><div id="steps" class="toolbar"></div><div id="seed" class="muted"></div><button id="previous">上一步</button><button id="next">下一步</button></nav>
+<main><section><div class="line"><h2>候选动作</h2><small id="from"></small></div><div id="choices"></div></section>
+<aside><div class="line"><h2>主角色结算</h2><strong id="outcome"></strong></div>
+<div id="actual"></div></aside></main>
+<section id="bottom"><div class="line"><h2>主角色的逐次伤害</h2><small>仅供事后核对</small></div><div id="hits"></div></section>
+<footer id="footer"></footer>
+<script>
+const data=__BRANCHES__
+const $=id=>document.getElementById(id)
+const fmt=(v,n=2)=>v==null?'—':Number(v).toFixed(n)
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const point=o=>o?.pos?'('+o.pos.join(', ')+')':'—'
+const why={'boss-near':'首领贴身','low-life':'低于生命保护线','damage':'承伤超过上限','action-count':'行动次数异常','missed-landing':'未到指定位置','did-not-move':'原地未动','unavailable':'当前不可用','duplicate':'与前一指令相同','action-refused':'游戏拒绝执行','area-change':'区域改变','dialog':'遇到弹窗','air':'缺氧','load':'超重'}
+const status={matched:'完成',exhausted:'候选耗尽',diverged:'出现分歧',fault:'发生故障','main-changed':'主角色已改变','replay-mismatch':'重放偏离'}
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const card=(name,v,note,cls='')=>'<article><small>'+esc(name)+'</small><strong class="'+cls+'">'+esc(v)+'</strong><small>'+esc(note)+'</small></article>'
+why['skill-unconfirmed']='消耗行动但未确认施放'
+const mismatch=d=>d.status==='diverged'||[d.audit?.sameDraws,d.audit?.sameSettlement,d.audit?.sameSkills,d.audit?.sameDamage,d.audit?.confirmedCast].includes(false)
+let current,index=0
+for(const [i,r] of data.entries()){
+ const time=r.id.slice(7,13).match(/../g).join(':')
+ const warning=r.steps.some(mismatch)
+ $('run').add(new Option(time+'  ·  '+r.source+'  ·  '+(warning?'需复核':status[r.status]||r.status),i))
+}
+function load(){
+ current=data[Number($('run').value)]
+ let first=current.steps.findIndex(mismatch)
+ if(first<0)first=current.steps.findIndex(d=>d.attempts.some(a=>a.rejected))
+ show(first<0?0:first)
+}
+function show(i){
+ index=i
+ const r=current,d=r.steps[i],audit=d.audit,p=d.start,end=d.mainEnd,wrong=mismatch(d)
+ const committed=r.steps.filter(q=>q.mainEnd).length
+ const accepted=d.attempts[d.committing]
+ const wait=r.steps.reduce((t,q)=>t+q.attempts.reduce((n,a)=>n+(a.loadSeconds||0),0),0)
+ $('summary').innerHTML=card('整次墙钟耗时',fmt(r.seconds)+' 秒','含冷启动、试跑和关闭')+
+ card('等候副本就绪',fmt(wait)+' 秒','主副本并发启动，不重复相加')+
+ card('主角色已行动',committed+' / '+r.steps.length+' 步',r.keep?'保留独立存档':'临时测试副本')+
+ card('当前步骤耗时',fmt(d.wallSeconds??d.totalSeconds,3)+' 秒',accepted?.warm?'复用已启动进程':'含准备时间')
+ $('steps').replaceChildren()
+ r.steps.forEach((s,j)=>{const b=document.createElement('button');b.className=j===i?'on':'';b.textContent='第 '+(j+1)+' 步'+(mismatch(s)?' !':'');b.onclick=()=>show(j);$('steps').append(b)})
+ $('previous').disabled=i===0
+ $('next').disabled=i===r.steps.length-1
+ $('seed').textContent='种子 '+d.seed
+ $('from').textContent='起点 '+point(p)+'  ·  生命 '+fmt(p?.hp)
+ $('choices').innerHTML=d.attempts.map((a,k)=>{
+ const picked=d.committing===k
+ const unconfirmed=picked&&audit?.confirmedCast===false
+ const cls=a.rejected||unconfirmed?'warn':picked?'ok':'muted'
+ const reason=unconfirmed?'已行动，施放未确认':a.rejected?(why[a.rejected]||a.rejected):picked?(end?'已执行':'已发送，待确认'):'未提交'
+ const life=a.end?.fraction
+ return '<div class="candidate"><div class="line"><strong>'+esc(a.label)+'</strong><span class="'+cls+'">'+esc(reason)+'</span></div>'+
+ '<code>'+esc(a.order?.skill||a.order?.verb||a.error||'')+'</code>'+
+ (a.end?'<div class="detail"><span>位置 '+point(a.end)+'</span><span>生命 '+fmt(a.end.hp)+'</span><span>护盾 '+fmt(a.end.shield)+'</span></div>'+
+ '<div class="track"><div class="'+(a.rejected?'stop':'')+'" style="width:'+Math.max(0,Math.min(100,life*100))+'%"></div></div>':'')+
+ '<small>有效生命 '+(life==null?'—':fmt(life*100,1)+'%')+'　·　就绪 '+fmt(a.loadSeconds,2)+' 秒　·　动作 '+fmt(1000*(a.executionSeconds||0),1)+' 毫秒'+(a.replaySeconds?'　·　重放 '+fmt(a.replaySeconds*1000,1)+' 毫秒':'')+'</small></div>'
+ }).join('')
+ $('outcome').className=wrong?'bad':end?'ok':'warn'
+ $('outcome').textContent=audit?.confirmedCast===false?'未确认施放，需复核':wrong?'分歧，需复核':!end?(status[d.status]||'未行动'):!audit?'待核实':audit.sameDraws==null?'未校验取数次数':'结算一致'
+ const comparison=audit?.probes?.find(v=>v.index===d.committing)
+ const draws=(comparison?.draws??'—')+' / '+(audit?.lead?.draws??'—')
+ $('actual').innerHTML=!end?'<p class="muted">'+esc(r.error||'本步无已确认的主角色动作。')+'</p>':
+ '<div class="detail"><span>位置 '+point(end)+'</span><span>生命 '+fmt(end.hp)+'</span><span>护盾 '+fmt(end.shield)+'</span></div>'+
+ '<p class="muted" style="margin:10px 0 15px">取数次数（试跑 / 主角色）　'+draws+'</p>'+
+ table(['可见单位','位置','生命'],(end.visible||[]).map(v=>[v[0],v[1]+', '+v[2],fmt(v[3])]))
+ const damage=audit?.lead?.damage||[]
+ $('hits').innerHTML=damage.length?table(['来源','目标','技能','原始伤害','护盾吸收','生命损失'],damage.map(h=>[h.source,h.name,h.skill||'—',fmt(h.raw),fmt(h.shield),fmt(h.loss)])):'<p class="muted">本步主角色没有已记录的伤害事件。</p>'
+ $('footer').textContent='版本 '+r.version+'　·　记录 '+r.id+'　·　有效生命按当前生命到死亡线的距离计算。此页只读取已结束的试跑。'
+}
+$('run').onchange=load
+$('next').onclick=()=>show(index+1)
+$('previous').onclick=()=>show(index-1)
+load()
+</script></body></html>

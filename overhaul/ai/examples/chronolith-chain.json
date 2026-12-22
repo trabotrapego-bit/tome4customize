@@ -1,0 +1,44 @@
+[
+  {
+    "minLife": 0.5,
+    "maxLoss": 0.15,
+    "choices": [
+      {
+        "label": "重组骨骼",
+        "verb": "skill",
+        "skill": "T_SKELETON_REASSEMBLE",
+        "aim": "self"
+      }
+    ]
+  },
+  {
+    "minLife": 0.5,
+    "maxLoss": 0.15,
+    "choices": [
+      {
+        "label": "黑暗冲击",
+        "verb": "skill",
+        "skill": "T_INVOKE_DARKNESS",
+        "aim": "boss"
+      },
+      {
+        "label": "幽灵行走",
+        "verb": "skill",
+        "skill": "T_GHOST_WALK",
+        "aim": "escape"
+      }
+    ]
+  },
+  {
+    "minLife": 0.5,
+    "maxLoss": 0.15,
+    "choices": [
+      {
+        "label": "黑冰",
+        "verb": "skill",
+        "skill": "T_BLACK_ICE",
+        "aim": "boss"
+      }
+    ]
+  }
+]

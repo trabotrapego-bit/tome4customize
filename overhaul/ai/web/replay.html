@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战役复盘 · ToME 4</title>
+<style>
+:root{color-scheme:dark;--ink:#e5edf8;--muted:#a6bad0;--accent:#77e5cf;--line:#26394a;--bad:#ff997b}
+*{box-sizing:border-box}body{margin:auto;background:#0b131c;color:var(--ink);font:14px/1.65 "Microsoft YaHei",sans-serif;max-width:1300px;padding:20px 4vw}
+h1{font-size:27px;margin:.4em 0}a{color:var(--accent);text-decoration:none}small,p{color:var(--muted)}small{font-size:12px}
+nav,.fields,.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:minmax(220px,29%) minmax(0,1fr);gap:16px;margin-top:15px}
+section,aside{background:#111f2d;border:1px solid var(--line);border-radius:12px;min-width:0;padding:16px}
+button,select{font:inherit;border:1px solid #284157;color:inherit;background:#132637;padding:6px 9px;border-radius:6px;cursor:pointer;max-width:100%}
+button{text-align:left}button:hover,button.on{background:#22414b;border-color:var(--accent)}b{color:var(--accent)}.bad{color:var(--bad)}
+#queue{overflow-y:auto;max-height:66vh}#queue button{width:100%;display:block;margin-top:7px}#queue small{display:block}
+#events{max-height:58vh;overflow:auto}article{display:grid;grid-template-columns:82px 64px minmax(0,1fr);padding:6px;gap:4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+article.now{background:#45332b;box-shadow:inset 3px 0 #ffb57c}h2{font-size:18px;margin:0;overflow-wrap:anywhere}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:12px}
+#health{display:flex;align-items:flex-end;min-height:66px;gap:3px;padding:3px 0}
+#health button{flex:1;min-width:0;padding:0;background:#338578;height:4px}#health .urgent{background:#ba614e}
+#health .selected{outline:2px solid #e8ecff}
+@media(max-width:700px){body{padding:12px}.grid{display:block}#queue{display:flex;gap:6px;overflow-x:auto}#queue button{min-width:176px}aside{margin-bottom:12px}section,aside{padding:11px}article{grid-template-columns:48px 53px minmax(0,1fr);font-size:12px}h1{font-size:21px}}
+</style>
+<nav><a href="REPORT.html">← 返回夜间报告</a><small id="at"></small></nav>
+<h1>中断前后发生了什么</h1>
+<div id="counts"></div><p id="issues" class="bad"></p>
+<div class="grid">
+<aside><div class="fields"><b>中断与纠正</b><select aria-label="筛选中断" id="filter"></select></div><div id="queue"></div></aside>
+<section><div class="lead"><h2 id="title"></h2><strong id="hp"></strong></div>
+<p id="evidence"></p><div id="health"></div>
+<div class="lead"><small>每根柱表示一次行动开始时的生命比例，点击可定位。</small><button id="center">定位中断</button></div>
+<p id="reason"></p><div id="events"></div></section>
+</div>
+<p>按事件写入顺序展示前后各六次行动内与角色相关的记录。点开事件可见原始数值。仅匹配行动的记录没有同名停机事件。角色即时技能可能共享行动编号，使用场次和事件序号复核。此页为离线分析快照。</p>
+<script type="application/json" id="data">__CLIPS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent);
+const labels={"low-life":"低生命","unseen-hit":"视野外受击","impaired":"行动受限",unsafe:"暂缓养成",projectile:"来袭投射物",invalidated:"撤销误报","weapon-unavailable":"武器不可用","time-limit":"超时","combat-loop":"战斗循环","policy-stop":"战术暂停",tactics:"需要战术"};
+const kinds={action:"行动",damage:"伤害",tactic:"规则",stop:"停机",skill:"技能",heal:"治疗",death:"死亡","effect+":"获得状态","effect-":"移除状态",pickup:"拾取",wear:"穿戴",takeoff:"卸下"};
+const counts=data.sessions.reduce((a,r)=>[a[0]+r.total,a[1]+r.actions,a[2]+r.deaths],[0,0,0]);
+$("at").textContent=data.name+" · "+data.hero+"　"+data.generated.slice(0,19).replace("T"," ")+" 北京时间";
+$("counts").textContent=data.sessions.length+" 场次　"+counts[0]+" 事件　"+counts[1]+" 行动　"+counts[2]+" 次角色死亡　"+data.direct+" 条定位到停机事件　"+(data.matched-data.direct)+" 条仅定位到行动　"+(data.clips.length-data.matched)+" 条待核对";
+$("issues").textContent=data.issues.join(" · ");
+const clips=data.clips.slice().reverse();
+function el(tag,t,cls){const e=document.createElement(tag);e.textContent=t??"";e.className=cls||"";return e}
+function fmt(x){return Number.isFinite(x)?x.toFixed(1):"—"}
+function summary(e){
+ const d=e.data;
+ switch(e.kind){
+ case "action":return (d.verb||"行动")+" · 生命 "+fmt(d.hp)+" · ("+d.x+", "+d.y+")";
+ case "tactic":return (d.label||d.skill||"")+" → "+(d.name||"自身");
+ case "damage":return (d.unit==="player"?"承受":"造成")+" "+fmt(d.loss)+" · "+(d.effect||d.skill||d.school||"")+" · "+(d.source||"")+" → "+(d.target||d.unit||"");
+ case "heal":return (d.source||"恢复")+" +"+fmt(d.healed);
+ case "stop":return labels[d.reason]||d.reason;
+ default:return d.label||d.name||d.effect||d.skill||d.item||d.unit||"";
+ }
+}
+function locate(row){if(row)$("events").scrollTop=row.offsetTop-$("events").offsetTop-$("events").clientHeight*.35}
+function render(c){
+ $("title").textContent=c.area+"　"+(labels[c.reason]||c.reason);
+ $("hp").textContent=fmt(c.hp)+" / "+fmt(c.maxhp);
+ $("hp").className=c.hp<c.maxhp*.5?"bad":"";
+ const association={exact:"精确匹配", "same-action":"同一行动，回执延后 "+(c.tickDelay||0)+" 步","action-only":"仅定位到行动"};
+ $("evidence").textContent="回执 "+c.receipt+" · 行动 "+c.action+" · "+(c.number?"场次 "+c.number+" · 序号 "+c.seq+" · "+association[c.confidence]:"缺少唯一事件");
+ $("reason").textContent=c.note?"原清层信号已撤销，后续仍遇敌。该次不计入完成成绩。":"";
+ $("events").replaceChildren();$("health").replaceChildren();
+ for(const e of c.events){
+  const anchor=e.id===c.event, a=el("article",null,anchor?"now":"");
+  const details=el("details"),text=el("summary",summary(e));
+  if(e.kind==="damage"&&e.data.unit==="player")text.className="bad";
+  details.append(text,el("pre",JSON.stringify(e.data,null,2)));
+  const act=el("small","#"+e.action);act.title="事件 "+e.id+"　序号 "+e.seq+"　逻辑步 "+e.tick;
+  a.append(act,el("span",kinds[e.kind]||e.kind),details);$("events").append(a);
+  if(e.kind==="action"&&e.data.maxhp){
+    const pct=e.data.hp/e.data.maxhp,b=el("button",null,(pct<.5?"urgent ":"")+(e.action===c.action?"selected":""));
+    b.title="行动 "+e.action+" · "+fmt(pct*100)+"%";b.setAttribute("aria-label",b.title);
+    b.style.height=Math.max(3,Math.min(1,pct)*57)+"px";b.onclick=()=>locate(a);$("health").append(b);
+  }
+ }
+ $("center").onclick=()=>locate($("events").querySelector(".now"));$("center").onclick();
+}
+function filter(){
+ $("queue").replaceChildren();
+ for(const c of clips){
+  if($("filter").value&&c.reason!==$("filter").value)continue;
+  const b=el("button",c.area+"　"+(labels[c.reason]||c.reason));b.append(el("small",c.at.slice(11,19)+" · #"+c.action+" · 生命 "+Math.round(c.hp*100/c.maxhp)+"%"));
+  b.onclick=()=>{for(const k of $("queue").children)k.classList.toggle("on",b===k);render(c)};
+  $("queue").append(b);
+ }
+ $("queue").firstElementChild?.click()
+}
+$("filter").add(new Option("全部",""));
+for(const k of new Set(clips.map(c=>c.reason)))$("filter").add(new Option(labels[k]||k,k));
+$("filter").onchange=filter;filter();
+</script>
+</html>

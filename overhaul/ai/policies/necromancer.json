@@ -1,0 +1,60 @@
+{
+  "subclass": "Necromancer",
+  "travel":{"breakIce":{"maxTurns":5,"minLife":0.70,"retreatOnRepeat":true}},
+  "sustains": ["T_HIEMAL_SHIELD", "T_REAPING"],
+  "supplies": {
+    "exclude": ["battleaxe","greatsword","greatmaul","longsword","waraxe","mace","dagger","sling","shield","massive","heavy","arrow","longbow"],
+    "preserve": ["staff"],
+    "purge": ["EFF_SILENCED","EFF_BURNING","EFF_HURRICANE","EFF_SPYDRIC_POISON","EFF_PSIONIC_BIND","EFF_GRAPPLED","EFF_BURNING_SHOCK","EFF_ENTROPY"],
+    "tools": [{"name":"wand of shielding","when":{"noShield":true,"hpBelow":0.86}}]
+  },
+  "battle": {
+    "danger": 0.50,
+    "plan": {
+      "name":"死灵法师 · 骨卫和暗冰法术","subclass":"Necromancer","stall":18,"rest":{"mana":0.82},
+      "rules":[
+        {"label":"优先解除控制","skill":"@cleanse","interrupt":true,"recover":true},
+        {"label":"受围、孤身、贴身、强敌或受创时开盾","skill":"@shield","interrupt":true,"when":{"noShield":true,"any":[{"foes":3},{"boss":true},{"minRank":3},{"maxRange":1},{"maxSummons":0},{"hpBelow":0.87},{"rawHpBelow":0.8}]}},
+        {"label":"开盾后与贴身强敌拉开一格","skill":"@retreat","target":"nearest","interrupt":true,"once":true,
+         "when":{"minRank":3.2,"maxRange":1,"maxFoes":1,"minSummons":1,"rawHpAbove":0.8,"noShield":false,"maxStep":3}},
+        {"label":"骨甲接替符文盾","skill":"T_BONE_ARMOUR","self":true,"interrupt":true,"when":{"noShield":true,"any":[{"hpBelow":0.8},{"maxRange":2},{"boss":true},{"foes":2,"cooldown":{"T_INVOKE_DARKNESS":{"min":0.01}}}]}},
+        {"label":"消耗灵魂，提前恢复生命","skill":"T_CONSUME_SOUL","self":true,"recover":true,"interrupt":true,"when":{"any":[{"hpBelow":0.77},{"rawHpBelow":0.72}],"without":"EFF_FROZEN","resource":{"soul":{"min":1}}}},
+        {"label":"灵魂恢复不可用时重组骨骼","skill":"T_SKELETON_REASSEMBLE","self":true,"recover":true,"interrupt":true,"when":{"rawHpBelow":0.70,"without":"EFF_FROZEN"}},
+        {"label":"近身重创且护盾耗尽时闪离","skill":"@ghostwalk","target":"nearest","maxUses":1,"interrupt":true,
+         "when":{"maxRange":2,"rawHpBelow":0.65,"noShield":true,"ready":"T_GHOST_WALK","resource":{"mana":{"min":16}},
+                 "recentLoss":{"within":2,"min":0.25}}},
+        {"label":"低法力开回蓝符文","skill":"@manasurge","interrupt":true,"recover":true,"when":{"resource":{"mana":{"maxPct":0.5}}}},
+        {"label":"遭夹击且主力法术冷却时消耗灵魂恢复","skill":"T_CONSUME_SOUL","self":true,"when":{"maxRange":1,"foes":2,"hpBelow":0.96,"resource":{"soul":{"min":4}},"cooldown":{"T_INVOKE_DARKNESS":{"min":1},"T_BLACK_ICE":{"min":1}}}},
+        {"label":"受围重创撤回","skill":"@withdraw","interrupt":true,"when":{"hpBelow":0.76,"noShield":true,"foes":3,"recentLoss":{"within":2,"min":0.23}}},
+        {"label":"保留灵魂，在前方空地补充骨卫","skill":"T_CALL_OF_THE_CRYPT","target":"nearest","aimCone":true,"when":{"maxSummons":0,"hpAbove":0.68,"resource":{"soul":{"min":4}}},"interval":12},
+        {"label":"前排减员且强敌迫近时补充骨卫","skill":"T_CALL_OF_THE_CRYPT","target":"nearest","aimCone":true,"interval":12,
+         "when":{"maxSummons":2,"rawHpAbove":0.70,"resource":{"soul":{"min":6}},"any":[{"minRank":3.2,"maxRange":4},{"foes":3},{"maxRange":2,"cooldown":{"T_INVOKE_DARKNESS":{"min":1}}}]}},
+        {"label":"反射时进入掩体","skill":"@cover","target":"nearest","when":{"minReflect":30},"maxUses":2},
+        {"label":"黑冰减速近敌","skill":"T_BLACK_ICE","clearTerrain":true,"target":"nearest","prefer":[{"maxRange":2},{"minRank":3.2}],"when":{"maxReflect":0,"resist":{"COLD":{"max":60}}}},
+        {"label":"穿过友军施放黑暗射线","skill":"T_INVOKE_DARKNESS","clearTerrain":true,"target":"nearest","prefer":[{"maxRange":2,"foeBelow":0.5},{"minRank":3.2}],"when":{"maxReflect":0,"resist":{"DARKNESS":{"max":65}}}},
+        {"label":"夜幕覆盖敌群，避开友军","skill":"T_CIRCLE_OF_DEATH","clearTerrain":true,"avoidFriends":true,"target":"cluster","when":{"maxReflect":0,"any":[{"cluster":2},{"boss":true}]}},
+        {"label":"墓穴寒气避开自身和盟友","skill":"T_CHILL_OF_THE_TOMB","clearTerrain":true,"avoidFriends":true,"target":"cluster","when":{"maxReflect":0,"minRange":4,"resist":{"COLD":{"max":60}}}},
+        {"label":"法术冷却时横移避开远处飞弹","skill":"@sidestep","target":"nearest","maxUses":3,"when":{"minRange":4,"hpAbove":0.82,"cooldown":{"T_INVOKE_DARKNESS":{"min":0.01},"T_BLACK_ICE":{"min":0.01}}}},
+        {"label":"近敌逼身时与身后骨卫换位","skill":"@screen","target":"nearest","when":{"maxRange":1,"maxFoes":1,"minSummons":1,"hpAbove":0.65},"maxUses":2},
+        {"label":"贴身时向安全格后撤","skill":"@retreat","target":"nearest","when":{"maxRange":2},"maxUses":3},
+        {"label":"进入射线射程","skill":"@approach","clearTerrain":true,"searchCells":256,"target":"nearest","rangeSkill":"T_INVOKE_DARKNESS","when":{"hpAbove":0.8}},
+        {"label":"有盾或骨卫时等待法术就绪","skill":"@wait","maxUses":4,"when":{"hpAbove":0.84,"any":[{"noShield":false},{"minSummons":1,"minRange":2}]}},
+        {"label":"单个远敌时短暂等待","skill":"@wait","maxUses":2,"when":{"hpAbove":0.93,"minRange":4,"maxFoes":1,"maxRank":2}},
+        {"label":"骨卫拦截远处敌群时等待主力法术","skill":"@wait","target":"nearest","maxUses":3,
+         "when":{"minEnemyDistance":5,"minSummons":1,"noShield":false,"rawHpAbove":0.85,"boss":false,
+                 "cooldown":{"T_INVOKE_DARKNESS":{"min":1},"T_BLACK_ICE":{"min":1}},
+                 "not":{"recentLoss":{"within":2,"min":0.05}}}},
+        {"label":"冰抗过高时在骨卫后等待黑暗射线","skill":"@wait","target":"nearest","maxUses":6,
+         "when":{"minEnemyDistance":4,"minSummons":2,"rawHpAbove":0.95,"boss":false,"maxRank":3,
+                 "cooldown":{"T_INVOKE_DARKNESS":{"min":0.01}},"resist":{"COLD":{"min":61}},
+                 "not":{"any":[{"shieldBelow":100},{"recentLoss":{"within":3,"min":0.03}}]}}}
+      ]
+    }
+  },
+  "dialogs": {"escortStats":["mag","con","wil","cun","dex"]},
+  "level": {
+    "stats":["mag","mag","mag","con","wil"],
+    "talents":{"T_BLACK_ICE":1,"T_HIEMAL_SHIELD":1,"T_CONSUME_SOUL":1,"T_BONE_ARMOUR":2,"T_CALL_OF_THE_CRYPT":5,"T_INVOKE_DARKNESS":4,"T_BLURRED_MORTALITY":3,"T_SKELETON":3,"T_RESILIENT_BONES":2,"T_SKELETON_REASSEMBLE":1,"T_CHILL_OF_THE_TOMB":1,"T_CIRCLE_OF_DEATH":1,"T_SOUL_LEECH":2,"T_GHOST_WALK":1,"T_SPECTRAL_SIGHT":1,"T_DEVICE_MASTERY":1,"T_TRACK":1}
+  },
+  "weights":{"stats.4":4,"stats.5":2,"stats.3":3,"bonuses.max_life":0.6,"bonuses.combat_spellpower":3,"bonuses.combat_spellcrit":2,"bonuses.fatigue":-1,"resists.all":5,"damage.DARKNESS":2,"damage.COLD":1.8}
+}

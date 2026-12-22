@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全职业法术伤害曲线 · PoE2-v2 · ToME Overhaul</title>
+<style>
+:root{--ink:#182f38;--quiet:#526970;--base:#f5f4ee;--card:#fffefa;--rule:#dbe1db;--teal:#006d61;--rust:#ab4c26}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--base);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1180px;margin:auto;padding:28px 30px 70px}
+header{border-top:4px solid var(--ink);padding:15px 0 9px}.line,.controls{display:flex;gap:11px 20px;flex-wrap:wrap;align-items:center}.line{justify-content:space-between}.tag{letter-spacing:.12em;color:var(--teal);font-size:12px;font-weight:700}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.3;margin:10px 0 4px;letter-spacing:-.04em}h2{margin:0 0 6px;font-size:21px}h3{font-size:16px;margin:0}
+p{margin:6px 0;color:var(--quiet)}a{color:var(--teal);text-underline-offset:3px}
+section{background:var(--card);border-radius:11px;border:1px solid var(--rule);padding:21px;margin-top:14px;min-width:0}input,select,button{font:inherit;background:white;padding:6px 10px;border:1px solid #b0c3be;color:inherit;border-radius:6px;max-width:100%}
+select,button,input[type=checkbox]{cursor:pointer}label{display:flex;align-items:center;gap:6px}.controls{font-size:14px;margin:10px 0}button{color:var(--teal);padding:3px 8px}
+small,.small,footer{font-size:13px;color:var(--quiet)}.accent{color:var(--teal);font-weight:600}.rust{color:var(--rust)}.chartrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(225px,1fr);gap:20px;align-items:center}
+#plot{display:block;width:100%;height:auto}svg text{font-size:13px;fill:var(--quiet)}.box{padding:6px 0 8px 24px;border-left:1px solid var(--rule)}.big{font-size:36px;letter-spacing:-.03em;font-weight:650;line-height:1.4}
+.tier{margin-top:13px;padding:14px 16px;background:#edf5ef;border-radius:8px}.tier b{color:#075e53}
+.scroll{overflow:auto;margin-top:12px;max-height:530px}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}th,td{white-space:nowrap;border-bottom:1px solid var(--rule);padding:9px 10px}th{position:sticky;top:0;z-index:2;background:#eef1ec;color:var(--quiet);font-weight:500}
+td:first-child,th:first-child,.left{text-align:left}#cases td:last-child,#book td:last-child{white-space:normal;min-width:225px;text-align:left;font-size:13px}#book td:nth-child(2){text-align:left}#book small{display:block}tbody tr:hover{background:#f5f8f5}.selected{background:#e7f3ec}summary{cursor:pointer;color:var(--teal);font-weight:600}details{margin:10px 0}footer{margin-top:24px}
+@media(max-width:720px){main{padding:14px 10px 44px}.chartrow{display:block}.box{border-left:0;border-top:1px solid var(--rule);padding:12px 0 0}.big{font-size:28px}section{padding:13px}.controls{gap:7px 13px}svg text{font-size:15px}select{max-width:215px}th,td{padding:8px}h2{font-size:19px}}
+</style>
+<main>
+<header>
+<div class="line"><span class="tag">TOME OVERHAUL　/　POE2-V2　·　2026.12.21</span><a href="index.html#staff">返回全职业词条池</a></div>
+<h1>50 级法术伤害与原版倍率</h1>
+<p>对照 1.7.6 与改版的单目标直击。默认比较各技能 5/5、职业初始精通、五阶宝石。原版法强取同一条有效等级曲线，精通 1.3 满投时为 79.4。</p>
+<div class="controls"><a href="#rotations">六次施法倍率</a><a href="#terrain">满级爆破专家</a><a href="poe2-v2-level50-spell-ratios.csv">50 级对照数据</a><a href="#skills">查 97 系 388 项技能</a><a href="spell-balance.md">公式与实测</a><a href="global-review.md">独立复评</a></div>
+</header>
+<section>
+<div class="line"><h2>单个技能对比大法师闪电术</h2><span class="small">零抗 · 零护甲 · 单目标 · 默认不暴击</span></div>
+<div class="controls">
+<label>职业<select id="job"></select></label>
+<label>宝石阶级<select id="tier"><option value="1">一阶</option><option value="2">二阶</option><option value="3">三阶</option><option value="4">四阶</option><option value="5" selected>五阶</option></select></label>
+<label><input type="checkbox" id="power">带威力特效</label>
+<label><input type="checkbox" id="gear">等额装备与暴击</label>
+</div>
+<div class="line small"><span class="accent" id="legend"></span><span class="rust">┄┄　大法师 · 闪电术均值</span></div>
+<div class="chartrow"><svg id="plot" role="img" aria-label="技能投入一至五点后的伤害曲线"></svg><div class="box" id="result"></div></div>
+<div class="tier" id="gem"></div>
+<p class="small" id="assumptions"></p>
+<details id="all"><summary>查看 12 个职业的代表技能与各自条件</summary><div class="scroll"><table id="cases"></table></div></details>
+</section>
+<section id="rotations">
+<h2>六次施法后，职业间的倍率变了吗？</h2>
+<p>各版分别除以同版大法师的平均直击。原版和改版的倍数越接近，保留的职业差异越完整。中间列保留之前每阶加 10 个百分点的试值。三列倍率均按无装备、非暴击计算。</p>
+<div class="controls"><label>主动技能投入<select id="ranks"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label><span class="small" id="rmeta"></span></div>
+<div class="scroll"><table id="rot"></table></div>
+<p class="small">爆破专家、炼金保护固定 5/5，按开阔地计算。忽略行动速度、资源、移动、持续伤害、召唤物和额外触发。装备开关仅影响此表中的平均直击。</p>
+<p class="small" id="sensitivity"></p>
+</section>
+<section id="terrain">
+<div class="line"><h2>满级爆破专家在不同地形的增伤</h2><a href="poe2-v2-level50-bomb-terrain.csv">原版与改版明细</a></div>
+<p>固定 50 级，爆炸系四项全满，使用五阶宝石，无装备加成、无充能、非暴击。以下数据独立于上方开关。爆破专家只增强炸弹投掷，烈性炸弹不受地形增伤，炼金保护只提供防护。</p>
+<div class="scroll"><table id="terrainData"></table></div>
+<p class="small">投掷列为改版靶标实际扣血。每六次施法包含两次投掷，倍数相对大法师平均直击 271.15。原版公式使用同一地形的投射格数，结果与改版一致。</p>
+</section>
+<section id="skills">
+<h2>逐技能公式与曲线</h2>
+<p>以统一精通 1.3 比较。每列使用有效等级，最后两列分别模拟满投后已学技能 +1 或精通 +0.35。每跳、触发、武器倍数及 INC 百分点保留原单位。空白表示缺少独立伤害值。</p>
+<div class="controls">
+<label>职业<select id="owner"></select></label>
+<label>类型<select id="filter"></select></label>
+<label>名称<input type="search" placeholder="技能、系别或英文 ID" id="q"></label>
+<button id="clear">重置</button><span class="small" id="count"></span>
+</div>
+<div class="scroll"><table id="book"></table></div>
+<p class="small">S 为有效等级决定的基础伤害函数，W 为武器倍率，R 为等级参考强度。列表中同一技能可分多行，点击技能名可查对应 Lua 源文件。炸弹条目统一按一阶无特效计。</p>
+<div class="controls"><a href="poe2-v2-spell-curves.csv">各技能曲线</a><a href="spell-getters.csv">721 项原始函数值</a><a href="spell-trees.csv">职业与系别</a><a href="spell-class-hits.csv">职业对照</a><a href="spell-six-casts.csv">六次施法数据</a><a href="bomb-hits.csv">炸弹实测</a></div>
+</section>
+<footer>技能与宝石来自本地改版引擎。六次施法为公式估算，所有装备增幅按相同类型适配的假设计算。法杖按系随机词条仍是模拟提案。<a href="README.md">数据目录</a></footer>
+</main>
+<script>
+const data=__SPELLS__;
+const $=id=>document.getElementById(id),num=n=>n.toFixed(1);
+const jobs=data.examples,labels=x=>x.map(v=>'<option>'+v+'</option>').join(''),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+$('job').innerHTML=labels(jobs.map(j=>j.job));$('job').selectedIndex=5;
+$('owner').innerHTML=labels(['全部职业',...jobs.map(j=>j.job)]);
+$('filter').innerHTML=labels(['全部类型',...new Set(data.spells.map(s=>s.role))]);
+const bomb=id=>id==='T_THROW_BOMB'||id==='T_SHOCKWAVE_BOMB';
+function gem(k){const tier=+$('tier').value;return data.gemMult[k][tier-1]*(1+($('power').checked?tier*.05:0))}
+function scale(v,id,crit,k){return v*(bomb(id)?gem(k):1)*($('gear').checked?1.46*(1+(id==='T_FLASH_FREEZE'?0:Math.min(100,41+crit))*.0151):1)}
+function table(id,col,rows){$(id).innerHTML='<thead><tr>'+col.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>'}
+const td=(v,c='')=>'<td class="'+c+'">'+v+'</td>';
+function draw(){
+ const idx=$('job').selectedIndex,j=jobs[idx],vals=jobs.map(j=>j.v.map((v,k)=>scale(v,j.id,j.crit[k],k))),a=vals[idx],b=vals[0];
+ const svg=$('plot'),small=svg.clientWidth<470,w=small?420:666,h=265,top=22,bot=226;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const step=Math.ceil(Math.max(...a,...b)/4/20)*20,x=i=>67+i*(w-117)/4,y=v=>bot-(bot-top)*v/(4*step);
+ let s='';
+ for(let i=0;i<5;i++)s+='<path stroke="#d6dfda" d="M44 '+y(i*step)+' H'+(w-48)+'"/><text x="36" text-anchor="end" y="'+(y(i*step)+4)+'">'+i*step+'</text><text x="'+x(i)+'" y="252" text-anchor="middle">'+(i+1)+' 点</text>';
+ for(const [line,col,ref]of [[a,'#006d61',false],[b,'#ab4c26',true]]){
+ s+='<polyline fill="none" stroke="'+col+'" stroke-width="'+(ref?2.4:3.4)+'" '+(ref?'stroke-dasharray="6 5"':'')+' points="'+line.map((v,n)=>x(n)+','+y(v)).join(' ')+'"/>';
+ line.forEach((v,n)=>{s+='<circle cx="'+x(n)+'" cy="'+y(v)+'" r="'+(ref?3:4.5)+'" fill="'+col+'"><title>'+(n+1)+' 点，'+num(v)+'</title></circle>';
+ if(!ref)s+='<text text-anchor="middle" x="'+x(n)+'" y="'+(b[n]>v&&y(v)<bot-22?y(v)+19:Math.min(y(v),y(b[n]))-11)+'" style="paint-order:stroke;stroke:#fffefa;stroke-width:4;fill:'+col+';font-weight:600">'+num(v)+'</text>'});
+ }
+ svg.innerHTML=s;
+ $('legend').textContent='━━　'+j.job+' · '+j.name;
+ const gain=j.plus/j.v[4]*(bomb(j.id)?gem(5)/gem(4):1);
+ $('result').innerHTML='<small>等级 50，投入 5 点，精通 '+j.mastery.toFixed(1)+'，冷却 '+j.cd+'</small><div class="big accent">'+num(a[4])+'</div><b>为闪电术的 '+(a[4]/b[4]).toFixed(3)+' 倍</b><p class="small">同档闪电术 '+num(b[4])+'。该技能再加 1 级，基础伤害提高 '+num((gain-1)*100)+'%。</p><p>'+j.note+'</p>';
+ const tier=+$('tier').value,m0=jobs.find(x=>x.id==='T_THROW_BOMB').v[4];
+ $('gem').innerHTML='<b>炸弹投掷</b>　满投一阶基础 '+num(m0/data.openMult)+' × 阶级 '+data.gemMult[4][tier-1].toFixed(4)+' × 特效 '+(1+($('power').checked?tier*.05:0)).toFixed(2)+' × 开阔地爆破专家 '+data.openMult.toFixed(4)+' = <b>'+num(m0*gem(4))+'</b>。未计装备与暴击。';
+ $('assumptions').textContent=$('gear').checked?'统一给各伤害类型 +46% INC、41% 暴击率和 251% 暴击倍率。灵魂腐蚀另加自身暴击率，闪电术取随机期望。':'宝石控件只改变两种炸弹。装备开关对所有职业使用相同加成和基础暴击，额外计算灵魂腐蚀的暴击率。';
+ table('cases',['职业','技能','精通','1 点','2 点','3 点','4 点','5 点','说明'],jobs.map((v,n)=>'<tr class="'+(idx===n?'selected':'')+'">'+td(v.job)+td(v.name)+td(v.mastery.toFixed(1))+vals[n].map(z=>td(num(z))).join('')+td(v.note)+'</tr>'));
+ rotate();
+}
+function rotate(){
+ const k=+$('ranks').value-1;
+ const v=data.scenarios.map(r=>avg(r.terms[k].map((v,n)=>scale(v,r.ids[n],r.bonus[k][n],k))));
+ const variant=(+$('tier').value-1)*2+Number($('power').checked);
+ $('rmeta').textContent='等级 50　·　沿用上方宝石设置　·　'+($('gear').checked?'显示等额装备期望':'显示非暴击直击');
+ table('rot',['职业','原版','上次试值','当前改版','平均直击','六次施放顺序'],data.scenarios.map((r,n)=>{
+   const ratios=r.relative[k],vals=ratios[ratios.length===1?0:variant];
+   return '<tr>'+td(r.job)+vals.map((x,i)=>td(x.toFixed(3)+'×',i===2?'accent':'')).join('')+td(num(v[n]))+td(r.sequence.join(' → '),'left')+'</tr>';
+ }));
+ const a=data.scenarios.find(r=>r.job==='星月术士');
+ $('sensitivity').textContent='额外情景按裸技能计算。星月术士若让目标一直留在两个地面效果内，从施放后下一次起计跳，平均伤害可由 '+num(avg(a.terms[k]))+' 变成 '+num(avg(a.terms[k])+a.after[k]/6)+'。死灵法师的折磨灵魂需要目标带有灵魂吸取。';
+}
+function list(){
+ const q=$('q').value.trim().toLowerCase(),owner=$('owner'),f=$('filter');
+ const rows=data.spells.filter(s=>(!owner.selectedIndex||s.job.includes(owner.value))&&(!f.selectedIndex||f.value===s.role)&&(!q||[s.id,s.en,s.name,s.school,s.tree,s.job].join(' ').toLowerCase().includes(q)));
+ $('count').textContent=new Set(rows.map(s=>s.id)).size+' 项技能 · '+rows.length+' 行';
+ const lev=[1.3,2.6,3.9,5.2,6.5,7.8,8.25];
+ table('book',['技能与系别','口径','1.3','2.6','3.9','5.2','6.5','+1 级','+0.35','公式与条件'],rows.map(s=>'<tr>'+td('<a href="../../../overhaul/game/modules/tome/'+s.source+'#L'+s.line+'" title="'+s.id+' · '+s.source+' / '+s.line+'">'+s.name+'</a><small>'+s.school+' · '+s.mode+'</small>')+td(s.role)+lev.map(l=>{const v=s.values[data.levels.indexOf(l)];return td(v==null?'—':s.role.includes('倍率')?'×'+v.toFixed(2):num(v)+(s.role.startsWith('INC')?'%':''),l===6.5?'accent':'')}).join('')+td((s.expr||'')+'<small>'+s.note+'</small>')+'</tr>'));
+}
+$('clear').onclick=()=>{$('owner').selectedIndex=0;$('filter').selectedIndex=0;$('q').value='';list()};
+for(const id of ['job','tier','power','gear'])$(id).onchange=draw;
+$('ranks').onchange=rotate;
+$('owner').onchange=$('filter').onchange=$('q').oninput=list;
+window.addEventListener('resize',draw);
+table('terrainData',['地形','投射格数','专家 MORE','月亮石投掷','钻石投掷','月亮石六次均值','钻石六次均值'],
+ data.terrain.filter(t=>t.gem==='MOONSTONE').map(t=>{
+   const u=data.terrain.find(v=>v.shape===t.shape&&v.gem==='DIAMOND');
+   const ratio=v=>num(v.mean_current)+' · '+v.ratio_current.toFixed(3)+'×';
+   return '<tr>'+td(t.terrain)+td(t.throw_grids)+td('+'+t.expert_more_pct.toFixed(2)+'%','accent')+td(num(t.throw_hit))+td(num(u.throw_hit))+td(ratio(t))+td(ratio(u))+'</tr>';
+ }));
+draw();list();
+</script>
+</html>

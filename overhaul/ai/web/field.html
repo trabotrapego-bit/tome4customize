@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>远征复盘 · ToME 1.7.6</title>
+<style>
+:root{color-scheme:dark;--bg:#09141c;--panel:#10202b;--line:#263c49;--dim:#a9c0ce;--text:#edf7fd;--a:#76e8c5;--b:#87bcff;--warn:#ffad83;--bad:#ff9091}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:14px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1400px;margin:auto;padding:22px clamp(12px,3.2vw,46px)}header,nav,.head,.controls,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;padding-bottom:0}nav{gap:18px}
+h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:.07em}h2{font-size:17px}a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+small,.sub,footer{color:var(--dim);font-size:12px}.tag{color:var(--a);letter-spacing:.15em;font-weight:600;font-size:11px}
+button,select,input{font:inherit;color:inherit;border-radius:7px;border:1px solid #385363;background:#132b38;padding:6px 11px;max-width:100%;min-width:0}
+select{max-width:min(100%,320px)}button{cursor:pointer}button:hover,button.on{border-color:var(--a);background:#20424a;color:var(--a)}
+:focus-visible{outline:2px solid #ffdf9c;outline-offset:2px}button:disabled{opacity:.45;cursor:default}button.primary{color:#092720;background:var(--a);border:1px solid var(--a);font-weight:bold}
+button.link{border:none;background:transparent;color:var(--a);padding:4px 2px;text-align:left}
+main{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-bottom:0}
+section,.metric,aside{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0;padding:18px 20px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric strong{display:block;font-size:clamp(22px,2.15vw,33px);letter-spacing:.02em;line-height:1.4;margin:4px 0}
+.metric b{font-weight:400;color:var(--dim);font-size:14px;margin-left:5px}
+.good,.level,.allocate,.dialog,.heal,.gear,.boss,.zone{color:var(--a)}.bad,.hurt,.death,.friendly,.interrupt{color:var(--bad)}.hot,.wait,.stop,.otherBoss{color:var(--warn)}.blue,.rule,.skill,.loot{color:var(--b)}
+.head{justify-content:space-between;margin-bottom:12px}.sub,.wide{overflow-wrap:anywhere}.timing{display:flex;overflow:hidden;border-radius:5px;height:13px;background:#213844;margin:10px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--dim)}summary:hover{color:var(--text)}
+.scroll{overflow:auto;max-height:340px}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:13px}
+th,td{padding:7px 11px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#172e3a;color:var(--dim);font-weight:500}td:first-child,th:first-child{text-align:left}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:15px}.head .sub{flex:1;text-align:right}
+#chart{display:block;width:100%;height:107px;cursor:crosshair;background:#0b1b24;border-radius:8px}
+#scrub{width:100%;accent-color:var(--a);margin:8px 0;cursor:pointer;padding:0}
+.controls{gap:7px;margin:5px 0 12px}.controls input{flex:1;min-width:98px}#cursor{margin-left:auto;color:var(--dim)}
+#matches,#notes{height:372px;overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line)}
+#matches button{display:grid;grid-template-columns:75px 1fr;gap:7px;border-radius:0;background:transparent;border:0;width:100%;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#matches button:hover,#matches button.picked{background:#1d3b47}#matches b{font-weight:500}#notes>div{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#notes small,#matches small{display:block}#state{padding:9px 0}#state strong{font-size:19px}#state .hp{height:6px;border-radius:6px;overflow:hidden;background:#263c49;margin:6px 0}
+#state .hp i{height:100%;display:block;background:var(--a)}#state .hp.low i{background:var(--bad)}
+#alerts:empty{display:none}#alerts{padding:9px 16px;border-radius:8px;background:#45282a}
+footer{padding-bottom:36px}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}#matches{height:235px}#notes{height:auto;max-height:325px}aside{grid-row:1}header,main{padding-top:14px}section,aside,.metric{padding:12px}#cursor{margin-left:0}.controls select{flex:1}.head{gap:6px}#mainNav{gap:9px}}
+</style>
+<header>
+<div><div class="tag">TALES OF MAJ'EYAL &ensp; / &ensp; 1.7.6</div><h1>远征复盘</h1></div>
+<nav id="mainNav"><a href="REPORT.html">测试总览</a><a href="paired/RESULTS.md">迷宫对照</a><a href="REPLAY.html">异常片段</a><select id="hero" aria-label="切换角色"></select></nav>
+</header>
+<main>
+<div id="alerts" class="bad"></div>
+<div id="metrics" class="metrics"></div>
+<section>
+<div class="head"><h2>端到端用时</h2><span class="sub" id="range"></span></div>
+<div id="bounds">
+<div class="controls"><label>从 <select id="since" aria-label="起始计时段"></select></label>
+<label>到 <select id="until" aria-label="结束计时段"></select></label>
+<button id="reset-period">全部计时段</button></div>
+<p id="span-wall"></p><p class="sub" id="span-detail"></p>
+<details><summary>分段间隔明细</summary><div id="gaps"></div></details>
+</div>
+<div class="timing" id="clock"></div><div id="legend" class="legend"></div>
+<div id="waits"></div><div id="trips"></div>
+<details><summary>实际进图到离开 · 跨段连续计时</summary><div id="visits"></div></details>
+<details><summary>每段内的楼层耗时和回访</summary><div id="segments"></div></details>
+<details><summary>计时口径和限制</summary>
+<p class="sub">每段从发送首条远征指令开始计时。最后一次工具回传缺失时以本地记录完成时间为止。上方总览卡片与彩条统计各计时段的合计。选定起止计时段后，实际跨度包括各段及其间的开发、冷启动和检查。段间时间归因不明确时单列，不能用它稀释等待占比。同一角色的死亡、撤回与异常均保留。</p>
+<p class="sub">Codex 用时按上次结果返回到下次指令发出之间的间隔估算，扣去单独记录的工具和人工时间，仍可能包含诊断和调度。实际纯思考时间不可直接观测。引擎批次以外的单动作、保存和本地处理归入本地其余执行，地图切换和存档另列参考，不重复相加。连续远征可能跨版本，不能当成同版本配对测试。</p>
+</details></section>
+<section id="review"><div class="head"><h2>逐行动回放</h2><span id="integrity" class="sub"></span></div>
+<canvas id="chart" aria-label="角色生命占比走势，红线表示角色死亡，金线表示首领击杀"></canvas>
+<input type="range" min="0" value="0" id="scrub" aria-label="回放进度">
+<div class="controls"><button id="prev">上一步</button><button class="primary" id="play">播放</button><button id="next">下一步</button>
+<select id="speed" aria-label="回放速度"><option value="1">每秒 1 步</option><option value="5" selected>每秒 5 步</option><option value="20">每秒 20 步</option><option value="60">每秒 60 步</option></select><span id="cursor"></span></div>
+<div class="sub">曲线为生命占比。金线标记首领击杀，红线标记玩家死亡。每次读档使用独立的场次与行动编号。点击曲线、拖动进度条或选择下方事件定位。</div>
+</section>
+<div class="split"><section><div class="head"><h2>查找事件</h2><span class="sub" id="found"></span></div>
+<div class="controls"><select id="filter" aria-label="事件类型"></select><select id="place" aria-label="区域"></select><input id="query" placeholder="搜技能、装备或敌人" aria-label="搜索事件"></div>
+<div id="matches"></div><div class="controls"><button id="earlier">上一页</button><button id="later">下一页</button><small id="page"></small></div>
+</section>
+<aside><div class="head"><h2 id="area">当前行动</h2><span id="tick" class="sub"></span></div><div id="state"></div><div id="notes"></div></aside></div>
+<section><div class="head"><h2>场次与数据完整性</h2><span class="sub" id="span"></span></div><div id="sessions"></div><details><summary id="check"></summary><div id="receipts"></div></details></section>
+</main>
+<footer>本页仅用于离线复盘，含完整结算信息。显示玩家行动及与玩家有关的事件摘要。精确顺序以数据库的事件序号为准。加点和存档回执定位于指令完成时的行动，可能晚于实际生效时刻。相同行动可包含多个游戏时刻。<br><span id="time"></span></footer>
+<script type="application/json" id="source">__FIELD_DATA__</script>
+<script>__FITTING_SCRIPT__</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id),data=JSON.parse($("source").textContent)
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+const fmt=(v,n=2)=>v==null?"—":Number(v).toFixed(n)
+const count=n=>Number(n||0).toLocaleString("zh-CN")
+const opts=items=>items.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join("")
+const states={complete:"已完成",arrived:"抵达并存档",withdrawn:"已撤回",recovered:"死亡后返回",victory:"通关",fault:"故障",hold:"等待指令",death:"死亡",paused:"暂停"}
+const types={routine:"常规",risk:"险情",boss:"首领",fault:"故障",unknown:"其他"}
+const parts=[["gameBatch","引擎批次","#6addc0"],["localOther","本地其余执行","#76aff4"],["tool","工具","#b5a3ff"],["estimatedCodex","Codex 估算","#ffad83"],["human","人工","#ff809a"],["unassigned","未归因","#61728c"]]
+const categories={key:["关键事件","death","boss","otherBoss","level","allocate","dialog","wait","stop","interrupt","zone"],grow:["升级、奖励与加点","allocate","level","dialog"],dialog:["对话选择","dialog"],equip:["换装与转化","gear"],loot:["拾取","loot"],boss:["首领战果","boss","otherBoss"],friendly:["同阵营误伤","friendly"],death:["角色死亡","death"],help:["等待与中断","wait","stop","interrupt"],interrupt:["指令故障与中断","interrupt"],combat:["伤害与治疗","hurt","heal","deal","friendly"],aim:["单体射击结算","aim","redirect"],redirect:["实际目标改变","redirect"],rule:["战斗决策","rule","skill"],status:["状态变化","status"],save:["存档","save"],all:["全部事件"]}
+const grid=(header,rows)=>`<div class="scroll"><table><thead><tr>${header.map(t=>"<th>"+t+"</th>").join("")}</tr></thead><tbody>${rows.map(r=>"<tr>"+r.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")}</tbody></table></div>`
+const metric=(label,num,suffix,sub,style="")=>`<div class="metric"><span class="sub">${label}</span><strong class="${style}">${num}<b>${suffix}</b></strong><small>${sub}</small></div>`
+let role,frames,entries,pos=0,timer,results=[],page=0,indices=new Map()
+const jumpButton=(id,label)=>id==null?esc(label):`<button class="link" data-pos="${id}">${esc(label)} ↗</button>`
+function period(){
+ const a=+$("since").value,b=+$("until").value,rows=role.routes.slice(a,b+1)
+ if(!rows.length)return
+ const elapsed=(Date.parse(rows.at(-1).end)-Date.parse(rows[0].start))/1000
+ const sum=k=>rows.reduce((t,r)=>t+(r.clock[k]||0),0),timed=sum("wall")
+ const inter=elapsed-timed,gaps=role.totals.gaps.slice(a,b)
+ $("span-wall").textContent="实际跨度 "+fmt(elapsed,3)+" 秒　已计时 "+fmt(timed,3)+" 秒　段间 "+fmt(inter,3)+" 秒"
+ $("span-detail").textContent=parts.map(([k,title])=>title+" "+fmt(sum(k))+" 秒").join("　")+
+   "　段内等待占比 "+fmt(100*sum("estimatedCodex")/Math.max(.001,timed),1)+"%"
+ $("gaps").innerHTML=gaps.length?grid(["上段","下段","间隔 s"],gaps.map(i=>[esc(i.previous),esc(i.following),fmt(i.seconds,3)])):"无段间等待"
+}
+function allPeriods(){
+ $("bounds").hidden=!role.routes.length
+ $("since").innerHTML=$("until").innerHTML=opts(role.routes.map((r,i)=>[i,r.id]))
+ $("since").value=0;$("until").value=role.routes.length-1;period()
+}
+$("since").onchange=()=>{if(+$("since").value>+$("until").value)$("until").value=$("since").value;period()}
+$("until").onchange=()=>{if(+$("since").value>+$("until").value)$("since").value=$("until").value;period()}
+$("reset-period").onclick=allPeriods
+function overview(){
+ allPeriods()
+ $("visits").innerHTML=grid(["入口回放","经过类型","首清 s","至换区 s","清后存档 s","首清前介入","全段介入","等待估算 s","段外 s","计时段"],role.visits.map(v=>{
+   const sid=role.sessions.findIndex(s=>s.session===v.startSession)
+   const first=v.first>=10?'<span class="hot">'+fmt(v.first,3)+'</span>':fmt(v.first,3)
+   const known=(value,gap)=>value==null?"—":(gap>.005?"≥ ":"")+value
+   return [jumpButton(indices.get(sid+"/"+v.afterAction),v.area),!v.entered?"入场时间缺失":v.inherited?"续档回访":v.revisit?"回访":v.first==null?"经过 / 未清":"首次进入",
+     first,fmt(v.through,3),fmt(v.saved,3),known(v.beforeClear,v.gapToClear),known(v.interventions,v.gap),known(v.estimatedCodex?.toFixed(2),v.gap),fmt(v.gap),esc((v.routes||[]).join(" · "))]
+ }))+ '<p class="sub">以确认进图的回执为起点，包含读档、暂停和未归因的段外时间。首清取首次有效清场，存档取清场后的末次保存，至换区也包含原路撤回。缺失数据用横线表示，≥ 表示仅能核实段内记录。点击区域可定位回放。</p>'
+ const t=role.totals,c=t.times,r=role.stats,frac=t.fraction*100
+ $("alerts").textContent=[...role.issues,...(r.friendlyLoss?[`同阵营单位因玩家或其召唤物损失 ${fmt(r.friendlyLoss,1)} 生命，可筛选同阵营误伤查看。`]:[])].join(" · ")
+ $("metrics").innerHTML=metric("已计时远征",fmt(c.wall),"秒",role.routes.length+" 段 · 包含撤回和故障")+
+ metric("段内 Codex 等待估算",c.wall?fmt(frac,1):"—","%",t.waits+" 次 · 目标 ≤ 10%",frac>10?"hot":t.between||!c.wall||c.unassigned?"":"good")+
+ metric("玩家行动",count(r.actions),"次",count(r.decisions)+" 次战术 · "+count(r.pickup)+" 次拾取 · "+count(r.deaths)+" 次死亡","blue")+
+ metric("首领击杀 · 玩家及召唤物",count(r.bosses),"次","本人 "+count(r.directBosses)+" · 召唤物 "+count(r.summonBosses)+" · 另有同阵营 "+count(r.alliedBosses),"good")
+ $("range").textContent="该角色首末指令跨度 "+fmt(t.span,2)+" 秒，其中已计时 "+fmt(c.wall,2)+" 秒，段间 "+fmt(t.between,2)+" 秒。段间含开发与分析，未计入段内等待占比。共 "+count(t.localCalls)+" 次本机接口调用"
+ if(r.movementAttempts)$("range").textContent+=" · 位移回执 "+count(r.movementAttempts)+" 次 · 未能移位 "+count(r.movementBlocked)+" 次 · 落点偏移 "+count(r.movementOffTarget)+" 次"
+ if(r.shotChecks)$("range").textContent+=" · 单体射击结算 "+count(r.shotChecks)+" 次 · 命中 "+count(r.shotHits||0)+" 次 · 目标改变 "+count(r.shotOther||0)+" 次 · 缺编号 "+count(r.shotUnverified||0)+" 次"
+ $("clock").innerHTML=parts.map(([k,n,color])=>`<div style="width:${100*c[k]/Math.max(.001,c.wall)}%;background:${color}" title="${n} ${fmt(c[k],3)} 秒"></div>`).join("")
+ $("legend").innerHTML=parts.map(([k,n,color])=>`<span style="--c:${color}">${n} <b>${fmt(c[k],3)}</b> 秒</span>`).join("")
+ $("waits").innerHTML='<p class="sub">'+Object.entries(types).map(([k,n])=>n+" "+(t.counts[k]||0)+" 次 / "+fmt(t.estimated[k]||0)+" 秒").join("　")+"　工具报错 "+t.faults+" 次</p>"
+ $("trips").innerHTML=grid(["计时段","结果","实耗 s","引擎批次 s","工具 s","介入","等待估算 s","等待占比","保存 s","换区 s","末次回传"],role.routes.map(v=>{
+   const c=v.clock,ratio=100*c.estimatedCodex/Math.max(c.wall,.001),sid=role.sessions.findIndex(s=>s.session===v.session)
+   return [jumpButton(indices.get(sid+"/"+v.startAction),v.id),esc(states[v.status]||v.status),fmt(c.wall,3),fmt(c.gameBatch),fmt(c.tool),v.waits.length,fmt(c.estimatedCodex),`<span class="${ratio>10?'hot':'good'}">${fmt(ratio,1)}%</span>`,fmt(v.saving),fmt(v.transition),v.finalReceipt?"已计入":"未记录"]
+ }))
+ $("segments").innerHTML=grid(["区域","时段","经过类型","首清 s","至换层 s","至存档 s","本地执行 s","行动","介入","等待估算 s"],role.routes.flatMap(v=>v.segments.map(w=>[esc(w.area),esc(v.id),w.revisit?"回访":w.first==null?"经过 / 未清":"首清",fmt(w.first),fmt(w.through),fmt(w.saved),fmt(w.active),w.actions,w.interventions,fmt(w.estimatedCodex)])))+
+ '<p class="sub">同一行的首清、换层、保存均从入场或计时开始累计，不能相加。空白表示该段未达到相应条件。清场按原版可达探索判定，封印区和未完成的可选任务另行记录。</p>'
+ $("integrity").textContent=count(r.events)+" 条原始事件 · "+role.sessions.length+" 次启动 · "+role.finished+" 个曾清场楼层"
+ $("span").textContent="整本旅程跨度 "+fmt(role.span/60,1)+" 分钟，含开发与测试间隔"
+ $("sessions").innerHTML=grid(["场次","会话标识","事件","行动","状态"],role.sessions.map((s,i)=>[i+1,esc(s.session),count(s.total),count(s.actions),s.fault?"异常":s.closed?"已结束":"快照时运行中"]))
+ $("check").textContent="已定位 "+role.receipts.filter(t=>t.linked).length+" / "+role.receipts.length+" 条对话、加点、装备与存档回执"
+ $("receipts").innerHTML=grid(["类型","区域","行动","时间","回执内容","匹配"],role.receipts.map(v=>[esc(v.title),esc(v.area),v.action,esc(v.at.slice(11,19)),esc(v.detail),v.linked?"已定位":"待核对"]))
+ $("time").textContent="数据截至 "+data.generated+" · "+role.profile
+}
+let background
+function chart(){
+ const cn=$("chart"),w=cn.clientWidth,h=cn.clientHeight,ratio=window.devicePixelRatio||1
+ cn.width=Math.round(w*ratio);cn.height=Math.round(h*ratio)
+ const bg=document.createElement("canvas")
+ bg.width=cn.width;bg.height=cn.height
+ const ctx=bg.getContext("2d")
+ ctx.scale(ratio,ratio)
+ ctx.strokeStyle="#253d4c";ctx.lineWidth=1
+ for(let y of [.25,.50,.75]){ctx.beginPath();ctx.moveTo(0,h*y);ctx.lineTo(w,h*y);ctx.stroke()}
+ let from=0,lowest=1,px=-1
+ ctx.beginPath();ctx.strokeStyle="#73e2c3";ctx.lineWidth=1.5
+ function sample(){if(px<0)return;const y=4+(h-8)*(1-lowest);if(!from)ctx.moveTo(px,y);else ctx.lineTo(px,y);from++}
+ frames.forEach((f,i)=>{
+   if(!f[8])return
+   const x=Math.floor((w-1)*i/Math.max(1,frames.length-1))
+   if(px!==x){sample();lowest=1;px=x}
+   lowest=Math.max(0,Math.min(lowest,f[7]/f[8]))
+ })
+ sample();ctx.stroke()
+ for(const k of ["boss","death"])for(const [i,e] of entries)if(e[2]===k){
+   ctx.fillStyle=k==="death"?"#ff707b":"#f7c87c";ctx.fillRect((w-1)*i/Math.max(1,frames.length-1),0,k==="death"?3:1.5,h)
+ }
+ background=bg;paint()
+}
+function paint(){
+ const c=$("chart"),ctx=c.getContext("2d")
+ ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(background,0,0)
+ ctx.fillStyle="white";ctx.fillRect((c.width-3)*pos/Math.max(1,frames.length-1),0,3,c.height)
+}
+const label=f=>(f[0]+1)+" / "+f[1]
+function projectionText(e){
+ const v=e[6]
+ if(!v)return esc(e[4])
+ const rows=Object.entries(v.changes).sort(([a],[b])=>Number(a.includes("."))-Number(b.includes("."))||a.localeCompare(b))
+ return esc(v.summary)+grid(["属性","换前","预计","复核偏差"],rows.map(([k,[x,y]])=>[
+  '<span title="'+esc(k)+'">'+esc(fitting.label(k))+'</span>',esc(x),esc(y),k in v.deviations?"实测 "+esc(v.deviations[k][1]):"—"
+ ]))
+}
+function show(at){
+ pos=Math.max(0,Math.min(frames.length-1,Number(at)))
+ const f=frames[pos],hp=f[8]?100*f[7]/f[8]:null
+ $("cursor").textContent="场次 / 行动　"+label(f)+"　·　"+count(pos+1)+" / "+count(frames.length)
+ $("scrub").value=pos
+ $("area").textContent=f[2]+"　"+(f[3]||"—")+" 级"
+ $("tick").textContent="时刻 "+f[4]+(f[5]==null?"":"　("+f[5]+", "+f[6]+")")
+ $("state").innerHTML=(hp==null?"读档 / 进入场景":`<strong>${fmt(f[7],1)} / ${fmt(f[8],1)}</strong>　生命　护盾 ${fmt(f[9],1)}${f[12]!=null?"　空气 "+fmt(f[12],0):""}<div class="hp ${hp<50?"low":""}"><i style="width:${Math.max(0,Math.min(hp,100))}%"></i></div>`)+`<span class="sub">${esc(f[10])} · 本步 ${f[11].length} 条相关记录</span>`
+ $("notes").innerHTML=f[11].map(e=>`<div><span class="${e[2]}">${esc(e[3])}</span><small>${projectionText(e)}</small><small>${e[0]?"序号 "+e[0]:"控制回执"}${e[1]!=null?" · 时刻 "+e[1]:""}${e[5]?" · "+esc(e[5]):""}</small></div>`).join("")||'<div class="sub">本步无额外事件</div>'
+ $("notes").scrollTop=0
+ $("prev").disabled=pos===0;$("next").disabled=pos>=frames.length-1
+ document.querySelectorAll("#matches button").forEach(b=>b.classList.toggle("picked",Number(b.dataset.pos)===pos))
+ paint()
+}
+function paginate(){
+ const total=Math.max(1,Math.ceil(results.length/70))
+ page=Math.max(0,Math.min(page,total-1))
+ $("matches").innerHTML=results.slice(page*70,page*70+70).map(([i,e])=>`<button data-pos="${i}" class="${i===pos?"picked":""}"><small>${label(frames[i])}</small><span><b class="${e[2]}">${esc(e[3])}</b><small>${esc(e[5]||frames[i][2])}　${esc(e[6]?.summary||e[4])}</small></span></button>`).join("")||'<p class="sub">未找到符合条件的记录</p>'
+ $("matches").scrollTop=0;$("found").textContent=count(results.length)+" 条"
+ $("earlier").disabled=page===0;$("later").disabled=page===total-1;$("page").textContent=(page+1)+" / "+total
+}
+function filter(){
+ const kind=$("filter").value,needle=$("query").value.toLowerCase().trim(),place=$("place").value
+ const allowed=new Set(categories[kind].slice(1))
+ results=entries.filter(([i,e])=>(kind==="all"||allowed.has(e[2]))&&(!place||place===(e[5]||frames[i][2]))&&(!needle||[e[3],e[4],e[5]||frames[i][2],...Object.keys(e[6]?.changes||{}).map(fitting.label)].join(" ").toLowerCase().includes(needle)))
+ page=0;paginate()
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="播放"}
+function play(){
+ stop();if(pos>=frames.length-1)show(0)
+ $("play").textContent="暂停"
+ timer=setInterval(()=>{show(pos+1);if(pos===frames.length-1)stop()},1000/Number($("speed").value))
+}
+function load(){
+ stop();role=data.profiles[Number($("hero").value)]
+ frames=role.frames;entries=[];indices=new Map();const places=new Set()
+ frames.forEach((f,i)=>{indices.set(f[0]+"/"+f[1],i);places.add(f[2]);f[11].forEach(e=>{entries.push([i,e]);if(e[5])places.add(e[5])})})
+ $("place").innerHTML=opts([["","所有区域"],...Array.from(places,k=>[k,k])])
+ $("query").value="";$("filter").value="key";$("scrub").max=frames.length-1
+ overview();filter();chart()
+ show(entries.find(e=>e[1][2]==="death")?.[0]??entries.find(e=>e[1][2]==="boss")?.[0]??0)
+}
+$("hero").innerHTML=opts(data.profiles.map((p,i)=>[i,p.name+" · "+p.hero]))
+$("filter").innerHTML=opts(Object.entries(categories).map(([k,v])=>[k,v[0]]))
+$("hero").onchange=load
+$("filter").onchange=$("place").onchange=$("query").oninput=filter
+$("earlier").onclick=()=>{page--;paginate()};$("later").onclick=()=>{page++;paginate()}
+$("play").onclick=()=>timer?stop():play()
+$("speed").onchange=()=>{if(timer)play()}
+$("prev").onclick=()=>{stop();show(pos-1)};$("next").onclick=()=>{stop();show(pos+1)}
+$("scrub").oninput=e=>{stop();show(e.target.value)}
+$("chart").onclick=e=>{stop();show(Math.round(e.offsetX/Math.max(1,$("chart").clientWidth)*(frames.length-1)))}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-pos]");if(!b)return
+ stop();show(b.dataset.pos)
+ if(innerWidth<860||b.classList.contains("link"))$("review").scrollIntoView({block:"start"})
+})
+addEventListener("resize",chart);load()
+</script></html>

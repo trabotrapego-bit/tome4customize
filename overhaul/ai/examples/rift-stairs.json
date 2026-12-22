@@ -1,0 +1,15 @@
+{
+  "subclass": "Necromancer",
+  "dialogs": {
+    "answers": [
+      {
+        "area": "temporal-rift:1",
+        "speaker": "Temporal Warden",
+        "onStairs": true,
+        "prompt": "fight the abominations while I repair the timeline",
+        "choices": ["But what is all th..."],
+        "answer": "But what is all th..."
+      }
+    ]
+  }
+}

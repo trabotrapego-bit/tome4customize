@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>ToME 4 · 夜间优化</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191d;color:#eef5f1;font:14px/1.65 "Microsoft YaHei UI","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;--muted:#a3b5b7;--line:#334449;--mint:#7eded1;--amber:#ffc574;--red:#ff917d}main{max-width:1340px;margin:auto;padding:34px 4vw 65px}a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}h1,h2,p{margin:0}h1{font-size:27px;font-weight:600}h2{font-size:17px;font-weight:600}small,.hint,footer{color:var(--muted);font-size:13px}.top,.tools,.cap,.caption,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{padding-bottom:21px;border-bottom:1px solid var(--line)}.brand{color:var(--mint);letter-spacing:.14em;font:600 12px/2.1 Consolas,monospace}button,select{background:#1a292e;border:1px solid #42555b;color:#e3eeec;padding:9px 13px;border-radius:6px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:var(--mint)}.done{color:var(--mint)}.flag{color:var(--amber)}.bad{color:var(--red)}.tools{margin:20px 0}.tools label{display:inline-block;margin-right:10px}.status{display:flex;align-items:center;gap:8px}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.block,.metric,details{background:#172328;border:1px solid #2d3e43;border-radius:10px;padding:17px 20px;min-width:0}.metric strong{display:block;font-size:30px;letter-spacing:-.035em;font-weight:600}.metric em{font-size:14px;font-style:normal;padding-left:4px;color:var(--muted)}.block,details{margin:14px 0}.split{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}.split>.block{margin:0}.legend{justify-content:flex-start;gap:16px;font-size:13px}.legend i{display:inline-block;margin-right:6px;width:9px;height:9px;border-radius:2px}.scroll{overflow:auto;margin-top:10px}table{width:100%;font-size:13px;white-space:nowrap;border-collapse:collapse;text-align:right}th,td{padding:9px 10px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-weight:400;color:var(--muted)}tr:last-child td{border:0}tr:hover td{background:#203035}summary{cursor:pointer;font-size:16px}canvas{width:100%;height:226px;display:block;cursor:crosshair;touch-action:pan-y}#selection{font-size:13px;color:var(--muted);min-height:22px}#splitbar{display:flex;height:13px;overflow:hidden;border-radius:4px;margin:24px 0 15px}#parts>div{display:flex;justify-content:space-between;margin:6px 0}#packages{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:13px}#packages>*{text-align:center;padding:10px 3px;display:block;border-radius:6px;border:1px dashed var(--line);color:#9cafb0}#packages a{background:#183736;border:1px solid #336862;color:var(--mint)}.cap{margin-bottom:7px}.caption{margin-top:10px}footer{padding-top:8px}#trend{margin-top:10px}.hidden{display:none}
+@media(max-width:880px){.split{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}#packages{grid-template-columns:repeat(5,1fr)}}@media(max-width:540px){main{padding:18px 12px}.block,.metric,details{padding:13px}.metric strong{font-size:23px}.legend{gap:7px}.tools label{display:flex;gap:8px;justify-content:space-between;margin:6px 0}.tools>div:first-child{width:100%}.top h1{font-size:23px}select{max-width:75%}.metric small{font-size:12px}#packages>*{font-size:12px}}
+#voyage .scroll{max-height:355px}#voyage[hidden]{display:none}#voyage .meter{display:inline-block;width:58px;height:6px;border-radius:4px;background:#2a4253;margin-right:8px;overflow:hidden;vertical-align:middle}
+#voyage .meter i{display:block;height:100%;background:#72e2c3}#voyage .slow{color:#ffad87}#voyage .slow i{background:currentColor}
+</style>
+<main>
+<header class="top"><div><div class="brand">ToME 4　/　LOCAL QA</div><h1>夜间优化 · 实测记录</h1></div><div><div class="status done" id="status"></div><div class="hint" id="updated"></div></div><button id="refresh">刷新报告</button></header>
+<section class="tools"><div><label>职业　<select id="hero"><option value="">全部职业</option><option value="Archer">弓箭手</option><option value="Berserker">狂战士</option><option value="Alchemist">炼金术士</option></select></label>
+<label>版本　<select id="version"><option value="">全部版本</option></select></label></div><span class="hint" id="sample"></span></section>
+<section class="block" hidden id="voyage">
+<div class="cap"><h2>连续战役 · 含开发间隔</h2><a href="REPLAY.html">异常片段 ↗</a><a href="FIELD.html" id="field">远征计时与逐步回放 ↗</a><a href="paired/RESULTS.md">迷宫对照 ↗</a><a href="campaign/journey.json">行动记录 ↗</a></div>
+<p id="where"></p><div class="scroll" id="legs"></div>
+<p class="hint">从进图计时，首次清完和最后一次清完均包含停下来等指令、研究战术和改代码的时间。进入下一区域还包含整备、存档和转场。外部间隔是两次本地控制程序之间的空档，包含 Codex 思考及其他操作。约数来自旧版整秒时间戳，缺少进图时刻的记录留空。</p></section>
+<h2>历史基准测试</h2>
+<section class="metrics" id="metrics"></section>
+<section class="block"><div class="cap"><h2>单层用时</h2><div class="legend" id="legend"></div></div>
+<canvas id="trend" aria-label="每层实测用时，横轴为测试顺序，纵轴为秒" tabindex="0"></canvas>
+<div class="caption"><span id="selection"></span><a id="origin" href="#">查看原始记录 ↗</a></div></section>
+<div class="split"><section class="block"><h2>按职业比较</h2><div id="roles" class="scroll"></div><p class="hint">只统计完成的可达区域。每层限时 10 秒，冷启动和转场另计。</p></section>
+<section class="block"><h2>引擎批次耗时</h2><div id="splitbar"></div><div id="parts"></div><p class="hint" id="costnote"></p></section></div>
+<section class="block"><div class="cap"><h2>中断与超时</h2><span class="hint">失败样本保留，不计入完成速度</span></div><div id="stops" class="scroll"></div></section>
+<details open><summary>同起点配对结果 · 当前版本</summary><p class="hint" id="ranknote"></p><div id="ranks" class="scroll"></div><p class="hint">候选要有至少 7 组有效配对，胜率不低于 75%，耗时降幅中位数不低于 3%，并通过安全和清图质量检查。正值代表用时减少。</p></details>
+<details><summary>独立首领战、指令和写入回放</summary><div id="checks" class="scroll"></div></details>
+<section class="block"><div class="cap"><h2>每小时存档</h2><span id="saved" class="hint"></span></div><div id="packages"></div><div class="caption"><span class="hint">绿色为已逐项核对的快照。时间均为北京时间。</span><a href="00-baseline.zip">初始源码包 ↗</a></div></section>
+<footer>本报告由本机已结束的独立测试生成。每层用时包括本地指挥、探索与战斗，不含模型推理。测试暂缓密库、发光箱和可选护送。不同地图的敌人、掉落与战斗随机性会影响比较。　<a href="REPORT.md">文字报告</a>　<a href="AUDIT.md">事件核对和中断回放</a>　<a href="history.jsonl">逐批数据</a>　<a href="ranking.json">配对统计</a>　<a href="QA.sqlite3">汇总数据库</a>　<a href="archive.json">入库进度</a></footer></main>
+<script id="source" type="application/json">__REPORT_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("source").textContent),$=s=>document.getElementById(s);
+const names={Archer:"弓箭手",Berserker:"狂战士",Alchemist:"炼金术士"}, colors={Archer:"#7eded1",Berserker:"#f6bf76",Alchemist:"#a9b5ff"};
+const areas={trollmire:"巨魔沼泽","ruins-kor-pul":"科普尔废墟"},variant={stock:"默认",short:"短批次",wide:"宽批次",long:"长批次",finish:"优先收割",pursuit:"延长追击",heal:"提前恢复",range:"接敌距离",pace:"轻伤行进"};
+function el(tag,text,cls){const a=document.createElement(tag);a.textContent=text??"";if(cls)a.className=cls;return a}
+function link(text,path){const a=el("a",text);a.href=path;return a}
+function tab(dest,head,items){
+ const table=el("table"),row=el("tr");for(const col of head)row.append(el("th",col));table.append(row);
+ for(const item of items){const tr=el("tr");for(const col of item){const td=el("td");td.append(col instanceof Node?col:document.createTextNode(col??"—"));tr.append(td)}table.append(tr)}
+ $(dest).replaceChildren(items.length?table:el("p","暂无符合条件的记录","hint"));
+}
+function quant(arr,p){if(!arr.length)return null;const s=arr.slice().sort((a,b)=>a-b),i=(s.length-1)*p;return s[Math.floor(i)]+(i%1)*(s[Math.ceil(i)]-s[Math.floor(i)])}
+function num(n,p=2){return Number.isFinite(n)?n.toFixed(p):"—"}
+const sum=(rows,k)=>rows.reduce((t,x)=>t+(x[k]||0),0),stamp=s=>s.slice(11,19);
+const role=d=>names[d.case.replace(/3$/,"")]?d.case.replace(/3$/,""):"Archer";
+function metric(name,value,unit,extra,cls){const a=el("div",null,"metric"),s=el("strong",value,cls);s.append(el("em",unit));a.append(el("small",name),s,el("small",extra));return a}
+const all=data.history.flatMap((d,i)=>d.rows.filter(r=>r.depth!=null&&d.case!=="boss").map(r=>({...r,d,index:i+1,hero:role(d)})));
+const trName=v=>v.split("+").map(s=>variant[s]||s).join(" + ");
+let filtered=[],selected=0;
+function focus(n){
+ selected=Math.max(0,Math.min(n,filtered.length-1));
+ const r=filtered[selected];$("origin").hidden=!r;
+ if(!r){$("selection").textContent="暂无清层样本";return}
+ $("selection").textContent=["#"+r.index,stamp(r.d.at),names[r.hero],(areas[r.zone]||r.zone)+" "+r.depth+" 层",trName(r.d.variant),num(r.seconds,3)+" 秒",r.actions+" 次行动",...(r.restActions==null?[]:[r.restActions+" 次休息"]),r.complete?"已完成":r.reason].join("　");
+ $("origin").href=r.d.path+"/result.json";
+}
+function draw(){
+ const c=$("trend"),ctx=c.getContext("2d"),dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+ c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);
+ const left=40,right=w-15,top=12,bottom=h-28;
+ const max=Math.max(3,Math.ceil(filtered.reduce((n,r)=>Math.max(n,r.seconds),0)*1.08));
+ const x=i=>left+(right-left)*i/Math.max(1,filtered.length-1),y=n=>bottom-(bottom-top)*n/max;
+ ctx.font="12px Segoe UI";ctx.fillStyle="#a3b5b7";ctx.textAlign="right";
+ for(let i=0;i<=4;i++){let n=max*i/4;ctx.fillText(num(n,2),left-9,y(n)+4);ctx.strokeStyle="#34464b";ctx.beginPath();ctx.moveTo(left,y(n));ctx.lineTo(right,y(n));ctx.stroke()}
+ if(!filtered.length)return;
+ ctx.textAlign="center";let divisions=w>700?8:3;
+ for(let j=0;j<=divisions;j++){const i=Math.round((filtered.length-1)*j/divisions);ctx.fillText("#"+filtered[i].index,x(i),bottom+22)}
+ for(const [i,r] of filtered.entries()){
+ const xx=x(i),yy=y(r.seconds);ctx.fillStyle=r.complete?colors[r.hero]:"#ff917d";ctx.beginPath();
+ if(r.complete)ctx.arc(xx,yy,filtered.length>300?2.6:3.8,0,Math.PI*2);else ctx.rect(xx-5,yy-5,10,10);ctx.fill()
+ }
+ const r=filtered[selected];if(r){ctx.strokeStyle="#fff";ctx.beginPath();ctx.arc(x(selected),y(r.seconds),7,0,Math.PI*2);ctx.stroke()}
+ c.onpointermove=e=>{const n=Math.round((e.offsetX-left)/(right-left)*(filtered.length-1));if(n!==selected){focus(n);draw()}};
+ c.onkeydown=e=>{if(["ArrowRight","ArrowLeft"].includes(e.key)){e.preventDefault();focus(selected+(e.key==="ArrowLeft"?-1:1));draw()}};
+}
+
+function update(){
+ const match=d=>!$("version").value||d.revision===$("version").value,hero=$("hero").value;
+ filtered=all.filter(r=>match(r.d)&&(!hero||r.hero===hero));
+ const finished=filtered.filter(r=>r.complete),ts=finished.map(r=>r.seconds),secs=sum(finished,"seconds");
+ const ok=finished.length===filtered.length&&finished.length;
+ $("sample").textContent=filtered.length+" 次楼层测试 · "+data.history.length+" 批累计";
+ $("metrics").replaceChildren(
+ metric("成功清层",finished.length,"/ "+filtered.length,filtered.length?"完成率 "+num(100*finished.length/filtered.length,1)+"%":"等待数据",ok?"done":""),
+ metric("单层用时中位数",num(quant(ts,.5)),"秒","P90　"+num(quant(ts,.9))+" 秒"),
+ metric("最慢完成",num(ts.length?Math.max(...ts):null),"秒","超时 "+filtered.filter(r=>r.reason==="time-limit").length+" 层",filtered.some(r=>r.reason==="time-limit")?"bad":""),
+ metric("每秒行动",num(secs?sum(finished,"actions")/secs:null,0),"次",sum(finished,"kills").toLocaleString()+" 次击杀"));
+ focus(filtered.length-1);draw();
+ const groups=[];
+ for(const h in names){
+ const f=filtered.filter(r=>r.hero===h);if(!f.length)continue;
+ const g=f.filter(r=>r.complete); const times=g.map(r=>r.seconds);
+ groups.push([el("span",names[h]),g.length+" / "+f.length,num(quant(times,.5)),num(quant(times,.9)),
+ num(quant(g.filter(r=>r.loadSeconds>0).map(r=>r.loadSeconds),.5)),num(quant(g.filter(r=>r.transitionSeconds>0).map(r=>r.transitionSeconds),.5))]);
+ }
+ tab("roles",["职业","完成 / 测试","中位秒","P90 秒","启动秒","转场秒"],groups);
+ const costs=finished.map(r=>r.floorCost).filter(c=>c?.ms>0);
+ const components=[["游戏逻辑","logic","#7eded1"],["本地决策","policy","#f6bf76"],["玩家视野刷新","vision","#a9b5ff"],["状态快照","snapshot","#aad68a"]];
+ $("splitbar").replaceChildren();$("parts").replaceChildren();
+ const total=sum(costs,"ms");let used=0;
+ for(const [label,key,color] of [...components,["其他","","#759099"]]){
+ const n=key?sum(costs,key):Math.max(0,total-used);used+=n;
+ const bar=el("div");bar.style.background=color;bar.style.width=(total?100*n/total:0)+"%";$("splitbar").append(bar);
+ const row=el("div");const name=el("span",label);name.style.color=color;
+ row.append(name,el("span",total?num(n/1000)+" 秒　"+num(n*100/total,1)+"%":"—"));$("parts").append(row)
+ }
+ $("costnote").textContent=costs.length+" 层含完整分段数据，批次合计 "+num(total/1000)+" 秒。";
+ const why={tactics:"未匹配战术",impaired:"行动受限",dialog:"对话待选","low-life":"生命危险","time-limit":"超时","route-loop":"路径循环","combat-loop":"战斗停滞","unseen-hit":"视野外或多段受伤","policy-stop":"策略主动暂停","unsafe":"暂不适合养成"};
+ const failures=filtered.filter(r=>!r.complete||r.exitBlocked).reverse().map(r=>[link("#"+r.index+"　"+stamp(r.d.at),r.d.path+"/result.json"),
+ names[r.hero],(areas[r.zone]||r.zone)+" "+r.depth,el("span",why[r.exitBlocked||r.reason]||r.exitBlocked||r.reason,"flag"),num(r.seconds,3),r.actions,trName(r.d.variant),r.d.revision.slice(0,8)]);
+ for(const [i,d] of data.history.entries())if(match(d)&&(d.rc||d.limited)&&!d.rows.length)
+ failures.unshift([link("#"+(i+1),d.path+"/engine.log"),d.case,"—",el("span",d.limited?"超时":"测试进程异常","bad")]);
+ tab("stops",["批次 / 现场","职业","位置","停止原因","秒","行动","方案","版本"],failures);
+ const rank=data.ranking,rows=[];
+ $("ranknote").textContent="版本 "+rank.revision.slice(0,8)+" · 本表只比较当前构建的固定首层，独立于上方版本筛选。";
+ for(const h in rank.heroes)if(!hero||h===hero){
+  for(const [name,r] of Object.entries(rank.heroes[h]).sort((a,b)=>b[1].gain-a[1].gain)){
+   const gates=[["coverage","探索"],["health","生命"],["kills","击杀"],["loot","拾取"]].filter(([k])=>!r[k]).map(x=>x[1]);
+   const label=rank.selected[h]===name?"已入选":r.accepted?"达标":r.failures?"中断或自伤":r.pairs<7?"采样中":gates.length?gates.join(" / ")+"未达标":"改善不足";
+   rows.push([names[h],trName(name),r.pairs,r.wins,r.failures,el("span",r.pairs?num(r.gain*100,1)+"%":"—",r.gain>0?"done":r.gain<0?"flag":""),el("span",label,r.accepted?"done":"hint")]);
+  }
+ }
+ tab("ranks",["职业","候选","配对","胜出","失败","降幅中位数","结论"],rows);
+ const checks=[];
+ for(const [i,d] of data.history.entries())if(match(d)&&["commands","stream","boss"].includes(d.case)&&d.rows.length){
+ const r=d.rows[0],detail=d.case==="boss"?num(r.seconds,3)+" 秒 · "+r.actions+" 次行动":d.case==="commands"?"合并 "+num(r.medianMs.perform)+" ms · 传统 "+num(r.medianMs.original)+" ms · 最慢暂停 "+num(r.maximumPauseMs)+" ms":"合批 "+num(r.medianMs["512"])+" ms · 逐包 "+num(r.medianMs["1"])+" ms";
+ checks.unshift([link("#"+(i+1)+"　"+stamp(d.at),d.path+"/result.json"),{commands:"本机通信",stream:"数据库回放",boss:"比尔首领战"}[d.case],detail,r.complete?"通过":"复核"]);
+ }
+ tab("checks",["批次","场景","指标","状态"],checks);
+}
+for(const rev of new Set(data.history.map(d=>d.revision).reverse()))$("version").append(new Option((rev===data.ranking.revision?"当前 · ":"")+rev.slice(0,8),rev));
+for(const k of Object.keys(names).concat("stop")){
+ const item=el("span"),i=el("i");i.style.background=colors[k]||"#ff917d";item.append(i,document.createTextNode(names[k]||"中断"));$("legend").append(item)
+}
+for(let i=1;i<=10;i++){
+ const n=String(i).padStart(2,"0"),snap=data.snapshots.find(s=>s.file===n+"-hour.zip");
+ const card=snap?link("第 "+i+" 小时",snap.file):el("span","第 "+i+" 小时");
+ card.append(document.createElement("br"),document.createTextNode(snap?stamp(snap.saved):"—"));
+ if(snap)card.title=snap.summary;$("packages").append(card)
+}
+$("saved").textContent="已校验 "+data.snapshots.length+" 份 · 计划结束 "+stamp(data.clock.end);
+$("updated").textContent="报告生成于 "+data.generated.slice(0,19).replace("T"," ")+" 北京时间";
+$("status").textContent=data.progress.phase;
+const trip=data.progress.campaign;
+if(trip?.timings){
+ $("voyage").hidden=false;
+ const rows=trip.timings.slice().reverse(), rated=rows.filter(r=>r.last!=null&&!r.coarse);
+ $("where").textContent=trip.name+" · "+(names[trip.hero]||trip.hero)+"　等级 "+trip.current.level+"　"+trip.current.area+"　已完成 "+trip.cleared+" 层"+
+   (rated.length?"　精确计时中 "+rated.filter(r=>r.last<10).length+" / "+rated.length+" 层含等待低于 10 秒":"");
+ tab("legs",["区域和层数","行动","执行 / 秒","首次清完 / 秒","最后清完 / 秒","其中外部间隔","进入下一区域 / 秒"],
+  rows.map(r=>{
+   const sec=v=>v==null?"—":(r.coarse?"约 "+Math.round(v):v.toFixed(3));
+   const last=el("span",sec(r.last),r.last>=10?"slow":"");
+   if(r.last!=null){const m=el("span",null,"meter"),i=el("i");i.style.width=Math.min(100,10*r.last)+"%";m.append(i);last.prepend(m)}
+   return [r.area,r.actions,r.active.toFixed(3),r.passes?sec(r.first):"未完成",last,sec(r.external),sec(r.through)];
+  }));
+}
+if(data.progress.problems)$("status").className="status bad";
+$("hero").onchange=$("version").onchange=update;$("refresh").onclick=()=>location.reload();
+window.addEventListener("resize",draw);update();
+</script>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>TE4 Chat Editor</title>
+</head>
+<body>
+
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/jquery-ui/jquery-ui.min.js"></script>
+<script src="js/jquery.initialize.min.js"></script>
+<script src="js/jquery.modal.min.js"></script>
+<script src="js/jgrowl/jquery.jgrowl.min.js"></script>
+<script src="js/drawflow.min.js"></script>
+<script src="js/datalist.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" integrity="sha256-KzZiKy0DWYsnwMF+X1DvQngQ2/FxF7MF3Ff72XcpuPs=" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="js/jgrowl/jquery.jgrowl.min.css">
+<link rel="stylesheet" href="js/jquery-ui/jquery-ui.min.css">
+<link rel="stylesheet" href="css/drawflow.min.css">
+<link rel="stylesheet" type="text/css" href="css/beautiful.css" />
+<link rel="stylesheet" type="text/css" href="css/jquery.modal.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" integrity="sha256-h20CPZ0QyXlBuAw7A+KluUYx/3pK+c7lYEpqLTlxjYQ=" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/js/highlight/styles/monokai-sublime.css">
+<script src="/js/highlight/highlight.pack.js"></script>
+<script src="/js/ace/ace.js" type="text/javascript" charset="utf-8"></script>
+
+<div class="wrapper">
+	<div class="col">
+		<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="chat">
+			<i class="far fa-comments"></i><span> Dialog</span>
+		</div>
+		<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="entry-selector">
+			<i class="fas fa-code-branch"></i><span> Entry Selector</span>
+		</div>
+		<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="dynamic">
+			<i class="fas fa-file-code"></i><span> Dynamic</span>
+		</div>
+		<div class="list-items"><strong onclick='toggle_section(this);'>Conditions<span><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down" style="display:none;"></i></span></strong>
+			<div class='inside'>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="quest-has">
+					<i class="far fa-question-circle"></i><span> Has Quest</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="quest-cond">
+					<i class="far fa-question-circle"></i><span> Quest Status</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="lua-cond">
+					<i class="far fa-file-code"></i><span> Lua</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="attr-get">
+					<i class="fas fa-upload"></i><span> Attribute</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="object-has">
+					<i class="fas fa-vector-square"></i><span> Has Object</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="birth-descriptor">
+					<i class="fab fa-odnoklassniki-square"></i><span> Has Birth Descriptor</span>
+				</div>
+			</div>
+		</div>
+		<div class="list-items"><strong onclick='toggle_section(this);'>Actions<span><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down" style="display:none;"></i></span></strong>
+			<div class='inside'>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="quest-give">
+					<i class="far fa-question-circle"></i><span> Give Quest</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="quest-set">
+					<i class="far fa-question-circle"></i><span> Set Quest Status</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="lua-code">
+					<i class="far fa-file-code"></i><span> Lua</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="attr-inc">
+					<i class="fas fa-download"></i><span> Increase Attribute</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="change-zone">
+					<i class="fas fa-photo-video"></i><span> Change Zone</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="set-faction-reaction">
+					<i class="far fa-heart"></i><span> Faction Reaction</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="swap-actor">
+					<i class="fas fa-exchange-alt"></i><span> Swap Actor</span>
+				</div>
+			</div>
+		</div>
+		<div class="list-items"><strong onclick='toggle_section(this);'>Logics<span><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-down" style="display:none;"></i></span></strong>
+			<div class='inside'>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="unique">
+					<i class="fas fa-fingerprint"></i><span> Only Once</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="not">
+					<i class="far fa-minus-square"></i><span> Not</span>
+				</div>
+				<div class="drag-drawflow" draggable="true" ondragstart="drag(event)" data-node="or">
+					<i class="fas fa-grip-lines-vertical"></i><span> Or</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-right">
+		<div id="drawflow" ondrop="drop(event)" ondragover="allowDrop(event)">
+			<div class="btn-load"><a href="#modal-load" rel="modal:open">Load</a></div>
+			<div class="btn-export" onclick="save_chat();">Save</div>
+			<div class="btn-clear" onclick="editor.clearModuleSelected()">Clear</div>
+			<div class="bar-zoom">
+				<i class="fas fa-search-minus" onclick="editor.zoom_out()"></i>
+				<i class="fas fa-search" onclick="editor.zoom_reset()"></i>
+				<i class="fas fa-search-plus" onclick="editor.zoom_in()"></i>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="modal-new" class="modal">
+	Filename: <input type='text' id='new_filename'><br>
+	<button onclick='$.modal.close(); new_chat("make");'>Create</button>
+</div>
+
+<div id="modal-load" class="modal">
+	<ul>
+	</ul>
+</div>
+
+<script src='js/node-types.js'></script>
+<script src='js/dialog-editor.js'></script>
+
+</body>
+</html>
