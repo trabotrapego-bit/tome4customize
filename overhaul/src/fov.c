@@ -35,6 +35,9 @@
 #include "useshader.h"
 #include <math.h>
 #include <time.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define SQRT_3       1.73205080756887729353
 #define INV_SQRT_3   0.577350269189625764509
@@ -246,6 +249,149 @@ static bool map_collect_opaque(void *m, int x, int y)
 	return map_opaque(m, x, y);
 }
 
+
+/* Only completely transparent native circle/cone collection is memoized.
+ * The result depends solely on dimensions, origin, shape/algorithm settings,
+ * and geometry. Do not cache actors, map callbacks, blocker results, hit
+ * probabilities, filters, or Lua tables. Each hit replays the exact sequence
+ * (including duplicates) into the caller's own fresh/mutable grid table.
+ *
+ * Use a bounded per-Lua-state cache; no shared mutable worker state or saved
+ * game data. A direct-mapped cache is intentionally cheap and memory bounded.
+ */
+#define PROJECTION_GEOMETRY_SLOTS 256
+#define PROJECTION_GEOMETRY_POINTS 512
+typedef struct {
+	int kind, x, y, w, h, radius, sx, sy, shape, algorithm;
+	float angle, dx, dy, permissiveness, actor_vision_size;
+} projection_geometry_key;
+typedef struct {
+	int x, y;
+} projection_geometry_point;
+typedef struct {
+	projection_geometry_key key;
+	int valid, count;
+	projection_geometry_point points[PROJECTION_GEOMETRY_POINTS];
+} projection_geometry_entry;
+typedef struct {
+	int enabled, terrain_enabled;
+	unsigned long hits, misses, overflows;
+	projection_geometry_entry slots[PROJECTION_GEOMETRY_SLOTS];
+} projection_geometry_cache;
+typedef struct {
+	/* First member is the map actually expected by map_collect_opaque(). */
+	struct lua_fov fov;
+	projection_geometry_entry *entry;
+} projection_geometry_context;
+
+static char projection_geometry_registry_key;
+
+static projection_geometry_cache *get_projection_geometry_cache(lua_State *L)
+{
+	lua_pushlightuserdata(L, &projection_geometry_registry_key);
+	lua_rawget(L, LUA_REGISTRYINDEX);
+	projection_geometry_cache *cache = (projection_geometry_cache *)lua_touserdata(L, -1);
+	if (!cache) {
+		lua_pop(L, 1);
+		cache = (projection_geometry_cache *)lua_newuserdata(L, sizeof(*cache));
+		memset(cache, 0, sizeof(*cache));
+		const char *mode = getenv("TE4_RANGE_CACHE");
+		cache->enabled = !mode || strcmp(mode, "legacy") != 0;
+		cache->terrain_enabled = mode && strcmp(mode, "terrain") == 0;
+		lua_pushlightuserdata(L, &projection_geometry_registry_key);
+		lua_pushvalue(L, -2);
+		lua_rawset(L, LUA_REGISTRYINDEX);
+	}
+	lua_pop(L, 1);
+	return cache;
+}
+
+static void map_collect_geometry_record(void *m, int x, int y, int dx, int dy, int radius, void *src)
+{
+	projection_geometry_context *ctx = (projection_geometry_context *)m;
+	projection_geometry_entry *entry = ctx->entry;
+	if (x >= 0 && y >= 0 && x < ctx->fov.w && y < ctx->fov.h) {
+		if (entry->count < PROJECTION_GEOMETRY_POINTS) {
+			entry->points[entry->count].x = x;
+			entry->points[entry->count++].y = y;
+		} else entry->count = PROJECTION_GEOMETRY_POINTS + 1;
+	}
+	map_collect(&ctx->fov, x, y, dx, dy, radius, src);
+}
+
+static void collect_projection_geometry(struct lua_fov *fov, int kind, int x, int y,
+	int radius, int sx, int sy, float dx, float dy, float angle)
+{
+	/* Radius 1..12 covers ordinary combat ranges, leaving tiny or unusually
+	 * large inputs to the existing collector. No custom opacity callbacks. */
+	projection_geometry_cache *cache = NULL;
+	if (!fov->cache && fov->opaque_ref == LUA_REFNIL && radius >= 2 && radius <= 12
+	    && (!kind || (isfinite(dx) && isfinite(dy) && isfinite(angle))))
+		cache = get_projection_geometry_cache(fov->L);
+	if (!cache || !cache->enabled) {
+		if (kind) fov_beam_any_angle(&fov->fov_settings, fov, NULL, x, y, radius, sx, sy, dx, dy, angle);
+		else fov_circle(&fov->fov_settings, fov, NULL, x, y, radius);
+		map_collect(fov, x, y, 0, 0, radius, NULL);
+		return;
+	}
+	projection_geometry_key key;
+	memset(&key, 0, sizeof(key));
+	key.kind = kind; key.x = x; key.y = y; key.w = fov->w; key.h = fov->h; key.radius = radius;
+	key.sx = sx; key.sy = sy; key.dx = dx; key.dy = dy; key.angle = angle;
+	key.shape = fov->fov_settings.shape; key.algorithm = fov->fov_settings.algorithm;
+	key.permissiveness = fov->fov_settings.permissiveness;
+	key.actor_vision_size = fov->fov_settings.actor_vision_size;
+	uint32_t hash = UINT32_C(2166136261);
+	const unsigned char *bytes = (const unsigned char *)&key;
+	for (size_t i = 0; i < sizeof(key); ++i) hash = (hash ^ bytes[i]) * UINT32_C(16777619);
+	projection_geometry_entry *entry = &cache->slots[hash % PROJECTION_GEOMETRY_SLOTS];
+	if (entry->valid && memcmp(&entry->key, &key, sizeof(key)) == 0) {
+		++cache->hits;
+		for (int i = 0; i < entry->count; ++i)
+			map_collect(fov, entry->points[i].x, entry->points[i].y, 0, 0, radius, NULL);
+		return;
+	}
+	++cache->misses;
+	entry->valid = 0;
+	entry->count = 0;
+	memcpy(&entry->key, &key, sizeof(key));
+	projection_geometry_context ctx;
+	ctx.fov = *fov;
+	ctx.entry = entry;
+	fov_settings_set_apply_lighting_function(&ctx.fov.fov_settings, map_collect_geometry_record);
+	if (kind) fov_beam_any_angle(&ctx.fov.fov_settings, &ctx, NULL, x, y, radius, sx, sy, dx, dy, angle);
+	else fov_circle(&ctx.fov.fov_settings, &ctx, NULL, x, y, radius);
+	map_collect_geometry_record(&ctx, x, y, 0, 0, radius, NULL);
+	if (entry->count <= PROJECTION_GEOMETRY_POINTS) entry->valid = 1;
+	else ++cache->overflows;
+}
+
+static int lua_fov_projection_geometry_cache(lua_State *L)
+{
+	projection_geometry_cache *cache = get_projection_geometry_cache(L);
+	if (!lua_isnoneornil(L, 1)) cache->enabled = lua_toboolean(L, 1);
+	if (lua_toboolean(L, 2)) {
+		cache->hits = cache->misses = cache->overflows = 0;
+		for (int i = 0; i < PROJECTION_GEOMETRY_SLOTS; ++i) cache->slots[i].valid = 0;
+	}
+	lua_pushnumber(L, cache->hits);
+	lua_pushnumber(L, cache->misses);
+	lua_pushnumber(L, cache->overflows);
+	return 3;
+}
+
+
+static int lua_fov_projection_terrain_settings(lua_State *L)
+{
+	projection_geometry_cache *cache = get_projection_geometry_cache(L);
+	if (!cache->enabled || !cache->terrain_enabled) return 0;
+	lua_pushinteger(L, fov_get_vision_shape());
+	lua_pushinteger(L, fov_get_algorithm());
+	lua_pushnumber(L, fov_get_permissiveness());
+	lua_pushnumber(L, fov_get_actor_vision_size());
+	return 4;
+}
+
 static int lua_fov_calc_circle_impl(lua_State *L, bool collect)
 {
 	if (collect) luaL_checktype(L, 7, LUA_TTABLE);
@@ -283,9 +429,11 @@ static int lua_fov_calc_circle_impl(lua_State *L, bool collect)
 	fov_settings_set_opacity_test_function(&(fov.fov_settings), collect ? map_collect_opaque : map_opaque);
 	fov_settings_set_apply_lighting_function(&(fov.fov_settings), collect ? map_collect : map_seen);
 
-	fov_circle(&(fov.fov_settings), &fov, NULL, x, y, radius);
-	if (collect) map_collect(&fov, x, y, 0, 0, radius, NULL);
-	else map_seen(&fov, x, y, 0, 0, radius, NULL);
+	if (collect) collect_projection_geometry(&fov, 0, x, y, radius, 0, 0, 0, 0, 0);
+	else {
+		fov_circle(&(fov.fov_settings), &fov, NULL, x, y, radius);
+		map_seen(&fov, x, y, 0, 0, radius, NULL);
+	}
 
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.apply_ref); fov.apply_ref = LUA_NOREF;
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.opaque_ref); fov.opaque_ref = LUA_NOREF;
@@ -395,9 +543,11 @@ static int lua_fov_calc_beam_any_angle_impl(lua_State *L, bool collect)
 	fov_settings_set_opacity_test_function(&(fov.fov_settings), collect ? map_collect_opaque : map_opaque);
 	fov_settings_set_apply_lighting_function(&(fov.fov_settings), collect ? map_collect : map_seen);
 
-	fov_beam_any_angle(&(fov.fov_settings), &fov, NULL, x, y, radius, sx, sy, dx, dy, beam_angle);
-	if (collect) map_collect(&fov, x, y, 0, 0, radius, NULL);
-	else map_seen(&fov, x, y, 0, 0, radius, NULL);
+	if (collect) collect_projection_geometry(&fov, 1, x, y, radius, sx, sy, dx, dy, beam_angle);
+	else {
+		fov_beam_any_angle(&(fov.fov_settings), &fov, NULL, x, y, radius, sx, sy, dx, dy, beam_angle);
+		map_seen(&fov, x, y, 0, 0, radius, NULL);
+	}
 
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.apply_ref); fov.apply_ref = LUA_NOREF;
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.opaque_ref); fov.opaque_ref = LUA_NOREF;
@@ -1543,6 +1693,8 @@ static const struct luaL_Reg fovlib[] =
 	{"calc_default_fov", lua_fov_calc_default_fov},
 	{"calc_circle", lua_fov_calc_circle},
 	{"collect_circle", lua_fov_collect_circle},
+	{"projection_geometry_cache", lua_fov_projection_geometry_cache},
+	{"projection_terrain_settings", lua_fov_projection_terrain_settings},
 	{"calc_beam", lua_fov_calc_beam},
 	{"calc_beam_any_angle", lua_fov_calc_beam_any_angle},
 	{"collect_beam_any_angle", lua_fov_collect_beam_any_angle},

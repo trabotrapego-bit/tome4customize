@@ -133,7 +133,7 @@ if tries < 100 then
 		g:removeAllMOs()
 		if engine.Map.tiles.nicer_tiles then
 			g.add_displays = g.add_displays or {}
-			g.add_displays[#g.add_displays+1] = mod.class.Grid.new{image="terrain/grave_unopened_0"..rng.range(1,3).."_64.png", display_y=-1, display_h=2}
+			g.add_displays[#g.add_displays+1] = mod.class.Grid.new{image="terrain/grave_unopened_0"..rng.visualRange(1,3).."_64.png", display_y=-1, display_h=2}
 		end
 		g.grow = nil g.dig = nil
 		g.special = true
@@ -156,7 +156,7 @@ if tries < 100 then
 			self:removeAllMOs()
 			if self.add_displays then
 				local ov = self.add_displays[#self.add_displays]
-				ov.image = "terrain/grave_opened_0"..rng.range(1, 3).."_64.png"
+				ov.image = "terrain/grave_opened_0"..rng.visualRange(1, 3).."_64.png"
 			end
 			self.name = _t"opened grave"
 			game.level.map:updateMap(self.x, self.y)

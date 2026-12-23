@@ -413,6 +413,44 @@ function table.actorGridKeys(t)
 	return keys
 end
 
+-- projectCollect(Map.ACTOR) records each actor's unique captured grid and
+-- distance. Keep the requested distance direction, and break ties by
+-- coordinates before actors move instead of relying on object-key hash order.
+function table.actorGridValuesByDistance(t, descending)
+	local list = table.values(t)
+	table.sort(list, function(a, b)
+		if a.dist ~= b.dist then
+			if descending then return a.dist > b.dist else return a.dist < b.dist end
+		end
+		if a.x ~= b.x then return a.x < b.x end
+		return a.y < b.y
+	end)
+	return list
+end
+
+-- Stable lottery order for a set of active actors with unique map grids.
+-- Only if grids are absent/equal, consult an existing authoritative sequence
+-- (Level.e_array or Party.m_list), never transient UID or table address.
+function table.actorLotteryGridOrder(list, sequence)
+	local indices
+	table.sort(list, function(a, b)
+		local ax, bx = a.x or math.huge, b.x or math.huge
+		if ax ~= bx then return ax < bx end
+		local ay, by = a.y or math.huge, b.y or math.huge
+		if ay ~= by then return ay < by end
+		local as, bs = a.arena_slot or math.huge, b.arena_slot or math.huge
+		if as ~= bs then return as < bs end
+		local an, bn = a.name or "", b.name or ""
+		if an ~= bn then return an < bn end
+		if not indices then
+			indices = {}
+			for i, actor in ipairs(sequence or {}) do indices[actor]=i end
+		end
+		return (indices[a] or math.huge) < (indices[b] or math.huge)
+	end)
+	return list
+end
+
 function table.ts(t, tag)
 	local tt = {}
 	for i, e in ipairs(t) do tt[i] = _t(e, tag) end

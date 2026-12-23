@@ -1,0 +1,180 @@
+{
+  "fixture_game_sha256": "4d8a4823cacc22a02711ba622f1f67b39b5d2765bb60ea31fa3e6f7da40d929c",
+  "ticks_expected": 120,
+  "full_rounds": 12.0,
+  "validated": false,
+  "problems": [
+    "randboss-fixture-57sz39xf/run-2: first unequal tick 20: reference=['20', '39d0c0ec00b6cf7a66cb5a29ed29ed24', 'f1578c62970176e55406f5cd0ea473cc', '115', '164', '468', '48'] actual=['20', '6e36cf27df6dfbd098e53d013dc7d121', 'a87e76ba8abef1e3e8241e045a91897b', '114', '163', '468', '48']",
+    "randboss-fixture-57sz39xf/run-3: first unequal tick 20: reference=['20', '39d0c0ec00b6cf7a66cb5a29ed29ed24', 'f1578c62970176e55406f5cd0ea473cc', '115', '164', '468', '48'] actual=['20', '846e55b4228fae305d2d18a9d5eef3c3', 'f1578c62970176e55406f5cd0ea473cc', '115', '164', '468', '48']"
+  ],
+  "runs": [
+    {
+      "label": "randboss-fixture-57sz39xf/run-1",
+      "density": 100,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "c9d5234d7891b7c5c6f8b8b5397cec4b",
+        "15c7c4f5cc83288049b4f51e7ba09e14",
+        "14",
+        "20",
+        "36",
+        "8"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 49738.524043,
+        "logic_ms": 18101.471504,
+        "display_ms": 31278.743115,
+        "frames": 117,
+        "trace_overhead_ms": 1568.840196,
+        "fps": 2.3523014052216555
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "117",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "17997.807734",
+          "18254.942851",
+          "11756.415303",
+          "185420.685623"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "2682",
+          "2682",
+          "0",
+          "5561395200",
+          "1081814368"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "24243",
+          "714172",
+          "19996816",
+          "24434",
+          "45263",
+          "3367664"
+        ]
+      }
+    },
+    {
+      "label": "randboss-fixture-57sz39xf/run-2",
+      "density": 25,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "c7123350257ae193417c64eda7a47b98",
+        "53d5963b3dde7770feaaa74f1f94c8af",
+        "18",
+        "28",
+        "41",
+        "9"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 46247.824388,
+        "logic_ms": 18498.776826,
+        "display_ms": 27453.561075,
+        "frames": 116,
+        "trace_overhead_ms": 2302.548749,
+        "fps": 2.5082260957144333
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "116",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "18382.720106",
+          "18659.103832",
+          "10705.086179",
+          "154494.881506"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "2774",
+          "2774",
+          "0",
+          "5752166400",
+          "1103701520"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "22328",
+          "161649",
+          "4526172",
+          "22332",
+          "46701",
+          "887690"
+        ]
+      }
+    },
+    {
+      "label": "randboss-fixture-57sz39xf/run-3",
+      "density": 100,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "f6df232e6070e838b9506f11971f1f74",
+        "138a3d0fa27b9d646c61d56da1a7ef68",
+        "17",
+        "26",
+        "37",
+        "8"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 51271.21057,
+        "logic_ms": 18698.910168,
+        "display_ms": 32259.139428,
+        "frames": 118,
+        "trace_overhead_ms": 1799.584521,
+        "fps": 2.301486520176775
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "118",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "18596.055572",
+          "18850.655684",
+          "11329.40415",
+          "189171.311737"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "2831",
+          "2831",
+          "0",
+          "5870361600",
+          "1140288544"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "23893",
+          "665726",
+          "18640328",
+          "23998",
+          "43846",
+          "3173495"
+        ]
+      }
+    }
+  ]
+}

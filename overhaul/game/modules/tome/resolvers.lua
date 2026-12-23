@@ -1363,7 +1363,7 @@ function resolvers.calc.emote_random(t, e)
 	if def.allow_backup_guardian then
 		def[#def+1] = function()
 			local t = game.state:getBackupGuardianEmotes{}
-			return #t > 0 and rng.table(t) or nil
+			return #t > 0 and rng.visualTable(t) or nil
 		end
 	end
 	return def

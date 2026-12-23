@@ -119,7 +119,7 @@ newTalent{
 		local nb_forks = 16
 		local angle_diff = 360 / nb_forks
 		for i = 0, nb_forks - 1 do
-			local a = math.rad(rng.range(0+i*angle_diff,angle_diff+i*angle_diff))
+			local a = math.rad(rng.visualRange(0+i*angle_diff,angle_diff+i*angle_diff))
 			local tx = x + math.floor(math.cos(a) * tg.radius)
 			local ty = y + math.floor(math.sin(a) * tg.radius)
 			game.level.map:particleEmitter(x, y, tg.radius, "temporal_lightning", {radius=tg.radius, grids=grids, tx=tx-x, ty=ty-y, nb_particles=25, life=8})

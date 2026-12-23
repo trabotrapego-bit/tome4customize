@@ -97,8 +97,7 @@ newTalent{
 			shield.dur = math.max(2, shield.dur)
 		end
 		if hitted and self:isTalentActive(self.T_GRAVITIC_EFFULGENCE) then
-			local list = table.values(self:projectCollect({type="ball", radius=5, x=target.x, y=target.y, friendlyfire=false}, target.x, target.y, Map.ACTOR))
-			table.sort(list, "dist")
+			local list = table.actorGridValuesByDistance(self:projectCollect({type="ball", radius=5, x=target.x, y=target.y, friendlyfire=false}, target.x, target.y, Map.ACTOR))
 			for _, l in ipairs(list) do
 				if l.target:canBe("knockback") then l.target:pullFrom(self,"magical",false,target.x, target.y, 5) end
 			end

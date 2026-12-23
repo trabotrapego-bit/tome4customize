@@ -30,6 +30,24 @@ _M.progsperm = {}
 _M.progs = {}
 _M.progsreset = {}
 
+-- Opt-in until a representative hardware run proves the extra material
+-- switches are worthwhile. Only audited particle-only shaders are shared.
+local shared_material_enabled = core.shader.materialCacheEnabled and core.shader.materialCacheEnabled() or false
+local shared_families = {healing=true, tentacles=true, rotatingshield=true}
+local material_programs, material_variants = {}, {}
+
+function _M:setParticleMaterialCache(enabled)
+    if enabled ~= nil then shared_material_enabled = not not enabled end
+    return shared_material_enabled
+end
+
+function _M:particleMaterialCacheStats()
+    local p, m = 0, 0
+    for _ in pairs(material_programs) do p = p + 1 end
+    for _ in pairs(material_variants) do m = m + 1 end
+    return p, m
+end
+
 loadNoDelay = true
 
 function core.shader.allow(kind)
@@ -39,6 +57,9 @@ end
 function _M:cleanup()
 	local time = os.time()
 	local todel = {}
+    for key,v in pairs(material_variants) do
+        if v.dieat < time then material_variants[key] = nil end
+    end
 	for name, s in pairs(self.progs) do
 		if s.dieat < time then todel[name] = true end
 	end
@@ -50,10 +71,11 @@ function _M:cleanup()
 end
 
 --- Make a shader
-function _M:init(name, args)
+function _M:init(name, args, particle_material)
 	self.args = args or {}
 	self.name = name
 	self.totalname = self:makeTotalName()
+    self._particle_material = particle_material and shared_families[name] or nil
 --	print("[SHADER] making shader from", name, " into ", self.totalname)
 
 	if args and args.require_shader then
@@ -109,6 +131,7 @@ end
 function _M:save()
 	return class.save(self, {
 		shad = true,
+        _shared_material = true,
 	})
 end
 
@@ -163,7 +186,78 @@ function _M:createProgram(def)
 	return shad
 end
 
+-- A material variant is an immutable set of uniforms associated with one GL
+-- program. Keep every emitter's own tick_start in a separate native clone.
+-- Restrict sharing to the exact bundled shader signatures/sampler bindings.
+function _M:loadParticleMaterial()
+    if not (self._particle_material and shared_material_enabled and core.shader.materialStats) then return false end
+    local variant = material_variants[self.totalname]
+    if not variant then
+        local f = loadfile("/data/gfx/shaders/"..self.name..".lua")
+        if not f then return false end
+        setfenv(f, setmetatable(table.clone(self.args), {__index=_G}))
+        local def = f()
+        if type(def) ~= "table" or def.frag ~= self.name or def.vert or def.permanent or
+            def.require_shader or def.require_kind or type(def.args) ~= "table" then return false end
+        local samplers = {}
+        for k,v in pairs(def.args) do
+            if type(v) == "table" and v.texture ~= nil then
+                if type(v.texture) ~= "number" or v.is3d then return false end
+                samplers[#samplers+1] = k.."="..v.texture
+            elseif type(v) == "table" then
+                if #v < 2 or #v > 4 then return false end
+                for i=1,#v do if type(v[i]) ~= "number" then return false end end
+            elseif type(v) ~= "number" then return false end
+        end
+        -- Include the complete sampler layout. These are actual sampler unit
+        -- values, not textures, which remain bound independently at draw.
+        table.sort(samplers)
+        local key = self.name..":"..table.concat(samplers,",")
+        local root = material_programs[key]
+        if not root then
+            root = self:createProgram(def)
+            if not root or not root.newMaterial then return false end
+            for k,v in pairs(def.args) do
+                if type(v)=="table" and v.texture~=nil then root:paramTexture(k,v.texture) end
+            end
+            material_programs[key] = root
+        end
+        local material = root:newMaterial()
+        for k,v in pairs(def.args) do
+            if type(v) == "number" then material:resetParamNumber(k,v)
+            elseif v.texture~=nil then material:resetParamTexture(k,v.texture)
+            else
+                if #v==2 then material:resetParamNumber2(k,v[1],v[2])
+                elseif #v==3 then material:resetParamNumber3(k,v[1],v[2],v[3])
+                else material:resetParamNumber4(k,v[1],v[2],v[3],v[4]) end
+            end
+        end
+        local num, oldest_key, oldest = 0, nil, math.huge
+        for name,v in pairs(material_variants) do
+            num=num+1
+            if v.dieat < oldest then oldest_key,oldest=name,v.dieat end
+        end
+        if num>=256 then material_variants[oldest_key] = nil end
+        variant = {material=material, resetargs=def.resetargs}
+        material_variants[self.totalname] = variant
+    end
+    variant.dieat=os.time()+60*4
+    self.shad = variant.material:clone()
+    self._shared_material = true
+    -- Different emitters can start on different frames. If this variant does
+    -- not use a phase reset, write the same initial zero as its private GL
+    -- program (the healing shader ignores it when circleDescendSpeed==0).
+    local resets = variant.resetargs
+    if resets and resets.tick_start then
+        for k,v in pairs(resets) do self:setResetUniform(k,v(self)) end
+    else
+        self:setResetUniform("tick_start",0)
+    end
+    return true
+end
+
 function _M:loaded()
+    if self:loadParticleMaterial() then return end
 	if _M.progsperm[self.totalname] then
 		-- print("[SHADER] using permcached shader "..self.totalname)
 		self.shad = _M.progsperm[self.totalname]
@@ -226,6 +320,9 @@ function _M:loaded()
 end
 
 function _M:setUniform(k, v)
+    if self._shared_material then
+        return self:setResetUniform(k,v)
+    end
 	if type(v) == "number" then
 --		print("[SHADER] setting param", k, v)
 		self.shad:paramNumber(k, v)

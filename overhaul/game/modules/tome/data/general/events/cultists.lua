@@ -49,7 +49,7 @@ for i, p in ipairs(list) do
 	g.display='&' g.color_r=0 g.color_g=255 g.color_b=255 g.notice = true
 	g.always_remember = true g.special_minimap = colors.OLIVE_DRAB
 	g.add_displays = g.add_displays or {}
-	g.add_displays[#g.add_displays+1] = mod.class.Grid.new{image="terrain/moonstone_0"..rng.range(1,8)..".png", display_y=-1, display_h=2, z=18}
+	g.add_displays[#g.add_displays+1] = mod.class.Grid.new{image="terrain/moonstone_0"..rng.visualRange(1,8)..".png", display_y=-1, display_h=2, z=18}
 	g:altered()
 	g.grow = nil g.dig = nil
 	g.special = true
@@ -102,12 +102,12 @@ for i, p in ipairs(list) do
 			local g = game.level.map(self.monolith_x, self.monolith_y, engine.Map.TERRAIN)
 			if not g or not g.is_monolith then return end
 			if self.self_sacrifice then
-				self:doEmote(rng.table{_t"My soul for her!", _t"The Dark Queen shall reign!", _t"Take me! Take me!", _t"From death comes life!"}, 60)
+				self:doEmote(rng.visualTable{_t"My soul for her!", _t"The Dark Queen shall reign!", _t"Take me! Take me!", _t"From death comes life!"}, 60)
 				g.add_displays[#g.add_displays].image = g.add_displays[#g.add_displays].image:gsub("/moonstone_0", "/darkgreen_moonstone_0")
 				g.name = _t"corrupted monolith"
 				game.level.event_cultists.sacrifice = game.level.event_cultists.sacrifice + 1
 			else
-				self:doEmote(rng.table{_t"This is too soon!", _t"No the ritual will weaken!"}, 60)
+				self:doEmote(rng.visualTable{_t"This is too soon!", _t"No the ritual will weaken!"}, 60)
 				g.add_displays[#g.add_displays].image = g.add_displays[#g.add_displays].image:gsub("/moonstone_0", "/bluish_moonstone_0")
 				g.name = _t"disrupted monolith"
 				game.level.event_cultists.kill = game.level.event_cultists.kill + 1

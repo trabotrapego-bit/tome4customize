@@ -29,12 +29,76 @@
 #include "main.h"
 #include "shaders.h"
 #include "libtcod.h"
+#include <string.h>
 
 bool shaders_active = TRUE;
+
+/* Apply an exact variant's static uniform block only when its shared GL
+ * program switches material. Instance resets (e.g. tick_start) still apply
+ * on every draw, preserving independent animation phase. */
+static unsigned long shared_material_switches, shared_material_reuses;
+static void applyShaderResets(shader_type *p)
+{
+	shader_reset_uniform *ru = p->reset_uniforms;
+	while (ru) {
+		switch (ru->kind) {
+			case UNIFORM_NUMBER:
+				glUniform1fvARB(ru->p, 1, &ru->data.number);
+				break;
+			case UNIFORM_VEC2:
+				glUniform2fvARB(ru->p, 1, ru->data.vec2);
+				break;
+			case UNIFORM_VEC3:
+				glUniform3fvARB(ru->p, 1, ru->data.vec3);
+				break;
+			case UNIFORM_VEC4:
+				glUniform4fvARB(ru->p, 1, ru->data.vec4);
+				break;
+            case UNIFORM_TEXTURE:
+                glUniform1ivARB(ru->p,1,&ru->data.texture);
+                break;
+		}
+		ru = ru->next;
+	}
+}
+
+static void finishShaderMaterial(shader_type *p)
+{
+    if (p->material_override) p->material_root->last_material=NULL;
+}
+
+static void applyShaderMaterial(shader_type *p)
+{
+    if (!p->material || !p->material_root) return;
+    shader_type *root = p->material_root;
+    if (root->last_material == p->material) {
+        ++shared_material_reuses;
+        return;
+    }
+    applyShaderResets(p->material);
+    root->last_material = p->material;
+    ++shared_material_switches;
+}
+
+static int shader_material_enabled(lua_State *L)
+{
+    const char *value=SDL_getenv("TE4_SHADER_MATERIAL_CACHE");
+    lua_pushboolean(L,value && !strcmp(value,"1"));
+    return 1;
+}
+
+static int shader_material_stats(lua_State *L)
+{
+    if (lua_toboolean(L,1)) shared_material_switches = shared_material_reuses = 0;
+    lua_pushnumber(L, (lua_Number)shared_material_switches);
+    lua_pushnumber(L, (lua_Number)shared_material_reuses);
+    return 2;
+}
 
 void useShader(shader_type *p, int x, int y, int w, int h, float tx, float ty, float tw, float th, float r, float g, float b, float a)
 {
 	tglUseProgramObject(p->shader);
+    applyShaderMaterial(p);
 	GLfloat t = cur_frame_tick;
 	glUniform1fvARB(p->p_tick, 1, &t);
 	GLfloat d[4];
@@ -59,25 +123,10 @@ void useShader(shader_type *p, int x, int y, int w, int h, float tx, float ty, f
 	d[3] = th;
 	glUniform4fvARB(p->p_texcoord, 1, d);
 
-	shader_reset_uniform *ru = p->reset_uniforms;
-	while (ru) {
-		switch (ru->kind) {
-			case UNIFORM_NUMBER:
-				glUniform1fvARB(ru->p, 1, &ru->data.number);
-				break;
-			case UNIFORM_VEC2:
-				glUniform2fvARB(ru->p, 1, ru->data.vec2);
-				break;
-			case UNIFORM_VEC3:
-				glUniform3fvARB(ru->p, 1, ru->data.vec3);
-				break;
-			case UNIFORM_VEC4:
-				glUniform4fvARB(ru->p, 1, ru->data.vec4);
-				break;
-		}
-		ru = ru->next;
-	}
+    applyShaderResets(p);
+    finishShaderMaterial(p);
 }
+
 
 static GLuint loadShader(const char* code, GLuint type)
 {
@@ -123,6 +172,8 @@ static int program_new(lua_State *L)
 	p->shader = glCreateProgramObjectARB();
 	p->reset_uniforms = NULL;
 	p->clone = FALSE;
+    p->material_root = p->material = p->last_material = NULL;
+    p->material_override = FALSE;
 
 	printf("New GL Shader program %d\n", p->shader);
 
@@ -133,6 +184,8 @@ static int program_free(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 
+    if (p->material_root && p->material_root->last_material == p)
+        p->material_root->last_material = NULL;
 	printf("Deleting shader %d (is clone %d)\n", p->shader, p->clone);
 	if (!p->clone) glDeleteObjectARB(p->shader);
 
@@ -149,6 +202,8 @@ static int program_free(lua_State *L)
 static int program_remove_resets(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
+    if (p->material_root) p->material_root->last_material=NULL;
+    p->material_override=FALSE;
 
 	while (p->reset_uniforms) {
 		shader_reset_uniform *ru = p->reset_uniforms;
@@ -194,6 +249,10 @@ static int program_clone(lua_State *L)
 	np->p_texsize = p->p_texsize;
 	np->p_texcoord = p->p_texcoord;
 	np->reset_uniforms = NULL;
+    np->material_root = p->material_root;
+    np->material = p->material;
+    np->last_material = NULL;
+    np->material_override = FALSE;
 
 	lua_getmetatable(L, 1); // 3
 	lua_newtable(L); // 4
@@ -220,10 +279,34 @@ static int program_clone(lua_State *L)
 	return 1;
 }
 
+/* Explicit material prototype. It is a regular clone referring to the
+ * shared GL program, with its own immutable variant reset list. */
+static int program_material(lua_State *L)
+{
+    shader_type *root = (shader_type*)lua_touserdata(L, 1);
+    if (root->clone) return luaL_error(L, "material must be created from program root");
+    program_clone(L);
+    shader_type *m = (shader_type*)lua_touserdata(L, -1);
+    m->material_root = root;
+    m->material = m;
+    return 1;
+}
+
+static int program_reset_uniform_number(lua_State *L);
+static int program_reset_uniform_number2(lua_State *L);
+static int program_reset_uniform_number3(lua_State *L);
+static int program_reset_uniform_number4(lua_State *L);
+static int program_reset_uniform_texture(lua_State *L);
+
 static int program_set_uniform_number(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
+    if (p->material && p != p->material) {
+        if (lua_istable(L,3)) return luaL_error(L,"array uniform not supported on shared particle material");
+        return program_reset_uniform_number(L);
+    }
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	if (change) tglUseProgramObject(p->shader);
@@ -250,6 +333,11 @@ static int program_set_uniform_number2(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
+    if (p->material && p != p->material) {
+        if (lua_istable(L,3)) return luaL_error(L,"array uniform not supported on shared particle material");
+        return program_reset_uniform_number2(L);
+    }
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	if (change) tglUseProgramObject(p->shader);
@@ -281,6 +369,11 @@ static int program_set_uniform_number3(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
+    if (p->material && p != p->material) {
+        if (lua_istable(L,3)) return luaL_error(L,"array uniform not supported on shared particle material");
+        return program_reset_uniform_number3(L);
+    }
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 	if (change) tglUseProgramObject(p->shader);
 
@@ -314,6 +407,11 @@ static int program_set_uniform_number4(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
+    if (p->material && p != p->material) {
+        if (lua_istable(L,3)) return luaL_error(L,"array uniform not supported on shared particle material");
+        return program_reset_uniform_number4(L);
+    }
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	if (change) tglUseProgramObject(p->shader);
@@ -346,15 +444,33 @@ static int program_set_uniform_number4(lua_State *L)
 	return 0;
 }
 
+static shader_reset_uniform *shader_reset_entry(shader_type *p, GLint location)
+{
+    /* A private instance can replace a previous local override. Retain
+     * historical duplicate-reset behavior for all legacy shader objects. */
+    if (p->material && p!=p->material) {
+        if (location >= 0)
+            for (shader_reset_uniform *m=p->material->reset_uniforms; m; m=m->next)
+                if (m->p==location) { p->material_override=TRUE; break; }
+        for (shader_reset_uniform *ru=p->reset_uniforms; ru; ru=ru->next)
+            if (ru->p==location) return ru;
+    }
+    if (p->material == p && p->material_root) p->material_root->last_material=NULL;
+    shader_reset_uniform *ru=malloc(sizeof(*ru));
+    if (!ru) return NULL;
+    ru->next=p->reset_uniforms;
+    p->reset_uniforms=ru;
+    ru->p=location;
+    return ru;
+}
+
 static int program_reset_uniform_number(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
 	
-	shader_reset_uniform *ru = malloc(sizeof(shader_reset_uniform));
-	ru->next = p->reset_uniforms;
-	p->reset_uniforms = ru;
-	ru->p = glGetUniformLocationARB(p->shader, var);
+    shader_reset_uniform *ru=shader_reset_entry(p,glGetUniformLocationARB(p->shader,var));
+    if (!ru) return luaL_error(L,"shader uniform allocation failed");
 	ru->kind = UNIFORM_NUMBER;
 	ru->data.number = luaL_checknumber(L, 3);
 	return 0;
@@ -365,10 +481,8 @@ static int program_reset_uniform_number2(lua_State *L)
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
 
-	shader_reset_uniform *ru = malloc(sizeof(shader_reset_uniform));
-	ru->next = p->reset_uniforms;
-	p->reset_uniforms = ru;
-	ru->p = glGetUniformLocationARB(p->shader, var);
+    shader_reset_uniform *ru=shader_reset_entry(p,glGetUniformLocationARB(p->shader,var));
+    if (!ru) return luaL_error(L,"shader uniform allocation failed");
 	ru->kind = UNIFORM_VEC2;
 	ru->data.vec2[0] = luaL_checknumber(L, 3);
 	ru->data.vec2[1] = luaL_checknumber(L, 4);
@@ -380,10 +494,8 @@ static int program_reset_uniform_number3(lua_State *L)
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
 
-	shader_reset_uniform *ru = malloc(sizeof(shader_reset_uniform));
-	ru->next = p->reset_uniforms;
-	p->reset_uniforms = ru;
-	ru->p = glGetUniformLocationARB(p->shader, var);
+    shader_reset_uniform *ru=shader_reset_entry(p,glGetUniformLocationARB(p->shader,var));
+    if (!ru) return luaL_error(L,"shader uniform allocation failed");
 	ru->kind = UNIFORM_VEC3;
 	ru->data.vec3[0] = luaL_checknumber(L, 3);
 	ru->data.vec3[1] = luaL_checknumber(L, 4);
@@ -396,10 +508,8 @@ static int program_reset_uniform_number4(lua_State *L)
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
 
-	shader_reset_uniform *ru = malloc(sizeof(shader_reset_uniform));
-	ru->next = p->reset_uniforms;
-	p->reset_uniforms = ru;
-	ru->p = glGetUniformLocationARB(p->shader, var);
+    shader_reset_uniform *ru=shader_reset_entry(p,glGetUniformLocationARB(p->shader,var));
+    if (!ru) return luaL_error(L,"shader uniform allocation failed");
 	ru->kind = UNIFORM_VEC4;
 	ru->data.vec4[0] = luaL_checknumber(L, 3);
 	ru->data.vec4[1] = luaL_checknumber(L, 4);
@@ -408,12 +518,25 @@ static int program_reset_uniform_number4(lua_State *L)
 	return 0;
 }
 
+static int program_reset_uniform_texture(lua_State *L)
+{
+    shader_type *p=(shader_type*)lua_touserdata(L,1);
+    GLint location=glGetUniformLocationARB(p->shader,luaL_checkstring(L,2));
+    shader_reset_uniform *ru=shader_reset_entry(p,location);
+    if (!ru) return luaL_error(L,"shader sampler allocation failed");
+    ru->kind=UNIFORM_TEXTURE;
+    ru->data.texture=luaL_checknumber(L,3);
+    return 0;
+}
+
 static int program_set_uniform_texture(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	const char *var = luaL_checkstring(L, 2);
 	GLint i = luaL_checknumber(L, 3);
 
+    if (p->material && p != p->material) return program_reset_uniform_texture(L);
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	if (change) tglUseProgramObject(p->shader);
@@ -426,9 +549,18 @@ static int program_set_uniform_number_fast(lua_State *L)
 {
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	GLfloat i = luaL_checknumber(L, 2);
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	GLint pos = lua_tonumber(L, lua_upvalueindex(1));
+    if (p->material && p!=p->material) {
+        shader_reset_uniform *ru=shader_reset_entry(p,pos);
+        if (!ru) return luaL_error(L,"shader uniform allocation failed");
+        ru->kind=UNIFORM_NUMBER;
+        ru->data.number=i;
+        return 0;
+    }
+
 
 	if (change) tglUseProgramObject(p->shader);
 	glUniform1fvARB(pos, 1, &i);
@@ -443,9 +575,18 @@ static int program_set_uniform_number2_fast(lua_State *L)
 	i[0] = luaL_checknumber(L, 2);
 	i[1] = luaL_checknumber(L, 3);
 
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	GLint pos = lua_tonumber(L, lua_upvalueindex(1));
+    if (p->material && p!=p->material) {
+        shader_reset_uniform *ru=shader_reset_entry(p,pos);
+        if (!ru) return luaL_error(L,"shader uniform allocation failed");
+        ru->kind=UNIFORM_VEC2;
+        for (int k=0;k<2;++k) ru->data.vec2[k]=i[k];
+        return 0;
+    }
+
 
 	if (change) tglUseProgramObject(p->shader);
 	glUniform2fvARB(pos, 1, i);
@@ -461,9 +602,18 @@ static int program_set_uniform_number3_fast(lua_State *L)
 	i[1] = luaL_checknumber(L, 3);
 	i[2] = luaL_checknumber(L, 4);
 
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	GLint pos = lua_tonumber(L, lua_upvalueindex(1));
+    if (p->material && p!=p->material) {
+        shader_reset_uniform *ru=shader_reset_entry(p,pos);
+        if (!ru) return luaL_error(L,"shader uniform allocation failed");
+        ru->kind=UNIFORM_VEC3;
+        for (int k=0;k<3;++k) ru->data.vec3[k]=i[k];
+        return 0;
+    }
+
 
 	if (change) tglUseProgramObject(p->shader);
 	glUniform2fvARB(pos, 1, i);
@@ -480,9 +630,18 @@ static int program_set_uniform_number4_fast(lua_State *L)
 	i[2] = luaL_checknumber(L, 4);
 	i[3] = luaL_checknumber(L, 5);
 
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	GLint pos = lua_tonumber(L, lua_upvalueindex(1));
+    if (p->material && p!=p->material) {
+        shader_reset_uniform *ru=shader_reset_entry(p,pos);
+        if (!ru) return luaL_error(L,"shader uniform allocation failed");
+        ru->kind=UNIFORM_VEC4;
+        for (int k=0;k<4;++k) ru->data.vec4[k]=i[k];
+        return 0;
+    }
+
 
 	if (change) tglUseProgramObject(p->shader);
 	glUniform2fvARB(pos, 1, i);
@@ -495,9 +654,18 @@ static int program_set_uniform_texture_fast(lua_State *L)
 	shader_type *p = (shader_type*)lua_touserdata(L, 1);
 	GLint i = luaL_checknumber(L, 2);
 
+    if (p->material_root) p->material_root->last_material = NULL;
 	bool change = gl_c_shader != p->shader;
 
 	GLint pos = lua_tonumber(L, lua_upvalueindex(1));
+    if (p->material && p!=p->material) {
+        shader_reset_uniform *ru=shader_reset_entry(p,pos);
+        if (!ru) return luaL_error(L,"shader uniform allocation failed");
+        ru->kind=UNIFORM_TEXTURE;
+        ru->data.texture=i;
+        return 0;
+    }
+
 
 	if (change) tglUseProgramObject(p->shader);
 	glUniform1ivARB(pos, 1, &i);
@@ -646,7 +814,12 @@ static int program_use(lua_State *L)
 		tglUseProgramObject(p->shader);
 		// GLfloat t = SDL_GetTicks();
 		GLfloat t = cur_frame_tick;
+        applyShaderMaterial(p);
 		glUniform1fvARB(p->p_tick, 1, &t);
+        if (p->material) {
+            applyShaderResets(p);
+            finishShaderMaterial(p);
+        }
 	}
 	else
 	{
@@ -677,6 +850,8 @@ static const struct luaL_Reg shaderlib[] =
 {
 	{"newShader", shader_new},
 	{"newProgram", program_new},
+    {"materialStats", shader_material_stats},
+    {"materialCacheEnabled", shader_material_enabled},
 	{"active", shader_is_active},
 	{"disable", shader_disable},
 	{NULL, NULL},
@@ -686,6 +861,7 @@ static const struct luaL_Reg program_reg[] =
 {
 	{"__gc", program_free},
 	{"clone", program_clone},
+    {"newMaterial", program_material},
 	{"compile", program_compile},
 	{"attach", program_attach},
 	{"detach", program_detach},
@@ -699,6 +875,7 @@ static const struct luaL_Reg program_reg[] =
 	{"resetParamNumber2", program_reset_uniform_number2},
 	{"resetParamNumber3", program_reset_uniform_number3},
 	{"resetParamNumber4", program_reset_uniform_number4},
+    {"resetParamTexture", program_reset_uniform_texture},
 	{"use", program_use},
 	{NULL, NULL},
 };

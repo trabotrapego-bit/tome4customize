@@ -1,0 +1,17 @@
+v12-patch/overhaul/src/shaders.c: In function ‘luaopen_shaders’:
+v12-patch/overhaul/src/shaders.c:891:44: warning: passing argument 3 of ‘auxiliar_newclass’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  891 |         auxiliar_newclass(L, "gl{shader}", shader_reg);
+      |                                            ^~~~~~~~~~
+In file included from v12-patch/overhaul/src/shaders.c:25:
+v12/overhaul/src/luasocket/auxiliar.h:38:71: note: expected ‘luaL_Reg *’ but argument is of type ‘const struct luaL_Reg *’
+   38 | void auxiliar_newclass(lua_State *L, const char *classname, luaL_Reg *func);
+      |                                                             ~~~~~~~~~~^~~~
+v12-patch/overhaul/src/shaders.c:892:45: warning: passing argument 3 of ‘auxiliar_newclass’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  892 |         auxiliar_newclass(L, "gl{program}", program_reg);
+      |                                             ^~~~~~~~~~~
+v12/overhaul/src/luasocket/auxiliar.h:38:71: note: expected ‘luaL_Reg *’ but argument is of type ‘const struct luaL_Reg *’
+   38 | void auxiliar_newclass(lua_State *L, const char *classname, luaL_Reg *func);
+      |                                                             ~~~~~~~~~~^~~~
+COMPILE=0
+obj/shaders-material.o: x86-64 COFF object file, no line number info, not stripped, 29 sections, symbol offset=0x52b0, 190 symbols, 1st section name ".text", 2nd section name ".data"
+PASS: GLEW/WGLEW symbols resolved

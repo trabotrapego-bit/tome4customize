@@ -139,7 +139,7 @@ return {
 		level.foreground_particle.ps:toScreen(x, y, true, 1)
 
 		if nb_keyframes > 10 then return end
-		if nb_keyframes > 0 and rng.chance(400 / nb_keyframes) then local s = game:playSound("ambient/horror/ambient_horror_sound_0"..rng.range(1, 6)) if s then s:volume(s:volume() * 1.5) end end
+		if nb_keyframes > 0 and rng.visualChance(400 / nb_keyframes) then local s = game:playSound("ambient/horror/ambient_horror_sound_0"..rng.visualRange(1, 6)) if s then s:volume(s:volume() * 1.5) end end
 	end,
 
 	on_enter = function(lev, old_lev, newzone)
@@ -267,7 +267,7 @@ return {
 		level.foreground_particle.ps:toScreen(x, y, true, 1)
 
 		if nb_keyframes > 10 then return end
-		if nb_keyframes > 0 and rng.chance(400 / nb_keyframes) then local s = game:playSound("ambient/horror/ambient_horror_sound_0"..rng.range(1, 6)) if s then s:volume(s:volume() * 1.5) end end
+		if nb_keyframes > 0 and rng.visualChance(400 / nb_keyframes) then local s = game:playSound("ambient/horror/ambient_horror_sound_0"..rng.visualRange(1, 6)) if s then s:volume(s:volume() * 1.5) end end
 	end,
 
 	on_enter = function(lev, old_lev, newzone)

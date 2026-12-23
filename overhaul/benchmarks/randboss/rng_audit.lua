@@ -3,6 +3,7 @@
 -- are covered only by the per-tick RNG snapshot.
 return function(initial, first, printrow)
     local journal, visual_depth, phase = 0, 0, "idle"
+    local render_rng
     local function value(v)
         if type(v)=="number" then return ("%.17g"):format(v) end
         if type(v)=="boolean" or type(v)=="string" then return (tostring(v):gsub("[\t\r\n]"," ")) end
@@ -78,6 +79,12 @@ return function(initial, first, printrow)
         end
     end
     return function(p)
+        if p=="display" then render_rng=rng.getState()
+        elseif phase=="display" and render_rng then
+            local post=rng.getState()
+            printrow("DISPLAY_RNG",game.turn-initial,post==render_rng and "unchanged" or "CHANGED")
+            render_rng=nil
+        end
         phase=p
     end
 end

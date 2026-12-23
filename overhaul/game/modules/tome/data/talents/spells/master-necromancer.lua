@@ -17,6 +17,13 @@
 -- Nicolas Casalini "DarkGod"
 -- darkgod@te4.org
 
+-- The aggregate stats are shared by many talents and their order must not
+-- change globally. Only the explicit minion lotteries canonicalize the list.
+local function orderNecroLottery(self, list)
+	local sequence = game.party and game.party:hasMember(self) and game.party.m_list or game.level.e_array
+	return table.actorLotteryGridOrder(list, sequence)
+end
+
 newTalent{
 	name = "Aura of Undeath", short_name = "NECROTIC_AURA", image = "talents/aura_mastery.png",
 	type = {"spell/master-necromancer",1},
@@ -136,6 +143,7 @@ newTalent{
 			end
 		end)
 
+		orderNecroLottery(self, stats.list)
 		for i = 1, t:_getNb(self) do
 			local m = rng.tableRemove(stats.list)
 			if not m then break end
@@ -174,6 +182,7 @@ newTalent{
 		local stats = necroArmyStats(self)
 		if stats.nb == 0 then return end
 
+		orderNecroLottery(self, stats.list)
 		while true do
 			local m = rng.tableRemove(stats.list)
 			if not m then return end

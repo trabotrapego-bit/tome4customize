@@ -249,7 +249,7 @@ function _M:attackTarget(target, damtype, mult, noenergy, force_unarmed)
 	elseif sound_miss then game:playSoundNear(self, sound_miss) end
 
 	game:playSoundNear(self, self.on_hit_sound or "actions/melee_hit_squish")
-	if self.sound_moam and rng.chance(7) then game:playSoundNear(self, self.sound_moam) end
+	if self.sound_moam and rng.visualChance(7) then game:playSoundNear(self, self.sound_moam) end
 
 	-- cleave second attack
 	if self:isTalentActive(self.T_CLEAVE) then

@@ -1062,6 +1062,57 @@ void do_move(int w, int h) {
 
 extern void particles_reset_instance_gl(void);
 
+/* SDL's default 2.1 context request on WGL is not guaranteed to expose the
+ * core 3.3 instancing entry points. Request a compatibility profile because
+ * the rest of TE4 still uses fixed-function matrices and client arrays.
+ * Keep the old SDL request as a driver/remote-desktop fallback. Do not tie
+ * context selection to TE4_PARTICLE_DRAW: renderer A/B must use one context. */
+static bool create_engine_gl_window(const char *title, int x, int y, int w, int h,
+                                    Uint32 flags)
+{
+#ifdef _WIN32
+    const char *mode = SDL_getenv("TE4_GL_CONTEXT");
+    bool request_modern = !safe_mode && (!mode || strcmp(mode, "legacy"));
+    if (request_modern) {
+        if (!SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3) &&
+            !SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3) &&
+            !SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_COMPATIBILITY)) {
+            window = SDL_CreateWindow(title, x, y, w, h, flags);
+            if (window) {
+                screen = SDL_GetWindowSurface(window);
+                maincontext = SDL_GL_CreateContext(window);
+                if (maincontext && !SDL_GL_MakeCurrent(window, maincontext)) {
+                    printf("OpenGL context: requested 3.3 compatibility (Windows)\n");
+                    return TRUE;
+                }
+                if (maincontext) SDL_GL_DeleteContext(maincontext);
+                maincontext = NULL;
+                SDL_DestroyWindow(window);
+                window = NULL;
+                screen = NULL;
+            }
+        }
+        printf("OpenGL 3.3 compatibility request failed; retrying legacy context: %s\n", SDL_GetError());
+        SDL_ClearError();
+    }
+    /* SDL defaults used by TE4 before this compatibility request. */
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
+    SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, 0);
+#endif
+    window = SDL_CreateWindow(title, x, y, w, h, flags);
+    if (!window) return FALSE;
+    screen = SDL_GetWindowSurface(window);
+    maincontext = SDL_GL_CreateContext(window);
+    if (maincontext && !SDL_GL_MakeCurrent(window, maincontext)) return TRUE;
+    if (maincontext) SDL_GL_DeleteContext(maincontext);
+    maincontext = NULL;
+    SDL_DestroyWindow(window);
+    window = NULL;
+    screen = NULL;
+    return FALSE;
+}
+
 /* @see main.h#do_resize */
 void do_resize(int w, int h, bool fullscreen, bool borderless, float zoom)
 {
@@ -1093,24 +1144,25 @@ void do_resize(int w, int h, bool fullscreen, bool borderless, float zoom)
 
 	/* If there is no current window, we have to make one and initialize */
 	if (!window) {
-		window = SDL_CreateWindow("TE4",
-				(start_xpos == -1) ? SDL_WINDOWPOS_CENTERED : start_xpos,
-				(start_ypos == -1) ? SDL_WINDOWPOS_CENTERED : start_ypos, w, h,
-				SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL
-				| (!borderless ? SDL_WINDOW_RESIZABLE : 0)
-				| (fullscreen ? SDL_WINDOW_FULLSCREEN : 0)
-				| (borderless ? SDL_WINDOW_BORDERLESS : 0)
-		);
-		if (window==NULL) {
-			printf("error opening screen: %s\n", SDL_GetError());
-			exit(1);
-		}
-		is_fullscreen = fullscreen;
-		is_borderless = borderless;
-		screen = SDL_GetWindowSurface(window);
-		maincontext = SDL_GL_CreateContext(window);
-		SDL_GL_MakeCurrent(window, maincontext);
-		glewInit();
+        if (!create_engine_gl_window("TE4",
+                (start_xpos == -1) ? SDL_WINDOWPOS_CENTERED : start_xpos,
+                (start_ypos == -1) ? SDL_WINDOWPOS_CENTERED : start_ypos, w, h,
+                SDL_WINDOW_SHOWN | SDL_WINDOW_OPENGL
+                | (!borderless ? SDL_WINDOW_RESIZABLE : 0)
+                | (fullscreen ? SDL_WINDOW_FULLSCREEN : 0)
+                | (borderless ? SDL_WINDOW_BORDERLESS : 0))) {
+            printf("error opening screen: %s\n", SDL_GetError());
+            exit(1);
+        }
+        is_fullscreen = fullscreen;
+        is_borderless = borderless;
+        GLenum glew_status = glewInit();
+        if (glew_status != GLEW_OK)
+            printf("OpenGL GLEW initialization: %s\n", (const char *)glewGetErrorString(glew_status));
+        const char *version = (const char *)glGetString(GL_VERSION);
+        const char *renderer = (const char *)glGetString(GL_RENDERER);
+        printf("OpenGL context: version=%s renderer=%s\n", version ? version : "unknown",
+               renderer ? renderer : "unknown");
 
 		/* Set the window icon. */
 		windowIconSurface = IMG_Load_RW(PHYSFSRWOPS_openRead(WINDOW_ICON_PATH)

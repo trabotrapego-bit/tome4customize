@@ -58,7 +58,7 @@ newTalent{
 
 		local particles = {type="light"}
 		if core.shader.allow("adv") then
-			particles = {type="volumetric", args={kind="conic_cylinder", life=14, base_rotation=rng.range(160, 200), radius=4, y=1.8, density=40, shininess=20, growSpeed=0.006, img="sunray"}}
+			particles = {type="volumetric", args={kind="conic_cylinder", life=14, base_rotation=rng.visualRange(160, 200), radius=4, y=1.8, density=40, shininess=20, growSpeed=0.006, img="sunray"}}
 		end
 		local blind_dur = self:getTalentLevel(t) >= 3 and t.getDuration(self, t) or 0
 

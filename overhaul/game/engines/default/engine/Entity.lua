@@ -844,6 +844,8 @@ function _M:check(prop, ...)
 	end
 end
 
+_M.__range_cache_stock_check = _M.check
+
 --- temporary values storage
 _M.temporary_values_conf = {}
 

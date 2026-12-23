@@ -81,7 +81,7 @@ newEntity{ define_as = "SPECTATOR",
 	type = "humanoid", subtype = resolvers.rngtable{"shalore","thalore","human","halfling","dwarf"},
 	name = "spectator", quest = true,
 	female = resolvers.rngtable{false, true},
-	image = resolvers.rngtable{"npc/humanoid_human_spectator.png","npc/humanoid_human_spectator02.png","npc/humanoid_human_spectator03.png",},
+	image = resolvers.visualrngtable{"npc/humanoid_human_spectator.png","npc/humanoid_human_spectator02.png","npc/humanoid_human_spectator03.png",},
 	display = "p", resolvers.rngcolor{colors.BLUE, colors.LIGHT_BLUE, colors.RED, colors.LIGHT_RED, colors.ORANGE, colors.YELLOW, colors.GREEN, colors.LIGHT_GREEN, colors.PINK, },
 	desc = _t[[A spectator, who probably paid a lot to watch this bloody "game".]],
 	level_range = {1, nil}, exp_worth = 0,
@@ -196,7 +196,7 @@ newEntity{ base = "BASE_NPC_SLAVER",
 				if self.master and self.master:attr("dead") then
 					self.faction = "neutral"
 					self:removeAllEffects()
-					self:doEmote(rng.table{_t"I am free!", _t"At last, freedom!", _t"Thanks for this!", _t"The mental hold is gone!"}, 60)
+					self:doEmote(rng.visualTable{_t"I am free!", _t"At last, freedom!", _t"Thanks for this!", _t"The mental hold is gone!"}, 60)
 					self.on_act = nil
 					self.master = nil
 					world:gainAchievement("RING_BLOOD_FREED", game:getPlayer(true))

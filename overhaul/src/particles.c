@@ -170,15 +170,35 @@ static bool inst_ensure(void)
     if (!SDL_GL_GetCurrentContext()) return FALSE;
     inst_attempted = TRUE;
     const char *mode = SDL_getenv("TE4_PARTICLE_DRAW");
-    if (mode && !strcmp(mode, "legacy")) return FALSE;
-    if (safe_mode || !GLEW_VERSION_3_3 ||
-        !glGenVertexArrays || !glDrawArraysInstanced || !glVertexAttribDivisor)
+    if (mode && !strcmp(mode, "legacy")) {
+        printf("Particle drawing: legacy (TE4_PARTICLE_DRAW=legacy)\n");
         return FALSE;
+    }
+    if (safe_mode) {
+        printf("Particle drawing: legacy (safe mode)\n");
+        return FALSE;
+    }
+    /* GLEW stores context-specific entry points with GLAPIENTRY (stdcall on
+     * Win32). Require every core function used by the renderer, not merely
+     * the three instancing calls. Never call a missing WGL function. */
+    if (!GLEW_VERSION_3_3 || !glGenVertexArrays || !glBindVertexArray ||
+        !glDeleteVertexArrays || !glGenBuffers || !glBindBuffer ||
+        !glDeleteBuffers || !glBufferData || !glEnableVertexAttribArray ||
+        !glVertexAttribPointer || !glDrawArraysInstanced || !glVertexAttribDivisor ||
+        !glCreateShader || !glShaderSource || !glCompileShader ||
+        !glGetShaderiv || !glGetShaderInfoLog || !glDeleteShader ||
+        !glCreateProgram || !glAttachShader || !glLinkProgram ||
+        !glGetProgramiv || !glGetProgramInfoLog || !glDeleteProgram || !glUseProgram) {
+        printf("Particle drawing: legacy (OpenGL 3.3 core entry points unavailable)\n");
+        return FALSE;
+    }
     GLint profile = 0, maxattribs = 0;
     glGetIntegerv(GL_CONTEXT_PROFILE_MASK, &profile);
     glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &maxattribs);
-    if (!(profile & GL_CONTEXT_COMPATIBILITY_PROFILE_BIT) || maxattribs < 3)
+    if (!(profile & GL_CONTEXT_COMPATIBILITY_PROFILE_BIT) || maxattribs < 3) {
+        printf("Particle drawing: legacy (compatibility profile unavailable or too few attributes)\n");
         return FALSE;
+    }
 
     /* Fixed-function texture modulate and the original matrix transforms.
      * GL_QUADS remains legal in this compatibility profile, preserving the
@@ -208,9 +228,16 @@ static bool inst_ensure(void)
     if (!v || !f) {
         if (v) glDeleteShader(v);
         if (f) glDeleteShader(f);
+        printf("Particle drawing: legacy (shader compile failed)\n");
         return FALSE;
     }
     inst_program = glCreateProgram();
+    if (!inst_program) {
+        glDeleteShader(v);
+        glDeleteShader(f);
+        printf("Particle drawing: legacy (program allocation failed)\n");
+        return FALSE;
+    }
     glAttachShader(inst_program, v);
     glAttachShader(inst_program, f);
     glLinkProgram(inst_program);
@@ -226,9 +253,22 @@ static bool inst_ensure(void)
         return FALSE;
     }
 
-    GLint previous_vao = 0, previous_buffer = 0;
+    /* Reject a driver that exposes entry points but cannot draw compatibility
+     * quads with this shader. The initialization-only probe uses rasterizer
+     * discard, so it cannot modify color/depth/stencil or particle RNG. */
+    GLenum pending_error;
+    int drained = 0;
+    while ((pending_error = glGetError()) != GL_NO_ERROR && ++drained < 16)
+        printf("Particle instance pre-existing OpenGL error: 0x%x\n", (unsigned)pending_error);
+    if (pending_error != GL_NO_ERROR) {
+        inst_destroy();
+        return FALSE;
+    }
+    GLint previous_vao = 0, previous_buffer = 0, previous_program = 0;
+    GLboolean discard_enabled = glIsEnabled(GL_RASTERIZER_DISCARD);
     glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previous_vao);
     glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previous_buffer);
+    glGetIntegerv(GL_CURRENT_PROGRAM, &previous_program);
     glGenVertexArrays(1, &inst_vao);
     glGenBuffers(1, &inst_corners);
     glGenBuffers(1, &inst_buffer);
@@ -248,8 +288,25 @@ static bool inst_ensure(void)
     glEnableVertexAttribArray(2);
     glVertexAttribDivisor(1, 1);
     glVertexAttribDivisor(2, 1);
+    const particle_instance probe = {0};
+    glBufferData(GL_ARRAY_BUFFER, sizeof(probe), &probe, GL_STREAM_DRAW);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(probe),
+                          (const void*)(uintptr_t)offsetof(particle_instance, x));
+    glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(probe),
+                          (const void*)(uintptr_t)offsetof(particle_instance, r));
+    glUseProgram(inst_program);
+    glEnable(GL_RASTERIZER_DISCARD);
+    glDrawArraysInstanced(GL_QUADS, 0, 4, 1);
+    GLenum probe_error = glGetError();
+    if (!discard_enabled) glDisable(GL_RASTERIZER_DISCARD);
+    glUseProgram((GLuint)previous_program);
     glBindVertexArray((GLuint)previous_vao);
     glBindBuffer(GL_ARRAY_BUFFER, (GLuint)previous_buffer);
+    if (probe_error != GL_NO_ERROR) {
+        printf("Particle drawing: legacy (instancing driver probe error 0x%x)\n", (unsigned)probe_error);
+        inst_destroy();
+        return FALSE;
+    }
     /* Uniform samplers default to texture unit zero after successful link. */
     printf("Particle drawing: instanced compatibility-profile eligible batches enabled\n");
     return TRUE;
@@ -306,7 +363,10 @@ static bool inst_draw_geometry(particles_type *ps)
     glBindBuffer(GL_ARRAY_BUFFER, inst_buffer);
     glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr) count * sizeof(particle_instance),
                  ps->instances, GL_STREAM_DRAW);
-    tglUseProgramObject(inst_program);
+    /* Use the verified core 2.0 pointer, not the engine's older ARB alias.
+     * inst_draw_geometry only runs with gl_c_shader == 0. */
+    glUseProgram(inst_program);
+    gl_c_shader = inst_program;
     int remaining = count;
     const int particles_per_draw = PARTICLES_PER_ARRAY / 4;
     while (remaining > 0) {
@@ -322,7 +382,8 @@ static bool inst_draw_geometry(particles_type *ps)
         if (inst_measure) ++inst_draws;
         remaining = first;
     }
-    tglUseProgramObject(0);
+    glUseProgram(0);
+    gl_c_shader = 0;
     glBindVertexArray((GLuint)previous_vao);
     glBindBuffer(GL_ARRAY_BUFFER, (GLuint)previous_buffer);
     if (inst_measure) {

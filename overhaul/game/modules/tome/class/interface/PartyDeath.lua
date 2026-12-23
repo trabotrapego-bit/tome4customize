@@ -68,7 +68,7 @@ function _M:onPartyDeath(src, death_note)
 		local death_mean = nil
 		if death_note and death_note.damtype then
 			local dt = DamageType:get(death_note.damtype)
-			if dt and dt.death_message then death_mean = rng.table(dt.death_message) end
+			if dt and dt.death_message then death_mean = rng.visualTable(dt.death_message) end
 		end
 
 		local top_killer = nil
@@ -94,7 +94,7 @@ function _M:onPartyDeath(src, death_note)
 			local killermsg = (src.killer_message and " "..src.killer_message or ""):gsub("#sex#", game.player.female and _t"her" or _t"him")
 			if src.name == game.player.name then
 				srcname = game.player.female and _t"herself" or _t"himself"
-				killermsg = rng.table{
+				killermsg = rng.visualTable{
 					_t" (the fool)",
 					_t" in an act of extreme incompetence",
 					_t" out of supreme humility",

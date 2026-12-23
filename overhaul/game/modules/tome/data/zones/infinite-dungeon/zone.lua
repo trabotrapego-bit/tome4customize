@@ -33,7 +33,7 @@ return {
 	infinite_dungeon = true,
 	events_by_level = true,
 	special_level_faction = "enemies",
-	ambient_music = function() return rng.table{
+	ambient_music = function() return rng.visualTable{
 		"Battle Against Time.ogg",
 		"Breaking the siege.ogg",
 		"Broken.ogg",

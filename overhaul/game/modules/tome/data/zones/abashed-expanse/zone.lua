@@ -270,7 +270,7 @@ return {
 		level.world_sphere.q:sphere(304)
 
 		game.zone.world_sphere_rot = game.zone.world_sphere_rot + 0.01 * nb_keyframes
-		game.zone.cloud_sphere_rot = game.zone.cloud_sphere_rot + rng.float(0.01, 0.02) * nb_keyframes
+		game.zone.cloud_sphere_rot = game.zone.cloud_sphere_rot + rng.visualFloat(0.01, 0.02) * nb_keyframes
 
 		core.display.glMatrix(false)
 		core.display.glDepthTest(false)

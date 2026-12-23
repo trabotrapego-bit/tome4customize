@@ -516,7 +516,15 @@ function _M:updateMap(x, y)
 		end
 		if a then
 			-- Handles invisibility and telepathy and other such things
-			if not self.actor_player or self.actor_player:canSee(a) then
+			local visible = true
+			if self.actor_player then
+				if self.actor_player.canSeeForPresentation then
+					visible = self.actor_player:canSeeForPresentation(a)
+					-- Here (unlike logSeen) the actual sprite must reflect visibility.
+					if self.actor_player.player and a._mo then a._mo:onSeen(visible) end
+				else visible = self.actor_player:canSee(a) end
+			end
+			if visible then
 				a:getMapObjects(self.tiles, mos, 10)
 				a:setupMinimapInfo(a._mo, self)
 

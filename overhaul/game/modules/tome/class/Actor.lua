@@ -68,6 +68,7 @@ module(..., package.seeall, class.inherit(
 
 -- Dont save the can_see_cache
 _M._no_save_fields.can_see_cache = true
+_M._no_save_fields.can_see_presentation_cache = true
 
 -- Activate fast regen computing
 _M._no_save_fields.regenResourcesFast = true
@@ -825,7 +826,7 @@ function _M:act()
 	-- Still enough energy to act ?
 	if self.energy.value < game.energy_to_act then return false end
 
-	if self.sound_random and rng.chance(self.sound_random_chance or 15) then game:playSoundNear(self, self.sound_random) end
+	if self.sound_random and rng.visualChance(self.sound_random_chance or 15) then game:playSoundNear(self, self.sound_random) end
 
 	-- Cauterize ?
 	if self:hasEffect(self.EFF_CAUTERIZE) then
@@ -965,7 +966,7 @@ end
 --- Setup minimap color for this entity
 -- You may overload this method to customize your minimap
 function _M:setupMinimapInfo(mo, map)
-	if map.actor_player and not map.actor_player:canSee(self) then return end
+	if map.actor_player and not map.actor_player:canSeeForPresentation(self) then return end
 	if self.rank > 3 then mo:minimap(0xC0, 0x00, 0xAF) return end
 	local r = map.actor_player and map.actor_player:reactionToward(self) or -100
 	if r < 0 then mo:minimap(240, 0, 0)
@@ -2993,7 +2994,7 @@ function _M:die(src, death_note)
 	if self.on_death_lore then game.party:learnLore(self.on_death_lore) end
 
 	-- Do we get a blooooooody death ?
-	if rng.percent(33) then self:bloodyDeath() end
+	self:bloodyDeath(nil, 33)
 
 	-- Drop stuff
 	if not self.keep_inven_on_death then
@@ -3249,7 +3250,7 @@ function _M:die(src, death_note)
 		end
 	end
 
-	if self.sound_die and (self.unique or rng.chance(5)) then game:playSoundNear(self, self.sound_die) end
+	if self.sound_die and (self.unique or rng.visualChance(5)) then game:playSoundNear(self, self.sound_die) end
 
 	if src and src.fireTalentCheck then src:fireTalentCheck("callbackOnKill", self, death_note) end
 	if src and src.summoner and src.summoner.fireTalentCheck then src.summoner:fireTalentCheck("callbackOnSummonKill", src, self, death_note) end
@@ -7322,9 +7323,30 @@ function _M:canSee(actor, def, def_pct)
 	return res, chance
 end
 
---- Reset our own seeing cache
+--- Presentation-only visibility (logging/minimap/display): reuse an already
+-- known gameplay result, otherwise sample the same sight rules on a separate
+-- visual RNG stream and cache. A view must never prime the gameplay cache.
+-- The caller owns any graphical model update; logging has no such side effect.
+function _M:canSeeForPresentation(actor, def, def_pct)
+	if not actor then return false, 0 end
+	local key = tostring(def) .. "/" .. tostring(def_pct)
+	local gameplay = self.can_see_cache and self.can_see_cache[actor]
+	local known = gameplay and gameplay[key]
+	if known then return known[1], known[2] end
+	self.can_see_presentation_cache = self.can_see_presentation_cache or setmetatable({}, {__mode="k"})
+	local cache = self.can_see_presentation_cache[actor]
+	if not cache then cache = {}; self.can_see_presentation_cache[actor] = cache end
+	known = cache[key]
+	if known then return known[1], known[2] end
+	local res, chance = rng.visual(self.canSeeNoCache, self, actor, def, def_pct)
+	cache[key] = {res, chance}
+	return res, chance
+end
+
+--- Reset both independent seeing caches when our perception changes.
 function _M:resetCanSeeCache()
 	self.can_see_cache = setmetatable({}, {__mode="k"})
+	self.can_see_presentation_cache = setmetatable({}, {__mode="k"})
 end
 
 --- Reset the cache of everything else that had seen us on the level
@@ -7332,6 +7354,7 @@ function _M:resetCanSeeCacheOf()
 	if not game.level then return end
 	for uid, e in pairs(game.level.entities) do
 		if e.can_see_cache and e.can_see_cache[self] then e.can_see_cache[self] = nil end
+		if e.can_see_presentation_cache then e.can_see_presentation_cache[self] = nil end
 	end
 	game.level.map:updateMap(self.x, self.y)
 end

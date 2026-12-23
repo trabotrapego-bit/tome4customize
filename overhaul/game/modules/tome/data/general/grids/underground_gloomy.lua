@@ -27,7 +27,7 @@ newEntity{
 }
 for i = 1, 20 do
 local add = nil
-if rng.percent(40) then add = {{image="terrain/mushrooms/deco_floor_gloomy_mushroom_0"..rng.range(1,8)..".png"}} end
+if rng.visualPercent(40) then add = {{image="terrain/mushrooms/deco_floor_gloomy_mushroom_0"..rng.visualRange(1,8)..".png"}} end
 newEntity{base = "UNDERGROUND_FLOOR", define_as = "UNDERGROUND_FLOOR"..i, image = "terrain/mushrooms/gloomy_underground_floor"..(1 + i % 8)..".png", add_mos=add}
 end
 

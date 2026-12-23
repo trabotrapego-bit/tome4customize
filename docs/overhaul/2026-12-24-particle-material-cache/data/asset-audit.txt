@@ -1,0 +1,55 @@
+files 376 bytes RGBA 281324800 disk 26860138
+RGBA groups 4 potential saves 5 bytes 6295552
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_4.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_5.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_6.png
+   (512, 512, 4) addons/tome-possessors/overload/data/gfx/particles_images/force_shield_texture.png modules/tome/data/gfx/particles_images/volumetric/triangles_x3_01.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/ray_01_1.png modules/tome/data/gfx/particles_images/volumetric/sunray.png
+   (32, 32, 4) modules/boot/data/gfx/particles_images/beam.png modules/tome/data/gfx/particles_images/beam.png
+alpha groups 34 potential saves 78 bytes 70946816
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_10.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_11.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_12.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_13.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_3.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_4.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_5.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_6.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_8.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_9.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/continuum_01.png modules/tome/data/gfx/particles_images/volumetric/continuum_01_1.png modules/tome/data/gfx/particles_images/volumetric/continuum_01_2.png modules/tome/data/gfx/particles_images/volumetric/continuum_01_3.png modules/tome/data/gfx/particles_images/volumetric/continuum_01_4.png modules/tome/data/gfx/particles_images/volumetric/continuum_01_5.png modules/tome/data/gfx/particles_images/volumetric/continuum_01_6.png modules/tome/data/gfx/particles_images/volumetric/sphere_01.png
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/original_tentacles_1.png modules/tome/data/gfx/particles_images/tentacles_shader/original_tentacles_2.png modules/tome/data/gfx/particles_images/tentacles_shader/original_tentacles_3.png modules/tome/data/gfx/particles_images/tentacles_shader/original_tentacles_4.png
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/portal_2.png modules/tome/data/gfx/particles_images/tentacles_shader/portal_3.png modules/tome/data/gfx/particles_images/tentacles_shader/portal_5.png modules/tome/data/gfx/particles_images/tentacles_shader/portal_6.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/runicshield.png modules/tome/data/gfx/particles_images/runicshield_dark.png modules/tome/data/gfx/particles_images/runicshield_purple.png modules/tome/data/gfx/particles_images/runicshield_stonewarden.png modules/tome/data/gfx/particles_images/runicshield_teal.png modules/tome/data/gfx/particles_images/runicshield_yellow.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/blood_sigil_dark.png modules/tome/data/gfx/particles_images/blood_sigil_light.png modules/tome/data/gfx/particles_images/sun_sigil_dark.png modules/tome/data/gfx/particles_images/sun_sigil_light.png
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/BlackKnight_tentacles_texture.png modules/tome/data/gfx/particles_images/tentacles_shader/BlackKnight_tentacles_texture_black.png
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/whispy_tentacles_4.png modules/tome/data/gfx/particles_images/tentacles_shader/whispy_tentacles_7.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/ray_01.png modules/tome/data/gfx/particles_images/volumetric/ray_01_1.png modules/tome/data/gfx/particles_images/volumetric/sunray.png
+   (512, 512, 4) addons/tome-possessors/overload/data/gfx/particles_images/force_shield_texture.png modules/tome/data/gfx/particles_images/volumetric/triangles_x3_01.png
+   (512, 512, 4) addons/tome-possessors/overload/data/gfx/particles_images/psionicflash.png modules/tome/data/gfx/particles_images/fireflash.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/arcane_circle.png modules/tome/data/gfx/particles_images/darkness_circle.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/celestial_circle.png modules/tome/data/gfx/particles_images/darkness_celestial_circle.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/demon_fire_circle.png modules/tome/data/gfx/particles_images/green_demon_fire_circle.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/fireice_nova.png modules/tome/data/gfx/particles_images/ice_nova.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/coggy_00.png modules/tome/data/gfx/particles_images/volumetric/coggy_01_1.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/coggy_01_2.png modules/tome/data/gfx/particles_images/volumetric/coggy_01_3.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/coggy_invert_01.png modules/tome/data/gfx/particles_images/volumetric/coggy_invert_02.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/concentric_circles_01.png modules/tome/data/gfx/particles_images/volumetric/concentric_circles_01_1.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/miasma_01.png modules/tome/data/gfx/particles_images/volumetric/miasma_01_01.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/moony_01.png modules/tome/data/gfx/particles_images/volumetric/moony_bright_01.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/ray_02.png modules/tome/data/gfx/particles_images/volumetric/ray_02_1.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/runic_02.png modules/tome/data/gfx/particles_images/volumetric/runic_02_1.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/sphere_01_2.png modules/tome/data/gfx/particles_images/volumetric/sphere_02.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/distort.png modules/tome/data/gfx/particles_images/distort_shield.png modules/tome/data/gfx/particles_images/distort_singularity.png modules/tome/data/gfx/particles_images/distort_singularity2.png modules/tome/data/gfx/particles_images/distort_singularity3.png modules/tome/data/gfx/particles_images/distort_singularity4.png modules/tome/data/gfx/particles_images/distort_wave.png modules/tome/data/gfx/particles_images/distort_wave2.png modules/tome/data/gfx/particles_images/distort_wave3.png modules/tome/data/gfx/particles_images/distort_wave_directional.png modules/tome/data/gfx/particles_images/distort_wave_directional2.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/healarcane.png modules/tome/data/gfx/particles_images/healcelestial.png modules/tome/data/gfx/particles_images/healdark.png modules/tome/data/gfx/particles_images/healgreen.png modules/tome/data/gfx/particles_images/healparadox.png modules/tome/data/gfx/particles_images/healred.png
+   (128, 128, 4) addons/tome-possessors/overload/data/gfx/particles_images/spinningwinds_psi.png modules/tome/data/gfx/particles_images/spinningwinds_black.png modules/tome/data/gfx/particles_images/spinningwinds_blue.png modules/tome/data/gfx/particles_images/spinningwinds_red.png modules/tome/data/gfx/particles_images/spinningwinds_yellow.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/flamesshockwave.png modules/tome/data/gfx/particles_images/flamesshockwave_frostfire.png modules/tome/data/gfx/particles_images/shockwave.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/naturewings.png modules/tome/data/gfx/particles_images/sunwings.png modules/tome/data/gfx/particles_images/wings.png
+   (128, 128, 4) addons/tome-possessors/overload/data/gfx/particles_images/channel_pain.png modules/tome/data/gfx/particles_images/darkest_light.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/arcanegeneric.png modules/tome/data/gfx/particles_images/flamesgeneric.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/fireball.png modules/tome/data/gfx/particles_images/fireboom.png
+   (64, 64, 4) modules/tome/data/gfx/particles_images/shield_bubble_arcane.png modules/tome/data/gfx/particles_images/shield_bubble_generic.png modules/tome/data/gfx/particles_images/shield_bubble_temporal.png
+   (32, 32, 4) modules/boot/data/gfx/particles_images/beam.png modules/tome/data/gfx/particles_images/beam.png
+maxRGB+alpha groups 6 potential saves 8 bytes 7475200
+   (512, 1024, 4) modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_4.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_5.png modules/tome/data/gfx/particles_images/tentacles_shader/rune_circle_6.png
+   (512, 512, 4) modules/tome/data/gfx/particles_images/volumetric/ray_01.png modules/tome/data/gfx/particles_images/volumetric/ray_01_1.png modules/tome/data/gfx/particles_images/volumetric/sunray.png
+   (512, 512, 4) addons/tome-possessors/overload/data/gfx/particles_images/force_shield_texture.png modules/tome/data/gfx/particles_images/volumetric/triangles_x3_01.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/arcanegeneric.png modules/tome/data/gfx/particles_images/flamesgeneric.png
+   (128, 128, 4) modules/tome/data/gfx/particles_images/sunwings.png modules/tome/data/gfx/particles_images/wings.png
+   (32, 32, 4) modules/boot/data/gfx/particles_images/beam.png modules/tome/data/gfx/particles_images/beam.png
+Same-alpha group best affine color
+runicshield_purple.png runicshield_teal.png max 0.0 mae 0.0 mul [0.6091954  5.03703704 1.11811024]
+runicshield_purple.png runicshield_yellow.png max 0.0 mae 0.0 mul [2.5862069  7.51851852 0.49606299]
+runicshield_teal.png runicshield_yellow.png max 0.0 mae 0.0 mul [4.24528302 1.49264706 0.44366197]
+concentric_circles_01_1.png concentric_circles_01.png max 2.0 mae 0.089 mul [0.47744821 0.49690651 0.52504386]
+moony_bright_01.png moony_01.png max 14.0 mae 0.14 mul [0.49350297 0.49180572 0.56040511]
+runic_02_1.png runic_02.png max 16.0 mae 0.055 mul [0.46439822 0.48873106 0.50382408]

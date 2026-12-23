@@ -42,10 +42,10 @@ function _M:init(l, w, force_height, after_learn_cb, display_entity)
 	if l.bloodstains then
 		local ovs = {}
 		for i = 1, l.bloodstains do
-			ovs[#ovs+1] = {image="ui/parchmentblood"..rng.range(1, 5)..".png", gen=function(self, dialog)
-				self.x = rng.range(30, dialog.w - 60)
-				self.y = rng.range(30, dialog.h - 60)
-				self.a = rng.float(0.5, 0.8)
+			ovs[#ovs+1] = {image="ui/parchmentblood"..rng.visualRange(1, 5)..".png", gen=function(self, dialog)
+				self.x = rng.visualRange(30, dialog.w - 60)
+				self.y = rng.visualRange(30, dialog.h - 60)
+				self.a = rng.visualFloat(0.5, 0.8)
 			end}
 		end
 		self.frame.overlays = ovs

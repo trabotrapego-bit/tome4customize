@@ -77,9 +77,9 @@ return {
 			no_level_connectivity = true,
 			background = function(level)
 				local Map = require "engine.Map"
-				if rng.chance(12) then
-					local x1, y1 = rng.range(4, level.map.w - 5), rng.range(4, level.map.h - 5)
-					local x2, y2 = x1 + rng.range(-4, 4), y1 + rng.range(5, 10)
+				if rng.visualChance(12) then
+					local x1, y1 = rng.visualRange(4, level.map.w - 5), rng.visualRange(4, level.map.h - 5)
+					local x2, y2 = x1 + rng.visualRange(-4, 4), y1 + rng.visualRange(5, 10)
 					level.map:particleEmitter(x1, y1, math.max(math.abs(x2-x1), math.abs(y2-y1)), "lightning", {tx=x2-x1, ty=y2-y1})
 					game:playSoundNear({x=x1,y=y1}, "talents/thunderstorm")
 				end

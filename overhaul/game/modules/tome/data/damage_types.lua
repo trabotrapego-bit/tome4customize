@@ -3359,7 +3359,7 @@ newDamageType{
 					end
 				end
 				if do_particles then
-					if rng.percent(50) then
+					if rng.visualPercent(50) then
 						game.level.map:particleEmitter(target.x, target.y, 1, "generic_discharge", {rm=225, rM=255, gm=160, gM=160, bm=0, bM=0, am=35, aM=90})
 					elseif hit then
 						game.level.map:particleEmitter(target.x, target.y, 1, "generic_discharge", {rm=225, rM=255, gm=225, gM=255, bm=255, bM=255, am=35, aM=90})

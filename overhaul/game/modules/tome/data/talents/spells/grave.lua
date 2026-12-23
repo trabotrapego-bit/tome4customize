@@ -147,8 +147,7 @@ newTalent{
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 40, 250) end,
 	explode = function(self, t, x, y, radius, stacks)
 		local dam = t:_getDamage(self) * (1 + stacks * 0.1)
-		local list = table.values(self:projectCollect({type="ball", radius=radius, x=x, y=y, friendlyfire=false}, x, y, Map.ACTOR))
-		table.sort(list, "dist")
+		local list = table.actorGridValuesByDistance(self:projectCollect({type="ball", radius=radius, x=x, y=y, friendlyfire=false}, x, y, Map.ACTOR))
 		for _, l in ipairs(list) do
 			if l.target:canBe("knockback") then l.target:pullFrom(self,"magical",false,x, y, radius) end
 			DamageType:get(DamageType.COLD).projector(self, l.target.x, l.target.y, DamageType.COLD, dam)

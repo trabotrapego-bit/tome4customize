@@ -885,7 +885,7 @@ function _M:drawFrame(x, y, r, g, b, a)
 
 	if self.frame.particles then
 		for i, pdef in ipairs(self.frame.particles) do
-			if rng.chance(pdef.chance) then
+			if rng.visualChance(pdef.chance) then
 				local p = Particles.new(pdef.name, 1, pdef.args)
 				local pos = {x=0, y=0}
 				if pdef.position.base == 7 then

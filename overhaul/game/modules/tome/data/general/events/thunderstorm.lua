@@ -26,9 +26,9 @@ game.level.map:liteAll(0, 0, game.level.map.w, game.level.map.h, false)
 game.level.data.thunderstorm_event_background = game.level.data.background
 game.level.data.background = function(level)
 	local Map = require "engine.Map"
-	if rng.chance(30) then
-		local x1, y1 = rng.range(10, level.map.w - 11), rng.range(10, level.map.h - 11)
-		local x2, y2 = x1 + rng.range(-4, 4), y1 + rng.range(5, 10)
+	if rng.visualChance(30) then
+		local x1, y1 = rng.visualRange(10, level.map.w - 11), rng.visualRange(10, level.map.h - 11)
+		local x2, y2 = x1 + rng.visualRange(-4, 4), y1 + rng.visualRange(5, 10)
 		level.map:particleEmitter(x1, y1, math.max(math.abs(x2-x1), math.abs(y2-y1)), "lightning", {tx=x2-x1, ty=y2-y1})
 		game:playSoundNear({x=x1,y=y1}, "talents/thunderstorm")
 	end
@@ -55,7 +55,7 @@ game.zone.on_turn = function()
 	if m then
 		m.exp_worth = 0
 		game.zone:addEntity(game.level, m, "actor", i, j)
-		local x1, y1 = i + rng.range(-4, 4), j + rng.range(-4, 4)
+		local x1, y1 = i + rng.visualRange(-4, 4), j + rng.visualRange(-4, 4)
 		game.level.map:particleEmitter(x1, y1, math.max(math.abs(i-x1), math.abs(j-y1)), "lightning", {tx=i-x1, ty=j-y1})
 		game:playSoundNear({x=i,y=j}, "talents/thunderstorm")
 	end

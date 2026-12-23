@@ -74,8 +74,11 @@ function _M:act()
 		-- Let the AI think .... beware of Shub !
 		self:doAI()
 
-		if self.emote_random and self.x and self.y and game.level.map.seens(self.x, self.y) and rng.range(0, 999) < self.emote_random.chance * 10 then
-			local e = util.getval(rng.table(self.emote_random))
+		if self.emote_random and self.x and self.y and game.level.map.seens(self.x, self.y) and rng.visualRange(0, 999) < self.emote_random.chance * 10 then
+			local choice = rng.visualTable(self.emote_random)
+			local e
+			if type(choice) == "table" then e = rng.visual(util.getval, choice)
+			else e = util.getval(choice) end
 			if e then
 				local dur = util.bound(#e, 80, 120)
 				self:doEmote(e, dur)

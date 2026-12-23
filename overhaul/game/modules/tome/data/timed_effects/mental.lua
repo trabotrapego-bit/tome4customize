@@ -2965,7 +2965,7 @@ newEffect{
 				t.forceHit(self, t, target, target.x, target.y, eff.damage, eff.knockback, 7, 0.6, 10)
 			end
 			
-			game:playSoundNear(self, "actions/punch" .. tostring(rng.range(3, 4)))
+			game:playSoundNear(self, "actions/punch" .. tostring(rng.visualRange(3, 4)))
 		end
 	end,
 }

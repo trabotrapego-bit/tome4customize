@@ -91,7 +91,7 @@ for i = 1, 3 do
 							g:removeAllMOs()
 							if g.add_displays then
 								local ov = g.add_displays[#g.add_displays]
-								ov.image = "terrain/pedestal_orb_0"..rng.range(1, 5)..".png"
+								ov.image = "terrain/pedestal_orb_0"..rng.visualRange(1, 5)..".png"
 							end
 							g.name = _t"weird pedestal (glowing)"
 							game.level.map:updateMap(self.pedestal_x, self.pedestal_y)

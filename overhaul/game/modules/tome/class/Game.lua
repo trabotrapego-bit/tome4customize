@@ -1630,7 +1630,7 @@ end
 -- @param style the message to display
 -- @param ... arguments to be passed to format for style
 function _M.logSeen(e, style, ...)
-	if e and e.player or (not e.dead and e.x and e.y and game.level and game.level.map.seens(e.x, e.y) and game.player:canSee(e)) then game.log(style, ...) end
+	if e and e.player or (not e.dead and e.x and e.y and game.level and game.level.map.seens(e.x, e.y) and game.player:canSeeForPresentation(e)) then game.log(style, ...) end
 end
 
 --- Determine whether an action between 2 actors (or entities or effects) should produce a message in the log
@@ -1651,7 +1651,7 @@ function _M:logVisible(source, target)
 			else
 				tgt = not target.x
 			end
-			tgtSeen = tgt and game.player:canSee(target) or false
+			tgtSeen = tgt and game.player:canSeeForPresentation(target) or false
 		end
 	end
 	
@@ -1671,7 +1671,7 @@ function _M:logVisible(source, target)
 			else
 				src = tgt
 			end
-			srcSeen = src and game.player:canSee(source) or false
+			srcSeen = src and game.player:canSeeForPresentation(source) or false
 		end
 	end
 	return src or tgt or false, srcSeen, tgtSeen

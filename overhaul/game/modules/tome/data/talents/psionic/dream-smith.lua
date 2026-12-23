@@ -94,7 +94,7 @@ newTalent{
 				end
 			end
 			if hit and trigger_discharge then
-				if rng.percent(50) then
+				if rng.visualPercent(50) then
 					game.level.map:particleEmitter(self.x, self.y, 1, "generic_charge", {rm=225, rM=255, gm=0, gM=0, bm=0, bM=0, am=35, aM=90})
 				else
 					game.level.map:particleEmitter(self.x, self.y, 1, "generic_charge", {rm=225, rM=255, gm=225, gM=255, bm=0, bM=0, am=35, aM=90})
@@ -212,7 +212,7 @@ newTalent{
 			else
 				game.logSeen(target, "%s resists the stunning blow!", target:getName():capitalize())
 			end
-			if rng.percent(50) then
+			if rng.visualPercent(50) then
 				game.level.map:particleEmitter(target.x, target.y, 1, "generic_discharge", {rm=225, rM=255, gm=0, gM=0, bm=0, bM=0, am=35, aM=90})
 			elseif hit then
 				game.level.map:particleEmitter(target.x, target.y, 1, "generic_discharge", {rm=225, rM=255, gm=225, gM=255, bm=0, bM=0, am=35, aM=90})
@@ -266,7 +266,7 @@ newTalent{
 				local tmp_target = game.level.map(px, py, Map.ACTOR)
 				if tmp_target and tmp_target ~= self and tmp_target ~= target then
 					local hit = self:attackTargetWith(tmp_target, useDreamHammer(self), DamageType.DREAMFORGE, t.getDamage(self, t))
-					if hit and rng.percent(50) then
+					if hit and rng.visualPercent(50) then
 						game.level.map:particleEmitter(tmp_target.x, tmp_target.y, 1, "generic_discharge", {rm=225, rM=255, gm=0, gM=0, bm=0, bM=0, am=35, aM=90})
 					elseif hit then
 						game.level.map:particleEmitter(tmp_target.x, tmp_target.y, 1, "generic_discharge", {rm=225, rM=255, gm=225, gM=255, bm=0, bM=0, am=35, aM=90})

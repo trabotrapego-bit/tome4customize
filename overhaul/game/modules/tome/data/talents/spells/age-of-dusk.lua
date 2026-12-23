@@ -69,10 +69,9 @@ newTalent{
 	trigger = function(self, t, target)
 		-- Find targets
 		if not target then
-			local targets = table.listify(self:projectCollect({type="ball", radius=self:getTalentRange(t)}, self.x, self.y, Map.ACTOR, "hostile"))
+			local targets = table.actorGridValuesByDistance(self:projectCollect({type="ball", radius=self:getTalentRange(t)}, self.x, self.y, Map.ACTOR, "hostile"))
 			if #targets == 0 then return end
-			table.sort(targets, function(a, b) return a[2].dist < b[2].dist end)
-			target = targets[#targets][1]
+			target = targets[#targets].target
 		end
 
 		local dam = self:spellCrit(t:_getDamage(self))

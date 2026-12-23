@@ -76,7 +76,7 @@ newEntity{
 		self.triggered = (self.triggered or 0) + 1
 		
 		who:incHate(15)
-		if rng.percent(66) then
+		if rng.visualPercent(66) then
 			game:playSound("creatures/stomp")
 		else
 			game:playSound("creatures/stomp2")

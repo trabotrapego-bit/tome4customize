@@ -59,7 +59,7 @@ newEntity{ base = "FLOOR", define_as = "GRAVE",
 		return true
 	end,
 }
-for i = 1, 44 do newEntity{ base = "GRAVE", define_as = "GRAVE"..i, lore="last-hope-graveyard-"..i, add_displays={class.new{z=18,image="terrain/grave_unopened_0"..rng.range(1,3).."_64.png", display_y=-1, display_h=2}},} end
+for i = 1, 44 do newEntity{ base = "GRAVE", define_as = "GRAVE"..i, lore="last-hope-graveyard-"..i, add_displays={class.new{z=18,image="terrain/grave_unopened_0"..rng.visualRange(1,3).."_64.png", display_y=-1, display_h=2}},} end
 
 newEntity{ base = "FLOOR", define_as = "COFFIN",
 	name="coffin",

@@ -5237,7 +5237,7 @@ local rime_wraith_def = {
 		end
 		
 		-- JUMP!
-		local list = table.values(self:projectCollect({type="ball", radius=10, selffire=false}, self.x, self.y, Map.ACTOR))
+		local list = table.actorGridValuesByDistance(self:projectCollect({type="ball", radius=10, selffire=false}, self.x, self.y, Map.ACTOR))
 		if #list == 0 then return end
 		local has = function(t) return t.target:hasEffect(t.target.EFF_HOARFROST_GOOD) or t.target:hasEffect(t.target.EFF_HOARFROST_BAD) end
 		local has_wraith = function(t) return t:hasEffect(t.EFF_RIME_WRAITH) or t:hasEffect(t.EFF_RIME_WRAITH_GELID_HOST) end
@@ -5247,7 +5247,7 @@ local rime_wraith_def = {
 
 		local target
 		if eff.src:knowTalent(eff.src.T_FRIGID_PLUNGE) then
-			table.sort(use_list, "dist")
+			-- Filtered lists retain the captured distance/grid ordering.
 			while #use_list > 0 do
 				target = table.remove(use_list).target
 				if not (has_wraith(target) and #use_list > 0) then break end

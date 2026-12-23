@@ -182,10 +182,9 @@ newTalent{
 		game.logSeen(self, "#GREY#Darkness pulsates around %s!", self:getName())
 		local tg = self:getTalentTarget(t)
 		self:project(tg, self.x, self.y, DamageType.FROSTDUSK, t:_getDamage(self))
-		local list = table.listify(self:projectCollect(tg, self.x, self.y, Map.ACTOR))
-		table.sort(list, function(a, b) return a[2].dist > b[2].dist end)
+		local list = table.actorGridValuesByDistance(self:projectCollect(tg, self.x, self.y, Map.ACTOR), true)
 		for _, i in ipairs(list) do
-			local target = i[1]
+			local target = i.target
 			if target:canBe("knockback") then target:knockbackFrom(self,"magical",false,self.x, self.y, 3) end
 		end
 		game.level.map:particleEmitter(self.x, self.y, tg.radius, "ball_darkness", {radius=tg.radius})

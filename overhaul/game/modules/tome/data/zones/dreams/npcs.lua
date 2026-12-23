@@ -41,7 +41,7 @@ newEntity{
 	define_as = "ILLUSION_YEEK",
 	type = "humanoid", subtype = "yeek",
 	name = "yeek illusion",
-	image = resolvers.rngtable{
+	image = resolvers.visualrngtable{
 		"npc/humanoid_yeek_yeek_commoner_01.png",
 		"npc/humanoid_yeek_yeek_commoner_02.png",
 		"npc/humanoid_yeek_yeek_commoner_03.png",

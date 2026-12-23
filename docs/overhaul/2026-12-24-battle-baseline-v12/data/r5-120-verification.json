@@ -1,0 +1,135 @@
+{
+  "fixture_game_sha256": "4d8a4823cacc22a02711ba622f1f67b39b5d2765bb60ea31fa3e6f7da40d929c",
+  "ticks_expected": 120,
+  "full_rounds": 12.0,
+  "validated": false,
+  "problems": [
+    "randboss-fixture-50uny16r/run-2: first unequal tick 105: reference=['105', 'b2e69ad4fc166f9f42dd2c9e8eb69902', '35b52d3b47dbfdb55c72e1482cd50d56', '19', '34', '81', '15'] actual=['105', 'cc7bb2e14e7e01f8228dce4ccfbfb0ab', 'b93e84c081d93e14be9da374831ea9e9', '19', '34', '81', '15']"
+  ],
+  "runs": [
+    {
+      "label": "randboss-fixture-50uny16r/run-1",
+      "density": 100,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "91928349a75635c52de0aa5918254a24",
+        "6cef1419695cb5992322f1cdcc50f669",
+        "18",
+        "33",
+        "35",
+        "8"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 57911.178717,
+        "logic_ms": 21286.002326,
+        "display_ms": 36277.203624,
+        "frames": 119,
+        "trace_overhead_ms": 2000.981807,
+        "fps": 2.0548709702755055
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "119",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "20665.309199",
+          "21005.154498",
+          "12523.262086",
+          "211533.425094"
+        ],
+        "TERRAIN_RANGE_STATS": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "2872",
+          "2872",
+          "0",
+          "5955379200",
+          "1148076208"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "24168",
+          "687427",
+          "19247956",
+          "24343",
+          "45692",
+          "3035147"
+        ]
+      }
+    },
+    {
+      "label": "randboss-fixture-50uny16r/run-2",
+      "density": 25,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "a30452f3a31041306084e7e86c4bc38f",
+        "bf7bcff07713c85fecca32586e57ec37",
+        "19",
+        "36",
+        "34",
+        "8"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 71198.596748,
+        "logic_ms": 24564.814706,
+        "display_ms": 46271.424152,
+        "frames": 120,
+        "trace_overhead_ms": 2574.823033,
+        "fps": 1.6854264758156328
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "120",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "23954.976727",
+          "24302.450034",
+          "12568.588893",
+          "171027.940075"
+        ],
+        "TERRAIN_RANGE_STATS": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "2876",
+          "2876",
+          "0",
+          "5963673600",
+          "1149363520"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "24117",
+          "152115",
+          "4259220",
+          "24117",
+          "44571",
+          "653171"
+        ]
+      }
+    }
+  ]
+}

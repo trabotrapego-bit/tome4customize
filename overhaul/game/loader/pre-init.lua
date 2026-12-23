@@ -89,6 +89,11 @@ end
 
 function rng.visualRange(...) return rng.visual(rng.range, ...) end
 function rng.visualFloat(...) return rng.visual(rng.float, ...) end
+function rng.visualChance(...) return rng.visual(rng.chance, ...) end
+function rng.visualPercent(...) return rng.visual(rng.percent, ...) end
+function rng.visualTable(...) return rng.visual(rng.table, ...) end
+function rng.visualTableRemove(...) return rng.visual(rng.tableRemove, ...) end
+function rng.visualAvg(...) return rng.visual(rng.avg, ...) end
 
 local rngavg = rng.avg
 function rng.avg(min, max, nb)

@@ -135,7 +135,7 @@ function _M:loaded()
 	if self.shader then
 		if not self._shader then
 			local Shader = require 'engine.Shader'
-			self._shader = Shader.new(self.shader.type, self.shader)
+			self._shader = Shader.new(self.shader.type, self.shader, true)
 		end
 
 		sha = self._shader.shad

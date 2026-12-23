@@ -121,7 +121,7 @@ function _M:changeStuff(nb_keyframes)
 
 			if #def.list == 0 then def.list = table.clone(def.olist, false) end
 
-			local item = rng.tableRemove(def.list)
+			local item = rng.visualTableRemove(def.list)
 			if item then
 				item.object.shimmer_moddable = item.moddables
 				self.actor:updateModdableTile()

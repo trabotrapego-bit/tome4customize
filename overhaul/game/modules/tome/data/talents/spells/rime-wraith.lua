@@ -90,7 +90,7 @@ newTalent{
 	getDur = function(self, t) return math.floor(self:combatTalentScale(t, 5, 10)) end,
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 20, 220) end,
 	action = function(self, t)
-		local list = table.values(self:projectCollect({type="ball", radius=10}, self.x, self.y, Map.ACTOR, function(target) return target:hasEffect(target.EFF_RIME_WRAITH) and target:hasEffect(target.EFF_RIME_WRAITH).src == self end))
+		local list = table.actorGridValuesByDistance(self:projectCollect({type="ball", radius=10}, self.x, self.y, Map.ACTOR, function(target) return target:hasEffect(target.EFF_RIME_WRAITH) and target:hasEffect(target.EFF_RIME_WRAITH).src == self end))
 		if #list == 0 then return nil end
 		local target = list[1].target
 

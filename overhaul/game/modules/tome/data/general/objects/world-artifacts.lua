@@ -8229,7 +8229,7 @@ newEntity{ base = "BASE_MACE",
 			local target = game.level.map(x, y, engine.Map.ACTOR)
 			who:logCombat(target or {name = _t"something"}, "#Source# hurls %s %s at #target#!", who:his_her(), self:getName({do_color=true, no_add_name=true}))
 			if target then
-				local x2, y2 = x + rng.range(-4, 4), y - rng.range(5, 10)
+				local x2, y2 = x + rng.visualRange(-4, 4), y - rng.visualRange(5, 10)
 				game.level.map:particleEmitter(x, y, math.max(math.abs(x2-x), math.abs(y2-y)), "lightning", {tx=x2-x, ty=y2-y})
 				game:playSoundNear({x=x,y=y}, "talents/thunderstorm")
 

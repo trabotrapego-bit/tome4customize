@@ -158,6 +158,90 @@ local function resume(ticks)
     end
     if __module_extra_info.randboss_fixture_presentation_checks then
         local start_rng=rng.getState()
+        assert(core.particles.visualCall, "native visual scope required")
+        local t={"a","b","c"}
+        local a,b=rng.visualTable(t)
+        assert(t[b]==a, "visualTable dropped second result")
+        assert(rng.visualTableRemove(t) and #t==2, "visualTableRemove failed")
+        for i=1,32 do
+            assert(rng.visualRange(1,4)>=1)
+            assert(rng.visualFloat(0,1)>=0)
+            assert(rng.visualChance(1))
+            assert(rng.visualPercent(100))
+            assert(rng.visualAvg(1,4,3)>=1)
+        end
+        local ok=pcall(rng.visual,function() rng.range(1,100); error("test visual error") end)
+        assert(not ok, "visual error lost")
+        -- Blood splatters clone terrain entities and so allocate UIDs; verify same
+        -- cosmetic event is independent even of heavy intervening visual draws.
+        local blood=require("engine.interface.BloodyDeath").bloodyDeath
+        local real_map=game.level.map
+        local function runBlood()
+            local changes={}
+            local tile={block_move=true,block_sight=true}
+            function tile:clone(attrs)
+                attrs.block_move=self.block_move
+                attrs.block_sight=self.block_sight
+                return attrs
+            end
+            game.level.map=setmetatable({}, {__call=function(_,x,y,layer,replacement)
+                assert(layer==Map.TERRAIN)
+                if replacement then
+                    assert(replacement.block_move and replacement.block_sight,"terrain semantics lost")
+                    changes[#changes+1]=table.concat({x,y,replacement.tint_r or replacement.color_r},":")
+                else return tile end
+            end})
+            local good,err=pcall(function()
+                for i=1,32 do
+                    blood({name="visual-test-"..i,x=5+i%4,y=6,has_blood=true},true,33)
+                end
+            end)
+            game.level.map=real_map
+            assert(good,err)
+            assert(#changes>0 and #changes<96,"blood probability branch not exercised")
+            return table.concat(changes,","),#changes
+        end
+        local stains,nstains=runBlood()
+        for i=1,128 do rng.visualRange(1,1000) end
+        assert(runBlood()==stains, "blood event affected by frame RNG")
+        assert(rng.getState()==start_rng,"extended presentation probes consumed gameplay RNG")
+        log("PRESENTATION_EXTENDED",nstains,"deterministic_blood","helpers","native_scope")
+        -- Exercise the actual ToME visibility calculation (two partial
+        -- detection tests plus final roll), using isolated entities. No combat
+        -- actor, map object, or player attribute is touched.
+        local Actor=require "mod.class.Actor"
+        local function attr(a,k) return a[k] end
+        local observer=setmetatable({player=true,attr=attr,combatSeeInvisible=function() return 50 end,
+            combatSeeStealth=function() return 50 end,x=1,y=1},{__index=Actor})
+        local seen_calls=0
+        local target=setmetatable({name="visual-invisibility-probe",__is_actor=true,x=2,y=2,
+            attr=attr,invisible=50,stealth=60,inc_stealth=0,_mo={onSeen=function() seen_calls=seen_calls+1 end}},
+            {__index=Actor})
+        observer:resetCanSeeCache()
+        local start_vis_rng=rng.getState()
+        local seen,chance=observer:canSeeForPresentation(target)
+        assert(type(seen)=="boolean" and chance>0 and chance<100,"partial visibility branch not exercised")
+        assert(rng.getState()==start_vis_rng,"log/minimap visibility consumed gameplay RNG")
+        assert(not observer.can_see_cache[target] and seen_calls==0,"presentation primed gameplay or touched sprite")
+        local cached,cached_chance=observer:canSeeForPresentation(target)
+        assert(cached==seen and cached_chance==chance,"presentation cache miss")
+        local played,played_chance=observer:canSee(target)
+        assert(rng.getState()~=start_vis_rng and seen_calls==1,"gameplay visibility not independently sampled")
+        local reused,reused_chance=observer:canSeeForPresentation(target)
+        assert(reused==played and reused_chance==played_chance,"real gameplay result not reused")
+        rng.setState(start_vis_rng)
+        observer:resetCanSeeCache()
+        assert(not observer.can_see_cache[target] and not observer.can_see_presentation_cache[target],"viewer invalidation leak")
+        observer:canSeeForPresentation(target)
+        local real_entities,real_map=game.level.entities,game.level.map
+        game.level.entities={observer}
+        game.level.map={updateMap=function() end}
+        local ok,err=pcall(target.resetCanSeeCacheOf,target)
+        game.level.entities,game.level.map=real_entities,real_map
+        assert(ok,err)
+        assert(not observer.can_see_presentation_cache[target],"target invalidation leak")
+        assert(rng.getState()==start_vis_rng,"presentation invalidation consumed gameplay RNG")
+        log("PRESENTATION_VISIBILITY",chance,"separate_cache","gameplay_unchanged","invalidation")
         local calls=0
         local old_sound=game.playSound
         game.playSound=function(self,name) calls=calls+1;return nil end
@@ -176,6 +260,56 @@ local function resume(ticks)
         local x,y=table.actorGridKeys(a),table.actorGridKeys(b)
         assert(#x==400 and #y==400)
         for i=1,#x do assert(x[i]==y[i],"actor-keyed ordering differs") end
+        -- Same-distance targets from actor-keyed maps are common in pull/area
+        -- effects. Reverse insertion, then compare grid identities and order.
+        local da,db={},{}
+        for i=1,400 do
+            local act=r[i]
+            da[act]={target=act,x=act.x,y=act.y,dist=(act.x+act.y)%8}
+        end
+        for i=400,1,-1 do
+            local act=r[i]
+            db[act]={target=act,x=act.x,y=act.y,dist=(act.x+act.y)%8}
+        end
+        local function checkDistanceOrder(descending)
+            local dx,dy=table.actorGridValuesByDistance(da,descending),table.actorGridValuesByDistance(db,descending)
+            assert(#dx==400 and #dy==400)
+            for i=1,400 do
+                assert(dx[i].target==dy[i].target,"tied projection order differs")
+                if i>1 then
+                    local previous,current=dx[i-1],dx[i]
+                    local ordered = descending and previous.dist>current.dist or not descending and previous.dist<current.dist
+                    assert(ordered or previous.dist==current.dist and (previous.x<current.x or previous.x==current.x and previous.y<current.y),"projection order not total")
+                end
+            end
+            local saved_rng=rng.getState()
+            local picks={}
+            for i=1,16 do picks[i]=rng.table(dx).target end
+            rng.setState(saved_rng)
+            for i=1,16 do assert(rng.table(dy).target==picks[i],"random target index mapped differently") end
+            rng.setState(saved_rng)
+        end
+        checkDistanceOrder(false)
+        checkDistanceOrder(true)
+        log("PROJECTION_TIE_CHECK",400,"ascending_descending_captured_xy","same_rng_target")
+        -- Suffer For Me and necromancer recall draw from unordered
+        -- minion maps. Same RNG index must refer to the same minion;
+        -- detached party actors use their preexisting sequence as a fallback.
+        local forward={r[1],r[2],r[3],r[4],{name="minion"},{name="minion"}}
+        local rev={}
+        for i=#forward,1,-1 do rev[#rev+1]=forward[i] end
+        local sequence={}
+        for i,m in ipairs(forward) do sequence[i]=m end
+        table.actorLotteryGridOrder(forward,sequence)
+        table.actorLotteryGridOrder(rev,sequence)
+        for i=1,#forward do assert(forward[i]==rev[i],"minion lottery ordering differs") end
+        local saved_rng=rng.getState()
+        local selected={}
+        while #forward>0 do selected[#selected+1]=rng.tableRemove(forward) end
+        rng.setState(saved_rng)
+        for i=1,#selected do assert(rng.tableRemove(rev)==selected[i],"minion lottery choice differs") end
+        rng.setState(saved_rng)
+        log("MINION_LOTTERY_CHECK",#selected,"same_candidate_and_draw_order")
         log("PRESENTATION_CHECKS",calls,#x,"gameplay_rng_unchanged","stable_actor_order")
     end
     if __module_extra_info.randboss_fixture_render_checks then
@@ -195,6 +329,12 @@ local function resume(ticks)
     log("READY",f.n,f.turn,pre_digest,digest,rng_hash,pairs_checked,config.settings.particles_density)
     log("TRACE",0,digest,rng_hash,alive,actors,projectiles,effects)
     local initial=f.turn
+    local state_from=tonumber(__module_extra_info.randboss_fixture_state_audit) or 0
+    local state_audit
+    if state_from>0 then
+        state_audit=assert(loadfile("/bootstrap/state_audit.lua"))()(initial,state_from,log)
+        state_audit(0)
+    end
     local original=game.tick
     local original_display=game.display
     local trace_at={[1]=true,[10]=true,[20]=true,[30]=true,[60]=true,[90]=true,[120]=true}
@@ -210,6 +350,8 @@ local function resume(ticks)
     local render_profile=__module_extra_info.randboss_fixture_render_profile
     local diagnostics=__module_extra_info.randboss_fixture_profile or render_profile
     local render_rows={}
+    local check_render_rng=__module_extra_info.randboss_fixture_presentation_checks
+    local checked_render_frames=0
     local render_cpu=__module_extra_info.randboss_fixture_render_cpu and core.game.fixtureCPU
     local logic_cpu_main,logic_cpu_process,display_cpu_main,display_cpu_process=0,0,0,0
     local quiet=__module_extra_info.randboss_fixture_quiet
@@ -238,6 +380,7 @@ local function resume(ticks)
             rng_phase=assert(loadfile("/bootstrap/rng_audit.lua"))()(initial,audit_from,log)
         end
     end
+    if core.fov.projection_geometry_cache then core.fov.projection_geometry_cache(nil,true) end
     local start=clock()
     game.display=function(self,...)
         if full_view then
@@ -253,6 +396,12 @@ local function resume(ticks)
             before_render,before_render_calls=profiler:snapshot()
             diagnostic_ms=diagnostic_ms+clock()-start_diag
         end
+        local before_display_rng
+        if check_render_rng then
+            local diag=clock()
+            before_display_rng=rng.getState()
+            diagnostic_ms=diagnostic_ms+clock()-diag
+        end
         local display_cpu_a,display_cpu_b
         if render_cpu then display_cpu_a,display_cpu_b=render_cpu() end
         local t=clock()
@@ -267,6 +416,12 @@ local function resume(ticks)
             local x,y=render_cpu()
             display_cpu_main=display_cpu_main+x-display_cpu_a
             display_cpu_process=display_cpu_process+y-display_cpu_b
+        end
+        if before_display_rng then
+            local diag=clock()
+            assert(rng.getState()==before_display_rng,"display consumed gameplay RNG at tick "..(self.turn-initial))
+            checked_render_frames=checked_render_frames+1
+            diagnostic_ms=diagnostic_ms+clock()-diag
         end
         display_ms=display_ms+frame_dt
         frames=frames+1
@@ -316,6 +471,7 @@ local function resume(ticks)
             logic_cpu_process=logic_cpu_process+y-logic_cpu_b
         end
         local step=self.turn-initial
+        if state_audit then state_audit(step) end
         step_rows[#step_rows+1]={step,dt}
         if profiler then
             local diagnostics_start=clock()
@@ -358,7 +514,15 @@ local function resume(ticks)
                 for _,v in ipairs(profile_rows) do log("PROFILE_COST",unpack(v)) end
                 log("PROFILE_MODE",quiet and "quiet" or "verbose")
             end
+            if check_render_rng then log("DISPLAY_RNG_CHECKED",checked_render_frames,"unchanged") end
             if render_cpu then log("RENDER_CPU_SUMMARY",logic_cpu_main,logic_cpu_process,display_cpu_main,display_cpu_process) end
+            local AP=require "engine.interface.ActorProject"
+            if AP.projectTerrainCacheStats then log("TERRAIN_RANGE_STATS", AP.projectTerrainCacheStats()) end
+            if core.fov.projection_geometry_cache then log("RANGE_CACHE_STATS",core.fov.projection_geometry_cache()) end
+            if core.shader.materialStats then
+                log("SHADER_MATERIAL_STATS",require("engine.Shader"):particleMaterialCacheStats())
+                log("SHADER_MATERIAL_SWITCHES",core.shader.materialStats())
+            end
             if core.display.groundEffectStats then log("GROUND_RENDER_STATS",core.display.groundEffectStats()) end
             if core.particles.fixtureInstanceStats then log("PARTICLE_INSTANCE_STATS",core.particles.fixtureInstanceStats()) end
             if talent_report then talent_report() end

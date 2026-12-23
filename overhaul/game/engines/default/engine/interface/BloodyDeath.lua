@@ -26,8 +26,25 @@ module(..., package.seeall, class.make)
 
 --- Makes the bloody death happen
 -- @param tint true if the color is applied as a tint, false if it changes the actual color
-function _M:bloodyDeath(tint)
+local function bloodEventRange(self)
+	local modulus = 2147483647
+	local seed = 137
+	local key = table.concat({tostring(game.turn), tostring(self.x), tostring(self.y), tostring(self.name or "")}, ":")
+	for i = 1, #key do seed = (seed * 131 + key:byte(i)) % (modulus - 1) end
+	seed = seed + 1
+	return function(low, high)
+		local n, r = high - low + 1
+		local limit = modulus - 1 - (modulus - 1) % n
+		repeat seed = (seed * 48271) % modulus; r = seed - 1 until r < limit
+		return low + r % n
+	end
+end
+
+--- chance is optional: existing callers without it always make the old number of stains.
+function _M:bloodyDeath(tint, chance)
 	if not self.has_blood then return end
+	local range = bloodEventRange(self)
+	if chance and range(0, 99) >= chance then return end
 	local color = {255,0,100}
 	local done = 3
 	if type(self.has_blood) == "table" then
@@ -35,7 +52,7 @@ function _M:bloodyDeath(tint)
 		color = self.has_blood.color
 	end
 	for i = 1, done do
-		local x, y = rng.range(self.x - 1, self.x + 1), rng.range(self.y - 1, self.y + 1)
+		local x, y = range(self.x - 1, self.x + 1), range(self.y - 1, self.y + 1)
 		if game.level.map(x, y, engine.Map.TERRAIN) then
 			-- Get the grid, clone it and alter its color
 			if tint then

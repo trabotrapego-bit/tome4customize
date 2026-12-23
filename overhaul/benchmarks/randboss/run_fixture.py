@@ -1,5 +1,5 @@
 """Create one isolated, paused 400-Boss save and clone it for paired tests.
-Linux native cloud build (tools/linux/build.sh) is the current validated entry.
+Linux native cloud build and Windows UCRT64 native build use the same fixture.
 """
 from __future__ import annotations
 import argparse
@@ -16,14 +16,42 @@ import zipfile
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
+WINDOWS=os.name=="nt"
+SAVE_ROOT="T-Engine" if WINDOWS else ".t-engine"
 
 def hashes(root):
-    return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(root.rglob("*")) if p.is_file() and
-            (p.suffix in (".teag",".teaw",".teal",".teaz",".teac") or p.name=="desc.lua")}
+    # Canonical POSIX keys preserve the Linux manifest on Windows and permit
+    # comparison after the cloned home directory is renamed for the OS.
+    result={}
+    for p in sorted(root.rglob("*")):
+        if not p.is_file() or (p.suffix not in (".teag",".teaw",".teal",".teaz",".teac") and p.name!="desc.lua"):
+            continue
+        rel=p.relative_to(root)
+        parts=rel.parts
+        if parts[0] in ("T-Engine",".t-engine"):
+            parts=(".t-engine",*parts[1:])
+        key="/".join(parts)
+        if key in result: raise RuntimeError("ambiguous fixture path: "+key)
+        result[key]=hashlib.sha256(p.read_bytes()).hexdigest()
+    return result
+
+def platform_clone(home):
+    other=home/(".t-engine" if WINDOWS else "T-Engine")
+    if other.exists():
+        target=home/SAVE_ROOT
+        if target.exists(): raise RuntimeError("fixture has both platform save roots")
+        other.rename(target)
+
+def fixture_file(home,key):
+    # Manifest keys normalize both platforms' home names.
+    path=home/key
+    if path.exists(): return path
+    parts=key.split("/")
+    if parts[0]==".t-engine": return home.joinpath("T-Engine",*parts[1:])
+    return path
 
 def settings(home,density):
-    path=home/".t-engine/4.0/settings"
+    path=home/SAVE_ROOT/"4.0/settings"
     path.mkdir(parents=True,exist_ok=True)
     for name, value in {
         "resolution":"window.size = '1920x1080 Windowed'\n",
@@ -35,28 +63,41 @@ def settings(home,density):
     }.items():
         (path/(name+".cfg")).write_text(value)
 
-def game(exe, folder, flags, timeout, render_mode=None):
+def game(exe, folder, flags, timeout, render_mode=None, range_mode=None):
     env=os.environ.copy()
-    env.setdefault("SDL_VIDEODRIVER","offscreen")
-    env.setdefault("LIBGL_ALWAYS_SOFTWARE","1")
-    env.setdefault("ALSOFT_DRIVERS","null")
+    if WINDOWS:
+        # Use the real Windows display/driver; the cloud's offscreen SDL
+        # backend and llvmpipe are not equivalent to NVIDIA/WGL.
+        env["PATH"]=str(ROOT/".win/ucrt64/bin")+os.pathsep+env["PATH"]
+    else:
+        env.setdefault("SDL_VIDEODRIVER","offscreen")
+        env.setdefault("LIBGL_ALWAYS_SOFTWARE","1")
+        env.setdefault("ALSOFT_DRIVERS","null")
     if render_mode:
         env["TE4_GROUND_EFFECT_CLIP"]="auto" if render_mode in ("ground","both") else "legacy"
         env["TE4_PARTICLE_DRAW"]="auto" if render_mode in ("particle","both") else "legacy"
         print("RENDER_MODE",render_mode,flush=True)
+    if range_mode: env["TE4_RANGE_CACHE"]=range_mode
     env["XDG_CACHE_HOME"]=str(folder/"cache")
     log=folder/"game.log"
     args=[str(exe),"--home",str(folder/"home"),"--no-steam","--no-web","--flush-stdout",
           "-Mtome","-uArenaObserver",*flags]
     print("RUN", folder, flush=True)
-    with log.open("wb") as stream:
+    stdout=folder/"launcher.log" if WINDOWS else log
+    with stdout.open("wb") as stream:
         p=subprocess.Popen(args,cwd=folder,env=env,stdout=stream,stderr=subprocess.STDOUT)
         try: p.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             p.terminate()
             try: p.wait(timeout=10)
             except subprocess.TimeoutExpired: p.kill(); p.wait()
-            raise RuntimeError(f"timeout: {log}")
+            raise RuntimeError(f"timeout: {folder/'te4_log.txt' if WINDOWS else log}")
+    if WINDOWS:
+        # SELFEXE_WINDOWS redirects stdout internally to this file.
+        native_log=folder/"te4_log.txt"
+        if not native_log.is_file():
+            raise RuntimeError(f"Missing Windows engine log, exit={p.returncode}: {stdout}")
+        shutil.copyfile(native_log,log)
     text=log.read_text(errors="replace")
     errors=[line for line in text.splitlines() if line.startswith(("Lua Error:","ERROR:","PANIC:","@@ARENA\tFAIL"))]
     if p.returncode or errors:
@@ -77,6 +118,7 @@ def main():
     p.add_argument("--checker-check",action="store_true",help="checker-only validation before fixture timing")
     p.add_argument("--talent-query-audit",action="store_true",help="count tactical preavailability getter queries")
     p.add_argument("--presentation-checks",action="store_true",help="verify sound/visual RNG isolation and grid target order before restoring fixture")
+    p.add_argument("--state-audit-from",type=int,default=0,help="canonical combat state and targeted sanctity/ailment diagnostics")
     p.add_argument("--rng-audit-from",type=int,default=0,help="trace Lua-visible RNG from given logic tick (diagnostic only)")
     p.add_argument("--trace-every-step",action="store_true",help="fingerprint every tick outside the timed loop")
     p.add_argument("--logic-checks",action="store_true",help="run isolated geometry and reaction checks before fixture timing")
@@ -94,7 +136,9 @@ def main():
     p.add_argument("--visual-check",action="store_true",help="capture first-visible particle frame diagnostics")
     p.add_argument("--quiet-debug",action="store_true",help="suppress main Lua internal print only during diagnostic battle")
     p.add_argument("--timeout",type=int,default=240)
-    p.add_argument("--exe",type=Path,default=ROOT/"overhaul/bin/Debug/t-engine")
+    p.add_argument("--exe",type=Path,default=ROOT/"overhaul/bin/Debug"/("t-engine.exe" if WINDOWS else "t-engine"))
+    p.add_argument("--range-modes",nargs="+",choices=("legacy","cache","terrain"),help="compare projection geometry/experimental terrain caches per run")
+    p.add_argument("--require-instancing",action="store_true",help="fail if an enabled instancing mode did not actually draw a batch")
     p.add_argument("--fixture",type=Path,help="reuse an existing fixture home (never modified)")
     p.add_argument("--densities",nargs="+",type=int,default=[100,25],choices=range(1,101))
     a=p.parse_args()
@@ -102,21 +146,23 @@ def main():
     if a.render_modes:
         if len(a.densities)==1: a.densities=a.densities*len(a.render_modes)
         if len(a.render_modes)!=len(a.densities): p.error("render modes and densities must have the same length, or one density")
+    if a.range_modes and len(a.range_modes)!=len(a.densities): p.error("range modes must match densities")
     exe=a.exe.resolve()
     if not exe.is_file(): p.error("build the native engine first")
     # Keep the bootstrap's path resolution relative to the unpacked game.
-    target=exe.with_name(exe.name+"-fixture")
+    target=exe.with_name(exe.stem+"-fixture.exe" if WINDOWS else exe.name+"-fixture")
     shutil.copy2(exe,target)
     with zipfile.ZipFile(target,"a") as z:
         z.write(HERE/"arena.lua","bootstrap/arena.lua")
         z.write(HERE/"fixture.lua","bootstrap/fixture.lua")
         z.write(HERE/"talent_query_audit.lua","bootstrap/talent_query_audit.lua")
         z.write(HERE/"rng_audit.lua","bootstrap/rng_audit.lua")
+        z.write(HERE/"state_audit.lua","bootstrap/state_audit.lua")
         z.write(HERE/"profile.lua","bootstrap/profile.lua")
         z.write(HERE/"logic_checks.lua","bootstrap/logic_checks.lua")
         z.write(HERE/"projection_checks.lua","bootstrap/projection_checks.lua")
         if (HERE/"ground_effect_checks.lua").exists(): z.write(HERE/"ground_effect_checks.lua","bootstrap/ground_effect_checks.lua")
-    work=ROOT/".linux/tests"
+    work=ROOT/(".win/tests" if WINDOWS else ".linux/tests")
     work.mkdir(parents=True,exist_ok=True)
     root=Path(tempfile.mkdtemp(prefix="randboss-fixture-",dir=work))
     print("PAIR_DIR",root,flush=True)
@@ -139,7 +185,7 @@ def main():
     assert any(k.endswith("game.teag") for k in expected),"game archive missing"
     for name in expected:
         if name.endswith((".teag",".teaw",".teal",".teaz",".teac")):
-            with zipfile.ZipFile(home/name) as z:
+            with zipfile.ZipFile(fixture_file(home,name)) as z:
                 assert z.testzip() is None,name
     (root/"source-hashes.json").write_text(json.dumps(expected,indent=2)+"\n")
     results=[]
@@ -148,11 +194,13 @@ def main():
         folder.mkdir()
         clone=folder/"home"
         shutil.copytree(home,clone)
+        platform_clone(clone)
         settings(clone,density)
         assert hashes(clone)==expected,"fixture clone changed"
-        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_ticks={a.ticks};randboss_fixture_rng_audit={a.rng_audit_from};randboss_fixture_presentation_checks={str(a.presentation_checks).lower()};randboss_fixture_talent_query_audit={str(a.talent_query_audit).lower()};randboss_fixture_profile={str(a.profile or a.deep or a.projection_audit).lower()};randboss_fixture_render_profile={str(a.render_profile).lower()};randboss_fixture_render_checks={str(a.render_checks).lower()};randboss_fixture_render_cpu={str(a.render_cpu).lower()};randboss_fixture_deep={str(a.deep).lower()};randboss_fixture_projection_audit={str(a.projection_audit).lower()};randboss_fixture_legacy_projection={str(a.legacy_projection).lower()};randboss_fixture_projection_checks={str(a.projection_checks).lower()};randboss_fixture_logic_checks={str(a.logic_checks).lower()};randboss_fixture_checker_check={str(a.checker_check).lower()};randboss_fixture_trace_every_step={str(a.trace_every_step).lower()};randboss_fixture_legacy_logic={str(a.legacy_logic).lower()};randboss_fixture_quiet={str(a.quiet_debug).lower()};randboss_fixture_visual={str(a.visual_check).lower()};randboss_fixture_fullview={str(not a.saved_view).lower()}"]
+        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_ticks={a.ticks};randboss_fixture_rng_audit={a.rng_audit_from};randboss_fixture_state_audit={a.state_audit_from};randboss_fixture_presentation_checks={str(a.presentation_checks).lower()};randboss_fixture_talent_query_audit={str(a.talent_query_audit).lower()};randboss_fixture_profile={str(a.profile or a.deep or a.projection_audit).lower()};randboss_fixture_render_profile={str(a.render_profile).lower()};randboss_fixture_render_checks={str(a.render_checks).lower()};randboss_fixture_render_cpu={str(a.render_cpu).lower()};randboss_fixture_deep={str(a.deep).lower()};randboss_fixture_projection_audit={str(a.projection_audit).lower()};randboss_fixture_legacy_projection={str(a.legacy_projection).lower()};randboss_fixture_projection_checks={str(a.projection_checks).lower()};randboss_fixture_logic_checks={str(a.logic_checks).lower()};randboss_fixture_checker_check={str(a.checker_check).lower()};randboss_fixture_trace_every_step={str(a.trace_every_step).lower()};randboss_fixture_legacy_logic={str(a.legacy_logic).lower()};randboss_fixture_quiet={str(a.quiet_debug).lower()};randboss_fixture_visual={str(a.visual_check).lower()};randboss_fixture_fullview={str(not a.saved_view).lower()}"]
         render_mode=a.render_modes[i] if a.render_modes else None
-        rows=game(target,folder,flags,a.timeout,render_mode)
+        range_mode=a.range_modes[i] if a.range_modes else None
+        rows=game(target,folder,flags,a.timeout,render_mode,range_mode)
         ready=next((row for row in rows if row[0]=="READY"),None)
         traces=[row[1:] for row in rows if row[0]=="TRACE"]
         done=next((row for row in rows if row[0]=="DONE"),None)
@@ -163,8 +211,12 @@ def main():
                      logic_ms=float(timing[2]),display_ms=float(timing[3]),
                      frames=int(timing[4]),trace_overhead_ms=float(timing[5]))
         metrics["fps"]=metrics["frames"]*1000/metrics["wall_ms"]
-        stats={row[0]:row[1:] for row in rows if row[0] in ("GROUND_RENDER_STATS","PARTICLE_INSTANCE_STATS","RENDER_CPU_SUMMARY")}
-        results.append(dict(density=density,render_mode=render_mode,initial=ready[1:-1],trace=traces,timing=metrics,render_stats=stats))
+        stats={row[0]:row[1:] for row in rows if row[0] in ("GROUND_RENDER_STATS","PARTICLE_INSTANCE_STATS","RENDER_CPU_SUMMARY","RANGE_CACHE_STATS","TERRAIN_RANGE_STATS","DISPLAY_RNG_CHECKED","SHADER_MATERIAL_STATS","SHADER_MATERIAL_SWITCHES")}
+        if a.require_instancing and render_mode in (None,"particle","both"):
+            inst=stats.get("PARTICLE_INSTANCE_STATS",[])
+            if len(inst)<7 or inst[0].lower() not in ("true","1") or int(float(inst[1]))<=0 or int(float(inst[4]))<=0:
+                raise RuntimeError(f"Instancing did not draw an actual batch: {folder/'game.log'}")
+        results.append(dict(density=density,render_mode=render_mode,range_mode=range_mode,initial=ready[1:-1],trace=traces,timing=metrics,render_stats=stats))
     assert hashes(home)==expected,"source fixture modified"
     start_equal=all(x["initial"]==results[0]["initial"] for x in results)
     trace_equal=all(x["trace"]==results[0]["trace"] for x in results)

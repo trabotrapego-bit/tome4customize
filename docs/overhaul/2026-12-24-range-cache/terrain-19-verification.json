@@ -1,0 +1,133 @@
+{
+  "fixture_game_sha256": "4d8a4823cacc22a02711ba622f1f67b39b5d2765bb60ea31fa3e6f7da40d929c",
+  "ticks_expected": 19,
+  "full_rounds": 1.9,
+  "validated": true,
+  "problems": [],
+  "runs": [
+    {
+      "label": "randboss-fixture-xg7s0gdz/run-1",
+      "density": 100,
+      "render_mode": "both",
+      "last_trace": [
+        "19",
+        "bcaecdd624b439478ba38246c2ec9fad",
+        "8a199303c491f64b57eedb326fa1e88b",
+        "148",
+        "201",
+        "466",
+        "46"
+      ],
+      "timing": {
+        "ticks": 19,
+        "wall_ms": 23037.879589,
+        "logic_ms": 11569.445326,
+        "display_ms": 11410.523063,
+        "frames": 19,
+        "trace_overhead_ms": 301.782382,
+        "fps": 0.824728678982766
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "19",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "11461.919295",
+          "11621.373957",
+          "6079.881008",
+          "58962.026316"
+        ],
+        "TERRAIN_RANGE_STATS": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "490",
+          "490",
+          "0",
+          "1016064000",
+          "198301104"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "5514",
+          "166913",
+          "4673564",
+          "5528",
+          "13401",
+          "260350"
+        ]
+      }
+    },
+    {
+      "label": "randboss-fixture-xg7s0gdz/run-2",
+      "density": 100,
+      "render_mode": "both",
+      "last_trace": [
+        "19",
+        "bcaecdd624b439478ba38246c2ec9fad",
+        "8a199303c491f64b57eedb326fa1e88b",
+        "148",
+        "201",
+        "466",
+        "46"
+      ],
+      "timing": {
+        "ticks": 19,
+        "wall_ms": 23448.69398,
+        "logic_ms": 11888.70207,
+        "display_ms": 11505.665433,
+        "frames": 19,
+        "trace_overhead_ms": 225.552391,
+        "fps": 0.8102796691451385
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "19",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "11821.481655",
+          "12027.870754",
+          "6160.098691",
+          "59075.2934"
+        ],
+        "TERRAIN_RANGE_STATS": [
+          "300",
+          "585",
+          "7",
+          "208"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "490",
+          "490",
+          "0",
+          "1016064000",
+          "198301104"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "5597",
+          "187607",
+          "5252996",
+          "5663",
+          "13410",
+          "288439"
+        ]
+      }
+    }
+  ]
+}

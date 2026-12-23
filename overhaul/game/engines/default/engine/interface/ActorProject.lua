@@ -21,6 +21,8 @@ require "engine.class"
 local Map = require "engine.Map"
 local Target = require "engine.Target"
 local DamageType = require "engine.DamageType"
+local Entity = require "engine.Entity"
+local ProjectionTerrainCache = require "engine.ProjectionTerrainCache"
 
 --- Handles actors projecting damage to zones/targets
 -- @classmod engine.generator.interface.ActorProject
@@ -30,6 +32,9 @@ _M.projectile_class = "engine.Projectile"
 _M.__fast_project_grid_collection = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_projection)
 local original_radius_blocker = Target.defaults.block_radius
 local original_is_bound = Map.isBound
+local original_calc_circle = core.fov.calc_circle
+local terrain_cache_enabled = core.fov.projection_terrain_settings and core.fov.projection_terrain_settings() ~= nil
+_M.projectTerrainCacheStats = ProjectionTerrainCache.stats
 
 local function transparent_radius(typ)
 	-- With the built-in blocker and rectangular bounds, these parameters
@@ -136,20 +141,34 @@ function _M:project(t, x, y, damtype, dam, particles)
 	local single_target = true
 	if typ.ball and typ.ball > 0 then
 		single_target = false
-		local native = _M.__fast_project_grid_collection and not typ.filter and core.fov.collect_circle and transparent_radius(typ) and core.fov.collect_circle
-		local collect = native or core.fov.calc_circle
-		collect(
-			stop_radius_x,
-			stop_radius_y,
-			game.level.map.w,
-			game.level.map.h,
-			typ.ball,
-			radius_blocker(typ, native),
-			native and grids or function(_, px, py)
-				-- Deal damage: ball
-				addGrid(px, py)
-			end,
-		nil)
+		local map = game.level.map
+		local grid_class = package.loaded["mod.class.Grid"]
+		local terrain_cached = false
+		if terrain_cache_enabled and _M.__fast_project_grid_collection
+			and typ.block_radius == original_radius_blocker and not typ.filter
+			and not typ.stop_block and not typ.requires_knowledge and not typ.no_restrict and not typ.pass_terrain
+			and map.isBound == original_is_bound and map.checkEntity == Map.__fast_projection_checkEntity
+			and core.fov.calc_circle == original_calc_circle and grid_class and grid_class.__fast_actorless_block then
+			terrain_cached = ProjectionTerrainCache.collect(core.fov,map,grid_class,Entity.__range_cache_stock_check,
+				grid_class.__range_cache_stock_block_move,Map.TERRAIN,stop_radius_x,stop_radius_y,typ.ball,
+				radius_blocker(typ),addGrid)
+		end
+		if not terrain_cached then
+			local native = _M.__fast_project_grid_collection and not typ.filter and core.fov.collect_circle and transparent_radius(typ) and core.fov.collect_circle
+			local collect = native or core.fov.calc_circle
+			collect(
+				stop_radius_x,
+				stop_radius_y,
+				game.level.map.w,
+				game.level.map.h,
+				typ.ball,
+				radius_blocker(typ, native),
+				native and grids or function(_, px, py)
+					-- Deal damage: ball
+					addGrid(px, py)
+				end,
+			nil)
+		end
 		addGrid(stop_x, stop_y)
 	end
 

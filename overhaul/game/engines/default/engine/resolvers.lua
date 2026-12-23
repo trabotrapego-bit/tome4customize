@@ -70,12 +70,20 @@ function resolvers.calc.rngtable(t)
 	return rng.table(t[1])
 end
 
+--- Random purely decorative table element, e.g. a sprite filename.
+function resolvers.visualrngtable(t)
+	return {__resolver="visualrngtable", __resolve_instant=true, t}
+end
+function resolvers.calc.visualrngtable(t)
+	return rng.visualTable(t[1])
+end
+
 --- Random color
 function resolvers.rngcolor(t)
 	return {__resolver="rngcolor",  __resolve_instant=true, t}
 end
 function resolvers.calc.rngcolor(t, e)
-	local c = rng.table(t[1])
+	local c = rng.visualTable(t[1])
 	e.color_r = c.r
 	e.color_g = c.g
 	e.color_b = c.b

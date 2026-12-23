@@ -62,11 +62,11 @@ return {
 		if nb_keyframes > 10 then return end
 		local Map = require "engine.Map"
 		if not level.bird then
-			if nb_keyframes > 0 and rng.chance(500 / nb_keyframes) then
-				local dir = -math.rad(rng.float(310, 340))
-				local dirv = math.rad(rng.float(-0.1, 0.1))
-				local y = rng.range(0, level.map.w / 2 * Map.tile_w)
-				local size = rng.range(32, 64)
+			if nb_keyframes > 0 and rng.visualChance(500 / nb_keyframes) then
+				local dir = -math.rad(rng.visualFloat(310, 340))
+				local dirv = math.rad(rng.visualFloat(-0.1, 0.1))
+				local y = rng.visualRange(0, level.map.w / 2 * Map.tile_w)
+				local size = rng.visualRange(32, 64)
 				level.bird = require("engine.Particles").new("eagle", 1, {x=0, y=y, dir=dir, dirv=dirv, size=size, life=800, vel=7, image="particles_images/birds_tropical_01"})
 				level.bird_s = require("engine.Particles").new("eagle", 1, {x=0, y=y, shadow=true, dir=dir, dirv=dirv, size=size, life=800, vel=7, image="particles_images/birds_tropical_shadow_01"})
 			end

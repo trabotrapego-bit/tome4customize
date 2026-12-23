@@ -130,6 +130,8 @@ function _M:block_move(x, y, e, act, couldpass)
 	return self.does_block_move
 end
 
+_M.__range_cache_stock_block_move = _M.block_move
+
 --- Setup minimap color for this entity
 -- You may overload this method to customize your minimap
 function _M:setupMinimapInfo(mo, map)
@@ -272,11 +274,11 @@ function _M:makeNewTrees(g, kindsdefs, max_trees, basedir)
 	local mos = add[#add].add_mos
 	local function getname(n)
 		if type(n) == "string" then return n end
-		return n[1]:format(rng.range(n[2], n[3]))
+		return n[1]:format(rng.visualRange(n[2], n[3]))
 	end
 	local function makeTree(nb, z)
 		local inb = 4 - nb
-		local treedef = rng.table(kindsdefs)
+		local treedef = rng.visualTable(kindsdefs)
 		local treeid = treedef[1]
 		local parts = treedef[2]
 		if not parts.inited then
@@ -285,9 +287,9 @@ function _M:makeNewTrees(g, kindsdefs, max_trees, basedir)
 			parts.inited = true
 		end
 
-		local scale = rng.float(0.5 + inb / 6, 1)
-		local x = rng.float(-1 / 3 * nb / 3, 1 / 3 * nb / 3)
-		local y = rng.float(-1 / 5 * nb / 3, 1 / 4 * nb / 3)
+		local scale = rng.visualFloat(0.5 + inb / 6, 1)
+		local x = rng.visualFloat(-1 / 3 * nb / 3, 1 / 3 * nb / 3)
+		local y = rng.visualFloat(-1 / 5 * nb / 3, 1 / 4 * nb / 3)
 
 		for i = 1, #parts - 1 do
 			mos[#mos+1] = {image=basedir..treeid.."_"..getname(parts[i])..".png", display_x=x, display_y=y + scale * parts.alltall, display_w=scale, display_h=scale * (1 - parts.alltall)}
@@ -325,7 +327,7 @@ function _M:makeNewTrees(g, kindsdefs, max_trees, basedir)
 		return add[#add]
 	end
 
-	local v = rng.range(0, 100)
+	local v = rng.visualRange(0, 100)
 	local tbl
 	if v < 33 and max_trees >= 3 then
 		tbl = { makeTree(3, 16), makeTree(3, 17), makeTree(3, 18), }
@@ -343,13 +345,13 @@ end
 function _M:makeTrees(base, max, bigheight_limit, tint, attenuation)
 	local function makeTree(nb, z)
 		local inb = 4 - nb
-		local treeid = rng.range(1, max or 5)
+		local treeid = rng.visualRange(1, max or 5)
 		return engine.Entity.new{
 			z = z,
 			display_scale = 1,
-			display_scale = rng.float(0.5 + inb / 6, 1),
-			display_x = rng.float(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
-			display_y = rng.float(-1 / 5 * nb / 3, 1 / 4 * nb / 3) - (treeid < (bigheight_limit or 9) and 0 or 1),
+			display_scale = rng.visualFloat(0.5 + inb / 6, 1),
+			display_x = rng.visualFloat(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_y = rng.visualFloat(-1 / 5 * nb / 3, 1 / 4 * nb / 3) - (treeid < (bigheight_limit or 9) and 0 or 1),
 			display_on_seen = true,
 			display_on_remember = true,
 			display_h = treeid < (bigheight_limit or 9) and 1 or 2,
@@ -359,7 +361,7 @@ function _M:makeTrees(base, max, bigheight_limit, tint, attenuation)
 		}
 	end
 
-	local v = rng.range(0, 100)
+	local v = rng.visualRange(0, 100)
 	local tbl
 	if v < 33 then
 		tbl = { makeTree(3, 16), makeTree(3, 17), makeTree(3, 18), }
@@ -379,16 +381,16 @@ function _M:makeSubTrees(base, max)
 		local inb = 4 - nb
 		return engine.Entity.new{
 			z = z,
-			display_scale = rng.float(0.5 + inb / 6, 1.3),
-			display_x = rng.float(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
-			display_y = rng.float(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_scale = rng.visualFloat(0.5 + inb / 6, 1.3),
+			display_x = rng.visualFloat(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_y = rng.visualFloat(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
 			display_on_seen = true,
 			display_on_remember = true,
-			image = (base or "terrain/tree_alpha")..rng.range(1,max or 5)..".png",
+			image = (base or "terrain/tree_alpha")..rng.visualRange(1,max or 5)..".png",
 		}
 	end
 
-	local v = rng.range(0, 100)
+	local v = rng.visualRange(0, 100)
 	local tbl
 	if v < 40 then
 --		tbl = { makeTree(3, 16), makeTree(3, 17), makeTree(3, 18), }
@@ -406,28 +408,28 @@ end
 function _M:makeCrystals(base, max)
 	local function makeTree(nb, z)
 		local inb = 4 - nb
-		local r = rng.range(1, 100)
-		local g = rng.range(1, 100)
-		local b = rng.range(1, 100)
+		local r = rng.visualRange(1, 100)
+		local g = rng.visualRange(1, 100)
+		local b = rng.visualRange(1, 100)
 		local maxcol = math.max(r, g, b)
 		r = r / maxcol
 		g = g / maxcol
 		b = b / maxcol
 		return engine.Entity.new{
 			z = z,
-			display_scale = rng.float(0.5 + inb / 6, 1.3),
-			display_x = rng.float(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
-			display_y = rng.float(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_scale = rng.visualFloat(0.5 + inb / 6, 1.3),
+			display_x = rng.visualFloat(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_y = rng.visualFloat(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
 			display_on_seen = true,
 			display_on_remember = true,
 			tint_r = r,
 			tint_g = g,
 			tint_b = b,
-			image = (base or "terrain/crystal_alpha")..rng.range(1,max or 6)..".png",
+			image = (base or "terrain/crystal_alpha")..rng.visualRange(1,max or 6)..".png",
 		}
 	end
 
-	local v = rng.range(0, 100)
+	local v = rng.visualRange(0, 100)
 	local tbl
 	if v < 33 then
 		tbl = { makeTree(3, 16), makeTree(3, 17), makeTree(3, 18), }
@@ -447,16 +449,16 @@ function _M:makeShells(base, max)
 		local inb = 4 - nb
 		return engine.Entity.new{
 			z = z,
-			display_scale = rng.float(0.1 + inb / 6, 0.2),
-			display_x = rng.range(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
-			display_y = rng.range(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_scale = rng.visualFloat(0.1 + inb / 6, 0.2),
+			display_x = rng.visualRange(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
+			display_y = rng.visualRange(-1 / 3 * nb / 3, 1 / 3 * nb / 3),
 			display_on_seen = true,
 			display_on_remember = true,
-			image = (base or "terrain/tree_alpha")..rng.range(1,max or 5)..".png",
+			image = (base or "terrain/tree_alpha")..rng.visualRange(1,max or 5)..".png",
 		}
 	end
 
-	local v = rng.range(0, 100)
+	local v = rng.visualRange(0, 100)
 	local tbl
 	if v < 33 then
 		return nil

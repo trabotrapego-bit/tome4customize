@@ -1933,11 +1933,11 @@ function _M:createRandomZone(zbase)
 
 	-- Give a random tint
 	data.tint_s = {1, 1, 1, 1}
-	if rng.percent(10) then
+	if rng.visualPercent(10) then
 		local sr, sg, sb
-		sr = rng.float(0.3, 1)
-		sg = rng.float(0.3, 1)
-		sb = rng.float(0.3, 1)
+		sr = rng.visualFloat(0.3, 1)
+		sg = rng.visualFloat(0.3, 1)
+		sb = rng.visualFloat(0.3, 1)
 		local max = math.max(sr, sg, sb)
 		data.tint_s[1] = sr / max
 		data.tint_s[2] = sg / max
@@ -2004,7 +2004,7 @@ function _M:createRandomZone(zbase)
 		width = data.w, height = data.h,
 		color_shown = data.tint_s,
 		color_obscure = data.tint_o,
-		ambient_music = rng.table(musics),
+		ambient_music = rng.visualTable(musics),
 		min_material_level = data.min_material_level,
 		max_material_level = data.max_material_level,
 		no_random_lore = true,
