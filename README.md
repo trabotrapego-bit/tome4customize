@@ -1,5 +1,17 @@
 # ToME4 Overhaul · Windows 开发与测试
 
+**项目接续：** [目标](goal.md) · [待办](todo.md) · [已完成](done.md) · [工作约定](AGENTS.md)
+
+**[云端逻辑长尾与视觉首绘](docs/overhaul/2026-12-23-cloud-logic-profile/README.md)**：粒子新增/回收锁等待及完整战场视觉短测；此前低 FOV 绘制基准已勘误。
+
+**[400 Boss 固定战前快照](docs/overhaul/2026-12-23-randboss-fixture/README.md)**：第 0 tick 正常存档、RNG 状态与三次读档轨迹校验。
+
+**[粒子随机数隔离](docs/overhaul/2026-12-23-particle-rng/README.md)**：视觉流与逻辑流独立，原始 SFMT 序列、线程及实机密度回归。
+
+**[光系粒子无表分配生成测试](docs/overhaul/2026-12-23-particle-packed/README.md)**：两套 VM 的单线程生成/解码对照、实机线程与存档回归。
+
+**[T-Engine 云端现代化与 Linux 构建](docs/overhaul/t-engine-modernization.md)**：独立构建、离线实机回归、LuaJIT 2.1 候选与后续路线。
+
 ## 获取两套源码
 
 仓库保留 [原版 1.7.6 源码包的目录结构](original/t-engine4-src-1.7.6/)、[展开的原版 Lua 对照](original/lua-1.7.6/) 和 [Overhaul 开发版](overhaul/)。请保留它们在仓库中的相对路径，构建、测试和 AI 工具会使用这些目录。日常改动放在 `overhaul/`。

@@ -34,6 +34,14 @@ typedef struct {
 	int trail;
 } particle_type;
 
+/* Compact, renderer-only snapshot. The origin is calculated using the
+ * original CPU formula; only the corners/UVs and repeated colors are expanded
+ * by the instanced vertex shader. */
+typedef struct {
+    GLfloat x, y, size;
+    GLfloat r, g, b, a;
+} particle_instance;
+
 struct s_plist;
 
 struct s_particles_type {
@@ -62,10 +70,16 @@ struct s_particles_type {
 	GLfloat *vertices;
 	GLfloat *colors;
 	GLshort *texcoords;
+    particle_instance *instances;
+    bool instance_requested; /* immutable after publication to worker */
+    bool compact_batch;       /* protected by existing emitter lock */
 	bool alive;
 	bool i_want_to_die;
 	bool init;
 	bool recompile;
+	/* Main-thread-only diagnostic first-visible frame markers. */
+	bool fixture_tracked, fixture_drawn;
+	unsigned fixture_submit_frame;
 
 	// R/W only by thread
 	int base;
@@ -109,6 +123,7 @@ typedef struct s_particle_draw_last particle_draw_last;
 struct s_plist {
 	particles_type *ps;
 	int generator_ref;
+	bool generator_packed;
 	int updator_ref;
 	int emit_ref;
 	struct s_plist *next;
@@ -121,6 +136,9 @@ struct s_particle_thread {
 	lua_State *L;
 	SDL_Thread *thread;
 	SDL_mutex *lock;
+	/* Producers publish to a short-lived pending queue; the worker owns list. */
+	SDL_mutex *pending_lock;
+	plist *pending_head, *pending_tail;
 	SDL_sem *keyframes;
 	plist *list;
 	jmp_buf panicjump;

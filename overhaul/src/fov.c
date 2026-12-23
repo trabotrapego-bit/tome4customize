@@ -61,6 +61,7 @@ struct lua_fov
 	int apply_ref;
 	int opaque_ref;
 	int cache_ref;
+	int collect_index;
 	struct lua_fovcache *cache;
 };
 
@@ -110,7 +111,7 @@ static int lua_fov_set_algorithm(lua_State *L)
 }
 
 // this is kinda ugly, so I may come back to it and make it purty
-static int lua_fov_get_distance(lua_State *L, double x1, double y1, double x2, double y2, bool ret_float)
+static double fov_distance_value(double x1, double y1, double x2, double y2, bool ret_float)
 {
 	fov_shape_type shape = fov_get_vision_shape();
 	if (shape == FOV_SHAPE_HEX) {
@@ -127,9 +128,7 @@ static int lua_fov_get_distance(lua_State *L, double x1, double y1, double x2, d
 		if (ady > 0) {
 			dist += ady;
 		}
-		lua_checkstack(L, 1);
-		lua_pushnumber(L, dist);
-		return 1;
+		return dist;
 	} else {
 		double dx = fabs(x2 - x1);
 		double dy = fabs(y2 - y1);
@@ -166,12 +165,7 @@ static int lua_fov_get_distance(lua_State *L, double x1, double y1, double x2, d
 			break;
 		}
 
-		lua_checkstack(L, 1);
-		if (ret_float)
-			lua_pushnumber(L, dist);
-		else
-			lua_pushnumber(L, (int)dist);
-		return 1;
+		return ret_float ? dist : (int)dist;
 	}
 }
 
@@ -179,9 +173,9 @@ static void map_seen(void *m, int x, int y, int dx, int dy, int radius, void *sr
 {
 	struct lua_fov *fov = (struct lua_fov *)m;
 	if (x < 0 || y < 0 || x >= fov->w || y >= fov->h) return;
-	lua_fov_get_distance(fov->L, (float)(x-dx), (float)(y-dy), (float)x, (float)y, false);
+	// Keep the C callback stack balanced: each visible cell used to leave a number.
+	int sqdist = (int)fov_distance_value((float)(x-dx), (float)(y-dy), (float)x, (float)y, false);
 	lua_checkstack(fov->L, 7);
-	int sqdist = luaL_checknumber(fov->L, -1);
 	sqdist = sqdist*sqdist;
 
 	// circular view - can be changed if you like
@@ -194,6 +188,30 @@ static void map_seen(void *m, int x, int y, int dx, int dy, int radius, void *sr
 	lua_pushnumber(fov->L, dy);
 	lua_pushnumber(fov->L, sqdist);
 	lua_call(fov->L, 6, 0);
+}
+
+/* Projected grids need only the coordinates, not distance or a Lua apply
+ * callback. Use the same FOV traversal and the same nested grid layout as
+ * ActorProject:addGrid (including creation/insertion order). */
+static void map_collect(void *m, int x, int y, int dx, int dy, int radius, void *src)
+{
+	struct lua_fov *fov = (struct lua_fov *)m;
+	lua_State *L = fov->L;
+	if (x < 0 || y < 0 || x >= fov->w || y >= fov->h) return;
+	lua_checkstack(L, 4);
+	/* The grid table remains at its original argument slot for the entire
+	 * collector invocation; no per-cell registry lookup. */
+	lua_rawgeti(L, fov->collect_index, x);
+	if (!lua_toboolean(L, -1)) {
+		lua_pop(L, 1);
+		lua_newtable(L);
+		lua_pushvalue(L, -1);
+		lua_rawseti(L, fov->collect_index, x);
+	}
+	if (!lua_istable(L, -1)) luaL_error(L, "projection grid column is not a table");
+	lua_pushboolean(L, 1);
+	lua_rawseti(L, -2, y);
+	lua_pop(L, 1);
 }
 
 static bool map_opaque(void *m, int x, int y)
@@ -220,8 +238,17 @@ static bool map_opaque(void *m, int x, int y)
 	}
 }
 
-static int lua_fov_calc_circle(lua_State *L)
+static bool map_collect_opaque(void *m, int x, int y)
 {
+	struct lua_fov *fov = (struct lua_fov *)m;
+	if (x < 0 || y < 0 || x >= fov->w || y >= fov->h) return TRUE;
+	if (!fov->cache && fov->opaque_ref == LUA_REFNIL) return FALSE;
+	return map_opaque(m, x, y);
+}
+
+static int lua_fov_calc_circle_impl(lua_State *L, bool collect)
+{
+	if (collect) luaL_checktype(L, 7, LUA_TTABLE);
 	int x = luaL_checknumber(L, 1);
 	int y = luaL_checknumber(L, 2);
 	int w = luaL_checknumber(L, 3);
@@ -240,17 +267,25 @@ static int lua_fov_calc_circle(lua_State *L)
 		fov.cache = NULL;
 	}
 	fov.L = L;
-	fov.apply_ref = luaL_ref(L, LUA_REGISTRYINDEX);
-	fov.opaque_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+	if (collect) {
+		fov.collect_index = 7;
+		fov.apply_ref = LUA_NOREF;
+		lua_pushvalue(L, 6);
+		fov.opaque_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+	} else {
+		fov.apply_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+		fov.opaque_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+	}
 	fov.w = w;
 	fov.h = h;
 
 	fov_settings_init(&(fov.fov_settings));
-	fov_settings_set_opacity_test_function(&(fov.fov_settings), map_opaque);
-	fov_settings_set_apply_lighting_function(&(fov.fov_settings), map_seen);
+	fov_settings_set_opacity_test_function(&(fov.fov_settings), collect ? map_collect_opaque : map_opaque);
+	fov_settings_set_apply_lighting_function(&(fov.fov_settings), collect ? map_collect : map_seen);
 
 	fov_circle(&(fov.fov_settings), &fov, NULL, x, y, radius);
-	map_seen(&fov, x, y, 0, 0, radius, NULL);
+	if (collect) map_collect(&fov, x, y, 0, 0, radius, NULL);
+	else map_seen(&fov, x, y, 0, 0, radius, NULL);
 
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.apply_ref); fov.apply_ref = LUA_NOREF;
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.opaque_ref); fov.opaque_ref = LUA_NOREF;
@@ -258,6 +293,9 @@ static int lua_fov_calc_circle(lua_State *L)
 
 	return 0;
 }
+
+static int lua_fov_calc_circle(lua_State *L) { return lua_fov_calc_circle_impl(L, FALSE); }
+static int lua_fov_collect_circle(lua_State *L) { return lua_fov_calc_circle_impl(L, TRUE); }
 
 static int lua_fov_calc_beam(lua_State *L)
 {
@@ -314,8 +352,9 @@ static int lua_fov_calc_beam(lua_State *L)
 	return 0;
 }
 
-static int lua_fov_calc_beam_any_angle(lua_State *L)
+static int lua_fov_calc_beam_any_angle_impl(lua_State *L, bool collect)
 {
+	if (collect) luaL_checktype(L, 12, LUA_TTABLE);
 	int x = luaL_checknumber(L, 1);
 	int y = luaL_checknumber(L, 2);
 	int w = luaL_checknumber(L, 3);
@@ -339,18 +378,26 @@ static int lua_fov_calc_beam_any_angle(lua_State *L)
 		fov.cache = NULL;
 	}
 	fov.L = L;
-	fov.apply_ref = luaL_ref(L, LUA_REGISTRYINDEX);
-	fov.opaque_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+	if (collect) {
+		fov.collect_index = 12;
+		fov.apply_ref = LUA_NOREF;
+		lua_pushvalue(L, 11);
+		fov.opaque_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+	} else {
+		fov.apply_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+		fov.opaque_ref = luaL_ref(L, LUA_REGISTRYINDEX);
+	}
 	fov.cache = NULL;
 	fov.w = w;
 	fov.h = h;
 
 	fov_settings_init(&(fov.fov_settings));
-	fov_settings_set_opacity_test_function(&(fov.fov_settings), map_opaque);
-	fov_settings_set_apply_lighting_function(&(fov.fov_settings), map_seen);
+	fov_settings_set_opacity_test_function(&(fov.fov_settings), collect ? map_collect_opaque : map_opaque);
+	fov_settings_set_apply_lighting_function(&(fov.fov_settings), collect ? map_collect : map_seen);
 
 	fov_beam_any_angle(&(fov.fov_settings), &fov, NULL, x, y, radius, sx, sy, dx, dy, beam_angle);
-	map_seen(&fov, x, y, 0, 0, radius, NULL);
+	if (collect) map_collect(&fov, x, y, 0, 0, radius, NULL);
+	else map_seen(&fov, x, y, 0, 0, radius, NULL);
 
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.apply_ref); fov.apply_ref = LUA_NOREF;
 	luaL_unref(L, LUA_REGISTRYINDEX, fov.opaque_ref); fov.opaque_ref = LUA_NOREF;
@@ -358,6 +405,9 @@ static int lua_fov_calc_beam_any_angle(lua_State *L)
 
 	return 0;
 }
+
+static int lua_fov_calc_beam_any_angle(lua_State *L) { return lua_fov_calc_beam_any_angle_impl(L, FALSE); }
+static int lua_fov_collect_beam_any_angle(lua_State *L) { return lua_fov_calc_beam_any_angle_impl(L, TRUE); }
 
 static int lua_distance(lua_State *L)
 {
@@ -367,7 +417,8 @@ static int lua_distance(lua_State *L)
 	double y2 = luaL_checknumber(L, 4);
 	bool ret_float = lua_toboolean(L, 5);
 
-	lua_fov_get_distance(L, x1, y1, x2, y2, ret_float);
+	lua_checkstack(L, 1);
+	lua_pushnumber(L, fov_distance_value(x1, y1, x2, y2, ret_float));
 	return 1;
 }
 
@@ -455,8 +506,7 @@ static void map_default_seen(void *m, int x, int y, int dx, int dy, int radius, 
 	struct lua_fov *fov = (struct lua_fov *)m;
 	if (x < 0 || y < 0 || x >= fov->w || y >= fov->h) return;
 
-	lua_fov_get_distance(fov->L, (float)(x-dx), (float)(y-dy), (float)x, (float)y, false);
-	int dist = luaL_checknumber(fov->L, -1);
+	int dist = (int)fov_distance_value((float)(x-dx), (float)(y-dy), (float)x, (float)y, false);
 	int sqdist = dist*dist;
 
 	// Distance Map
@@ -1492,8 +1542,10 @@ static const struct luaL_Reg fovlib[] =
 	{"distance", lua_distance},
 	{"calc_default_fov", lua_fov_calc_default_fov},
 	{"calc_circle", lua_fov_calc_circle},
+	{"collect_circle", lua_fov_collect_circle},
 	{"calc_beam", lua_fov_calc_beam},
 	{"calc_beam_any_angle", lua_fov_calc_beam_any_angle},
+	{"collect_beam_any_angle", lua_fov_collect_beam_any_angle},
 	{"line_base", lua_fov_line_init},
 	{"hex_line_base", lua_hex_fov_line_init},
 	{"line_import", lua_fov_line_import},

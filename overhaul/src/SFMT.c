@@ -12,6 +12,7 @@
  */
 #include <string.h>
 #include <assert.h>
+#include <math.h>
 #include "SFMT.h"
 #include "SFMT-params.h"
 
@@ -37,19 +38,105 @@ typedef struct W128_T w128_t;
   FILE GLOBAL VARIABLES
   internal state, index counter and flag
   --------------------------------------*/
-/** the 128-bit internal state array */
-static w128_t sfmt[N];
-/** the 32bit integer pointer to the 128-bit internal state array */
-static uint32_t *psfmt32 = &sfmt[0].u[0];
-#if !defined(BIG_ENDIAN64) || defined(ONLY64)
-/** the 64bit integer pointer to the 128-bit internal state array */
-static uint64_t *psfmt64 = (uint64_t *)&sfmt[0].u[0];
+/* Keep the original gameplay stream, including its SFMT algorithm and
+ * sequence. Particle workers and the main-thread definition loader select
+ * a private, thread-local visual stream; neither can advance gameplay RNG.
+ * The normal distribution's spare sample belongs to the same stream. */
+#if defined(_MSC_VER)
+# define TE4_TLS __declspec(thread)
+#elif defined(__GNUC__) || defined(__clang__)
+# define TE4_TLS __thread
+#else
+# define TE4_TLS _Thread_local
 #endif
-/** index counter to the 32-bit internal state array */
-static int idx;
-/** a flag: it is 0 if and only if the internal state is not yet
- * initialized. */
-static int initialized = 0;
+typedef struct {
+    w128_t words[N];
+    int index;
+    int ready;
+    int normal_stored;
+    double normal_spare;
+} te4_rng_state;
+static te4_rng_state gameplay_rng;
+static TE4_TLS te4_rng_state visual_rng;
+static TE4_TLS unsigned visual_depth;
+
+static inline te4_rng_state *current_rng(void) {
+    return visual_depth ? &visual_rng : &gameplay_rng;
+}
+
+#define sfmt (current_rng()->words)
+#define psfmt32 (&sfmt[0].u[0])
+#if !defined(BIG_ENDIAN64) || defined(ONLY64)
+#define psfmt64 ((uint64_t *)&sfmt[0].u[0])
+#endif
+#define idx (current_rng()->index)
+#define initialized (current_rng()->ready)
+
+void sfmt_enter_visual(uint32_t stream_id) {
+    ++visual_depth;
+    /* Stream IDs are independent of gameplay seeds and draw counts.
+     * ID 0 is the main-thread preview; workers use IDs starting at 1. */
+    if (!visual_rng.ready)
+        init_gen_rand(UINT32_C(0x6d2b79f5) + stream_id * UINT32_C(0x9e3779b9));
+}
+void sfmt_leave_visual(void) {
+    assert(visual_depth > 0);
+    --visual_depth;
+}
+
+double sfmt_normal_float(double mean, double std) {
+    te4_rng_state *state = current_rng();
+    if (state->normal_stored) {
+        state->normal_stored = 0;
+        return state->normal_spare * std + mean;
+    }
+    const double u1 = genrand_real1(), u2 = genrand_real1();
+    const double radius = sqrt(-2 * log(u1));
+    const double angle = 6.2831853071795862 * u2;
+    state->normal_spare = radius * sin(angle);
+    state->normal_stored = 1;
+    return radius * cos(angle) * std + mean;
+}
+
+/* Canonical little-endian snapshot of the selected SFMT stream, including
+ * its index and cached normal sample. Keep format versioned and reject
+ * wrong sizes, invalid indices or zero state before modifying anything. */
+static void snapshot_put32(unsigned char *p, uint32_t v) {
+    for (int i=0; i<4; ++i) p[i]=(unsigned char)(v >> (8*i));
+}
+static uint32_t snapshot_get32(const unsigned char *p) {
+    return (uint32_t)p[0] | (uint32_t)p[1]<<8 |
+           (uint32_t)p[2]<<16 | (uint32_t)p[3]<<24;
+}
+size_t sfmt_snapshot_size(void) { return 8 + 4*(N32+2) + 8; }
+int sfmt_export_snapshot(unsigned char *out, size_t size) {
+    te4_rng_state *s=current_rng();
+    if (size != sfmt_snapshot_size() || !s->ready || sizeof(double)!=8) return 0;
+    memcpy(out,"TE4SFM01",8);
+    snapshot_put32(out+8,(uint32_t)s->index);
+    snapshot_put32(out+12,(uint32_t)s->normal_stored);
+    for (int i=0;i<N32;++i) snapshot_put32(out+16+4*i, s->words[i/4].u[i%4]);
+    uint64_t bits=0;
+    if (s->normal_stored) memcpy(&bits,&s->normal_spare,8);
+    snapshot_put32(out+16+4*N32,(uint32_t)bits);
+    snapshot_put32(out+20+4*N32,(uint32_t)(bits>>32));
+    return 1;
+}
+int sfmt_import_snapshot(const unsigned char *in, size_t size) {
+    if (size!=sfmt_snapshot_size() || sizeof(double)!=8 || memcmp(in,"TE4SFM01",8)) return 0;
+    uint32_t index=snapshot_get32(in+8), stored=snapshot_get32(in+12), nonzero=0;
+    if (index>N32 || stored>1) return 0;
+    for (int i=0;i<N32;++i) nonzero|=snapshot_get32(in+16+4*i);
+    if (!nonzero) return 0;
+    te4_rng_state *s=current_rng();
+    for (int i=0;i<N32;++i) s->words[i/4].u[i%4]=snapshot_get32(in+16+4*i);
+    s->index=(int)index; s->normal_stored=(int)stored; s->ready=1;
+    uint64_t bits=(uint64_t)snapshot_get32(in+16+4*N32) |
+                  (uint64_t)snapshot_get32(in+20+4*N32)<<32;
+    memcpy(&s->normal_spare,&bits,8);
+    return 1;
+}
+
 /** a parity check vector which certificate the period of 2^{MEXP} */
 static uint32_t parity[4] = {PARITY1, PARITY2, PARITY3, PARITY4};
 
@@ -514,6 +601,7 @@ void init_gen_rand(uint32_t seed) {
     }
     idx = N32;
     period_certification();
+    current_rng()->normal_stored = 0;
     initialized = 1;
 }
 
@@ -585,6 +673,7 @@ void init_by_array(uint32_t init_key[], int key_length) {
 
     idx = N32;
     period_certification();
+    current_rng()->normal_stored = 0;
     initialized = 1;
 }
 

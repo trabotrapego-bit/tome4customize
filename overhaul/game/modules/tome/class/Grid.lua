@@ -49,9 +49,17 @@ function _M:altered(t)
 	self.nice_tiler = nil
 end
 
+_M.__fast_actorless_block = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_projection)
 function _M:block_move(x, y, e, act, couldpass)
-	-- Path strings
-	if not e then e = {}
+	-- Projectile/area geometry asks without a moving entity. The historical
+	-- empty substitute cannot open doors, pass walls, breathe, or activate
+	-- terrain transitions; only closed-door status and does_block_move matter.
+	if not e then
+		if _M.__fast_actorless_block then
+			if self.door_opened then return true end
+			return self.does_block_move
+		end
+		e = {}
 	elseif type(e) == "string" then
 		e = loadstring(e)()
 	end

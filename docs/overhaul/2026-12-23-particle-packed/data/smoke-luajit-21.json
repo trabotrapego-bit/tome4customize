@@ -1,0 +1,12 @@
+{
+  "executable": "t-engine-luajit21",
+  "new_seconds": 14.86,
+  "reload_seconds": 9.081,
+  "combat_regression": "PASS",
+  "save_crc": [
+    "game.teag",
+    "world.teaw"
+  ],
+  "reload": "PASS",
+  "packed_particle": "PASS"
+}

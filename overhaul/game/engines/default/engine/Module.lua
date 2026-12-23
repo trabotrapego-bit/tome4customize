@@ -1005,6 +1005,19 @@ function _M:instanciate(mod, name, new_game, no_reboot, extra_module_info)
 			util.showMainMenu(false)
 			return
 		end
+		-- All existing (unmarked) Overhaul saves were produced with LuaJIT 2.0.2.
+		-- LuaJIT 2.1 cannot load those saved function bytecodes reliably; plain
+		-- loadstring can return nil without throwing and lose saved callbacks.
+		if mod.combat_rules and jit and save_desc then
+			local saved_abi = save_desc.save_bytecode_version or 1
+			local current_abi = string.byte(string.dump(function() end), 4)
+			if saved_abi ~= current_abi then
+				save:close()
+				print("[MODULE] incompatible Lua bytecode version, preserving save", name, saved_abi, current_abi)
+				util.showMainMenu(false)
+				return
+			end
+		end
 		if new_game then save_desc=nil end
 	end
 	save:close()

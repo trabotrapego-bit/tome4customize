@@ -80,6 +80,16 @@ function truncate_printlog(nb)
 	while #printlog > nb do table.remove(printlog, 1) end
 end
 
+-- Non-gameplay randomness. Keep display/audio scheduling out of the combat
+-- stream, with the original behavior when using an older native executable.
+function rng.visual(fn, ...)
+	if core.particles and core.particles.visualCall then return core.particles.visualCall(fn, ...) end
+	return fn(...)
+end
+
+function rng.visualRange(...) return rng.visual(rng.range, ...) end
+function rng.visualFloat(...) return rng.visual(rng.float, ...) end
+
 local rngavg = rng.avg
 function rng.avg(min, max, nb)
 	if max > min then return rngavg(min, max, nb)

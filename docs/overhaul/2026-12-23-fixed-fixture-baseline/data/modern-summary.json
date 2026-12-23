@@ -1,0 +1,82 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "ticks": 120,
+      "wall_ms": 84776.432713,
+      "logic_ms": 56937.905334,
+      "display_ms": 27546.978836,
+      "frames": 118,
+      "trace_overhead_ms": 290.220119,
+      "fps": 1.3918962643718948,
+      "first1_ms": 4455.914358,
+      "tick10_ms": 6712.560196,
+      "first30_logic_ms": 38878.795225,
+      "alive10": 260,
+      "alive30": 71,
+      "alive120": 10
+    },
+    {
+      "run": 2,
+      "ticks": 120,
+      "wall_ms": 82389.545148,
+      "logic_ms": 60371.221389,
+      "display_ms": 21743.32089,
+      "frames": 114,
+      "trace_overhead_ms": 472.807667,
+      "fps": 1.383670704762561,
+      "first1_ms": 4390.898499,
+      "tick10_ms": 7532.453902,
+      "first30_logic_ms": 44140.201929,
+      "alive10": 232,
+      "alive30": 81,
+      "alive120": 14
+    },
+    {
+      "run": 3,
+      "ticks": 120,
+      "wall_ms": 91136.521307,
+      "logic_ms": 66537.942561,
+      "display_ms": 24304.867363,
+      "frames": 118,
+      "trace_overhead_ms": 449.963108,
+      "fps": 1.2947608522658927,
+      "first1_ms": 3563.430268,
+      "tick10_ms": 5592.837521,
+      "first30_logic_ms": 45725.563319,
+      "alive10": 314,
+      "alive30": 120,
+      "alive120": 24
+    }
+  ],
+  "median": {
+    "ticks": 120,
+    "wall_ms": 84776.432713,
+    "logic_ms": 60371.221389,
+    "display_ms": 24304.867363,
+    "frames": 118,
+    "trace_overhead_ms": 449.963108,
+    "fps": 1.383670704762561,
+    "first1_ms": 4390.898499,
+    "tick10_ms": 6712.560196,
+    "first30_logic_ms": 44140.201929,
+    "alive10": 260,
+    "alive30": 81,
+    "alive120": 14
+  },
+  "observed_percent_change_vs_old_median": {
+    "ticks": 0.0,
+    "wall_ms": -32.59837239154618,
+    "logic_ms": -40.849213387573954,
+    "display_ms": -16.064002015538055,
+    "frames": 0.0,
+    "trace_overhead_ms": 50.13764162614705,
+    "fps": 46.2482031082374,
+    "first1_ms": 9.479691801075797,
+    "tick10_ms": 13.191194850639999,
+    "first30_logic_ms": -18.027950371982627,
+    "alive10": -4.059040590405904,
+    "alive30": -22.857142857142858,
+    "alive120": -26.31578947368421
+  }
+}

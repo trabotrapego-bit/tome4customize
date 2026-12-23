@@ -1,0 +1,290 @@
+PAIR_DIR /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-0exivzb8
+RUN /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-0exivzb8/run-1-100
+VIEW_BEFORE	0	360	12	1	40	22
+VIEW_READY	540	540	12	9	40	22
+PROJECTION_GRID_CHECK	246	PASS
+PROJECTION_GRID_BENCH	ball	false	false	1000	62.536607000045	3602
+PROJECTION_GRID_BENCH	ball	false	true	1000	89.218161999946	3602
+PROJECTION_GRID_BENCH	ball	false	false	1000	59.920738999965	3602
+PROJECTION_GRID_BENCH	ball	false	true	1000	77.721827999922	3602
+PROJECTION_GRID_BENCH	ball	false	false	1000	60.58063099999	3602
+PROJECTION_GRID_BENCH	ball	false	true	1000	68.126339999959	3602
+PROJECTION_GRID_BENCH	ball	true	false	1000	81.678720999975	3712
+PROJECTION_GRID_BENCH	ball	true	true	1000	36.146182000171	3712
+PROJECTION_GRID_BENCH	ball	true	false	1000	93.788656999823	3712
+PROJECTION_GRID_BENCH	ball	true	true	1000	34.716533000115	3712
+PROJECTION_GRID_BENCH	ball	true	false	1000	98.21867400012	3712
+PROJECTION_GRID_BENCH	ball	true	true	1000	33.899568999885	3712
+PROJECTION_GRID_BENCH	cone	false	false	1000	39.419503999874	758
+PROJECTION_GRID_BENCH	cone	false	true	1000	37.421445999993	758
+PROJECTION_GRID_BENCH	cone	false	false	1000	17.936660000123	758
+PROJECTION_GRID_BENCH	cone	false	true	1000	15.342271999922	758
+PROJECTION_GRID_BENCH	cone	false	false	1000	18.498670000117	758
+PROJECTION_GRID_BENCH	cone	false	true	1000	30.733925000066	758
+PROJECTION_GRID_BENCH	cone	true	false	1000	47.967339999974	813
+PROJECTION_GRID_BENCH	cone	true	true	1000	13.030950000044	813
+PROJECTION_GRID_BENCH	cone	true	false	1000	16.323892000131	813
+PROJECTION_GRID_BENCH	cone	true	true	1000	13.225525999907	813
+PROJECTION_GRID_BENCH	cone	true	false	1000	35.22480299999	813
+PROJECTION_GRID_BENCH	cone	true	true	1000	35.875299000181	813
+TARGET_TYPE_CHECK	242	PASS
+TARGET_TYPE_BENCH	raw	false	20000	180.10297300015	9
+TARGET_TYPE_BENCH	raw	true	20000	169.4088659999	9
+TARGET_TYPE_BENCH	raw	false	20000	162.40102300001	9
+TARGET_TYPE_BENCH	raw	true	20000	176.78073	9
+TARGET_TYPE_BENCH	raw	false	20000	194.09340200014	9
+TARGET_TYPE_BENCH	raw	true	20000	194.26868600002	9
+TARGET_TYPE_BENCH	resolved	false	20000	188.67348799994	9
+TARGET_TYPE_BENCH	resolved	true	20000	148.078462	9
+TARGET_TYPE_BENCH	resolved	false	20000	207.92349800002	9
+TARGET_TYPE_BENCH	resolved	true	20000	131.22181899985	9
+TARGET_TYPE_BENCH	resolved	false	20000	176.74799200008	9
+TARGET_TYPE_BENCH	resolved	true	20000	115.74539400009	9
+TACTIC_EMPTY_CHECK	PASS
+TACTIC_EMPTY_BENCH	false	50000	25.445990000153
+TACTIC_EMPTY_BENCH	true	50000	13.774748000083
+TACTIC_EMPTY_BENCH	false	50000	21.966641000006
+TACTIC_EMPTY_BENCH	true	50000	14.686242999975
+TACTIC_EMPTY_BENCH	false	50000	24.210872000083
+TACTIC_EMPTY_BENCH	true	50000	14.380284999963
+ACTORLESS_BLOCK_CHECK	61	PASS
+ACTORLESS_BLOCK_BENCH	false	50000	2600	17612	52.746437000111
+ACTORLESS_BLOCK_BENCH	true	50000	2600	17612	17.692685000133
+ACTORLESS_BLOCK_BENCH	false	50000	2600	17612	32.927642999915
+ACTORLESS_BLOCK_BENCH	true	50000	2600	17612	18.079757999862
+ACTORLESS_BLOCK_BENCH	false	50000	2600	17612	31.539514000062
+ACTORLESS_BLOCK_BENCH	true	50000	2600	17612	16.928902999964
+READY	400	0	c280fd8650c1ecf71b30b0196ddadc03	f974a5071764548fe213fc1ef8560112	e0b456693b4ce5f21df4a7824fa3a6c2	159600	100
+TRACE	0	f974a5071764548fe213fc1ef8560112	e0b456693b4ce5f21df4a7824fa3a6c2	400	444	0	0
+TRACE	1	486aef66fb41d5e65bf7967f3f1b87d5	c28b8f05e3ade2b6275003cdca53447e	399	469	228	10
+TRACE	2	cdbaf4abc299223d5ae37fd419b12be2	4c4c6377bc9a88be78c235a2a53dab18	398	476	179	16
+TRACE	3	fddbd00fe88aafb7cc80bef3ab646161	17baae25e1ac4834643f03ba50f63a5a	398	478	171	24
+CPU_STEP	1	2527.9399420002	2485.608349	2534.802169	0.225555	0.006045	0	1101	35	0	104985.33984375
+CPU_STEP	2	1540.6687769999	1528.958281	1554.773108	0.11201	0.028599	0	373	644	0	106872.51757812
+CPU_STEP	3	641.11605699989	628.726515	641.318115	0.080084	0.001753	0	334	7	0	110001.99121094
+PROFILE_COST	1	simulation/decision	420.81160199735	660
+PROFILE_COST	1	simulation/projection_actual/particle_lists	0.47649600100704	135
+PROFILE_COST	1	simulation/particle_init	38.861045003869	269
+PROFILE_COST	1	simulation/projection_actual	195.49492598907	134
+PROFILE_COST	1	simulation/tactics	119.03719399567	1728
+PROFILE_COST	1	simulation/grid_checks	13.916699993424	17388
+PROFILE_COST	1	simulation/projection_actual/block_radius	7.0492270160466	8180
+PROFILE_COST	1	simulation/other	1.9741110012401	0
+PROFILE_COST	1	simulation/projection_actual/shader	16.314431999577	35
+PROFILE_COST	1	simulation/conditions	17.187725000083	192
+PROFILE_COST	1	simulation/projection_actual/map_update	61.860625997884	400
+PROFILE_COST	1	simulation/target_type	11.591482999269	1043
+PROFILE_COST	1	simulation/projection_actual/offence	36.311902000336	1291
+PROFILE_COST	1	simulation/projection_actual/death	0.37538399943151	3
+PROFILE_COST	1	simulation/move	1.0316160023212	76
+PROFILE_COST	1	simulation/projection_actual/flyers	71.240076002665	1326
+PROFILE_COST	1	simulation/projection_actual/mitigate	8.9472240018658	1071
+PROFILE_COST	1	simulation/hit	3.5672459998168	12
+PROFILE_COST	1	simulation/vision	182.12728899973	330
+PROFILE_COST	1	simulation/projection_actual/grid_checks	12.107835999457	8190
+PROFILE_COST	1	simulation/targeting_actual/grid_checks	0.035377000691369	32
+PROFILE_COST	1	simulation/upkeep	15.196732003242	166
+PROFILE_COST	1	simulation/projection_preview/grid_checks	17.473033010261	16707
+PROFILE_COST	1	simulation/projection_preview/target_type	5.2219109977596	959
+PROFILE_COST	1	simulation/projection_actual/target_type	1.9772399996873	126
+PROFILE_COST	1	simulation/projection_actual/particle_native	2.0331269996241	832
+PROFILE_COST	1	simulation/ailments	4.7706410007086	279
+PROFILE_COST	1	simulation/ai_checks	17.280588002177	1366
+PROFILE_COST	1	simulation/projection_actual/line_of_sight	3.4785060060676	126
+PROFILE_COST	1	simulation/targeting_actual/blocking_entity_check	0.41946900100447	575
+PROFILE_COST	1	simulation/line_of_sight	21.493313011015	1393
+PROFILE_COST	1	simulation/projection_actual/debug_print	11.969408998266	2921
+PROFILE_COST	1	simulation/image	17.87403499987	9
+PROFILE_COST	1	simulation/melee	9.2457910000812	24
+PROFILE_COST	1	simulation/projection_actual/blocking_entity_check	6.3060249839909	12188
+PROFILE_COST	1	simulation/shader	12.423644999741	7
+PROFILE_COST	1	simulation/ground	0.0071760001592338	1
+PROFILE_COST	1	simulation/particle_lists	0.44134599994868	8
+PROFILE_COST	1	simulation/targeting_actual/target_type	1.1963349992875	39
+PROFILE_COST	1	simulation/mitigate	0.20437399973162	12
+PROFILE_COST	1	simulation/projection_actual/image	20.997082000598	31
+PROFILE_COST	1	simulation/targeting_actual	1.5322080010083	39
+PROFILE_COST	1	simulation/projection_actual/talents	1.5122719998471	30
+PROFILE_COST	1	simulation/targeting_actual/line_of_sight	3.477824998321	39
+PROFILE_COST	1	simulation/projection_actual/conditions	61.164098993642	2526
+PROFILE_COST	1	simulation/damage	0.82811899902299	15
+PROFILE_COST	1	simulation/projection_actual/condition_hooks	17.89721600106	3644
+PROFILE_COST	1	simulation/projection_preview	91.454347989056	959
+PROFILE_COST	1	simulation/talents	209.24267897964	181
+PROFILE_COST	1	simulation/flyers	24.194803000661	63
+PROFILE_COST	1	simulation/projection_actual/move	0.089128999970853	7
+PROFILE_COST	1	simulation/projection_actual/block_path	0.8140700024087	421
+PROFILE_COST	1	simulation/debug_print	26.163862993009	2210
+PROFILE_COST	1	simulation/block_path	0.01755699981004	6
+PROFILE_COST	1	simulation/projection_actual/particle_init	52.918449997902	832
+PROFILE_COST	1	simulation/blocking_entity_check	38.336674018065	79736
+PROFILE_COST	1	simulation/particle_native	1.1751209965441	269
+PROFILE_COST	1	simulation/targeting_actual/block_path	0.4134119998198	106
+PROFILE_COST	1	simulation/projection_actual/damage	64.890398989897	1291
+PROFILE_COST	1	simulation/map_update	45.104516998399	2873
+PROFILE_COST	1	simulation/log	30.08092101058	656
+PROFILE_COST	1	simulation/projection_actual/log	23.222379008541	6076
+PROFILE_COST	1	simulation/projection_preview/block_path	1.8838890045881	1019
+PROFILE_COST	1	simulation/particle_image	75.087444999954	36
+PROFILE_COST	1	simulation/offence	0.50486799981445	15
+PROFILE_COST	1	simulation/particle_shader	186.72353800153	337
+PROFILE_COST	1	simulation/projection_preview/block_radius	27.104305021698	33228
+PROFILE_COST	1	simulation/projectile	0.48532000021078	3
+PROFILE_COST	1	simulation/projection_actual/hit	46.481089002453	1075
+PROFILE_COST	1	simulation/condition_hooks	3.1826889985241	274
+PROFILE_COST	1	simulation/projection_preview/blocking_entity_check	21.536408978282	41717
+PROFILE_COST	1	simulation/projection_actual/ailments	55.724097006721	5439
+PROFILE_COST	1	simulation/projection_preview/line_of_sight	8.0513610010967	959
+PROFILE_COST	1	simulation/candidates	16.311365993926	1700
+PROFILE_COST	2	simulation/decision	408.74483600119	395
+PROFILE_COST	2	simulation/projection_actual/particle_lists	0.71132999961264	21
+PROFILE_COST	2	simulation/particle_init	19.815628001699	141
+PROFILE_COST	2	simulation/projection_actual	49.874647999881	39
+PROFILE_COST	2	simulation/tactics	63.789203997469	802
+PROFILE_COST	2	simulation/grid_checks	16.973134987988	13410
+PROFILE_COST	2	simulation/projection_actual/block_radius	1.8719399953261	1318
+PROFILE_COST	2	simulation/candidates	12.977726005018	796
+PROFILE_COST	2	simulation/conditions	25.120354996528	151
+PROFILE_COST	2	simulation/projection_actual/map_update	1.3803789995145	24
+PROFILE_COST	2	simulation/target_type	5.9872829965316	470
+PROFILE_COST	2	simulation/projection_actual/offence	7.4225960017648	76
+PROFILE_COST	2	simulation/projection_actual/death	3.8770579998381	2
+PROFILE_COST	2	simulation/move	0.16705000121146	12
+PROFILE_COST	2	simulation/projection_actual/flyers	21.109791001538	119
+PROFILE_COST	2	simulation/projection_actual/mitigate	0.79442299925722	72
+PROFILE_COST	2	simulation/hit	2.8400200004689	51
+PROFILE_COST	2	simulation/vision	233.51124800066	190
+PROFILE_COST	2	simulation/projection_actual/grid_checks	3.1436140025035	618
+PROFILE_COST	2	simulation/targeting_actual/grid_checks	0.0079139994923025	16
+PROFILE_COST	2	simulation/upkeep	24.179716997547	98
+PROFILE_COST	2	simulation/projection_preview/grid_checks	6.5416250000708	3639
+PROFILE_COST	2	simulation/projection_preview/target_type	2.7363819980528	452
+PROFILE_COST	2	simulation/talents	138.18419401627	124
+PROFILE_COST	2	simulation/projection_actual/particle_native	0.70553399994969	232
+PROFILE_COST	2	simulation/ailments	0.9586469985079	207
+PROFILE_COST	2	simulation/ai_checks	11.225351009518	733
+PROFILE_COST	2	simulation/projection_actual/line_of_sight	3.1832770013716	40
+PROFILE_COST	2	simulation/targeting_actual/blocking_entity_check	0.11861300235614	137
+PROFILE_COST	2	simulation/line_of_sight	14.072805996984	683
+PROFILE_COST	2	simulation/projection_actual/debug_print	3.6234230019618	315
+PROFILE_COST	2	simulation/image	6.9605570000131	8
+PROFILE_COST	2	simulation/melee	9.422230000142	47
+PROFILE_COST	2	simulation/projection_actual/blocking_entity_check	2.1980810067616	1980
+PROFILE_COST	2	simulation/shader	0.16225199983455	2
+PROFILE_COST	2	simulation/targeting_actual/line_of_sight	2.0893849988934	23
+PROFILE_COST	2	simulation/ground	0.029911999823526	1
+PROFILE_COST	2	simulation/particle_lists	1.9108330006711	69
+PROFILE_COST	2	simulation/targeting_actual/target_type	0.56283299950883	20
+PROFILE_COST	2	simulation/projection_actual/conditions	11.614726995351	207
+PROFILE_COST	2	simulation/mitigate	0.83053999906406	48
+PROFILE_COST	2	simulation/targeting_actual	1.8847429996822	20
+PROFILE_COST	2	simulation/damage	7.3783149993978	52
+PROFILE_COST	2	simulation/projection_actual/vision	3.3980579997879	38
+PROFILE_COST	2	simulation/block_path	0.86311899777502	453
+PROFILE_COST	2	simulation/projection_preview/block_radius	15.341013988247	13341
+PROFILE_COST	2	simulation/projection_actual/condition_hooks	3.6668759991881	340
+PROFILE_COST	2	simulation/debug_print	17.146580999251	1004
+PROFILE_COST	2	simulation/path	1.22059699893	10
+PROFILE_COST	2	simulation/flyers	58.865609001834	62
+PROFILE_COST	2	simulation/particle_native	4.3824519999325	141
+PROFILE_COST	2	simulation/projection_actual/block_path	0.15758899855427	63
+PROFILE_COST	2	simulation/projection_actual/target_type	0.74078299943358	40
+PROFILE_COST	2	simulation/projection_actual/log	6.7159759993665	607
+PROFILE_COST	2	simulation/projection_actual/particle_init	16.388012001058	232
+PROFILE_COST	2	simulation/blocking_entity_check	13.460833988152	12492
+PROFILE_COST	2	simulation/death	0.057486000005156	1
+PROFILE_COST	2	simulation/targeting_actual/block_path	0.2665759997908	22
+PROFILE_COST	2	simulation/projection_actual/damage	10.25524299941	76
+PROFILE_COST	2	simulation/other	3.787567001069	0
+PROFILE_COST	2	simulation/log	19.318415996386	559
+PROFILE_COST	2	simulation/map_update	67.081437011249	3287
+PROFILE_COST	2	simulation/projection_preview/block_path	0.83746300218627	307
+PROFILE_COST	2	simulation/particle_image	23.47690899903	17
+PROFILE_COST	2	simulation/offence	3.2716540014371	52
+PROFILE_COST	2	simulation/particle_shader	17.671157999197	78
+PROFILE_COST	2	simulation/projection_preview/line_of_sight	7.8664790007751	452
+PROFILE_COST	2	simulation/projectile	22.106166993268	70
+PROFILE_COST	2	simulation/projection_actual/hit	4.1331650000066	73
+PROFILE_COST	2	simulation/condition_hooks	4.4689850027207	197
+PROFILE_COST	2	simulation/projection_preview/blocking_entity_check	15.610318000894	16549
+PROFILE_COST	2	simulation/projection_actual/ailments	11.883709000656	453
+PROFILE_COST	2	simulation/projection_preview	55.528845011024	452
+PROFILE_COST	3	simulation/decision	157.19130800338	258
+PROFILE_COST	3	simulation/particle_init	17.240947999991	71
+PROFILE_COST	3	simulation/projection_actual	51.62041000044	190
+PROFILE_COST	3	simulation/tactics	22.559465999249	468
+PROFILE_COST	3	simulation/grid_checks	3.6686640011612	3119
+PROFILE_COST	3	simulation/projection_actual/block_radius	2.5375419994816	1626
+PROFILE_COST	3	simulation/candidates	4.2088590012863	464
+PROFILE_COST	3	simulation/projection_actual/shader	0.071907000616193	9
+PROFILE_COST	3	simulation/conditions	4.4750589991454	70
+PROFILE_COST	3	simulation/projection_actual/map_update	1.1271249982528	14
+PROFILE_COST	3	simulation/target_type	2.4522399972193	290
+PROFILE_COST	3	simulation/projection_actual/offence	6.3400230004918	209
+PROFILE_COST	3	simulation/projection_actual/death	0.074606999987736	1
+PROFILE_COST	3	simulation/move	0.1966159993317	5
+PROFILE_COST	3	simulation/projection_actual/flyers	10.553842999972	111
+PROFILE_COST	3	simulation/projection_actual/mitigate	3.3035700016189	207
+PROFILE_COST	3	simulation/hit	0.70338399987668	23
+PROFILE_COST	3	simulation/vision	83.748471000697	120
+PROFILE_COST	3	simulation/projection_actual/grid_checks	3.2426800020039	1978
+PROFILE_COST	3	simulation/upkeep	6.2129769974854	61
+PROFILE_COST	3	simulation/projection_preview/grid_checks	3.2841829950921	2854
+PROFILE_COST	3	simulation/projection_preview/target_type	1.6130529991351	286
+PROFILE_COST	3	simulation/talents	38.219694005093	72
+PROFILE_COST	3	simulation/projection_actual/particle_native	0.83009799872525	263
+PROFILE_COST	3	simulation/ailments	0.60389899928123	89
+PROFILE_COST	3	simulation/ai_checks	4.0580769961234	480
+PROFILE_COST	3	simulation/projection_actual/line_of_sight	5.3412000064272	193
+PROFILE_COST	3	simulation/targeting_actual/blocking_entity_check	0.1279299990274	185
+PROFILE_COST	3	simulation/line_of_sight	7.3782179986592	444
+PROFILE_COST	3	simulation/projection_actual/debug_print	2.3426620007958	581
+PROFILE_COST	3	simulation/image	1.4359590001404	2
+PROFILE_COST	3	simulation/melee	9.3557640011422	51
+PROFILE_COST	3	simulation/projection_actual/blocking_entity_check	4.5774849904701	7045
+PROFILE_COST	3	simulation/shader	0.055036999983713	2
+PROFILE_COST	3	simulation/projection_actual/talents	0.62197500024922	18
+PROFILE_COST	3	simulation/targeting_actual/line_of_sight	0.92815900035203	16
+PROFILE_COST	3	simulation/ground	0.010288999881595	1
+PROFILE_COST	3	simulation/particle_lists	0.35714899981394	17
+PROFILE_COST	3	simulation/targeting_actual/target_type	0.29422900034115	16
+PROFILE_COST	3	simulation/projection_actual/conditions	6.4633609964512	244
+PROFILE_COST	3	simulation/mitigate	0.31671199970879	23
+PROFILE_COST	3	simulation/targeting_actual	0.51108199940063	16
+PROFILE_COST	3	simulation/damage	1.4329090008978	25
+PROFILE_COST	3	simulation/block_path	0.17435299861245	33
+PROFILE_COST	3	simulation/projection_preview/block_radius	5.7353520162869	9067
+PROFILE_COST	3	simulation/projection_actual/condition_hooks	1.8233800046146	378
+PROFILE_COST	3	simulation/debug_print	7.4555529989302	771
+PROFILE_COST	3	simulation/path	4.5462780003436	12
+PROFILE_COST	3	simulation/flyers	14.240661999909	31
+PROFILE_COST	3	simulation/particle_native	0.54574900004081	71
+PROFILE_COST	3	simulation/projection_actual/block_path	1.3955530023668	956
+PROFILE_COST	3	simulation/projection_actual/target_type	2.1535129991826	193
+PROFILE_COST	3	simulation/projection_actual/log	6.8804910047911	1614
+PROFILE_COST	3	simulation/projection_actual/particle_init	9.3124410014134	263
+PROFILE_COST	3	simulation/blocking_entity_check	6.7326259985566	13041
+PROFILE_COST	3	simulation/targeting_actual/block_path	0.18040600046515	33
+PROFILE_COST	3	simulation/projection_actual/damage	12.656096994877	209
+PROFILE_COST	3	simulation/other	2.881527001271	0
+PROFILE_COST	3	simulation/log	11.200343997683	275
+PROFILE_COST	3	simulation/map_update	4.8118100005668	69
+PROFILE_COST	3	simulation/projection_preview/block_path	0.52629800280556	264
+PROFILE_COST	3	simulation/particle_image	7.6631369998213	7
+PROFILE_COST	3	simulation/offence	0.87023899937049	25
+PROFILE_COST	3	simulation/particle_shader	5.3387849996798	52
+PROFILE_COST	3	simulation/projection_preview/line_of_sight	2.135379999876	286
+PROFILE_COST	3	simulation/projectile	2.6006830018014	16
+PROFILE_COST	3	simulation/projection_actual/hit	23.127645000117	372
+PROFILE_COST	3	simulation/condition_hooks	1.0875070011243	91
+PROFILE_COST	3	simulation/projection_preview/blocking_entity_check	5.6428889902309	11533
+PROFILE_COST	3	simulation/projection_actual/ailments	9.2302619966213	703
+PROFILE_COST	3	simulation/projection_preview	18.459501999896	286
+PROFILE_COST	3	simulation/projection_actual/move	0.011038999771699	1
+PROFILE_MODE	verbose
+TIMING_STEP	1	2527.939942
+TIMING_STEP	2	1540.668777
+TIMING_STEP	3	641.116057
+TIMING_SUMMARY	3	9473.437532	4709.724776	4749.616900	3	27.788496
+DONE	3
+{"save_bytes_identical": true, "initial_state_equal": true, "trace_equal": true, "runs": [{"density": 100, "initial": ["400", "0", "c280fd8650c1ecf71b30b0196ddadc03", "f974a5071764548fe213fc1ef8560112", "e0b456693b4ce5f21df4a7824fa3a6c2", "159600"], "trace": [["0", "f974a5071764548fe213fc1ef8560112", "e0b456693b4ce5f21df4a7824fa3a6c2", "400", "444", "0", "0"], ["1", "486aef66fb41d5e65bf7967f3f1b87d5", "c28b8f05e3ade2b6275003cdca53447e", "399", "469", "228", "10"], ["2", "cdbaf4abc299223d5ae37fd419b12be2", "4c4c6377bc9a88be78c235a2a53dab18", "398", "476", "179", "16"], ["3", "fddbd00fe88aafb7cc80bef3ab646161", "17baae25e1ac4834643f03ba50f63a5a", "398", "478", "171", "24"]], "timing": {"ticks": 3, "wall_ms": 9473.437532, "logic_ms": 4709.724776, "display_ms": 4749.6169, "frames": 3, "trace_overhead_ms": 27.788496, "fps": 0.31667491233951806}}]}

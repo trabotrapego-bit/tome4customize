@@ -65,6 +65,13 @@ searchOrderSort = function(a, b)
 	else return a < b end
 end
 
+-- Cache the generated checker by the set of standard entity layers. This
+-- avoids re-sorting/formatting identical code whenever an actor moves.
+-- Unknown layers or a custom search comparator still use the old generator.
+local checker_layer_bit = {[ACTOR]=1,[TERRAIN]=2,[PROJECTILE]=4,[TRAP]=8,[OBJECT]=16,[TRIGGER]=32}
+local default_search_order = searchOrderSort
+_M.__fast_entity_checkers = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_logic)
+
 color_shown   = { 1, 1, 1, 1 }
 color_obscure = { 0.6, 0.6, 0.6, 0.5 }
 smooth_scroll = 0
@@ -524,19 +531,7 @@ function _M:updateMap(x, y)
 		self:updateMapDisplay(x, y, mos)
 	end
 
-	-- Update entities checker for this spot
-	-- This is to improve speed, we create a function for each spot that checks entities it knows are there
-	-- This avoid a costly for iteration over a pairs() and this allows luajit to compile only code that is needed
-	local ce, sort = {}, {}
-	local fstr = [[if m[%s] then p = m[%s]:check(what, x, y, ...) if p then return p end end ]]
-	ce[#ce+1] = [[return function(self, x, y, what, ...) local p local m = self.map[x + y * self.w] ]]
-	for idx, e in pairs(self.map[x + y * self.w]) do sort[#sort+1] = idx end
-	table.sort(sort, searchOrderSort)
-	for i = 1, #sort do ce[#ce+1] = fstr:format(sort[i], sort[i]) end
-	ce[#ce+1] = [[end]]
-	local ce = table.concat(ce)
-	self._check_entities[x + y * self.w] = self._check_entities_store[ce] or loadstring(ce)()
-	self._check_entities_store[ce] = self._check_entities[x + y * self.w]
+	self:refreshEntityChecker(x, y)
 
 	-- Cache the map objects in the C map
 	self._map:setGrid(x, y, mos)
@@ -548,6 +543,40 @@ function _M:updateMap(x, y)
 	else self._fovcache.block_esp:set(x, y, false) end
 	if self:checkAllEntities(x, y, "block_sense", self.actor_player) then self._fovcache.block_sense:set(x, y, true)
 	else self._fovcache.block_sense:set(x, y, false) end
+end
+
+--- Refresh the layer-property checker for a grid without changing its entities.
+function _M:refreshEntityChecker(x, y)
+	-- Update entities checker for this spot
+	-- This is to improve speed, we create a function for each spot that checks entities it knows are there
+	-- This avoid a costly for iteration over a pairs() and this allows luajit to compile only code that is needed
+	local grid_idx = x + y * self.w
+	local mask, checker
+	if _M.__fast_entity_checkers and searchOrderSort == default_search_order then
+		mask = 0
+		for idx in pairs(self.map[grid_idx]) do
+			local bit = checker_layer_bit[idx]
+			if not bit then mask = nil break end
+			mask = mask + bit
+		end
+		if mask then checker = self._check_entities_store[mask] end
+	end
+	if not checker then
+		local ce, sort = {}, {}
+		local fstr = [[if m[%s] then p = m[%s]:check(what, x, y, ...) if p then return p end end ]]
+		ce[#ce+1] = [[return function(self, x, y, what, ...) local p local m = self.map[x + y * self.w] ]]
+		for idx, e in pairs(self.map[x + y * self.w]) do sort[#sort+1] = idx end
+		table.sort(sort, searchOrderSort)
+		for i = 1, #sort do ce[#ce+1] = fstr:format(sort[i], sort[i]) end
+		ce[#ce+1] = [[end]]
+		local ce = table.concat(ce)
+		self._check_entities[x + y * self.w] = self._check_entities_store[ce] or loadstring(ce)()
+		self._check_entities_store[ce] = self._check_entities[x + y * self.w]
+		checker = self._check_entities[grid_idx]
+		if mask then self._check_entities_store[mask] = checker end
+	end
+	self._check_entities[grid_idx] = checker
+
 end
 
 --- Sets/gets a value from the map
@@ -794,7 +823,7 @@ end
 -- @param y position
 -- @param pos entity position in the grid
 -- @param what property to check
-function _M:checkEntity(x, y, pos, what, ...)
+local function checkEntityLegacy(self, x, y, pos, what, ...)
 	if not x or not y or x < 0 or x >= self.w or y < 0 or y >= self.h then return end
 	if self.map[x + y * self.w] then
 		if self.map[x + y * self.w][pos] then
@@ -802,6 +831,20 @@ function _M:checkEntity(x, y, pos, what, ...)
 			if p then return p end
 		end
 	end
+end
+function _M:checkEntity(x, y, pos, what, ...)
+	if not x or not y or x < 0 or x >= self.w or y < 0 or y >= self.h then return end
+	local tile = self.map[x + y * self.w]
+	local entity = tile and tile[pos]
+	if entity then
+		local p = entity:check(what, x, y, ...)
+		if p then return p end
+	end
+end
+_M.__legacy_projection_checkEntity = checkEntityLegacy
+_M.__fast_projection_checkEntity = _M.checkEntity
+if __module_extra_info and __module_extra_info.randboss_fixture_legacy_projection then
+	_M.checkEntity = checkEntityLegacy
 end
 
 --- See all grids
@@ -1229,11 +1272,43 @@ function _M:displayEffects(z, prevfbo, nb_keyframes)
 					end
 				end
 
+				-- The built-in target_fbo shader reads just the center plus
+				-- four half-tile diagonals from this transparent-black mask.
+				-- Record the bounds of *all* quads actually drawn, including
+				-- false-valued seen_grids entries (legacy draws their keys).
+				-- Do not change the mask, animation, texture, UVs, or effect order.
+				local local_shader = self.fbo_shader.name == "target_fbo" and core.display.groundEffectClipEnabled and self.fbo.groundEffectToScreen
+				local clip = local_shader and core.display.groundEffectClipEnabled() and self.zoom > 0
+				local l, t, r, b
 				self.fbo:use(true, 0, 0, 0, 0)
-				-- Now display each grids
-				for lx, ys in pairs(e.seen_grids) do
-					for ly, _ in pairs(ys) do
-						s:toScreen((lx - self.mx) * self.tile_w * self.zoom, (ly - self.my) * self.tile_h * self.zoom, self.tile_w * self.zoom, self.tile_h * self.zoom)
+				if clip then
+					local tw, th = self.tile_w * self.zoom, self.tile_h * self.zoom
+					for lx, ys in pairs(e.seen_grids) do
+						local x = (lx - self.mx) * self.tile_w * self.zoom
+						for ly, _ in pairs(ys) do
+							local y = (ly - self.my) * self.tile_h * self.zoom
+							s:toScreen(x, y, tw, th)
+							l = l and math.min(l, x) or x
+							t = t and math.min(t, y) or y
+							r = r and math.max(r, x + tw) or x + tw
+							b = b and math.max(b, y + th) or y + th
+						end
+					end
+					if l then
+						-- Full base-tile padding includes the shader's half-tile
+						-- halo, texture filtering, and integer quad truncation.
+						l, r = math.floor(l - self.tile_w - 2), math.ceil(r + self.tile_w + 2)
+						t, b = math.floor(t - self.tile_h - 2), math.ceil(b + self.tile_h + 2)
+						-- The old FBO uses GL_REPEAT. If the halo reaches an
+						-- edge, preserve its entire axis to cover wrap samples.
+						if l <= 0 or r >= self.viewport.width then l, r = 0, self.viewport.width end
+						if t <= 0 or b >= self.viewport.height then t, b = 0, self.viewport.height end
+					end
+				else
+					for lx, ys in pairs(e.seen_grids) do
+						for ly, _ in pairs(ys) do
+							s:toScreen((lx - self.mx) * self.tile_w * self.zoom, (ly - self.my) * self.tile_h * self.zoom, self.tile_w * self.zoom, self.tile_h * self.zoom)
+						end
 					end
 				end
 				self.fbo:use(false, prevfbo)
@@ -1241,7 +1316,11 @@ function _M:displayEffects(z, prevfbo, nb_keyframes)
 				self.fbo_shader.shad:use(true)
 				self.fbo_shader.shad:uniTileSize(self.tile_w, self.tile_h)
 				self.fbo_shader.shad:uniScrollOffset(0, 0)
-				self.fbo:toScreen(self.display_x + sx, self.display_y + sy, self.viewport.width, self.viewport.height, self.fbo_shader.shad, 1, 1, 1, 1, true)
+				if local_shader then
+					self.fbo:groundEffectToScreen(self.display_x + sx, self.display_y + sy, self.viewport.width, self.viewport.height, self.fbo_shader.shad, 1, 1, 1, 1, true, l, t, r, b)
+				else
+					self.fbo:toScreen(self.display_x + sx, self.display_y + sy, self.viewport.width, self.viewport.height, self.fbo_shader.shad, 1, 1, 1, 1, true)
+				end
 				self.fbo_shader.shad:use(false)
 
 				e.overlay.effect_shader_tex.cnt = e.overlay.effect_shader_tex.cnt + nb_keyframes

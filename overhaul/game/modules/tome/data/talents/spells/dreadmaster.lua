@@ -189,7 +189,7 @@ newTalent{
 		game.logSeen(summon, "#GREY#%s has fed on enough minions and starts to randomly hex foes!", summon:getName():capitalize())
 
 		-- Find targets
-		local targets = table.keys(dread:projectCollect({type="ball", radius=10}, dread.x, dread.y, engine.Map.ACTOR, "hostile"))
+		local targets = table.actorGridKeys(dread:projectCollect({type="ball", radius=10}, dread.x, dread.y, engine.Map.ACTOR, "hostile"))
 		if #targets == 0 then return end
 
 		-- Find hexes

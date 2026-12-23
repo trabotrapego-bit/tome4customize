@@ -20,3 +20,6 @@ py.exe -3.13 -B overhaul/benchmarks/randboss/summarize.py docs/overhaul/2026-12-
 - `measurements.tsv` 保留开局名册、逐回合累计计时、每次逻辑和显示回调、帧间隔以及工作线程读数。`ROUND` 中的首领数、演员总数、投射物、地图粒子发射器和 Lua 堆大小为回合末快照。演员总数包括玩家及召唤物。帧间隔为 0 表示首帧或跨截图间隔，分位数计算跳过。截图保存在该档的 `home/T-Engine/4.0/tome/screenshots/`。
 - 回合计时不含首领生成、截图和输出统计表的主要开销。帧率指实测绘制回调次数除以计时秒数。Windows 线程 CPU 时间可并行累加，与墙钟时间分开看。粒子锁计时包含加锁函数本身，已包含在回调计时中。绘制耗时包含主线程提交指令和可能的等待，不能据此计算 GPU 利用率。
 - 独立程序仅临时插入计时、显卡识别和粒子线程计数。编译依赖 `.win/build-x64/build.ninja`、现有对象文件和 MinGW 工具链。遇到 Lua 错误、弹窗、超时或中断的样本保留现场，汇总脚本只接受完整记录。
+
+## 固定战前快照（Linux 云端）
+用 `run_fixture.py` 保存一次全部 Boss 生成后的第 0 tick，后续克隆同一存档并恢复 RNG 内部状态，比较初始状态和战斗轨迹。详见 [固定快照验证](../../../docs/overhaul/2026-12-23-randboss-fixture/README.md)。

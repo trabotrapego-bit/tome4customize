@@ -78,6 +78,15 @@ char *get_idstring(void);
 int get_min_array_size32(void);
 int get_min_array_size64(void);
 uint32_t rand_div(uint32_t m);
+/* Scope the existing RNG API to a private thread-local visual stream.
+ * Enter/leave may be nested; always leave on protected-call failure. */
+void sfmt_enter_visual(uint32_t stream_id);
+void sfmt_leave_visual(void);
+double sfmt_normal_float(double mean, double std);
+/* Versioned byte snapshot, no random draws or ABI-specific padding. */
+size_t sfmt_snapshot_size(void);
+int sfmt_export_snapshot(unsigned char *out, size_t size);
+int sfmt_import_snapshot(const unsigned char *in, size_t size);
 
 /* These real versions are due to Isaku Wada */
 /** generates a random number on [0,1]-real-interval */

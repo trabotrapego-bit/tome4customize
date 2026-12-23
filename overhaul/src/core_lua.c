@@ -116,121 +116,20 @@ SDL_Surface *SDL_DisplayFormatAlpha(SDL_Surface *surface)
 	return image;
 }
 
-typedef struct SDL_VideoInfo
-{
-    Uint32 hw_available:1;
-    Uint32 wm_available:1;
-    Uint32 UnusedBits1:6;
-    Uint32 UnusedBits2:1;
-    Uint32 blit_hw:1;
-    Uint32 blit_hw_CC:1;
-    Uint32 blit_hw_A:1;
-    Uint32 blit_sw:1;
-    Uint32 blit_sw_CC:1;
-    Uint32 blit_sw_A:1;
-    Uint32 blit_fill:1;
-    Uint32 UnusedBits3:16;
-    Uint32 video_mem;
-
-    SDL_PixelFormat *vfmt;
-
-    int current_w;
-    int current_h;
-} SDL_VideoInfo;
-
-static int
-GetVideoDisplay()
+/* SDL2 display selection. A legacy explicit fullscreen display preference
+ * still wins when valid; otherwise use the monitor holding our window. */
+static int selected_video_display(void)
 {
     const char *variable = SDL_getenv("SDL_VIDEO_FULLSCREEN_DISPLAY");
-    if ( !variable ) {
-        variable = SDL_getenv("SDL_VIDEO_FULLSCREEN_HEAD");
+    if (!variable) variable = SDL_getenv("SDL_VIDEO_FULLSCREEN_HEAD");
+    int count = SDL_GetNumVideoDisplays();
+    if (variable) {
+        int index = SDL_atoi(variable);
+        if (index >= 0 && index < count) return index;
     }
-    if ( variable ) {
-        return SDL_atoi(variable);
-    } else {
-        return 0;
-    }
+    int index = window ? SDL_GetWindowDisplayIndex(window) : 0;
+    return index >= 0 && index < count ? index : 0;
 }
-
-const SDL_VideoInfo *SDL_GetVideoInfo(void)
-{
-    static SDL_VideoInfo info;
-    SDL_DisplayMode mode;
-
-    /* Memory leak, compatibility code, who cares? */
-    if (!info.vfmt && SDL_GetDesktopDisplayMode(GetVideoDisplay(), &mode) == 0) {
-        info.vfmt = SDL_AllocFormat(mode.format);
-        info.current_w = mode.w;
-        info.current_h = mode.h;
-    }
-    return &info;
-}
-
-SDL_Rect **
-SDL_ListModes(const SDL_PixelFormat * format, Uint32 flags)
-{
-    int i, nmodes;
-    SDL_Rect **modes;
-
-/*    if (!SDL_GetVideoDevice()) {
-        return NULL;
-    }
-  */
-/*    if (!(flags & SDL_FULLSCREEN)) {
-        return (SDL_Rect **) (-1);
-    }
-*/
-    if (!format) {
-        format = SDL_GetVideoInfo()->vfmt;
-    }
-
-    /* Memory leak, but this is a compatibility function, who cares? */
-    nmodes = 0;
-    modes = NULL;
-    for (i = 0; i < SDL_GetNumDisplayModes(GetVideoDisplay()); ++i) {
-        SDL_DisplayMode mode;
-        int bpp;
-
-        SDL_GetDisplayMode(GetVideoDisplay(), i, &mode);
-        if (!mode.w || !mode.h) {
-            return (SDL_Rect **) (-1);
-        }
-
-        /* Copied from src/video/SDL_pixels.c:SDL_PixelFormatEnumToMasks */
-        if (SDL_BYTESPERPIXEL(mode.format) <= 2) {
-            bpp = SDL_BITSPERPIXEL(mode.format);
-        } else {
-            bpp = SDL_BYTESPERPIXEL(mode.format) * 8;
-        }
-
-        if (bpp != format->BitsPerPixel) {
-            continue;
-        }
-        if (nmodes > 0 && modes[nmodes - 1]->w == mode.w
-            && modes[nmodes - 1]->h == mode.h) {
-            continue;
-        }
-
-        modes = SDL_realloc(modes, (nmodes + 2) * sizeof(*modes));
-        if (!modes) {
-            return NULL;
-        }
-        modes[nmodes] = (SDL_Rect *) SDL_malloc(sizeof(SDL_Rect));
-        if (!modes[nmodes]) {
-            return NULL;
-        }
-        modes[nmodes]->x = 0;
-        modes[nmodes]->y = 0;
-        modes[nmodes]->w = mode.w;
-        modes[nmodes]->h = mode.h;
-        ++nmodes;
-    }
-    if (modes) {
-        modes[nmodes] = NULL;
-    }
-    return modes;
-}
-
 
 /***** Helpers *****/
 static GLenum sdl_gl_texture_format(SDL_Surface *s) {
@@ -521,6 +420,39 @@ static int lua_reboot_lua(lua_State *L)
 
 	return 0;
 }
+/* High-resolution wall clock used by the isolated benchmark harness. */
+static int lua_fixture_clock(lua_State *L)
+{
+	lua_pushnumber(L, 1000.0 * (double)SDL_GetPerformanceCounter() / (double)SDL_GetPerformanceFrequency());
+	return 1;
+}
+
+/* CPU clocks distinguish work on the main thread from wall-clock waits.
+ * This diagnostic is sampled only when the fixture requests profiling. */
+static int lua_fixture_cpu(lua_State *L)
+{
+#if defined(_WIN32)
+	FILETIME a,b,k,u;
+	ULARGE_INTEGER ki,ui;
+	GetThreadTimes(GetCurrentThread(),&a,&b,&k,&u);
+	ki.LowPart=k.dwLowDateTime; ki.HighPart=k.dwHighDateTime;
+	ui.LowPart=u.dwLowDateTime; ui.HighPart=u.dwHighDateTime;
+	lua_pushnumber(L,(double)(ki.QuadPart+ui.QuadPart)/10000.0);
+	GetProcessTimes(GetCurrentProcess(),&a,&b,&k,&u);
+	ki.LowPart=k.dwLowDateTime; ki.HighPart=k.dwHighDateTime;
+	ui.LowPart=u.dwLowDateTime; ui.HighPart=u.dwHighDateTime;
+	lua_pushnumber(L,(double)(ki.QuadPart+ui.QuadPart)/10000.0);
+#elif defined(CLOCK_THREAD_CPUTIME_ID) && defined(CLOCK_PROCESS_CPUTIME_ID)
+	struct timespec ts;
+	if (clock_gettime(CLOCK_THREAD_CPUTIME_ID,&ts)) return luaL_error(L,"thread CPU clock unavailable");
+	lua_pushnumber(L,1000.0*ts.tv_sec+ts.tv_nsec/1.0e6);
+	if (clock_gettime(CLOCK_PROCESS_CPUTIME_ID,&ts)) return luaL_error(L,"process CPU clock unavailable");
+	lua_pushnumber(L,1000.0*ts.tv_sec+ts.tv_nsec/1.0e6);
+#else
+	return luaL_error(L,"fixture CPU clocks unavailable");
+#endif
+	return 2;
+}
 static int lua_get_time(lua_State *L)
 {
 	lua_pushnumber(L, SDL_GetTicks());
@@ -652,6 +584,8 @@ static const struct luaL_Reg gamelib[] =
 	{"set_current_game", lua_set_current_game},
 	{"exit_engine", lua_exit_engine},
 	{"getTime", lua_get_time},
+	{"fixtureClock", lua_fixture_clock},
+	{"fixtureCPU", lua_fixture_cpu},
 	{"getFrameTime", lua_get_frame_time},
 	{"sleep", lua_sleep},
 	{"setRealtime", lua_set_realtime},
@@ -2881,8 +2815,111 @@ static int gl_fbo_use(lua_State *L)
 	return 0;
 }
 
+/* Ground-effect composite only. The target_fbo shader samples the mask
+ * locally (center plus four half-tile diagonals). Map.lua supplies a
+ * conservative source-space bound including the sampling halo and wrapping
+ * edges. Keep the full quad / UV mapping so shader coordinates never change.
+ * Other FBO users continue through the unchanged legacy API. */
+static int ground_effect_clip_enabled = -1;
+static unsigned long long ground_effect_passes, ground_effect_clipped, ground_effect_fallback;
+static double ground_effect_full_pixels, ground_effect_draw_pixels;
+
+static bool ground_effect_enabled(void)
+{
+	if (ground_effect_clip_enabled < 0) {
+		const char *env = SDL_getenv("TE4_GROUND_EFFECT_CLIP");
+		ground_effect_clip_enabled = !(env && (!strcmp(env, "legacy") || !strcmp(env, "0")));
+	}
+	return ground_effect_clip_enabled != 0;
+}
+
+static int gl_ground_effect_enabled(lua_State *L)
+{
+	if (lua_isboolean(L, 1)) ground_effect_clip_enabled = lua_toboolean(L, 1);
+	lua_pushboolean(L, ground_effect_enabled());
+	return 1;
+}
+
+static int gl_ground_effect_stats(lua_State *L)
+{
+	bool reset = lua_toboolean(L, 1);
+	lua_pushnumber(L, (lua_Number)ground_effect_passes);
+	lua_pushnumber(L, (lua_Number)ground_effect_clipped);
+	lua_pushnumber(L, (lua_Number)ground_effect_fallback);
+	lua_pushnumber(L, ground_effect_full_pixels);
+	lua_pushnumber(L, ground_effect_draw_pixels);
+	if (reset) {
+		ground_effect_passes = ground_effect_clipped = ground_effect_fallback = 0;
+		ground_effect_full_pixels = ground_effect_draw_pixels = 0;
+	}
+	return 5;
+}
+
+/* Derive window-pixel bounds in the actual destination viewport. A screen
+ * zoom, parent FBO, top-left ortho projection, scroll and model transform are
+ * all reflected in the queried GL matrices. Guard against perspective / bad
+ * transforms, and against GL states where alpha-zero fragments can change
+ * the destination or have side effects. An existing scissor may have clipped
+ * the source clear, so that case must use the legacy full composite. */
+static bool ground_effect_scissor(int x, int y,
+	double l, double t, double r, double b, GLint box[4])
+{
+	GLint viewport[4], dst_rgb, dst_alpha, eq_rgb, eq_alpha;
+	GLboolean mask[4];
+	GLdouble proj[16], model[16], transform[16];
+	double minx = 1e30, miny = 1e30, maxx = -1e30, maxy = -1e30;
+	if (glIsEnabled(GL_SCISSOR_TEST) || glIsEnabled(GL_DEPTH_TEST) ||
+	    glIsEnabled(GL_STENCIL_TEST) || glIsEnabled(GL_COLOR_LOGIC_OP) ||
+	    !glIsEnabled(GL_BLEND)) return FALSE;
+	glGetBooleanv(GL_COLOR_WRITEMASK, mask);
+	if (!mask[0] || !mask[1] || !mask[2] || !mask[3]) return FALSE;
+	glGetIntegerv(GL_BLEND_DST_RGB, &dst_rgb);
+	glGetIntegerv(GL_BLEND_DST_ALPHA, &dst_alpha);
+	glGetIntegerv(GL_BLEND_EQUATION_RGB, &eq_rgb);
+	glGetIntegerv(GL_BLEND_EQUATION_ALPHA, &eq_alpha);
+	if ((dst_rgb != GL_ONE_MINUS_SRC_ALPHA && dst_rgb != GL_ONE) ||
+	    (dst_alpha != GL_ONE_MINUS_SRC_ALPHA && dst_alpha != GL_ONE) ||
+	    eq_rgb != GL_FUNC_ADD || eq_alpha != GL_FUNC_ADD) return FALSE;
+	glGetIntegerv(GL_VIEWPORT, viewport);
+	glGetDoublev(GL_PROJECTION_MATRIX, proj);
+	glGetDoublev(GL_MODELVIEW_MATRIX, model);
+	if (viewport[2] <= 0 || viewport[3] <= 0) return FALSE;
+	for (int col = 0; col < 4; ++col) for (int row = 0; row < 4; ++row) {
+		double v = 0;
+		for (int k = 0; k < 4; ++k) v += proj[k*4+row]*model[col*4+k];
+		transform[col*4+row] = v;
+	}
+	/* For the submitted z=0 quad, homogeneous w must be constant. */
+	if (transform[3] != 0 || transform[7] != 0 ||
+	    !(transform[15] > 0) || !(transform[15] < 1e30)) return FALSE;
+	for (int i = 0; i < 4; ++i) {
+		double px = x + ((i & 1) ? r : l);
+		double py = y + ((i & 2) ? b : t);
+		double fx = (transform[0]*px + transform[4]*py + transform[12]) / transform[15];
+		double fy = (transform[1]*px + transform[5]*py + transform[13]) / transform[15];
+		if (!(fx > -1e20 && fx < 1e20 && fy > -1e20 && fy < 1e20)) return FALSE;
+		fx = viewport[0] + (fx+1)*viewport[2]*0.5;
+		fy = viewport[1] + (fy+1)*viewport[3]*0.5;
+		if (fx < minx) minx=fx;
+		if (fx > maxx) maxx=fx;
+		if (fy < miny) miny=fy;
+		if (fy > maxy) maxy=fy;
+	}
+	/* Round outwards and allow two destination pixels for rasterization /
+	 * float matrix arithmetic. Clamp in floating point before int cast. */
+	double vx = viewport[0], vy = viewport[1];
+	double vw = viewport[2], vh = viewport[3];
+	minx = fmax(vx, fmin(vx+vw, floor(minx)-2));
+	maxx = fmax(vx, fmin(vx+vw, ceil(maxx)+2));
+	miny = fmax(vy, fmin(vy+vh, floor(miny)-2));
+	maxy = fmax(vy, fmin(vy+vh, ceil(maxy)+2));
+	box[0]=(GLint)minx; box[1]=(GLint)miny;
+	box[2]=(GLint)fmax(0,maxx-minx); box[3]=(GLint)fmax(0,maxy-miny);
+	return TRUE;
+}
+
 extern GLuint mapseentex;
-static int gl_fbo_toscreen(lua_State *L)
+static int gl_fbo_toscreen_impl(lua_State *L, bool ground_effect)
 {
 	lua_fbo *fbo = (lua_fbo*)auxiliar_checkclass(L, "gl{fbo}", 1);
 	int x = luaL_checknumber(L, 2);
@@ -2939,11 +2976,78 @@ static int gl_fbo_toscreen(lua_State *L)
 		x + w, y,
 	};
 	glVertexPointer(2, GL_FLOAT, 0, vertices);
+
+	bool clipped = FALSE;
+	if (ground_effect) {
+		double full = (double)w*h;
+		ground_effect_passes++;
+		ground_effect_full_pixels += full;
+		/* Bounds are relative to the source mask; the production caller
+		 * supplies them only when using the known local shader. */
+		if (ground_effect_enabled() && allowblend && lua_isuserdata(L, 6) &&
+		    lua_isnumber(L, 12) && lua_isnumber(L, 13) &&
+		    lua_isnumber(L, 14) && lua_isnumber(L, 15) &&
+		    w > 0 && h > 0 && fbo->w == w && fbo->h == h) {
+			double l=lua_tonumber(L,12), t=lua_tonumber(L,13);
+			double r=lua_tonumber(L,14), b=lua_tonumber(L,15);
+			double area=(r-l)*(b-t);
+			GLint box[4];
+			if (l >= 0 && t >= 0 && r >= l && b >= t && r <= w && b <= h &&
+			    area < full*0.95 && ground_effect_scissor(x,y,l,t,r,b,box)) {
+				glPushAttrib(GL_SCISSOR_BIT);
+				glEnable(GL_SCISSOR_TEST);
+				glScissor(box[0],box[1],box[2],box[3]);
+				clipped=TRUE;
+				ground_effect_clipped++;
+				ground_effect_draw_pixels += area;
+			}
+		}
+		if (!clipped) {
+			ground_effect_fallback++;
+			ground_effect_draw_pixels += full;
+		}
+	}
 	glDrawArrays(GL_QUADS, 0, 4);
+	if (clipped) glPopAttrib();
 
 	if (lua_isuserdata(L, 6)) tglUseProgramObject(0);
 	if (!allowblend) glEnable(GL_BLEND);
 	return 0;
+}
+
+static int gl_fbo_toscreen(lua_State *L)
+{
+	return gl_fbo_toscreen_impl(L, FALSE);
+}
+
+static int gl_fbo_ground_effect_toscreen(lua_State *L)
+{
+	return gl_fbo_toscreen_impl(L, TRUE);
+}
+
+/* Explicit test/readback helper. Keep framebuffer and pixel-store state
+ * intact; read all four channels, since intermediate alpha is significant. */
+static int gl_fbo_ground_effect_pixels(lua_State *L)
+{
+	lua_fbo *fbo = (lua_fbo*)auxiliar_checkclass(L, "gl{fbo}", 1);
+	if (fbo->w <= 0 || fbo->h <= 0 || (double)fbo->w*fbo->h > 67108864) return 0;
+	size_t size = (size_t)fbo->w*fbo->h*4;
+	unsigned char *pixels = malloc(size);
+	if (!pixels) return luaL_error(L, "ground effect pixel readback allocation failed");
+	GLint binding;
+	glGetIntegerv(GL_FRAMEBUFFER_BINDING_EXT,&binding);
+	tglBindFramebufferEXT(GL_FRAMEBUFFER_EXT,fbo->fbo);
+	glPushClientAttrib(GL_CLIENT_PIXEL_STORE_BIT);
+	glPixelStorei(GL_PACK_ALIGNMENT,1);
+	glPixelStorei(GL_PACK_ROW_LENGTH,0);
+	glPixelStorei(GL_PACK_SKIP_ROWS,0);
+	glPixelStorei(GL_PACK_SKIP_PIXELS,0);
+	glReadPixels(0,0,fbo->w,fbo->h,GL_RGBA,GL_UNSIGNED_BYTE,pixels);
+	glPopClientAttrib();
+	tglBindFramebufferEXT(GL_FRAMEBUFFER_EXT,(GLuint)binding);
+	lua_pushlstring(L,(const char*)pixels,size);
+	free(pixels);
+	return 1;
 }
 
 static int gl_fbo_posteffects(lua_State *L)
@@ -3075,57 +3179,52 @@ static int set_safe_mode(lua_State *L)
 	return 0;
 }
 
+static void push_display_resolution(lua_State *L, int w, int h, int *count)
+{
+    if (w <= 0 || h <= 0) return;
+    /* The Lua consumers only distinguish width and height, not refresh
+     * rate or pixel format. Deduplicate without allocating native arrays. */
+    for (int i = 1; i <= *count; ++i) {
+        lua_rawgeti(L, -1, i);
+        lua_getfield(L, -1, "w");
+        lua_getfield(L, -2, "h");
+        int duplicate = lua_tointeger(L, -2) == w && lua_tointeger(L, -1) == h;
+        lua_pop(L, 3);
+        if (duplicate) return;
+    }
+    printf("Available resolution: %dx%d\n", w, h);
+    lua_createtable(L, 0, 2);
+    lua_pushinteger(L, w);
+    lua_setfield(L, -2, "w");
+    lua_pushinteger(L, h);
+    lua_setfield(L, -2, "h");
+    lua_rawseti(L, -2, ++*count);
+}
+
 static int sdl_get_modes_list(lua_State *L)
 {
-	SDL_PixelFormat format;
-	SDL_Rect **modes = NULL;
-	int loops = 0;
-	int bpp = 0;
-	int nb = 1;
-	lua_newtable(L);
-	do
-	{
-		//format.BitsPerPixel seems to get zeroed out on my windows box
-		switch(loops)
-		{
-			case 0://32 bpp
-				format.BitsPerPixel = 32;
-				bpp = 32;
-				break;
-			case 1://24 bpp
-				format.BitsPerPixel = 24;
-				bpp = 24;
-				break;
-			case 2://16 bpp
-				format.BitsPerPixel = 16;
-				bpp = 16;
-				break;
-		}
-
-		//get available fullscreen/hardware modes
-		modes = SDL_ListModes(&format, 0);
-		if (modes)
-		{
-			int i;
-			for(i=0; modes[i]; ++i)
-			{
-				printf("Available resolutions: %dx%dx%d\n", modes[i]->w, modes[i]->h, bpp/*format.BitsPerPixel*/);
-				lua_pushnumber(L, nb++);
-				lua_newtable(L);
-
-				lua_pushliteral(L, "w");
-				lua_pushnumber(L, modes[i]->w);
-				lua_settable(L, -3);
-
-				lua_pushliteral(L, "h");
-				lua_pushnumber(L, modes[i]->h);
-				lua_settable(L, -3);
-
-				lua_settable(L, -3);
-			}
-		}
-	}while(++loops != 3);
-	return 1;
+    int display = selected_video_display();
+    int modes = SDL_GetNumDisplayModes(display);
+    int count = 0;
+    lua_newtable(L);
+    for (int i = 0; i < modes; ++i) {
+        SDL_DisplayMode mode = {0};
+        if (SDL_GetDisplayMode(display, i, &mode) == 0)
+            push_display_resolution(L, mode.w, mode.h, &count);
+    }
+    /* Virtual/headless and some remote displays report no enumerated
+     * modes. Never treat the old SDL 1.2 (-1) sentinel as an array. */
+    if (count == 0) {
+        SDL_DisplayMode mode = {0};
+        if (SDL_GetDesktopDisplayMode(display, &mode) == 0)
+            push_display_resolution(L, mode.w, mode.h, &count);
+    }
+    if (count == 0 && window) {
+        int w, h;
+        SDL_GetWindowSize(window, &w, &h);
+        push_display_resolution(L, w, h, &count);
+    }
+    return 1;
 }
 
 extern float gamma_correction;
@@ -3561,6 +3660,8 @@ static const struct luaL_Reg displaylib[] =
 	{"newSurface", sdl_new_surface},
 	{"newTile", sdl_new_tile},
 	{"newFBO", gl_new_fbo},
+	{"groundEffectClipEnabled", gl_ground_effect_enabled},
+	{"groundEffectStats", gl_ground_effect_stats},
 	{"newVO", gl_new_vertex},
 	{"fboSupportsTransparency", gl_fbo_supports_transparency},
 	{"newQuadratic", gl_new_quadratic},
@@ -3664,6 +3765,8 @@ static const struct luaL_Reg gl_fbo_reg[] =
 {
 	{"__gc", gl_free_fbo},
 	{"toScreen", gl_fbo_toscreen},
+	{"groundEffectToScreen", gl_fbo_ground_effect_toscreen},
+	{"groundEffectPixels", gl_fbo_ground_effect_pixels},
 	{"postEffects", gl_fbo_posteffects},
 	{"bind", fbo_texture_bind},
 	{"use", gl_fbo_use},
@@ -3922,30 +4025,26 @@ static int rng_normal(lua_State *L)
  */
 static int rng_normal_float(lua_State *L)
 {
-	static const double TWOPI = 6.2831853071795862;
-	static bool stored = FALSE;
-	static double z0;
-	static double z1;
 	double mean = luaL_checknumber(L, 1);
 	double std = luaL_checknumber(L, 2);
-	double u1;
-	double u2;
-	if (stored == FALSE)
-	{
-		u1 = genrand_real1();
-		u2 = genrand_real1();
-		u1 = sqrt(-2 * log(u1));
-		z0 = u1 * cos(TWOPI * u2);
-		z1 = u1 * sin(TWOPI * u2);
-		lua_pushnumber(L, (z0*std)+mean);
-		stored = TRUE;
-	}
-	else
-	{
-		lua_pushnumber(L, (z1*std)+mean);
-		stored = FALSE;
-	}
+	lua_pushnumber(L, sfmt_normal_float(mean, std));
 	return 1;
+}
+
+static int rng_get_state(lua_State *L)
+{
+	size_t n=sfmt_snapshot_size();
+	unsigned char *buf=(unsigned char*)lua_newuserdata(L,n);
+	if (!sfmt_export_snapshot(buf,n)) return luaL_error(L,"cannot export RNG state");
+	lua_pushlstring(L,(const char*)buf,n);
+	return 1;
+}
+static int rng_set_state(lua_State *L)
+{
+	size_t n;
+	const char *buf=luaL_checklstring(L,1,&n);
+	if (!sfmt_import_snapshot((const unsigned char*)buf,n)) return luaL_error(L,"invalid RNG state");
+	return 0;
 }
 
 static const struct luaL_Reg rnglib[] =
@@ -3955,6 +4054,8 @@ static const struct luaL_Reg rnglib[] =
 	{"avg", rng_avg},
 	{"dice", rng_dice},
 	{"seed", rng_seed},
+	{"getState", rng_get_state},
+	{"setState", rng_set_state},
 	{"chance", rng_chance},
 	{"percent", rng_percent},
 	{"normal", rng_normal},

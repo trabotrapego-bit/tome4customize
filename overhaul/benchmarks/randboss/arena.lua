@@ -3,13 +3,75 @@
 local NPC = require "mod.class.NPC"
 local Faction = require "engine.Faction"
 local Map = require "engine.Map"
-local now, stats = core.game.benchClock, core.game.benchStats
+local now = core.game.benchClock or core.game.getTime
+local stats = core.game.benchStats or function() return 0,0,0,0,0,0,0,0,0 end
 local function emit(...)
     print("@@ARENA", ...)
 end
 local function flush(...) emit(...) stats() end
 
-local function populate(n,seed)
+-- Runtime test closures are deliberately installed AFTER a fixture is loaded.
+local function installSpectator(g,p)
+    -- Rank > 3 deaths award the player XP even when somebody else makes the kill.
+    p.gainExp=function() end
+    -- An artifact dropped by a dying boss can grant lore to the spectator.
+    local learn=g.party.learnLore
+    g.party.learnLore=function(self,id,nopopup,silent,nostop,...)
+        return learn(self,id,true,silent,true,...)
+    end
+    p.act=function(self) self:useEnergy() end
+    p.playerFOV=function() end
+    g.updateFOV=function() end
+end
+
+local function registerFactions(n)
+    local factions={}
+    for i=1,n do
+        factions[i]=Faction:add{name="Arena "..i, short_name="arena-"..i}
+        for j=1,i-1 do Faction:setInitialReaction(factions[i],factions[j],-100,true) end
+    end
+    return factions
+end
+
+-- Restore the historical full-view spectator camera. The normal save
+-- loader recreates FOV around the isolated observer, so this must run
+-- again AFTER loading the fixture, before the RNG/timing boundary.
+local function revealArena(g)
+    local m=g.level.map
+    local cx,cy=math.floor(m.w/2),math.floor(m.h/2)
+    local left,top=cx-15,cy-9
+    m:liteAll(left-1,top-1,32,20)
+    m:seeAll(left-1,top-1,32,20,1)
+    m:rememberAll(left-1,top-1,32,20)
+    m:centerViewAround(cx,cy)
+    m:redisplay()
+    m.changed=true
+end
+local function lockArenaView(g)
+    local m=g.level.map
+    local center=m.centerViewAround
+    local cx,cy=math.floor(m.w/2),math.floor(m.h/2)
+    -- Loading schedules player-centric UI camera adjustments. A spectator
+    -- benchmark must keep the arena camera fixed, not follow the booth.
+    m.centerViewAround=function(self) return center(self,cx,cy) end
+    m.moveViewSurround=function() return 0,0 end
+    m.setScroll=function(self) return center(self,cx,cy) end
+    revealArena(g)
+end
+local function arenaView(g)
+    local m=g.level.map
+    local cx,cy=math.floor(m.w/2),math.floor(m.h/2)
+    local seen,inside=0,0
+    for x=cx-15,cx+14 do
+        for y=cy-9,cy+8 do
+            if m.seens(x,y) then seen=seen+1 end
+            if x>=m.mx and x<m.mx+m.viewport.mwidth and y>=m.my and y<m.my+m.viewport.mheight then inside=inside+1 end
+        end
+    end
+    return seen,inside,m.mx,m.my,m.viewport.mwidth,m.viewport.mheight
+end
+
+local function populate(n,seed,fixture)
     local g, p, z, level = game, game.player, game.zone, game.level
     local m = level.map
     local cx,cy = math.floor(m.w/2), math.floor(m.h/2)
@@ -40,23 +102,8 @@ local function populate(n,seed)
     end
     p:move(cx,top-2,true)
     p.invulnerable=1
-    -- Rank > 3 deaths award the player XP even when somebody else makes the kill.
-    p.gainExp=function() end
-    -- An artifact dropped by a dying boss can grant lore to the spectator.
-    local learn=g.party.learnLore
-    g.party.learnLore=function(self,id,nopopup,silent,nostop,...)
-        return learn(self,id,true,silent,true,...)
-    end
-    p.act=function(self) self:useEnergy() end
-    p.playerFOV=function() end
-    g.updateFOV=function() end
-    m:liteAll(left-1,top-1,32,20)
-    -- redisplay forwards this value to C's lua_tonumber, where true becomes 0.
-    m:seeAll(left-1,top-1,32,20,1)
-    m:rememberAll(left-1,top-1,32,20)
-    m:centerViewAround(cx,cy)
-    m:redisplay()
-    m.changed=true
+    if not fixture then installSpectator(g,p) end
+    revealArena(g)
     z.base_level=50
     z.min_material_level,z.max_material_level=4,5
     local adjust=z.actor_adjust_level
@@ -71,14 +118,10 @@ local function populate(n,seed)
         local j=rng.range(1,i)
         spots[i],spots[j]=spots[j],spots[i]
     end
-    local factions,roster={},{}
-    for i=1,n do
-        factions[i]=Faction:add{name="Arena "..i, short_name="arena-"..i}
-        for j=1,i-1 do Faction:setInitialReaction(factions[i],factions[j],-100,true) end
-    end
+    local factions,roster=registerFactions(n),{}
     flush("START",n,seed,g.w,g.h,m.w,m.h,m.tile_w,m.tile_h,p.x,p.y)
     emit("SETTINGS",config.settings.particles_density,config.settings.display_fps)
-    emit("RENDERER",core.game.benchRenderer())
+    emit("RENDERER",core.game.benchRenderer and core.game.benchRenderer() or "unprofiled")
     local gen=now()
     local diversity,skills={},0
     local pos=0
@@ -97,6 +140,7 @@ local function populate(n,seed)
         local cls=assert(b.descriptor.classes[1])
         assert(b.randboss and b.level==50 and b.rank==3.2 and #b.descriptor.classes==1 and not b.dead,b.name.." "..b.level.." "..b.rank)
         roster[i]=b
+        if fixture then b.arena_slot=i end
         diversity[cls]=true
         local nt=0
         for tid in pairs(b.talents) do if b:getTalentFromId(tid).mode=="activated" then nt=nt+1 end end
@@ -246,4 +290,4 @@ local function run(n,rounds,seed,mode)
         return false
     end
 end
-return run
+return run, {populate=populate, installSpectator=installSpectator, registerFactions=registerFactions, revealArena=revealArena, arenaView=arenaView, lockArenaView=lockArenaView}

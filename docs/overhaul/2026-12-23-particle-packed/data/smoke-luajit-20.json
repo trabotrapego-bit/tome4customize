@@ -1,0 +1,12 @@
+{
+  "executable": "t-engine",
+  "new_seconds": 18.72,
+  "reload_seconds": 8.303,
+  "combat_regression": "PASS",
+  "save_crc": [
+    "game.teag",
+    "world.teaw"
+  ],
+  "reload": "PASS",
+  "packed_particle": "PASS"
+}

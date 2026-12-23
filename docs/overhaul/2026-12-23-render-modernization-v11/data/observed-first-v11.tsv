@@ -1,0 +1,8 @@
+# Values observed before VM reset, reconstructed from printed tool output (not raw log).
+round	mode	ticks	logic_s	display_s	wall_s	display_process_cpu_ms
+A	legacy	12	21.800115	19.202728	41.054949	NA
+A	both	12	12.851730	13.943503	26.825844	NA
+A	ground	12	13.536692	12.305694	25.875267	NA
+A	particle	12	17.227643	16.746347	34.016456	NA
+B	particle	12	12.154670	15.089664	27.281055	78649.597104
+B	ground	12	15.717650	14.132478	29.906774	64739.651456

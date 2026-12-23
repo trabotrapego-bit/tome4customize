@@ -19,6 +19,9 @@
     darkgod@te4.org
 */
 
+#if !defined(SELFEXE_WINDOWS)
+#include <unistd.h>
+#endif
 #include "display.h"
 #include "lua.h"
 #include "lauxlib.h"

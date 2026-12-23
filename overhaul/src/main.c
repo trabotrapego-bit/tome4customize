@@ -1060,6 +1060,8 @@ void do_move(int w, int h) {
 
 }
 
+extern void particles_reset_instance_gl(void);
+
 /* @see main.h#do_resize */
 void do_resize(int w, int h, bool fullscreen, bool borderless, float zoom)
 {
@@ -1076,6 +1078,7 @@ void do_resize(int w, int h, bool fullscreen, bool borderless, float zoom)
 	/* See if we need to reinitialize the window */
 	if (resizeNeedsNewWindow(w, h, fullscreen, borderless)) {
 		/* Destroy the current window */
+        particles_reset_instance_gl();
 		SDL_GL_DeleteContext(maincontext);
 		SDL_DestroyWindow(window);
 		maincontext = 0;
@@ -1286,6 +1289,7 @@ void boot_lua(int state, bool rebooting, int argc, char *argv[])
 		// Could not load bootstrap! Try to mount the engine from working directory as last resort
 		else
 		{
+			printf("WARNING: Bootstrap load failed: %s\n", lua_isstring(L, -1) ? lua_tostring(L, -1) : "(no error text)");
 			lua_pop(L, 1);
 			printf("WARNING: No bootstrap code found, defaulting to working directory for engine code!\n");
 			PHYSFS_mount("game/thirdparty", "/", 1);

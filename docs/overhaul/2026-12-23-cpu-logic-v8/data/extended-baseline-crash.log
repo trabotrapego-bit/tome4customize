@@ -1,0 +1,12 @@
+PAIR_DIR /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-r981m0yb
+RUN /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-r981m0yb/run-1-100
+Traceback (most recent call last):
+  File "/workspace/scratch/be0287d4b2e6/tome4modern/overhaul/benchmarks/randboss/run_fixture.py", line 150, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/be0287d4b2e6/tome4modern/overhaul/benchmarks/randboss/run_fixture.py", line 128, in main
+    rows=game(target,folder,flags,a.timeout)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/be0287d4b2e6/tome4modern/overhaul/benchmarks/randboss/run_fixture.py", line 59, in game
+    raise RuntimeError(f"{log}, exit={p.returncode}, errors={errors[:3]}")
+RuntimeError: /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-r981m0yb/run-1-100/game.log, exit=-11, errors=[]

@@ -400,6 +400,19 @@ function table.keys(t)
 	return tt
 end
 
+-- A map's actor layer has at most one actor per grid. Use explicit grid order
+-- for lotteries over actor-keyed collections, instead of address-based pairs().
+function table.actorGridKeys(t)
+	local keys = table.keys(t)
+	table.sort(keys, function(a, b)
+		local ax, ay, bx, by = a.x or math.huge, a.y or math.huge, b.x or math.huge, b.y or math.huge
+		if ax ~= bx then return ax < bx end
+		if ay ~= by then return ay < by end
+		return a.uid < b.uid -- defensive fallback for relocated/detached actors
+	end)
+	return keys
+end
+
 function table.ts(t, tag)
 	local tt = {}
 	for i, e in ipairs(t) do tt[i] = _t(e, tag) end

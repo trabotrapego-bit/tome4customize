@@ -1,0 +1,401 @@
+BOSS	1	15848	Skirmisher	dwarf	22	18	50	3.2	1599.4	8	tactical
+BOSS	2	15880	Marauder	dwarf	25	14	50	3.2	1599.4	10	tactical
+BOSS	3	15912	Archmage	dwarf	30	15	50	3.2	1639.4	15	tactical
+BOSS	4	15930	Mindslayer	ogre	37	11	50	3.2	1655.4	11	tactical
+BOSS	5	15959	Shadowblade	halfling	41	15	50	3.2	1599.4	12	tactical
+BOSS	6	15985	Bulwark	dwarf	28	14	50	3.2	1839.4	11	tactical
+BOSS	7	16009	Rogue	thalore	25	15	50	3.2	1599.4	8	tactical
+BOSS	8	16035	Anorithil	human	38	20	50	3.2	1599.4	10	tactical
+BOSS	9	16053	Mindslayer	human	22	19	50	3.2	1599.4	15	tactical
+BOSS	10	16082	Marauder	ogre	18	16	50	3.2	1732.4	8	tactical
+BOSS	11	16108	Wyrmic	shalore	26	11	50	3.2	1953.7845411363	12	tactical
+BOSS	12	16128	Shadowblade	dwarf	23	25	50	3.2	1718.4	13	tactical
+BOSS	13	16152	Paradox Mage	thalore	41	26	50	3.2	1823.4	15	tactical
+BOSS	14	16172	Corruptor	thalore	18	28	50	3.2	1815.4	16	tactical
+BOSS	15	16192	Marauder	human	23	18	50	3.2	1679.4	8	tactical
+BOSS	16	16224	Bulwark	halfling	46	17	50	3.2	1893.4	10	tactical
+BOSS	17	16250	Brawler	ogre	28	19	50	3.2	1663.4	6	tactical
+BOSS	18	16271	Alchemist	dwarf	26	27	50	3.2	1879.4	9	tactical
+BOSS	19	16342	Wyrmic	thalore	18	13	50	3.2	1972.4361424697	14	tactical
+BOSS	20	16362	Shadowblade	ogre	24	16	50	3.2	1599.4	8	tactical
+BOSS	21	16386	Shadowblade	dwarf	22	17	50	3.2	1737.4	7	tactical
+BOSS	22	16410	Cursed	human	45	21	50	3.2	1663.4	5	tactical
+BOSS	23	16430	Anorithil	shalore	21	14	50	3.2	1711.4	9	tactical
+BOSS	24	16448	Mindslayer	ogre	32	18	50	3.2	1599.4	9	tactical
+BOSS	25	16475	Summoner	dwarf	23	17	50	3.2	1621.4	15	tactical
+BOSS	26	16501	Summoner	human	17	28	50	3.2	1675.4	14	tactical
+BOSS	27	16525	Shadowblade	dwarf	42	14	50	3.2	1689.4	8	tactical
+BOSS	28	16551	Bulwark	dwarf	34	13	50	3.2	1839.4	8	tactical
+BOSS	29	16575	Corruptor	thalore	22	24	50	3.2	1823.4	12	tactical
+BOSS	30	16595	Mindslayer	thalore	29	13	50	3.2	1599.4	15	tactical
+BOSS	31	16624	Solipsist	halfling	40	20	50	3.2	916.3	12	tactical
+BOSS	32	16673	Sun Paladin	halfling	38	12	50	3.2	1769.4	12	tactical
+BOSS	33	16700	Cursed	ogre	27	15	50	3.2	1599.4	9	tactical
+BOSS	34	16720	Archer	halfling	33	19	50	3.2	1599.4	10	tactical
+BOSS	35	16746	Wyrmic	thalore	44	19	50	3.2	1852.4	12	tactical
+BOSS	36	16766	Alchemist	thalore	46	27	50	3.2	1955.4	13	tactical
+BOSS	37	16863	Rogue	halfling	28	20	50	3.2	1599.4	12	tactical
+BOSS	38	16889	Paradox Mage	ogre	28	12	50	3.2	1917.4	16	tactical
+BOSS	39	16907	Anorithil	human	32	22	50	3.2	1599.4	15	tactical
+BOSS	40	16925	Sun Paladin	shalore	33	27	50	3.2	1639.4	11	tactical
+BOSS	41	16952	Anorithil	thalore	46	14	50	3.2	1631.4	15	tactical
+BOSS	42	16972	Skirmisher	shalore	29	11	50	3.2	1599.4	12	tactical
+BOSS	43	17000	Temporal Warden	halfling	22	23	50	3.2	1599.4	12	tactical
+BOSS	44	17028	Anorithil	shalore	45	19	50	3.2	1599.4	10	tactical
+BOSS	45	17048	Archmage	human	26	19	50	3.2	1599.4	15	tactical
+BOSS	46	17066	Archmage	thalore	19	11	50	3.2	1599.4	16	tactical
+BOSS	47	17086	Cursed	ogre	33	20	50	3.2	1599.4	8	tactical
+BOSS	48	17106	Berserker	human	41	25	50	3.2	1917.4	9	tactical
+BOSS	49	17126	Necromancer	thalore	36	11	50	3.2	1500.4	11	tactical
+BOSS	50	17146	Rogue	ogre	21	15	50	3.2	1664.4	8	tactical
+BOSS	51	17172	Alchemist	shalore	39	21	50	3.2	1879.4	11	tactical
+BOSS	52	17258	Archmage	ogre	33	15	50	3.2	1599.4	16	tactical
+BOSS	53	17278	Anorithil	ogre	46	13	50	3.2	1599.4	13	tactical
+BOSS	54	17298	Marauder	ogre	32	23	50	3.2	1599.4	10	tactical
+BOSS	55	17326	Archmage	ogre	35	25	50	3.2	1599.4	12	tactical
+BOSS	56	17346	Sun Paladin	ogre	34	28	50	3.2	1663.4	13	tactical
+BOSS	57	17369	Necromancer	ogre	19	14	50	3.2	1500.4	13	tactical
+BOSS	58	17389	Wyrmic	shalore	27	27	50	3.2	1735.4	11	tactical
+BOSS	59	17409	Summoner	ogre	34	18	50	3.2	1599.4	13	tactical
+BOSS	60	17433	Necromancer	shalore	31	19	50	3.2	1579.4	14	tactical
+BOSS	61	17451	Brawler	ogre	40	16	50	3.2	1599.4	13	tactical
+BOSS	62	17472	Temporal Warden	human	41	14	50	3.2	1599.4	15	tactical
+BOSS	63	17498	Rogue	human	25	18	50	3.2	1631.4	12	tactical
+BOSS	64	17522	Mindslayer	halfling	34	19	50	3.2	1647.4	11	tactical
+BOSS	65	17547	Marauder	shalore	44	12	50	3.2	1647.4	12	tactical
+BOSS	66	17579	Wyrmic	shalore	36	13	50	3.2	1977.31	13	tactical
+BOSS	67	17599	Wyrmic	ogre	19	13	50	3.2	2044.3755843604	14	tactical
+BOSS	68	17619	Marauder	dwarf	34	23	50	3.2	1599.4	13	tactical
+BOSS	69	17649	Brawler	halfling	44	25	50	3.2	1649.4	9	tactical
+BOSS	70	17670	Brawler	thalore	32	27	50	3.2	1759.4	10	tactical
+BOSS	71	17691	Paradox Mage	shalore	30	14	50	3.2	1823.4	14	tactical
+BOSS	72	17709	Alchemist	halfling	26	13	50	3.2	1879.4	12	tactical
+BOSS	73	17775	Archer	ogre	31	26	50	3.2	1884.4	10	tactical
+BOSS	74	17801	Solipsist	ogre	26	21	50	3.2	926.8	11	tactical
+BOSS	75	17853	Skirmisher	ogre	44	21	50	3.2	1695.4	9	tactical
+BOSS	76	17881	Mindslayer	ogre	35	14	50	3.2	1655.4	11	tactical
+BOSS	77	17910	Arcane Blade	shalore	23	21	50	3.2	1599.4	12	tactical
+BOSS	78	17930	Berserker	halfling	19	27	50	3.2	1879.4	12	tactical
+BOSS	79	17948	Summoner	halfling	18	23	50	3.2	1599.4	13	tactical
+BOSS	80	17968	Brawler	dwarf	45	23	50	3.2	1599.4	9	tactical
+BOSS	81	17987	Marauder	shalore	25	12	50	3.2	1599.4	8	tactical
+BOSS	82	18013	Rogue	halfling	18	14	50	3.2	1631.4	7	tactical
+BOSS	83	18037	Corruptor	thalore	46	28	50	3.2	1839.4	16	tactical
+BOSS	84	18053	Rogue	human	40	14	50	3.2	1925.4	8	tactical
+BOSS	85	18077	Corruptor	human	28	26	50	3.2	1783.4	14	tactical
+BOSS	86	18095	Shadowblade	human	17	18	50	3.2	1599.4	10	tactical
+BOSS	87	18121	Brawler	human	29	24	50	3.2	1674.4	10	tactical
+BOSS	88	18140	Doomed	dwarf	25	19	50	3.2	1628.4	6	tactical
+BOSS	89	18166	Wyrmic	ogre	46	24	50	3.2	2005.1092821397	11	tactical
+BOSS	90	18184	Paradox Mage	human	36	12	50	3.2	1831.4	14	tactical
+BOSS	91	18204	Rogue	ogre	29	22	50	3.2	1599.4	10	tactical
+BOSS	92	18228	Wyrmic	dwarf	44	17	50	3.2	1924.7845411363	9	tactical
+BOSS	93	18248	Archmage	ogre	34	21	50	3.2	1599.4	15	tactical
+BOSS	94	18266	Alchemist	halfling	46	22	50	3.2	1943.4	10	tactical
+BOSS	95	18361	Marauder	halfling	32	11	50	3.2	1794.4	10	tactical
+BOSS	96	18387	Shadowblade	thalore	25	27	50	3.2	1671.4	11	tactical
+BOSS	97	18413	Skirmisher	halfling	37	20	50	3.2	1599.4	13	tactical
+BOSS	98	18443	Wyrmic	shalore	35	21	50	3.2	1775.4	12	tactical
+BOSS	99	18463	Doomed	human	26	23	50	3.2	1655.4	7	tactical
+BOSS	100	18489	Wyrmic	human	37	25	50	3.2	2005.1092821397	15	tactical
+BOSS	101	18507	Cursed	human	41	22	50	3.2	1647.4	10	tactical
+BOSS	102	18525	Sun Paladin	halfling	41	23	50	3.2	1631.4	10	tactical
+BOSS	103	18552	Archer	shalore	27	21	50	3.2	1832.4	12	tactical
+BOSS	104	18580	Alchemist	ogre	22	11	50	3.2	1899.4	11	tactical
+BOSS	105	18670	Marauder	shalore	41	17	50	3.2	1819.4	8	tactical
+BOSS	106	18702	Anorithil	thalore	39	12	50	3.2	1599.4	13	tactical
+BOSS	107	18722	Doomed	thalore	35	15	50	3.2	1688.4	13	tactical
+BOSS	108	18742	Alchemist	shalore	28	21	50	3.2	1879.4	11	tactical
+BOSS	109	18847	Wyrmic	human	44	27	50	3.2	1731.4	10	tactical
+BOSS	110	18867	Anorithil	ogre	42	24	50	3.2	1599.4	14	tactical
+BOSS	111	18887	Cursed	ogre	37	27	50	3.2	1599.4	9	tactical
+BOSS	112	18907	Archer	shalore	35	13	50	3.2	1599.4	11	tactical
+BOSS	113	18935	Alchemist	shalore	17	25	50	3.2	1879.4	10	tactical
+BOSS	114	19018	Cursed	halfling	45	26	50	3.2	1599.4	9	tactical
+BOSS	115	19038	Mindslayer	dwarf	39	22	50	3.2	1599.4	13	tactical
+BOSS	116	19067	Summoner	ogre	40	19	50	3.2	1660.4	10	tactical
+BOSS	117	19089	Berserker	halfling	28	18	50	3.2	1879.4	11	tactical
+BOSS	118	19107	Brawler	human	46	19	50	3.2	1686.4	10	tactical
+BOSS	119	19128	Rogue	ogre	31	21	50	3.2	1629.4	10	tactical
+BOSS	120	19154	Temporal Warden	shalore	19	15	50	3.2	1599.4	12	tactical
+BOSS	121	19181	Archer	human	42	20	50	3.2	1599.4	10	tactical
+BOSS	122	19207	Rogue	halfling	31	22	50	3.2	1599.4	7	tactical
+BOSS	123	19231	Sun Paladin	shalore	21	26	50	3.2	2030.7560090218	10	tactical
+BOSS	124	19258	Reaver	dwarf	34	12	50	3.2	1663.4	7	tactical
+BOSS	125	19284	Rogue	shalore	39	17	50	3.2	1741.4	6	tactical
+BOSS	126	19310	Reaver	dwarf	29	18	50	3.2	1699.4	11	tactical
+BOSS	127	19334	Marauder	ogre	20	21	50	3.2	1599.4	7	tactical
+BOSS	128	19362	Alchemist	dwarf	21	24	50	3.2	1879.4	13	tactical
+BOSS	129	19437	Shadowblade	human	36	16	50	3.2	1599.4	12	tactical
+BOSS	130	19461	Rogue	human	37	15	50	3.2	1631.4	7	tactical
+BOSS	131	19487	Solipsist	dwarf	22	14	50	3.2	993.8	11	tactical
+BOSS	132	19536	Cursed	dwarf	21	28	50	3.2	1663.4	8	tactical
+BOSS	133	19554	Doomed	halfling	32	26	50	3.2	1652.4	12	tactical
+BOSS	134	19576	Alchemist	human	30	27	50	3.2	1903.4	9	tactical
+BOSS	135	19682	Summoner	dwarf	36	25	50	3.2	1599.4	12	tactical
+BOSS	136	19708	Corruptor	ogre	34	15	50	3.2	1871.4	12	tactical
+BOSS	137	19728	Anorithil	thalore	36	24	50	3.2	1599.4	13	tactical
+BOSS	138	19748	Brawler	shalore	36	17	50	3.2	1747.4	7	tactical
+BOSS	139	19769	Wyrmic	human	25	28	50	3.2	1719.4	11	tactical
+BOSS	140	19789	Reaver	shalore	34	25	50	3.2	1599.4	7	tactical
+BOSS	141	19815	Wyrmic	dwarf	27	17	50	3.2	1972.4361424697	9	tactical
+BOSS	142	19835	Doomed	dwarf	26	25	50	3.2	1599.4	9	tactical
+BOSS	143	19861	Brawler	human	45	24	50	3.2	1599.4	13	tactical
+BOSS	144	19880	Temporal Warden	halfling	36	27	50	3.2	1599.4	14	tactical
+BOSS	145	19909	Arcane Blade	dwarf	42	28	50	3.2	1599.4	15	tactical
+BOSS	146	19927	Marauder	ogre	20	11	50	3.2	1725.4	9	tactical
+BOSS	147	19957	Bulwark	human	21	11	50	3.2	1831.4	12	tactical
+BOSS	148	19981	Brawler	shalore	19	12	50	3.2	1662.4	11	tactical
+BOSS	149	20002	Anorithil	human	43	14	50	3.2	1599.4	14	tactical
+BOSS	150	20022	Arcane Blade	ogre	23	22	50	3.2	1599.4	9	tactical
+BOSS	151	20040	Arcane Blade	human	32	24	50	3.2	1599.4	11	tactical
+BOSS	152	20060	Solipsist	thalore	40	23	50	3.2	943.8	11	tactical
+BOSS	153	20113	Arcane Blade	shalore	20	14	50	3.2	1599.4	13	tactical
+BOSS	154	20129	Necromancer	shalore	21	16	50	3.2	1524.4	11	tactical
+BOSS	155	20147	Cursed	dwarf	43	27	50	3.2	1645.4	8	tactical
+BOSS	156	20167	Doomed	human	29	16	50	3.2	1599.4	11	tactical
+BOSS	157	20191	Sun Paladin	dwarf	45	15	50	3.2	1631.4	7	tactical
+BOSS	158	20216	Temporal Warden	ogre	41	20	50	3.2	1599.4	10	tactical
+BOSS	159	20242	Arcane Blade	ogre	38	17	50	3.2	1879.4	13	tactical
+BOSS	160	20260	Wyrmic	ogre	45	28	50	3.2	2073.4361424697	8	tactical
+BOSS	161	20280	Alchemist	thalore	33	23	50	3.2	1879.4	12	tactical
+BOSS	162	20349	Shadowblade	human	18	21	50	3.2	1663.4	12	tactical
+BOSS	163	20373	Archmage	thalore	45	14	50	3.2	1599.4	15	tactical
+BOSS	164	20391	Shadowblade	dwarf	33	16	50	3.2	1599.4	11	tactical
+BOSS	165	20411	Berserker	human	27	19	50	3.2	1879.4	12	tactical
+BOSS	166	20429	Necromancer	ogre	32	19	50	3.2	1500.4	11	tactical
+BOSS	167	20449	Skirmisher	shalore	44	28	50	3.2	1647.4	11	tactical
+BOSS	168	20479	Cursed	halfling	43	13	50	3.2	1599.4	9	tactical
+BOSS	169	20499	Cursed	thalore	25	13	50	3.2	1599.4	7	tactical
+BOSS	170	20519	Archer	dwarf	34	16	50	3.2	1599.4	9	tactical
+BOSS	171	20547	Reaver	shalore	34	26	50	3.2	1657.4	15	tactical
+BOSS	172	20573	Summoner	dwarf	38	11	50	3.2	1624.4	13	tactical
+BOSS	173	20597	Marauder	dwarf	28	15	50	3.2	1634.4	10	tactical
+BOSS	174	20625	Rogue	thalore	30	18	50	3.2	1709.4	8	tactical
+BOSS	175	20651	Skirmisher	halfling	34	22	50	3.2	1637.4	8	tactical
+BOSS	176	20683	Sun Paladin	human	22	25	50	3.2	1737.4	7	tactical
+BOSS	177	20710	Summoner	dwarf	46	15	50	3.2	1599.4	9	tactical
+BOSS	178	20734	Wyrmic	halfling	30	11	50	3.2	2037.11	11	tactical
+BOSS	179	20752	Wyrmic	human	23	13	50	3.2	2050.91	12	tactical
+BOSS	180	20770	Skirmisher	halfling	31	23	50	3.2	1676.4	9	tactical
+BOSS	181	20800	Reaver	halfling	17	11	50	3.2	1654.4	14	tactical
+BOSS	182	20824	Wyrmic	thalore	39	15	50	3.2	1976.4361424697	8	tactical
+BOSS	183	20844	Archer	thalore	23	27	50	3.2	1817.4	12	tactical
+BOSS	184	20870	Corruptor	major	38	23	50	3.2	1819.4	13	tactical
+BOSS	185	20888	Cursed	dwarf	31	24	50	3.2	1743.4	7	tactical
+BOSS	186	20906	Berserker	human	27	24	50	3.2	1927.4	10	tactical
+BOSS	187	20926	Berserker	ogre	42	22	50	3.2	1879.4	10	tactical
+BOSS	188	20946	Corruptor	major	18	19	50	3.2	1783.4	13	tactical
+BOSS	189	20966	Reaver	human	44	20	50	3.2	1637.4	12	tactical
+BOSS	190	20988	Marauder	ogre	29	12	50	3.2	1812.4	7	tactical
+BOSS	191	21018	Reaver	shalore	42	21	50	3.2	1647.4	10	tactical
+BOSS	192	21040	Summoner	ogre	19	28	50	3.2	1599.4	14	tactical
+BOSS	193	21066	Alchemist	ogre	34	14	50	3.2	1879.4	9	tactical
+BOSS	194	21140	Temporal Warden	ogre	19	21	50	3.2	1687.4	16	tactical
+BOSS	195	21167	Alchemist	human	21	13	50	3.2	1879.4	12	tactical
+BOSS	196	21238	Alchemist	dwarf	17	26	50	3.2	1972.4	9	tactical
+BOSS	197	21345	Brawler	ogre	37	17	50	3.2	1599.4	14	tactical
+BOSS	198	21366	Bulwark	dwarf	20	18	50	3.2	1839.4	7	tactical
+BOSS	199	21388	Bulwark	thalore	40	26	50	3.2	1831.4	11	tactical
+BOSS	200	21414	Archer	ogre	26	16	50	3.2	1639.4	12	tactical
+BOSS	201	21442	Marauder	human	33	13	50	3.2	1655.4	9	tactical
+BOSS	202	21470	Cursed	ogre	27	12	50	3.2	1599.4	5	tactical
+BOSS	203	21490	Archmage	thalore	17	12	50	3.2	1599.4	15	tactical
+BOSS	204	21510	Archer	ogre	23	15	50	3.2	1653.4	13	tactical
+BOSS	205	21538	Temporal Warden	ogre	35	12	50	3.2	1844.4	14	tactical
+BOSS	206	21567	Sun Paladin	thalore	35	26	50	3.2	1665.4	9	tactical
+BOSS	207	21594	Reaver	ogre	31	11	50	3.2	1599.4	11	tactical
+BOSS	208	21618	Shadowblade	shalore	17	23	50	3.2	1599.4	12	tactical
+BOSS	209	21642	Reaver	dwarf	43	15	50	3.2	1778.4	7	tactical
+BOSS	210	21668	Mindslayer	halfling	36	26	50	3.2	1599.4	12	tactical
+BOSS	211	21697	Berserker	human	35	24	50	3.2	1960.4	9	tactical
+BOSS	212	21717	Shadowblade	ogre	41	21	50	3.2	1599.4	9	tactical
+BOSS	213	21736	Berserker	shalore	21	17	50	3.2	1907.4	11	tactical
+BOSS	214	21756	Brawler	thalore	21	23	50	3.2	1599.4	10	tactical
+BOSS	215	21773	Necromancer	thalore	23	24	50	3.2	1500.4	13	tactical
+BOSS	216	21793	Rogue	dwarf	18	24	50	3.2	1756.4	9	tactical
+BOSS	217	21819	Anorithil	human	29	23	50	3.2	1599.4	14	tactical
+BOSS	218	21837	Anorithil	shalore	23	26	50	3.2	1599.4	10	tactical
+BOSS	219	21857	Corruptor	halfling	46	25	50	3.2	1803.4	14	tactical
+BOSS	220	21875	Cursed	ogre	21	22	50	3.2	1815.4	7	tactical
+BOSS	221	21895	Alchemist	ogre	43	18	50	3.2	1975.4	10	tactical
+BOSS	222	21984	Rogue	dwarf	24	12	50	3.2	1599.4	7	tactical
+BOSS	223	22004	Cursed	shalore	45	18	50	3.2	1599.4	10	tactical
+BOSS	224	22024	Berserker	ogre	42	11	50	3.2	1879.4	13	tactical
+BOSS	225	22042	Sun Paladin	halfling	30	22	50	3.2	1752.4	10	tactical
+BOSS	226	22069	Archmage	thalore	19	19	50	3.2	1647.4	15	tactical
+BOSS	227	22089	Solipsist	human	45	22	50	3.2	923.8	10	tactical
+BOSS	228	22136	Oozemancer	thalore	24	28	50	3.2	1653.4	10	tactical
+BOSS	229	22160	Skirmisher	human	33	12	50	3.2	1679.4	10	tactical
+BOSS	230	22190	Archmage	dwarf	40	13	50	3.2	1599.4	17	tactical
+BOSS	231	22208	Alchemist	human	39	16	50	3.2	1879.4	13	tactical
+BOSS	232	22277	Cursed	thalore	29	20	50	3.2	1599.4	7	tactical
+BOSS	233	22297	Anorithil	ogre	36	22	50	3.2	1599.4	9	tactical
+BOSS	234	22317	Paradox Mage	human	45	13	50	3.2	1839.4	15	tactical
+BOSS	235	22337	Rogue	shalore	41	12	50	3.2	1657.4	13	tactical
+BOSS	236	22361	Oozemancer	shalore	22	28	50	3.2	1705.4	13	tactical
+BOSS	237	22387	Skirmisher	human	20	13	50	3.2	1780.4	11	tactical
+BOSS	238	22419	Solipsist	halfling	42	16	50	3.2	893.8	7	tactical
+BOSS	239	22474	Archmage	human	32	16	50	3.2	1599.4	18	tactical
+BOSS	240	22494	Sun Paladin	shalore	42	18	50	3.2	1671.4	8	tactical
+BOSS	241	22521	Cursed	halfling	18	11	50	3.2	1679.4	4	tactical
+BOSS	242	22539	Shadowblade	thalore	32	20	50	3.2	1599.4	9	tactical
+BOSS	243	22565	Shadowblade	ogre	38	21	50	3.2	1667.4	10	tactical
+BOSS	244	22589	Wyrmic	ogre	33	22	50	3.2	1719.4	17	tactical
+BOSS	245	22607	Brawler	human	20	28	50	3.2	1599.4	6	tactical
+BOSS	246	22626	Rogue	shalore	17	24	50	3.2	1659.4	7	tactical
+BOSS	247	22652	Alchemist	dwarf	21	21	50	3.2	1879.4	10	tactical
+BOSS	248	22726	Shadowblade	thalore	22	27	50	3.2	1599.4	11	tactical
+BOSS	249	22750	Bulwark	ogre	36	19	50	3.2	1964.4	10	tactical
+BOSS	250	22776	Reaver	ogre	33	18	50	3.2	1599.4	9	tactical
+BOSS	251	22802	Marauder	thalore	19	18	50	3.2	1746.4	9	tactical
+BOSS	252	22832	Berserker	human	32	14	50	3.2	1923.4	10	tactical
+BOSS	253	22850	Marauder	shalore	28	13	50	3.2	1623.4	9	tactical
+BOSS	254	22880	Marauder	thalore	39	11	50	3.2	1661.4	6	tactical
+BOSS	255	22910	Alchemist	ogre	40	24	50	3.2	1879.4	10	tactical
+BOSS	256	22996	Rogue	halfling	38	24	50	3.2	1599.4	11	tactical
+BOSS	257	23022	Alchemist	halfling	41	28	50	3.2	1891.4	9	tactical
+BOSS	258	23107	Archmage	halfling	24	11	50	3.2	1599.4	15	tactical
+BOSS	259	23127	Temporal Warden	halfling	25	23	50	3.2	1599.4	12	tactical
+BOSS	260	23155	Necromancer	human	26	28	50	3.2	1500.4	12	tactical
+BOSS	261	23175	Marauder	shalore	26	24	50	3.2	1599.4	11	tactical
+BOSS	262	23205	Archmage	thalore	33	21	50	3.2	1668.4	17	tactical
+BOSS	263	23225	Brawler	dwarf	41	24	50	3.2	1711.4	7	tactical
+BOSS	264	23244	Cursed	thalore	28	24	50	3.2	1599.4	6	tactical
+BOSS	265	23262	Bulwark	halfling	42	12	50	3.2	1863.4	10	tactical
+BOSS	266	23286	Reaver	ogre	20	25	50	3.2	1599.4	11	tactical
+BOSS	267	23312	Marauder	human	27	11	50	3.2	1599.4	5	tactical
+BOSS	268	23344	Arcane Blade	human	38	16	50	3.2	1599.4	13	tactical
+BOSS	269	23364	Wyrmic	shalore	28	17	50	3.2	2267.8843088534	11	tactical
+BOSS	270	23384	Necromancer	halfling	32	25	50	3.2	1500.4	17	tactical
+BOSS	271	23404	Anorithil	dwarf	17	20	50	3.2	1599.4	13	tactical
+BOSS	272	23422	Mindslayer	dwarf	17	15	50	3.2	1655.4	12	tactical
+BOSS	273	23451	Berserker	shalore	36	23	50	3.2	1879.4	9	tactical
+BOSS	274	23471	Skirmisher	human	43	25	50	3.2	1599.4	10	tactical
+BOSS	275	23503	Corruptor	human	29	14	50	3.2	1783.4	14	tactical
+BOSS	276	23521	Bulwark	halfling	29	27	50	3.2	1901.4	8	tactical
+BOSS	277	23547	Archer	halfling	29	19	50	3.2	1599.4	13	tactical
+BOSS	278	23573	Brawler	thalore	21	25	50	3.2	1644.4	11	tactical
+BOSS	279	23594	Anorithil	thalore	37	24	50	3.2	1599.4	15	tactical
+BOSS	280	23614	Anorithil	human	33	26	50	3.2	1599.4	13	tactical
+BOSS	281	23632	Shadowblade	thalore	17	14	50	3.2	1671.4	11	tactical
+BOSS	282	23658	Bulwark	thalore	39	20	50	3.2	1863.4	10	tactical
+BOSS	283	23684	Alchemist	shalore	18	22	50	3.2	1879.4	11	tactical
+BOSS	284	23750	Reaver	halfling	31	28	50	3.2	1813.4	8	tactical
+BOSS	285	23776	Necromancer	human	37	16	50	3.2	1500.4	15	tactical
+BOSS	286	23794	Shadowblade	thalore	22	15	50	3.2	1599.4	11	tactical
+BOSS	287	23818	Marauder	human	26	17	50	3.2	1599.4	9	tactical
+BOSS	288	23846	Archer	human	37	14	50	3.2	1638.4	11	tactical
+BOSS	289	23874	Mindslayer	thalore	35	22	50	3.2	1599.4	14	tactical
+BOSS	290	23903	Archer	thalore	37	23	50	3.2	1599.4	14	tactical
+BOSS	291	23931	Marauder	halfling	32	15	50	3.2	1599.4	8	tactical
+BOSS	292	23963	Alchemist	shalore	42	13	50	3.2	1879.4	11	tactical
+BOSS	293	24059	Brawler	ogre	19	24	50	3.2	1623.4	11	tactical
+BOSS	294	24078	Skirmisher	human	31	20	50	3.2	1838.4	11	tactical
+BOSS	295	24108	Shadowblade	thalore	17	21	50	3.2	1599.4	8	tactical
+BOSS	296	24132	Marauder	halfling	18	12	50	3.2	1714.4	12	tactical
+BOSS	297	24164	Temporal Warden	thalore	44	18	50	3.2	1657.4	12	tactical
+BOSS	298	24190	Anorithil	dwarf	44	26	50	3.2	1651.4	9	tactical
+BOSS	299	24210	Marauder	dwarf	27	18	50	3.2	1599.4	13	tactical
+BOSS	300	24235	Bulwark	human	31	16	50	3.2	1897.4	10	tactical
+BOSS	301	24261	Solipsist	ogre	38	18	50	3.2	999.8	12	tactical
+BOSS	302	24308	Corruptor	thalore	20	15	50	3.2	1839.4	10	tactical
+BOSS	303	24328	Berserker	ogre	33	24	50	3.2	1879.4	13	tactical
+BOSS	304	24348	Sun Paladin	halfling	29	26	50	3.2	1806.4	11	tactical
+BOSS	305	24375	Arcane Blade	shalore	36	21	50	3.2	1599.4	8	tactical
+BOSS	306	24391	Rogue	halfling	39	26	50	3.2	1795.4	8	tactical
+BOSS	307	24417	Skirmisher	dwarf	25	20	50	3.2	1647.4	11	tactical
+BOSS	308	24447	Mindslayer	human	28	23	50	3.2	1639.4	9	tactical
+BOSS	309	24474	Wyrmic	halfling	25	24	50	3.2	2021.8843088534	11	tactical
+BOSS	310	24494	Alchemist	ogre	24	23	50	3.2	1895.4	9	tactical
+BOSS	311	24586	Bulwark	halfling	37	26	50	3.2	1903.4	9	tactical
+BOSS	312	24610	Brawler	thalore	35	20	50	3.2	1663.4	11	tactical
+BOSS	313	24629	Alchemist	human	42	25	50	3.2	1879.4	11	tactical
+BOSS	314	24735	Archer	shalore	39	14	50	3.2	1599.4	11	tactical
+BOSS	315	24761	Corruptor	ogre	46	11	50	3.2	1874.4	11	tactical
+BOSS	316	24781	Summoner	ogre	24	14	50	3.2	1617.4	13	tactical
+BOSS	317	24803	Arcane Blade	dwarf	35	17	50	3.2	1599.4	8	tactical
+BOSS	318	24823	Marauder	thalore	26	26	50	3.2	1790.4	7	tactical
+BOSS	319	24855	Bulwark	halfling	27	25	50	3.2	1835.4	10	tactical
+BOSS	320	24879	Archmage	shalore	35	16	50	3.2	1599.4	15	tactical
+BOSS	321	24899	Alchemist	thalore	20	16	50	3.2	1879.4	11	tactical
+BOSS	322	25002	Reaver	ogre	38	15	50	3.2	1687.4	8	tactical
+BOSS	323	25026	Rogue	ogre	32	21	50	3.2	1599.4	10	tactical
+BOSS	324	25051	Anorithil	ogre	24	20	50	3.2	1599.4	13	tactical
+BOSS	325	25071	Anorithil	shalore	20	19	50	3.2	2141.3886957368	14	tactical
+BOSS	326	25091	Anorithil	shalore	21	27	50	3.2	1658.4	12	tactical
+BOSS	327	25111	Archmage	shalore	46	20	50	3.2	1652.4	17	tactical
+BOSS	328	25131	Berserker	human	25	17	50	3.2	1879.4	11	tactical
+BOSS	329	25149	Corruptor	halfling	37	13	50	3.2	1783.4	12	tactical
+BOSS	330	25165	Temporal Warden	ogre	19	17	50	3.2	1599.4	18	tactical
+BOSS	331	25193	Shadowblade	human	24	15	50	3.2	1599.4	10	tactical
+BOSS	332	25215	Archmage	human	43	22	50	3.2	1599.4	17	tactical
+BOSS	333	25235	Archer	halfling	26	14	50	3.2	1643.4	12	tactical
+BOSS	334	25263	Alchemist	dwarf	38	13	50	3.2	1879.4	11	tactical
+BOSS	335	25342	Cursed	ogre	36	14	50	3.2	1599.4	8	tactical
+BOSS	336	25360	Shadowblade	dwarf	39	28	50	3.2	1599.4	9	tactical
+BOSS	337	25384	Summoner	human	28	11	50	3.2	1713.4	13	tactical
+BOSS	338	25410	Temporal Warden	halfling	44	23	50	3.2	1599.4	13	tactical
+BOSS	339	25439	Skirmisher	thalore	19	26	50	3.2	1599.4	10	tactical
+BOSS	340	25467	Oozemancer	halfling	30	12	50	3.2	1719.4	10	tactical
+BOSS	341	25493	Berserker	ogre	30	16	50	3.2	1879.4	11	tactical
+BOSS	342	25513	Necromancer	halfling	36	28	50	3.2	1500.4	15	tactical
+BOSS	343	25533	Rogue	dwarf	40	12	50	3.2	1599.4	10	tactical
+BOSS	344	25557	Berserker	halfling	33	28	50	3.2	1879.4	10	tactical
+BOSS	345	25575	Archer	halfling	32	13	50	3.2	1644.4	11	tactical
+BOSS	346	25601	Archer	dwarf	40	18	50	3.2	1599.4	13	tactical
+BOSS	347	25627	Brawler	human	31	13	50	3.2	1599.4	12	tactical
+BOSS	348	25648	Marauder	shalore	24	13	50	3.2	1644.4	8	tactical
+BOSS	349	25680	Alchemist	thalore	27	13	50	3.2	1907.4	11	tactical
+BOSS	350	25771	Necromancer	dwarf	38	25	50	3.2	1500.4	10	tactical
+BOSS	351	25791	Necromancer	ogre	31	18	50	3.2	1528.4	17	tactical
+BOSS	352	25811	Cursed	ogre	36	20	50	3.2	1599.4	7	tactical
+BOSS	353	25827	Cursed	shalore	34	27	50	3.2	1836.4	8	tactical
+BOSS	354	25845	Brawler	ogre	29	25	50	3.2	1735.4	12	tactical
+BOSS	355	25866	Arcane Blade	halfling	35	28	50	3.2	1599.4	15	tactical
+BOSS	356	25882	Anorithil	ogre	43	26	50	3.2	2070.5	12	tactical
+BOSS	357	25902	Skirmisher	shalore	29	28	50	3.2	1688.4	11	tactical
+BOSS	358	25932	Mindslayer	thalore	32	12	50	3.2	1599.4	11	tactical
+BOSS	359	25959	Shadowblade	ogre	35	23	50	3.2	1599.4	11	tactical
+BOSS	360	25985	Shadowblade	halfling	36	15	50	3.2	1599.4	11	tactical
+BOSS	361	26011	Reaver	shalore	43	23	50	3.2	1599.4	10	tactical
+BOSS	362	26037	Corruptor	major	23	20	50	3.2	1783.4	15	tactical
+BOSS	363	26055	Arcane Blade	halfling	27	16	50	3.2	1599.4	13	tactical
+BOSS	364	26073	Sun Paladin	halfling	21	18	50	3.2	2071.386365586	12	tactical
+BOSS	365	26100	Mindslayer	halfling	28	28	50	3.2	1687.4	14	tactical
+BOSS	366	26129	Archmage	dwarf	31	15	50	3.2	1599.4	17	tactical
+BOSS	367	26149	Cursed	thalore	33	17	50	3.2	1599.4	9	tactical
+BOSS	368	26169	Wyrmic	ogre	22	12	50	3.2	1719.4	19	tactical
+BOSS	369	26187	Reaver	halfling	26	18	50	3.2	1655.4	8	tactical
+BOSS	370	26213	Summoner	ogre	20	12	50	3.2	1637.4	11	tactical
+BOSS	371	26239	Corruptor	major	42	27	50	3.2	1875.4	17	tactical
+BOSS	372	26259	Paradox Mage	halfling	24	27	50	3.2	1823.4	15	tactical
+BOSS	373	26277	Archer	human	22	26	50	3.2	1599.4	10	tactical
+BOSS	374	26303	Alchemist	halfling	17	16	50	3.2	1879.4	9	tactical
+BOSS	375	26404	Solipsist	shalore	41	11	50	3.2	893.8	16	tactical
+BOSS	376	26453	Corruptor	shalore	30	21	50	3.2	1815.4	16	tactical
+BOSS	377	26473	Anorithil	human	24	19	50	3.2	1674.4	14	tactical
+BOSS	378	26493	Brawler	dwarf	37	22	50	3.2	1679.4	8	tactical
+BOSS	379	26512	Paradox Mage	human	40	15	50	3.2	1952.4	14	tactical
+BOSS	380	26530	Wyrmic	ogre	35	19	50	3.2	2107.7320673137	11	tactical
+BOSS	381	26550	Marauder	shalore	45	17	50	3.2	1671.4	12	tactical
+BOSS	382	26580	Archmage	ogre	23	12	50	3.2	1668.4	14	tactical
+BOSS	383	26598	Bulwark	ogre	44	16	50	3.2	1831.4	9	tactical
+BOSS	384	26620	Solipsist	ogre	30	17	50	3.2	893.8	10	tactical
+BOSS	385	26671	Mindslayer	thalore	28	22	50	3.2	1773.4	12	tactical
+BOSS	386	26700	Oozemancer	human	28	25	50	3.2	2009.2446505216	13	tactical
+BOSS	387	26721	Archer	dwarf	17	17	50	3.2	1599.4	12	tactical
+BOSS	388	26749	Alchemist	dwarf	24	18	50	3.2	1899.4	9	tactical
+BOSS	389	26815	Archmage	thalore	17	27	50	3.2	1599.4	15	tactical
+BOSS	390	26835	Arcane Blade	human	42	19	50	3.2	1599.4	9	tactical
+BOSS	391	26855	Brawler	ogre	39	25	50	3.2	1599.4	9	tactical
+BOSS	392	26876	Anorithil	shalore	23	16	50	3.2	2030.7560090218	17	tactical
+BOSS	393	26896	Arcane Blade	halfling	25	26	50	3.2	1599.4	8	tactical
+BOSS	394	26914	Archer	dwarf	42	15	50	3.2	1599.4	11	tactical
+BOSS	395	26940	Rogue	ogre	18	18	50	3.2	1599.4	9	tactical
+BOSS	396	26966	Summoner	shalore	25	16	50	3.2	1639.4	17	tactical
+BOSS	397	26992	Sun Paladin	dwarf	19	23	50	3.2	1704.4	8	tactical
+BOSS	398	27015	Reaver	shalore	29	17	50	3.2	1599.4	8	tactical
+BOSS	399	27041	Shadowblade	halfling	33	25	50	3.2	1644.4	10	tactical
+BOSS	400	27063	Anorithil	human	21	19	50	3.2	1599.4	12	tactical
+READY	400	25	4429	159600	31877	40	22	444

@@ -1,0 +1,13 @@
+game_reference_hash=5d868ed300916c32
+PASS: nested visual scope + visual reseed, gameplay stream unchanged
+PASS: cached normal sample and explicit seed are scoped
+worker_0_visual_hash=40662b04ffde2e57
+PASS: game 250000 draws with 1 parallel workers
+worker_0_visual_hash=40662b04ffde2e57
+worker_1_visual_hash=a6a37a90c4608379
+worker_2_visual_hash=3f6403fa92741319
+worker_3_visual_hash=19826244ce0149be
+PASS: game 250000 draws with 4 parallel workers
+original_and_new_250000_words_cmp_PASS
+3986ace4f8507e3a6e97baf174acd42294a2ac6fdec86c95cc2a0e4b404e38e2  sfmt-original.bin
+3986ace4f8507e3a6e97baf174acd42294a2ac6fdec86c95cc2a0e4b404e38e2  sfmt-new.bin

@@ -1,0 +1,43 @@
+first difference in filtered battle logs at event 2795
+A1
+18008: [ATTACK] to 	Endtru the human	dam/apr/atk/mult ::	91.80107712937	9	71	0.55496478698598	vs. armor/def	8	0
+18009: [ATTACK] after melee attack bonus hooks & callbacks::	91.80107712937	9	71	0.55496478698598	vs. armor/def	8	0
+18011: [ATTACK] after mult	89.813184152515
+18012: [LOG]	#{bold}##UID:5462:0#Endtru the human performs a melee critical strike against Endtru the human!#{normal}#
+18014: [LOG]	Thhrodo the thalore uses #{bold}##ORCHID#Nature's Pride.#{normal}##LAST#
+18018: [LOG]	Roon the human uses #{bold}##ORCHID#Wrath of the Highborn.#{normal}##LAST#
+18019: [LOG]	Roon the human radiates power.
+18020: [LOG]	Shadow evades Spikes of Decrepitude.
+18021: [LOG]	Errmapa the human gains Slowed by the gloom buildup of 35% (35% total).
+18022: [LOG]	#F53CBE#Ngrafek the dwarf is lost in despair!
+18023: [LOG]	Benkol the dwarf gains Slowed by the gloom buildup of 27.5% (27.5% total).
+18024: [LOG]	Ahderi the shalore gains Slowed by the gloom buildup of 55% (55% total).
+18025: [LOG]	#F53CBE#Karleeel the dwarf is lost in despair!
+18026: [LOG]	#F53CBE#Arrld the halfling is lost in despair!
+18027: [LOG]	Iterohel the giant gains Stunned by the gloom buildup of 52.5% (52.5% total).
+18028: [LOG]	Elonhel the shalore gains Confused by the gloom buildup of 57.5% (57.5% total).
+18029: [LOG]	Treant gains Stunned by the gloom buildup of 15% (15% total).
+18030: [LOG]	Evthosi the giant gains Stunned by the gloom buildup of 18.44% (18.44% total).
+18031: [LOG]	Anael the shalore gains Stunned by the gloom buildup of 32.5% (32.5% total).
+18032: [LOG]	#F53CBE#Imndth the giant is stunned with fear!
+A2
+18021: [ATTACK] to 	Endtru the human	dam/apr/atk/mult ::	91.80107712937	9	71	0.55496478698598	vs. armor/def	8	0
+18022: [ATTACK] after melee attack bonus hooks & callbacks::	91.80107712937	9	71	0.55496478698598	vs. armor/def	8	0
+18024: [ATTACK] after mult	89.813184152515
+18025: [LOG]	#{bold}##UID:5462:0#Endtru the human performs a melee critical strike against Endtru the human!#{normal}#
+18027: [LOG]	Thhrodo the thalore uses #{bold}##ORCHID#Nature's Pride.#{normal}##LAST#
+18031: [LOG]	Roon the human uses #{bold}##ORCHID#Wrath of the Highborn.#{normal}##LAST#
+18032: [LOG]	Roon the human radiates power.
+18033: [LOG]	Shadow evades Spikes of Decrepitude.
+18034: [LOG]	Shadow evades Spikes of Decrepitude.
+18035: [LOG]	Errmapa the human gains Confused by the gloom buildup of 35% (35% total).
+18036: [LOG]	Rioahro the human gains Confused by the gloom buildup of 65% (65% total).
+18037: [LOG]	#F53CBE#Ngrafek the dwarf is lost in despair!
+18038: [LOG]	#F53CBE#Benkol the dwarf moves reluctantly!
+18039: [LOG]	#F53CBE#Ahderi the shalore moves reluctantly!
+18040: [LOG]	Karleeel the dwarf gains Slowed by the gloom buildup of 37.5% (37.5% total).
+18041: [LOG]	Arrld the halfling gains Slowed by the gloom buildup of 80% (80% total).
+18042: [LOG]	Iterohel the giant gains Confused by the gloom buildup of 52.5% (52.5% total).
+18043: [LOG]	Elonhel the shalore gains Stunned by the gloom buildup of 57.5% (57.5% total).
+18044: [LOG]	Treant gains Slowed by the gloom buildup of 15% (15% total).
+18045: [LOG]	Evthosi the giant gains Confused by the gloom buildup of 40% (40% total).

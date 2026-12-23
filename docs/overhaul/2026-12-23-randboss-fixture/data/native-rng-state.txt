@@ -1,0 +1,11 @@
+game_reference_hash=5d868ed300916c32
+PASS: nested visual scope + visual reseed, gameplay stream unchanged
+PASS: cached normal sample and explicit seed are scoped
+PASS: opaque RNG snapshot roundtrip including normal spare
+worker_0_visual_hash=40662b04ffde2e57
+PASS: game 250000 draws with 1 parallel workers
+worker_0_visual_hash=40662b04ffde2e57
+worker_1_visual_hash=a6a37a90c4608379
+worker_2_visual_hash=3f6403fa92741319
+worker_3_visual_hash=19826244ce0149be
+PASS: game 250000 draws with 4 parallel workers

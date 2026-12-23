@@ -288,6 +288,11 @@ function _M:saveGame(game, no_dialog)
 	local f = fs.open(self.save_dir.."desc.lua", "w")
 	f:write(("module = %q\n"):format(game.__mod_info.short_name))
 	if game.__mod_info.combat_rules then f:write(('combat_rules = %q\n'):format(game.__mod_info.combat_rules)) end
+	-- Saved objects can contain dumped Lua functions. Record the bytecode
+	-- header version so a different VM cannot silently lose callbacks.
+	if game.__mod_info.combat_rules and jit then
+		f:write(("save_bytecode_version = %d\n"):format(string.byte(string.dump(function() end), 4)))
+	end
 	f:write(("module_version = {%d,%d,%d}\n"):format(game.__mod_info.version[1], game.__mod_info.version[2], game.__mod_info.version[3]))
 	local addons = {}
 	for add, _ in pairs(game.__mod_info.addons) do addons[#addons+1] = "'"..add.."'" end

@@ -1163,7 +1163,19 @@ If there is insufficient mana to maintain the talent for at least 10 turns, the 
 -- @param t = talent definition (for effect_wt function calls)
 -- @param selffire, friendlyfire <optional, 0 - 1, default 0> fractional chance to affect self, allies
 -- @return effective numbers of foes, self, allies affected by the effect_type, accounting for DamageType resistance/affinity and immunity to status effects
+_M.__fast_empty_tactic_targets = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_projection)
 function _M:aiTacticEffectValues(targets, effect_type, effect_wt, t, selffire, friendlyfire)
+	-- Old tactical AI calls once for each of foes, self and allies; empty groups
+	-- contribute exactly zero. Preserve custom penetration getters and dynamic
+	-- Darkness / highest-penetration special cases.
+	if _M.__fast_empty_tactic_targets and type(targets) == "table" and not targets.__CLASSNAME and next(targets) == nil then
+		if not DamageType[effect_type] or (
+			self.combatGetResistPen == mod.class.interface.Combat.__builtin_resist_pen
+			and effect_type ~= "DARKNESS" and not (self.auto_highest_resists_pen and self.auto_highest_resists_pen[effect_type])
+			and (not self.resists_pen or (type(self.resists_pen) == "table" and not getmetatable(self.resists_pen)))) then
+			return 0, 0, 0
+		end
+	end
 	effect_wt = effect_wt or 1
 	local pen, res = DamageType[effect_type] and util.bound(self:combatGetResistPen(effect_type), 0, 100) or 0, 0
 	local log_detail = config.settings.log_detail_ai or 0

@@ -474,6 +474,13 @@ function _M:loaded()
 	self:onTickEnd(function() self:updateCurrentChar() end)
 
 	if self.zone and self.zone.on_loaded then self.zone.on_loaded(self.level.level) end
+	-- Standalone benchmark only: the fixture save is paused before tick zero.
+	if __module_extra_info.randboss_fixture_resume and self.level and self.level.arena_fixture then
+		self.paused = true
+		self:onTickEnd(function()
+			assert(loadfile("/bootstrap/fixture.lua"))().resume(__module_extra_info.randboss_fixture_ticks or 30)
+		end)
+	end
 end
 
 function _M:computeAttachementSpotsFromTable(ta)
@@ -1760,14 +1767,14 @@ function _M:displayDelayedLogDamage()
 				local sx, sy = self.level.map:getTileToScreen(x, y, true)
 				if target.dead then
 					if dams.tgtSeen and (rsrc == self.player or rtarget == self.player or self.party:hasMember(rsrc) or self.party:hasMember(rtarget)) then
-						self.flyers:add(sx, sy, 30, (rng.range(0,2)-1) * 0.5, rng.float(-2.5, -1.5), ("Kill (%d)!"):tformat(dams.total), {255,0,255}, true)
+						self.flyers:add(sx, sy, 30, (rng.visualRange(0,2)-1) * 0.5, rng.visualFloat(-2.5, -1.5), ("Kill (%d)!"):tformat(dams.total), {255,0,255}, true)
 						self:delayedLogMessage(target, nil,  "death", self:logMessage(src, dams.srcSeen, target, dams.tgtSeen, _t"#{bold}##Source# killed #Target#!#{normal}#"))
 					end
 				elseif dams.total > 0 or dams.healing == 0 then
 					if dams.tgtSeen and (rsrc == self.player or self.party:hasMember(rsrc)) then
-						self.flyers:add(sx, sy, 30, (rng.range(0,2)-1) * 0.5, rng.float(-3, -2), tostring(-math.ceil(dams.total)), {0,255,dams.is_crit and 200 or 0}, dams.is_crit)
+						self.flyers:add(sx, sy, 30, (rng.visualRange(0,2)-1) * 0.5, rng.visualFloat(-3, -2), tostring(-math.ceil(dams.total)), {0,255,dams.is_crit and 200 or 0}, dams.is_crit)
 					elseif dams.tgtSeen and (rtarget == self.player or self.party:hasMember(rtarget)) then
-						self.flyers:add(sx, sy, 30, (rng.range(0,2)-1) * 0.5, -rng.float(-3, -2), tostring(-math.ceil(dams.total)), {255,dams.is_crit and 200 or 0,0}, dams.is_crit)
+						self.flyers:add(sx, sy, 30, (rng.visualRange(0,2)-1) * 0.5, -rng.visualFloat(-3, -2), tostring(-math.ceil(dams.total)), {255,dams.is_crit and 200 or 0,0}, dams.is_crit)
 					end
 				end
 			end
@@ -1854,8 +1861,8 @@ function _M:displayMap(nb_keyframes, prev_fbo)
 				self.shake_y = 0
 			else
 				self.shake_time = self.shake_time - nb_keyframes
-				self.shake_x = self.shake_x + rng.range(-self.shake_force, self.shake_force)
-				self.shake_y = self.shake_y + rng.range(-self.shake_force, self.shake_force)
+				self.shake_x = self.shake_x + rng.visualRange(-self.shake_force, self.shake_force)
+				self.shake_y = self.shake_y + rng.visualRange(-self.shake_force, self.shake_force)
 			end
 		end
 

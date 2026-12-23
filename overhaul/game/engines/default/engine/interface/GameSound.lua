@@ -39,7 +39,7 @@ end
 function _M:playSound(name, position)
 	local pitch, vol = nil, 1
 	if type(name) == "table" then
-		if name[2] and name[3] then name[1] = name[1]:format(rng.range(name[2], name[3])) end
+		if name[2] and name[3] then name[1] = name[1]:format(rng.visualRange(name[2], name[3])) end
 		if name.pitch then pitch = name.pitch end
 		if name.vol then vol = name.vol end
 		name = name[1]

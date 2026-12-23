@@ -1,0 +1,43 @@
+first semantic battle log difference after normalizing ephemeral UIDs: event 156
+A1
+23647: [use_tactical AI] === Action Selected:	UID	Pololkel the halfling	cure	 talent:T_INDOMITABLE
+23648: [LOG]	Pololkel the halfling uses #{bold}##ORCHID#Indomitable.#{normal}##LAST#
+23649: [LOG]	Pololkel the halfling warms up.
+23650: [LOG]	Pololkel the halfling is moving freely.
+23653: [use_tactical AI] === Action Selected:	UID	Deusale the human	attackarea	 talent:T_RETHREAD
+23654: [LOG]	Deusale the human casts #{bold}##PURPLE#Rethread.#{normal}##LAST#
+23655: [SPELL CRIT %]	15
+23656: [LOG]	Saronen the giant evades Deusale the human.
+23657: [LOG]	Bernkol the dwarf evades Deusale the human.
+23658: [LOG]	Ahin the shalore evades Deusale the human.
+23659: [LOG]	Dobanld the halfling evades Deusale the human.
+23660: [LOG]	You feel a surge of power as a powerful creature falls nearby.
+23661: [LOG]	You feel a surge of power as a powerful creature falls nearby.
+23662: [use_tactical AI] === Action Selected:	UID	golem (servant of Anikur the halfling)	closein	 AI:move_astar
+23663: [ATTACK] attacking with (mainhand)	voratun battleaxe
+23664: [ATTACK] to 	Oneli the halfling	dam/apr/atk/mult ::	74.851504	4	22	1	vs. armor/def	90.710586720206	37
+23665: [ATTACK] after melee attack bonus hooks & callbacks::	74.851504	4	22	1	vs. armor/def	90.710586720206	37
+23666: [LOG]	Oneli the halfling evades Golem (servant of Anikur the halfling).
+23668: [use_tactical AI] === Action Selected:	UID	Umguek the halfling	attack	 talent:T_HALFLING_LUCK
+23669: [LOG]	Umguek the halfling uses #{bold}##ORCHID#Luck of the Little Folk.#{normal}##LAST#
+A2
+23674: [use_tactical AI] === Action Selected:	UID	Pololkel the halfling	cure	 talent:T_INDOMITABLE
+23675: [LOG]	Pololkel the halfling uses #{bold}##ORCHID#Indomitable.#{normal}##LAST#
+23676: [LOG]	Pololkel the halfling warms up.
+23677: [LOG]	Pololkel the halfling is moving freely.
+23680: [use_tactical AI] === Action Selected:	UID	Deusale the human	attackarea	 talent:T_RETHREAD
+23681: [LOG]	Deusale the human casts #{bold}##PURPLE#Rethread.#{normal}##LAST#
+23682: [SPELL CRIT %]	15
+23683: [LOG]	Saronen the giant evades Deusale the human.
+23684: [LOG]	#FIREBRICK#Kavduri the giant reacts to damage from Deusale the human, mitigating the blow!#LAST#.
+23685: [PROJECTOR] dam after callbackOnTakeDamage	T_TRAINED_REACTIONS	162.41107998517
+23686: [LOG]	You feel a surge of power as a powerful creature falls nearby.
+23687: [LOG]	Shadow evades Deusale the human.
+23688: [LOG]	Assen the giant evades Deusale the human.
+23689: [LOG]	Rmaflll the human evades Deusale the human.
+23690: [LOG]	Dobanld the halfling evades Deusale the human.
+23691: [LOG]	Khejaiad the shalore evades Deusale the human.
+23692: [use_tactical AI] === Action Selected:	UID	golem (servant of Anikur the halfling)	closein	 AI:move_astar
+23693: [ATTACK] attacking with (mainhand)	voratun battleaxe
+23694: [ATTACK] to 	Oneli the halfling	dam/apr/atk/mult ::	74.851504	4	22	1	vs. armor/def	90.710586720206	37
+23695: [ATTACK] after melee attack bonus hooks & callbacks::	74.851504	4	22	1	vs. armor/def	90.710586720206	37

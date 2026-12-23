@@ -505,12 +505,12 @@ newTalent{
 		if not first then return true end
 		local targets = { first }
 		affected[first] = nil
-		local possible_targets = table.listify(affected)
+		local possible_targets = table.actorGridKeys(affected)
 		print("[Charged Aura(Chain lightning)] Found targets:", #possible_targets)
 		for i = 2, nb do
 			if #possible_targets == 0 then break end
 			local act = rng.tableRemove(possible_targets)
-			targets[#targets+1] = act[1]
+			targets[#targets+1] = act
 		end
 
 		local sx, sy = self.x, self.y

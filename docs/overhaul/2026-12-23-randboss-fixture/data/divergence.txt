@@ -1,0 +1,24 @@
+100% density repeat baseline: tick 0 and tick 1 state/RNG identical;
+tick 10 state and RNG differ (no change in density). This is a blocking
+correctness gate for matched full-battle performance measurements.
+
+Example from logs between tick 1 and tick 10:
+Same actor Calra the thalore (slot's live UID 4478) used T_NATURE_S_PRIDE;
+same treant placements at (39,13), (37,12).
+Run 1 new treant UIDs 13741,13742; run 2 UIDs 13782,13783.
+Later, actor Adarthais the shalore (UID 8693) used T_POISON_GAS_TRAP
+and placed it at (30,28) in both runs. After projector values
+31.221162342596 and 46.860893204851, run 2 additionally spawned
+a bloated ooze (UID 14072) at (24,26); run 1 did not. Both then
+reported projector value 43.564577578573. By tick 10 both had 318
+bosses alive but total actors 399 vs 403, projectiles 734 vs 886,
+and RNG hashes had diverged.
+
+These observations are evidence of dynamic UID drift and later logic drift,
+not proof that the UID drift caused the RNG divergence. Candidate audit:
+Game.lua displayMap uses gameplay rng.range for per-frame camera shake;
+displayDelayedLogDamage uses rng for visual damage text velocities;
+engine/interface/GameSound.lua playSound uses rng.range to select audio
+variants; Entity.lua increments a shared next_uid on init/clone/load.
+Determine which calls are actually used before the first divergence,
+separate visual RNG/identity as appropriate, and rerun same fixed fixture.

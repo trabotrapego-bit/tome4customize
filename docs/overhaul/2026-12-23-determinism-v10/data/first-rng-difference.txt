@@ -1,0 +1,14 @@
+first divergence event 1 / 21297 vs 21297
+control
+>> 1 RNG	9	display	#	chance	/mod/class/GameState.lua:906			43	false
+   2 RNG	9	display	#	chance	/mod/class/GameState.lua:906			22	false
+   3 RNG	9	tick	#	range	/engine/interface/ActorTemporaryEffects.lua:217		50:21:15	0,2	0
+   4 RNG	9	tick	#	range	/engine/interface/ActorTemporaryEffects.lua:217		21:22:17	0,2	2
+candidate
+>> 1 RNG	9	display	#	chance	/mod/class/GameState.lua:906			40	false
+   2 RNG	9	display	#	chance	/mod/class/GameState.lua:906			20	false
+   3 RNG	9	tick	#	range	/engine/interface/ActorTemporaryEffects.lua:217		50:21:15	0,2	0
+   4 RNG	9	tick	#	range	/engine/interface/ActorTemporaryEffects.lua:217		21:22:17	0,2	2
+all 21295 journal events equal
+09bf5ded8185e36ef09c6a99a38340502222de60a6decc855cb14adb05167a8e  .linux/tests/randboss-fixture-qe9lcl4q/run-1-100/rng.tsv
+52cc0e9be19e31aa83c371d88d8e100406f768bf5b08f525b63dedd0898367db  .linux/tests/randboss-fixture-qe9lcl4q/run-2-100/rng.tsv

@@ -1,0 +1,12 @@
+PAIR_DIR /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-ow6g8ihv
+RUN /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-ow6g8ihv/run-1-100
+VIEW_BEFORE	0	360	12	1	40	22
+VIEW_READY	540	540	12	9	40	22
+READY	400	0	c280fd8650c1ecf71b30b0196ddadc03	f974a5071764548fe213fc1ef8560112	e0b456693b4ce5f21df4a7824fa3a6c2	159600	100
+TRACE	0	f974a5071764548fe213fc1ef8560112	e0b456693b4ce5f21df4a7824fa3a6c2	400	444	0	0
+TRACE	1	1e7f32fe854b75437cecbfcecdfa1210	d90295e6a7b2cb91cafccbeba1f78779	400	462	413	8
+TALENT_QUERY_CANONICAL	true
+TIMING_STEP	1	2774.103238
+TIMING_SUMMARY	1	5323.682770	2774.103238	2547.346188	1	10.708730
+DONE	1
+{"save_bytes_identical": true, "initial_state_equal": true, "trace_equal": true, "runs": [{"density": 100, "initial": ["400", "0", "c280fd8650c1ecf71b30b0196ddadc03", "f974a5071764548fe213fc1ef8560112", "e0b456693b4ce5f21df4a7824fa3a6c2", "159600"], "trace": [["0", "f974a5071764548fe213fc1ef8560112", "e0b456693b4ce5f21df4a7824fa3a6c2", "400", "444", "0", "0"], ["1", "1e7f32fe854b75437cecbfcecdfa1210", "d90295e6a7b2cb91cafccbeba1f78779", "400", "462", "413", "8"]], "timing": {"ticks": 1, "wall_ms": 5323.68277, "logic_ms": 2774.103238, "display_ms": 2547.346188, "frames": 1, "trace_overhead_ms": 10.70873, "fps": 0.18783989264634562}}]}

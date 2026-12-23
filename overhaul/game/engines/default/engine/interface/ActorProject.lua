@@ -27,6 +27,24 @@ local DamageType = require "engine.DamageType"
 module(..., package.seeall, class.make)
 
 _M.projectile_class = "engine.Projectile"
+_M.__fast_project_grid_collection = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_projection)
+local original_radius_blocker = Target.defaults.block_radius
+local original_is_bound = Map.isBound
+
+local function transparent_radius(typ)
+	-- With the built-in blocker and rectangular bounds, these parameters
+	-- provably allow every in-bounds tile. The collector handles bounds in C.
+	return not typ.block_radius or (typ.block_radius == original_radius_blocker
+		and game.level.map.isBound == original_is_bound
+		and (typ.no_restrict or (typ.pass_terrain and not typ.stop_block and not typ.requires_knowledge)))
+end
+
+local function radius_blocker(typ, native)
+	if native then return nil end
+	return function(_, px, py)
+		if typ.block_radius and typ:block_radius(px, py) then return true end
+	end
+end
 
 function _M:init(t)
 end
@@ -118,16 +136,16 @@ function _M:project(t, x, y, damtype, dam, particles)
 	local single_target = true
 	if typ.ball and typ.ball > 0 then
 		single_target = false
-		core.fov.calc_circle(
+		local native = _M.__fast_project_grid_collection and not typ.filter and core.fov.collect_circle and transparent_radius(typ) and core.fov.collect_circle
+		local collect = native or core.fov.calc_circle
+		collect(
 			stop_radius_x,
 			stop_radius_y,
 			game.level.map.w,
 			game.level.map.h,
 			typ.ball,
-			function(_, px, py)
-				if typ.block_radius and typ:block_radius(px, py) then return true end
-			end,
-			function(_, px, py)
+			radius_blocker(typ, native),
+			native and grids or function(_, px, py)
 				-- Deal damage: ball
 				addGrid(px, py)
 			end,
@@ -176,8 +194,9 @@ function _M:project(t, x, y, damtype, dam, particles)
 
 	if typ.cone and typ.cone > 0 then
 		single_target = false
-		--local dir_angle = math.deg(math.atan2(y - self.y, x - self.x))
-		core.fov.calc_beam_any_angle(
+		local native = _M.__fast_project_grid_collection and not typ.filter and core.fov.collect_beam_any_angle and transparent_radius(typ) and core.fov.collect_beam_any_angle
+		local collect = native or core.fov.calc_beam_any_angle
+		collect(
 			stop_radius_x,
 			stop_radius_y,
 			game.level.map.w,
@@ -188,10 +207,8 @@ function _M:project(t, x, y, damtype, dam, particles)
 			typ.start_y,
 			x - typ.start_x,
 			y - typ.start_y,
-			function(_, px, py)
-				if typ.block_radius and typ:block_radius(px, py) then return true end
-			end,
-			function(_, px, py)
+			radius_blocker(typ, native),
+			native and grids or function(_, px, py)
 				addGrid(px, py)
 			end,
 		nil)

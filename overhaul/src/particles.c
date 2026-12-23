@@ -28,7 +28,10 @@
 #include "core_lua.h"
 #include <setjmp.h>
 #include <string.h>
+#include <stddef.h>
+#include <stdint.h>
 #include "particles.h"
+#include "particle_generator.h"
 #include "script.h"
 #include <math.h>
 #include "SFMT.h"
@@ -55,9 +58,299 @@ static particle_thread *threads = NULL;
 static int textures_ref = LUA_NOREF;
 static int nb_threads = 0;
 static int cur_thread = 0;
+/* Legacy mode is a controlled A/B and diagnostic fallback, not a quality setting. */
+static bool async_submit = TRUE;
+/* In queue mode the worker owns its active list. A Lua GC waiting on
+ * an emitter's lifetime mutex can safely be served between emitters. */
+static bool gc_yield = TRUE;
+static SDL_atomic_t gc_waiters;
 static lua_fbo *main_fbo = NULL;
 static particle_draw_last *pdls_head = NULL;
+/* Optional main-thread wait counters; worker code is deliberately unchanged. */
+static bool fixture_profile_locks = FALSE;
+static double fixture_wait_add, fixture_wait_free, fixture_wait_draw;
+static unsigned fixture_add_calls,fixture_free_calls,fixture_draw_calls;
+static void fixture_lock(SDL_mutex *lock, double *total,unsigned *calls)
+{
+	if (!fixture_profile_locks) { SDL_mutexP(lock); return; }
+	Uint64 t=SDL_GetPerformanceCounter();
+	SDL_mutexP(lock);
+	*total+=1000.0*(SDL_GetPerformanceCounter()-t)/SDL_GetPerformanceFrequency();
+	++*calls;
+}
+static int particles_fixture_locks(lua_State *L)
+{
+	if (lua_isboolean(L,1)) {
+		fixture_profile_locks=lua_toboolean(L,1);
+		fixture_wait_add=fixture_wait_free=fixture_wait_draw=0;
+		fixture_add_calls=fixture_free_calls=fixture_draw_calls=0;
+	}
+	lua_pushnumber(L,fixture_wait_add);
+	lua_pushnumber(L,fixture_wait_free);
+	lua_pushnumber(L,fixture_wait_draw);
+	lua_pushnumber(L,fixture_add_calls);
+	lua_pushnumber(L,fixture_free_calls);
+	lua_pushnumber(L,fixture_draw_calls);
+	return 6;
+}
+/* Optional first-visible-frame telemetry, independent of gameplay.
+ * Frame number is advanced by the benchmark's actual display callback. */
+static bool fixture_visual=FALSE;
+static unsigned fixture_frame, fixture_submitted, fixture_drawn, fixture_lag_max;
+static unsigned fixture_lag_buckets[4],fixture_lag_sum,fixture_undrawn_free;
+static int particles_fixture_visual(lua_State *L)
+{
+	if (lua_isboolean(L,1)) {
+		fixture_visual=lua_toboolean(L,1);
+		fixture_frame=fixture_submitted=fixture_drawn=fixture_lag_max=fixture_lag_sum=fixture_undrawn_free=0;
+		memset(fixture_lag_buckets,0,sizeof(fixture_lag_buckets));
+	}
+	lua_pushnumber(L,fixture_frame);
+	lua_pushnumber(L,fixture_submitted);
+	lua_pushnumber(L,fixture_drawn);
+	lua_pushnumber(L,fixture_lag_sum);
+	lua_pushnumber(L,fixture_lag_max);
+	for (int i=0;i<4;i++) lua_pushnumber(L,fixture_lag_buckets[i]);
+	lua_pushnumber(L,fixture_undrawn_free);
+	return 10;
+}
+static int particles_fixture_visual_frame(lua_State *L)
+{
+	if (fixture_visual) ++fixture_frame;
+	return 0;
+}
 void thread_add(particles_type *ps);
+
+/* Optional OpenGL compatibility-profile instancing renderer. It is intentionally
+ * independent of particle simulation and preserves each emitter's original
+ * GL_QUADS primitive order (including reverse chunk traversal).
+ * Dedicated VAO avoids touching the engine's cached legacy client arrays. */
+static bool inst_attempted = FALSE;
+static GLuint inst_program, inst_vao, inst_corners, inst_buffer;
+static bool inst_measure = FALSE;
+static uint64_t inst_emitters, inst_particles, inst_upload, inst_draws, inst_legacy_emitters, inst_legacy_particles;
+
+static void inst_destroy(void)
+{
+    if (inst_vao) glDeleteVertexArrays(1, &inst_vao);
+    if (inst_corners) glDeleteBuffers(1, &inst_corners);
+    if (inst_buffer) glDeleteBuffers(1, &inst_buffer);
+    if (inst_program) glDeleteProgram(inst_program);
+    inst_program = inst_vao = inst_corners = inst_buffer = 0;
+}
+
+/* Called before the current SDL GL context is destroyed, not by workers. */
+void particles_reset_instance_gl(void)
+{
+    inst_destroy();
+    inst_attempted = FALSE;
+}
+
+static GLuint inst_compile(GLenum type, const GLchar *source)
+{
+    GLuint shader = glCreateShader(type);
+    if (!shader) return 0;
+    glShaderSource(shader, 1, &source, NULL);
+    glCompileShader(shader);
+    GLint ok = GL_FALSE;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &ok);
+    if (!ok) {
+        GLchar message[1024] = {0};
+        glGetShaderInfoLog(shader, sizeof(message), NULL, message);
+        printf("Particle instance shader fallback: %s\n", message);
+        glDeleteShader(shader);
+        return 0;
+    }
+    return shader;
+}
+
+static bool inst_ensure(void)
+{
+    if (inst_attempted) return inst_program && inst_vao && inst_buffer;
+    if (!SDL_GL_GetCurrentContext()) return FALSE;
+    inst_attempted = TRUE;
+    const char *mode = SDL_getenv("TE4_PARTICLE_DRAW");
+    if (mode && !strcmp(mode, "legacy")) return FALSE;
+    if (safe_mode || !GLEW_VERSION_3_3 ||
+        !glGenVertexArrays || !glDrawArraysInstanced || !glVertexAttribDivisor)
+        return FALSE;
+    GLint profile = 0, maxattribs = 0;
+    glGetIntegerv(GL_CONTEXT_PROFILE_MASK, &profile);
+    glGetIntegerv(GL_MAX_VERTEX_ATTRIBS, &maxattribs);
+    if (!(profile & GL_CONTEXT_COMPATIBILITY_PROFILE_BIT) || maxattribs < 3)
+        return FALSE;
+
+    /* Fixed-function texture modulate and the original matrix transforms.
+     * GL_QUADS remains legal in this compatibility profile, preserving the
+     * legacy quad diagonal, fill rules and primitive compositing order. */
+    static const GLchar *vs =
+        "#version 330 compatibility\n"
+        "layout(location=0) in vec2 corner;\n"
+        "layout(location=1) in vec3 origin_size;\n"
+        "layout(location=2) in vec4 particle_color;\n"
+        "out vec2 particle_uv;\n"
+        "out vec4 particle_rgba;\n"
+        "void main() {\n"
+        "    vec2 pos = origin_size.xy + corner * origin_size.z;\n"
+        "    gl_Position = gl_ModelViewProjectionMatrix * vec4(pos,0.0,1.0);\n"
+        "    particle_uv = corner;\n"
+        "    particle_rgba = clamp(particle_color,0.0,1.0);\n"
+        "}\n";
+    static const GLchar *fs =
+        "#version 330 compatibility\n"
+        "uniform sampler2D particle_texture;\n"
+        "in vec2 particle_uv;\n"
+        "in vec4 particle_rgba;\n"
+        "void main() { gl_FragColor = texture2D(particle_texture, particle_uv) * particle_rgba; }\n";
+
+    GLuint v = inst_compile(GL_VERTEX_SHADER, vs);
+    GLuint f = inst_compile(GL_FRAGMENT_SHADER, fs);
+    if (!v || !f) {
+        if (v) glDeleteShader(v);
+        if (f) glDeleteShader(f);
+        return FALSE;
+    }
+    inst_program = glCreateProgram();
+    glAttachShader(inst_program, v);
+    glAttachShader(inst_program, f);
+    glLinkProgram(inst_program);
+    glDeleteShader(v);
+    glDeleteShader(f);
+    GLint linked = GL_FALSE;
+    glGetProgramiv(inst_program, GL_LINK_STATUS, &linked);
+    if (!linked) {
+        GLchar message[1024] = {0};
+        glGetProgramInfoLog(inst_program, sizeof(message), NULL, message);
+        printf("Particle instance link fallback: %s\n", message);
+        inst_destroy();
+        return FALSE;
+    }
+
+    GLint previous_vao = 0, previous_buffer = 0;
+    glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previous_vao);
+    glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previous_buffer);
+    glGenVertexArrays(1, &inst_vao);
+    glGenBuffers(1, &inst_corners);
+    glGenBuffers(1, &inst_buffer);
+    if (!inst_vao || !inst_corners || !inst_buffer) {
+        inst_destroy();
+        return FALSE;
+    }
+    glBindVertexArray(inst_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, inst_corners);
+    const GLfloat corners[] = {0,0, 1,0, 1,1, 0,1};
+    glBufferData(GL_ARRAY_BUFFER, sizeof(corners), corners, GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, (const void *)0);
+    glVertexAttribDivisor(0, 0);
+    glBindBuffer(GL_ARRAY_BUFFER, inst_buffer);
+    glEnableVertexAttribArray(1);
+    glEnableVertexAttribArray(2);
+    glVertexAttribDivisor(1, 1);
+    glVertexAttribDivisor(2, 1);
+    glBindVertexArray((GLuint)previous_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, (GLuint)previous_buffer);
+    /* Uniform samplers default to texture unit zero after successful link. */
+    printf("Particle drawing: instanced compatibility-profile eligible batches enabled\n");
+    return TRUE;
+}
+
+/* Convert compact records back only for trail/special state/context fallback.
+ * Kept separate from the worker's common case to avoid per-particle repeated
+ * legacy attribute writes. No simulation or RNG involved. */
+static void inst_expand_legacy(particles_type *ps, int count)
+{
+    for (int n = 0; n < count; ++n) {
+        const particle_instance *p = &ps->instances[n];
+        GLfloat *v = ps->vertices + n * 8;
+        GLshort *t = ps->texcoords + n * 8;
+        GLfloat *c = ps->colors + n * 16;
+        const GLfloat right = p->x + p->size, bottom = p->y + p->size;
+        v[0] = p->x; v[1] = p->y;
+        v[2] = right; v[3] = p->y;
+        v[4] = right; v[5] = bottom;
+        v[6] = p->x; v[7] = bottom;
+        t[0] = 0; t[1] = 0; t[2] = 1; t[3] = 0;
+        t[4] = 1; t[5] = 1; t[6] = 0; t[7] = 1;
+        for (int k = 0; k < 4; ++k) {
+            c[4*k] = p->r; c[4*k+1] = p->g;
+            c[4*k+2] = p->b; c[4*k+3] = p->a;
+        }
+    }
+}
+
+static void draw_legacy_geometry(particles_type *ps)
+{
+    glTexCoordPointer(2, GL_SHORT, 0, ps->texcoords);
+    glColorPointer(4, GL_FLOAT, 0, ps->colors);
+    glVertexPointer(2, GL_FLOAT, 0, ps->vertices);
+    int remaining = ps->batch_nb;
+    while (remaining >= PARTICLES_PER_ARRAY) {
+        glDrawArrays(GL_QUADS, remaining - PARTICLES_PER_ARRAY, PARTICLES_PER_ARRAY);
+        remaining -= PARTICLES_PER_ARRAY;
+    }
+    if (remaining) glDrawArrays(GL_QUADS, 0, remaining);
+}
+
+static bool inst_draw_geometry(particles_type *ps)
+{
+    /* Custom shaders and renderer states that invoke a shader are legacy only. */
+    if (!ps->compact_batch || ps->shader || ps->fboalter || gl_c_shader ||
+        !inst_ensure()) return FALSE;
+    int count = ps->batch_nb / 4;
+    if (!count) return TRUE;
+    GLint previous_vao = 0, previous_buffer = 0;
+    glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &previous_vao);
+    glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previous_buffer);
+    glBindVertexArray(inst_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, inst_buffer);
+    glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr) count * sizeof(particle_instance),
+                 ps->instances, GL_STREAM_DRAW);
+    tglUseProgramObject(inst_program);
+    int remaining = count;
+    const int particles_per_draw = PARTICLES_PER_ARRAY / 4;
+    while (remaining > 0) {
+        int n = remaining < particles_per_draw ? remaining : particles_per_draw;
+        int first = remaining - n;
+        size_t offset = (size_t)first * sizeof(particle_instance);
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(particle_instance),
+                              (const void*)(uintptr_t)(offset + offsetof(particle_instance,x)));
+        glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(particle_instance),
+                              (const void*)(uintptr_t)(offset + offsetof(particle_instance,r)));
+        glDrawArraysInstanced(GL_QUADS, 0, 4, n);
+        ++nb_draws;
+        if (inst_measure) ++inst_draws;
+        remaining = first;
+    }
+    tglUseProgramObject(0);
+    glBindVertexArray((GLuint)previous_vao);
+    glBindBuffer(GL_ARRAY_BUFFER, (GLuint)previous_buffer);
+    if (inst_measure) {
+        ++inst_emitters;
+        inst_particles += count;
+        inst_upload += (uint64_t)count * sizeof(particle_instance);
+    }
+    return TRUE;
+}
+
+static int particles_fixture_instance_stats(lua_State *L)
+{
+    if (lua_isboolean(L,1)) {
+        inst_measure = lua_toboolean(L,1);
+        inst_emitters = inst_particles = inst_upload = inst_draws = 0;
+        inst_legacy_emitters = inst_legacy_particles = 0;
+    }
+    lua_pushboolean(L, inst_ensure());
+    lua_pushnumber(L, (lua_Number)inst_emitters);
+    lua_pushnumber(L, (lua_Number)inst_particles);
+    lua_pushnumber(L, (lua_Number)inst_upload);
+    lua_pushnumber(L, (lua_Number)inst_draws);
+    lua_pushnumber(L, (lua_Number)inst_legacy_emitters);
+    lua_pushnumber(L, (lua_Number)inst_legacy_particles);
+    return 7;
+}
+
+
 
 /********************************************
  ** Panic handling
@@ -91,15 +384,6 @@ static void getinitfield(lua_State *L, const char *key, int *min, int *max)
 
 //	printf("%s :: %d %d\n", key, (int)*min, (int)*max);
 
-	lua_pop(L, 1);
-}
-
-static void getparticulefield(lua_State *L, const char *k, float *v)
-{
-	lua_pushstring(L, k);
-	lua_gettable(L, -2);
-	*v = (float)lua_tonumber(L, -1);
-//	printf("emit %s :: %f\n", k, *v);
 	lua_pop(L, 1);
 }
 
@@ -176,12 +460,20 @@ static int particles_new(lua_State *L)
 	ps->vertices = NULL;
 	ps->colors = NULL;
 	ps->particles = NULL;
+    ps->instances = NULL;
+    ps->compact_batch = FALSE;
+    ps->instance_requested = !s && !fboalter && inst_ensure();
 	ps->init = FALSE;
 	ps->texture = *texture;
 	ps->shader = s;
 	ps->fboalter = fboalter;
 	ps->sub = NULL;
 	ps->recompile = FALSE;
+	ps->nb = 0;
+	ps->fixture_tracked = fixture_visual;
+	ps->fixture_drawn = FALSE;
+	ps->fixture_submit_frame = fixture_frame;
+	if (fixture_visual) ++fixture_submitted;
 
 	thread_add(ps);
 	return 1;
@@ -200,7 +492,7 @@ static int particles_set_sub(lua_State *L)
 static void do_shift(particles_type *ps, float sx, float sy) {
 	SDL_mutexP(ps->lock);
 
-	if (ps->alive) {
+	if (ps->alive && ps->init && ps->particles) {
 		int w;
 		for (w = 0; w < ps->nb; w++)
 		{
@@ -242,9 +534,14 @@ static int particles_shift(lua_State *L)
 static int particles_free(lua_State *L)
 {
 	particles_type *ps = (particles_type*)auxiliar_checkclass(L, "core{particles}", 1);
+	if (fixture_visual && ps->fixture_tracked && !ps->fixture_drawn) ++fixture_undrawn_free;
 	// The worker can remove the list node while GC is waiting for its lock.
 	// Only read ps->l once synchronized.
-	if (ps->thread_lock) SDL_mutexP(ps->thread_lock);
+	if (ps->thread_lock) {
+		if (async_submit && gc_yield) SDL_AtomicAdd(&gc_waiters,1);
+		fixture_lock(ps->thread_lock,&fixture_wait_free,&fixture_free_calls);
+		if (async_submit && gc_yield) SDL_AtomicAdd(&gc_waiters,-1);
+	}
 
 	ps->alive = FALSE;
 	if (ps->l) ps->l->ps = NULL;
@@ -256,6 +553,7 @@ static int particles_free(lua_State *L)
 	if (ps->vertices) { free(ps->vertices); ps->vertices = NULL; }
 	if (ps->colors) { free(ps->colors); ps->colors = NULL; }
 	if (ps->particles) { free(ps->particles); ps->particles = NULL; }
+	if (ps->instances) { free(ps->instances); ps->instances = NULL; }
 
 	if (ps->thread_lock) SDL_mutexV(ps->thread_lock);
 
@@ -270,6 +568,26 @@ static int particles_is_alive(lua_State *L)
 
 	lua_pushboolean(L, ps->alive);
 	return 1;
+}
+
+/* On-demand diagnostic for tests/profiling; no work in the render hot path. */
+static int particles_stats(lua_State *L)
+{
+	particles_type *ps = (particles_type*)auxiliar_checkclass(L, "core{particles}", 1);
+	int initialized = FALSE, packed = FALSE, live = 0, slots = 0;
+	if (ps->thread_lock) SDL_mutexP(ps->thread_lock);
+	if (ps->init && ps->l && ps->particles) {
+		initialized = TRUE;
+		packed = ps->l->generator_packed;
+		slots = ps->nb;
+		for (int i = 0; i < slots; ++i) if (ps->particles[i].life > 0) ++live;
+	}
+	if (ps->thread_lock) SDL_mutexV(ps->thread_lock);
+	lua_pushboolean(L, initialized);
+	lua_pushboolean(L, packed);
+	lua_pushinteger(L, live);
+	lua_pushinteger(L, slots);
+	return 4;
 }
 
 // Runs into main thread
@@ -292,15 +610,18 @@ static void particles_update(particles_type *ps, bool last, bool no_update)
 	float a;
 	float lx, ly, lsize;
 
-	if (!ps->init) return;
-
 	if (last) SDL_mutexP(ps->lock);
+	if (!ps->init || !ps->particles) {
+		if (last) SDL_mutexV(ps->lock);
+		return;
+	}
 
 	ps->recompile = FALSE;
 
 	GLfloat *vertices = ps->vertices;
 	GLfloat *colors = ps->colors;
 	GLshort *texcoords = ps->texcoords;
+    bool compact = last && ps->instances && ps->engine == ENGINE_POINTS;
 
 	if (!no_update) ps->rotate += ps->rotate_v;
 
@@ -348,6 +669,24 @@ static void particles_update(particles_type *ps, bool last, bool no_update)
 
 			if (last)
 			{
+                if (compact) {
+                    if (!p->trail) {
+                        /* Same rounded float origin as the old four corners. */
+                        particle_instance *q = &ps->instances[vert_idx / 8];
+                        q->x = p->x * zoom - p->size / 2;
+                        q->y = p->y * zoom - p->size / 2;
+                        q->size = p->size;
+                        q->r = p->r; q->g = p->g;
+                        q->b = p->b; q->a = p->a;
+                        vert_idx += 8;
+                        col_idx += 16;
+                        continue;
+                    }
+                    /* A mixed trail frame needs the original vertices and
+                     * order. Expand only the earlier compact prefix. */
+                    inst_expand_legacy(ps, vert_idx / 8);
+                    compact = FALSE;
+                }
 				if (ps->engine == ENGINE_LINES) {
 					if (p->trail >= 0 && p->trail < ps->nb) {
 						lx = ps->particles[p->trail].x;
@@ -426,6 +765,7 @@ static void particles_update(particles_type *ps, bool last, bool no_update)
 	if (last)
 	{
 		ps->batch_nb = vert_idx / 2;
+        ps->compact_batch = compact;
 		if (!no_update) ps->alive = alive || ps->no_stop;
 
 		SDL_mutexV(ps->lock);
@@ -435,17 +775,26 @@ static void particles_update(particles_type *ps, bool last, bool no_update)
 // Runs into main thread
 static void particles_draw(particles_type *ps, float x, float y, float zoom) 
 {
-	if (!ps->alive || !ps->vertices || !ps->colors || !ps->texcoords) return;
-	GLfloat *vertices = ps->vertices;
-	GLfloat *colors = ps->colors;
-	GLshort *texcoords = ps->texcoords;
-
+	/* A worker may retire an emitter between the visibility decision and draw.
+	 * Read the array pointers and batch count only under their lifetime lock. */
 	if (x < -10000) x = -10000;
 	if (x > 10000) x = 10000;
 	if (y < -10000) y = -10000;
 	if (y > 10000) y = 10000;
 
-	SDL_mutexP(ps->lock);
+	fixture_lock(ps->lock,&fixture_wait_draw,&fixture_draw_calls);
+	if (!ps->alive || !ps->vertices || !ps->colors || !ps->texcoords) {
+		SDL_mutexV(ps->lock);
+		return;
+	}
+	if (fixture_visual && ps->fixture_tracked && !ps->fixture_drawn && ps->batch_nb>0) {
+		unsigned lag=fixture_frame-ps->fixture_submit_frame;
+		ps->fixture_drawn=TRUE;
+		++fixture_drawn;
+		fixture_lag_sum+=lag;
+		if (lag>fixture_lag_max) fixture_lag_max=lag;
+		++fixture_lag_buckets[lag<3 ? lag : 3];
+	}
 
 	if (ps->blend_mode == BLEND_SHINY) glBlendFunc(GL_SRC_ALPHA,GL_ONE);
 	else if (ps->blend_mode == BLEND_ADDITIVE) glBlendFunc(GL_ONE, GL_ONE);
@@ -457,10 +806,6 @@ static void particles_draw(particles_type *ps, float x, float y, float zoom)
 		tglActiveTexture(GL_TEXTURE1);
 		glBindTexture(GL_TEXTURE_2D, main_fbo->textures[0]);
 	}
-	glTexCoordPointer(2, GL_SHORT, 0, texcoords);
-	glColorPointer(4, GL_FLOAT, 0, colors);
-	glVertexPointer(2, GL_FLOAT, 0, vertices);
-
 	glTranslatef(x, y, 0);
 	glPushMatrix();
 	glScalef(ps->zoom * zoom, ps->zoom * zoom, ps->zoom * zoom);
@@ -468,13 +813,14 @@ static void particles_draw(particles_type *ps, float x, float y, float zoom)
 
 	if (ps->shader) useShader(ps->shader, 1, 1, main_fbo ? main_fbo->w : 1, main_fbo ? main_fbo->h : 1, 0, 0, 1, 1, 1, 1, 1, 1);
 
-	int remaining = ps->batch_nb;
-	while (remaining >= PARTICLES_PER_ARRAY)
-	{
-		glDrawArrays(GL_QUADS, remaining - PARTICLES_PER_ARRAY, PARTICLES_PER_ARRAY);
-		remaining -= PARTICLES_PER_ARRAY;
-	}
-	if (remaining) glDrawArrays(GL_QUADS, 0, remaining);
+    if (!inst_draw_geometry(ps)) {
+        if (ps->compact_batch) inst_expand_legacy(ps, ps->batch_nb / 4);
+        draw_legacy_geometry(ps);
+        if (inst_measure && ps->batch_nb) {
+            ++inst_legacy_emitters;
+            inst_legacy_particles += ps->batch_nb / 4;
+        }
+    }
 
 	if (ps->shader) tglUseProgramObject(0);
 
@@ -488,6 +834,216 @@ static void particles_draw(particles_type *ps, float x, float y, float zoom)
 	}
 
 	SDL_mutexV(ps->lock);
+}
+
+
+/* Synthetic, paused snapshot A/B through the actual update and draw functions.
+ * Creates a private color target; no visual RNG, worker wakeups, or combat
+ * fixtures involved. The caller may inspect exact difference statistics. */
+static int particles_fixture_instance_pixel_check(lua_State *L)
+{
+    if (!inst_ensure()) {
+        lua_pushboolean(L,FALSE);
+        lua_pushstring(L,"instancing unavailable or legacy mode");
+        return 2;
+    }
+    enum { W = 128, H = 96, N = 531, BYTES = W * H * 4 };
+    particles_type test;
+    memset(&test, 0, sizeof(test));
+    test.lock = SDL_CreateMutex();
+    test.init = test.alive = TRUE;
+    test.engine = ENGINE_POINTS;
+    test.nb = N;
+    test.zoom = 1.0f;
+    test.instances = calloc(N,sizeof(particle_instance));
+    test.particles = calloc(N,sizeof(particle_type));
+    test.vertices = calloc(N*8,sizeof(GLfloat));
+    test.colors = calloc(N*16,sizeof(GLfloat));
+    test.texcoords = calloc(N*8,sizeof(GLshort));
+    unsigned char *a = malloc(BYTES), *b = malloc(BYTES);
+    GLfloat *legacy_v = malloc(N*8*sizeof(GLfloat));
+    GLfloat *legacy_c = malloc(N*16*sizeof(GLfloat));
+    GLshort *legacy_t = malloc(N*8*sizeof(GLshort));
+    int tested = 0, differing_pixels = 0, differing_channels = 0, max_delta = 0;
+    uint64_t sum_delta = 0;
+    bool cpu_equal = FALSE, render_ok = FALSE;
+    GLenum error = GL_NO_ERROR;
+    if (!test.lock || !test.instances || !test.particles || !test.vertices ||
+        !test.colors || !test.texcoords || !a || !b || !legacy_v ||
+        !legacy_c || !legacy_t) goto done;
+
+    for (int i=0; i<N; ++i) {
+        particle_type *p = &test.particles[i];
+        p->life = (i % 61 == 0) ? 0 : 11;
+        p->x = (i * 11 % 83) * .83f + .22f;
+        p->y = (i * 17 % 62) * .71f + .35f;
+        p->size = (i % 13 + 2) * .68f;
+        p->r = (i % 19) / 15.f - .1f;
+        p->g = (i % 17) / 13.f - .1f;
+        p->b = (i % 11) / 9.f - .1f;
+        p->a = (i % 23) / 19.f - .1f;
+    }
+    particles_update(&test, TRUE, TRUE);
+    int vertices = test.batch_nb;
+    if (!test.compact_batch || vertices <= PARTICLES_PER_ARRAY * 2) goto done;
+    particle_instance *snap = test.instances;
+    test.instances = NULL;
+    particles_update(&test, TRUE, TRUE);
+    test.instances = snap;
+    if (test.batch_nb != vertices || test.compact_batch) goto done;
+    memcpy(legacy_v,test.vertices,vertices*2*sizeof(GLfloat));
+    memcpy(legacy_c,test.colors,vertices*4*sizeof(GLfloat));
+    memcpy(legacy_t,test.texcoords,vertices*2*sizeof(GLshort));
+    inst_expand_legacy(&test, vertices/4);
+    cpu_equal = !memcmp(legacy_v,test.vertices,vertices*2*sizeof(GLfloat)) &&
+                !memcmp(legacy_c,test.colors,vertices*4*sizeof(GLfloat)) &&
+                !memcmp(legacy_t,test.texcoords,vertices*2*sizeof(GLshort));
+    if (!cpu_equal) goto done;
+
+    GLint old_program, old_draw_fbo, old_read_fbo, old_vao, old_array,
+        old_pack, old_unpack, old_mode, old_active, old_client_active;
+    glGetIntegerv(GL_CURRENT_PROGRAM,&old_program);
+    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING,&old_draw_fbo);
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING,&old_read_fbo);
+    glGetIntegerv(GL_VERTEX_ARRAY_BINDING,&old_vao);
+    glGetIntegerv(GL_ARRAY_BUFFER_BINDING,&old_array);
+    glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING,&old_pack);
+    glGetIntegerv(GL_PIXEL_UNPACK_BUFFER_BINDING,&old_unpack);
+    glGetIntegerv(GL_MATRIX_MODE,&old_mode);
+    glGetIntegerv(GL_ACTIVE_TEXTURE,&old_active);
+    glGetIntegerv(GL_CLIENT_ACTIVE_TEXTURE,&old_client_active);
+    if (old_vao) goto done; /* engine's legacy VAO is zero */
+    GLuint cached_shader=gl_c_shader, cached_texture=gl_c_texture;
+    GLenum cached_unit=gl_c_texture_unit;
+    GLfloat *cached_v=gl_c_vertices_ptr,*cached_c=gl_c_colors_ptr,*cached_t=gl_c_texcoords_ptr;
+    int cached_vn=gl_c_vertices_nb,cached_cn=gl_c_colors_nb,cached_tn=gl_c_texcoords_nb;
+    lua_fbo *cached_fbo = main_fbo;
+    bool cached_measure = inst_measure;
+    GLuint tex=0, target=0, fbo=0;
+    glPushAttrib(GL_ALL_ATTRIB_BITS);
+    glPushClientAttrib(GL_CLIENT_ALL_ATTRIB_BITS);
+    glBindBuffer(GL_ARRAY_BUFFER,0);
+    glBindBuffer(GL_PIXEL_PACK_BUFFER,0);
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);
+    glPixelStorei(GL_PACK_ALIGNMENT,1);
+    glPixelStorei(GL_UNPACK_ALIGNMENT,1);
+    glUseProgram(0);
+    gl_c_shader=0;
+    glActiveTexture(GL_TEXTURE0);
+    glClientActiveTexture(GL_TEXTURE0);
+    gl_c_texture_unit=GL_TEXTURE0;
+    gl_c_texture=0;
+    main_fbo=NULL;
+    inst_measure=FALSE;
+
+    glGenTextures(1,&target);
+    glBindTexture(GL_TEXTURE_2D,target);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,W,H,0,GL_RGBA,GL_UNSIGNED_BYTE,NULL);
+    glGenFramebuffers(1,&fbo);
+    glBindFramebuffer(GL_FRAMEBUFFER,fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,target,0);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) goto restore;
+    glDrawBuffer(GL_COLOR_ATTACHMENT0);
+    glReadBuffer(GL_COLOR_ATTACHMENT0);
+    glGenTextures(1,&tex);
+    glBindTexture(GL_TEXTURE_2D,tex);
+    gl_c_texture=tex;
+    unsigned char source[8*8*4];
+    for (int i=0;i<64;++i) {
+        source[i*4]=(i*29)%256; source[i*4+1]=(i*37)%256;
+        source[i*4+2]=(i*17)%256; source[i*4+3]=(i*23)%256;
+    }
+    glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,8,8,0,GL_RGBA,GL_UNSIGNED_BYTE,source);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP_TO_EDGE);
+    test.texture=tex;
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvi(GL_TEXTURE_ENV,GL_TEXTURE_ENV_MODE,GL_MODULATE);
+    glDisable(GL_DEPTH_TEST); glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_ALPHA_TEST); glDisable(GL_FOG); glDisable(GL_LIGHTING); glDisable(GL_CULL_FACE);
+    glColorMask(GL_TRUE,GL_TRUE,GL_TRUE,GL_TRUE);
+    glEnable(GL_BLEND);
+    glEnableClientState(GL_VERTEX_ARRAY); glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+    glEnableClientState(GL_COLOR_ARRAY);
+    glViewport(0,0,W,H);
+    glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity(); glOrtho(0,W,H,0,-1001,1001);
+    glMatrixMode(GL_MODELVIEW); glPushMatrix(); glLoadIdentity();
+    glMatrixMode(GL_TEXTURE); glPushMatrix(); glLoadIdentity();
+    glMatrixMode(GL_MODELVIEW);
+    gl_c_vertices_ptr=gl_c_colors_ptr=gl_c_texcoords_ptr=NULL;
+    gl_c_vertices_nb=gl_c_colors_nb=gl_c_texcoords_nb=0;
+    while (glGetError()!=GL_NO_ERROR) {} /* isolate draw errors for this test */
+
+    for (int transform=0;transform<2;++transform) {
+        test.rotate=transform ? 17.25f : 0.f;
+        test.zoom=transform ? 1.13f : 1.f;
+        for (int blend=BLEND_NORMAL;blend<=BLEND_MIXED;++blend) {
+            test.blend_mode=blend;
+            for (int inst=0;inst<2;++inst) {
+                glMatrixMode(GL_MODELVIEW); glLoadIdentity();
+                glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+                glClearColor(.12f,.23f,.34f,.7f); glClear(GL_COLOR_BUFFER_BIT);
+                test.compact_batch=inst != 0;
+                particles_draw(&test,9.25f,5.5f,transform ? 1.07f : 1.f);
+                glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,inst ? b : a);
+            }
+            ++tested;
+            for (int px=0;px<W*H;++px) {
+                bool diff=FALSE;
+                for (int n=0;n<4;++n) {
+                    int delta=abs((int)a[4*px+n]-(int)b[4*px+n]);
+                    if (delta) { ++differing_channels; diff=TRUE; }
+                    if (delta>max_delta) max_delta=delta;
+                    sum_delta += delta;
+                }
+                if (diff) ++differing_pixels;
+            }
+        }
+    }
+    error=glGetError();
+    render_ok = error == GL_NO_ERROR && tested == 8;
+    glMatrixMode(GL_TEXTURE); glPopMatrix();
+    glMatrixMode(GL_MODELVIEW); glPopMatrix();
+    glMatrixMode(GL_PROJECTION); glPopMatrix();
+restore:
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,(GLuint)old_draw_fbo);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER,(GLuint)old_read_fbo);
+    if (fbo) glDeleteFramebuffers(1,&fbo);
+    if (target) glDeleteTextures(1,&target);
+    if (tex) glDeleteTextures(1,&tex);
+    glPopClientAttrib();
+    glPopAttrib();
+    glBindVertexArray((GLuint)old_vao);
+    glBindBuffer(GL_ARRAY_BUFFER,(GLuint)old_array);
+    glBindBuffer(GL_PIXEL_PACK_BUFFER,(GLuint)old_pack);
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER,(GLuint)old_unpack);
+    glUseProgram((GLuint)old_program);
+    glActiveTexture((GLenum)old_active);
+    glClientActiveTexture((GLenum)old_client_active);
+    glMatrixMode((GLenum)old_mode);
+    gl_c_shader=cached_shader; gl_c_texture=cached_texture;
+    gl_c_texture_unit=cached_unit;
+    gl_c_vertices_ptr=cached_v; gl_c_colors_ptr=cached_c; gl_c_texcoords_ptr=cached_t;
+    gl_c_vertices_nb=cached_vn; gl_c_colors_nb=cached_cn; gl_c_texcoords_nb=cached_tn;
+    main_fbo=cached_fbo; inst_measure=cached_measure;
+done:
+    free(test.instances);free(test.particles);free(test.vertices);free(test.colors);free(test.texcoords);
+    free(a);free(b);free(legacy_v);free(legacy_c);free(legacy_t);
+    if (test.lock) SDL_DestroyMutex(test.lock);
+    lua_pushboolean(L,render_ok && cpu_equal);
+    lua_pushboolean(L,cpu_equal);
+    lua_pushinteger(L,tested);
+    lua_pushinteger(L,test.batch_nb/4);
+    lua_pushinteger(L,differing_pixels);
+    lua_pushinteger(L,differing_channels);
+    lua_pushinteger(L,max_delta);
+    lua_pushnumber(L,(lua_Number)sum_delta);
+    lua_pushinteger(L,error);
+    return 9;
 }
 
 // Runs into main thread
@@ -610,65 +1166,7 @@ static int particles_emit(lua_State *L)
 			}
 			else
 			{
-				lua_getglobal(L, "__fcts");
-				lua_pushnumber(L, l->generator_ref);
-				lua_rawget(L, -2);
-				if (lua_isnil(L, -1)) { 
-//					printf("Particle emitter error %x (%d) is nil\n", (int)l, l->generator_ref); 
-				}
-				else {
-					lua_pushnumber(L, i);
-					if (lua_pcall(L, 1, 1, 0))
-					{
-//						printf("Particle emitter error %x (%d): %s\n", (int)l, l->generator_ref, lua_tostring(L, -1));
-						lua_pop(L, 1);
-					}
-				}
-				if (!lua_isnil(L, -1))
-				{
-					float life;
-					float trail;
-					getparticulefield(L, "trail", &trail); p->trail = trail;
-
-					getparticulefield(L, "life", &life); p->life = life;
-					getparticulefield(L, "size", &(p->size));
-					getparticulefield(L, "sizev", &(p->sizev));
-					getparticulefield(L, "sizea", &(p->sizea));
-
-					getparticulefield(L, "x", &(p->x));
-					getparticulefield(L, "xv", &(p->xv));
-					getparticulefield(L, "xa", &(p->xa));
-
-					getparticulefield(L, "y", &(p->y));
-					getparticulefield(L, "yv", &(p->yv));
-					getparticulefield(L, "ya", &(p->ya));
-
-					getparticulefield(L, "dir", &(p->dir));
-					getparticulefield(L, "dirv", &(p->dirv));
-					getparticulefield(L, "dira", &(p->dira));
-
-					getparticulefield(L, "vel", &(p->vel));
-					getparticulefield(L, "velv", &(p->velv));
-					getparticulefield(L, "vela", &(p->vela));
-
-					getparticulefield(L, "r", &(p->r));
-					getparticulefield(L, "rv", &(p->rv));
-					getparticulefield(L, "ra", &(p->ra));
-
-					getparticulefield(L, "g", &(p->g));
-					getparticulefield(L, "gv", &(p->gv));
-					getparticulefield(L, "ga", &(p->ga));
-
-					getparticulefield(L, "b", &(p->b));
-					getparticulefield(L, "bv", &(p->bv));
-					getparticulefield(L, "ba", &(p->ba));
-
-					getparticulefield(L, "a", &(p->a));
-					getparticulefield(L, "av", &(p->av));
-					getparticulefield(L, "aa", &(p->aa));
-				}
-				lua_pop(L, 1);
-				lua_pop(L, 1); // global table
+				te4_particle_generate(L, l->generator_ref, l->generator_packed, i, p);
 			}
 			p->ox = p->x;
 			p->oy = p->y;
@@ -682,9 +1180,61 @@ static int particles_emit(lua_State *L)
 	return 1;
 }
 
+/* The definition is also executed on the main thread to obtain texture
+ * and shader metadata. Protect the scope so a Lua error cannot leave the
+ * caller's gameplay stream switched to visual mode. */
+static int particles_visual_call(lua_State *L)
+{
+	luaL_checktype(L, 1, LUA_TFUNCTION);
+	int nargs = lua_gettop(L) - 1;
+	sfmt_enter_visual(0);
+	int status = lua_pcall(L, nargs, LUA_MULTRET, 0);
+	sfmt_leave_visual();
+	if (status) return lua_error(L);
+	return lua_gettop(L);
+}
+
+/* Benchmark-only: hold existing worker mutexes for a short protected
+ * snapshot restore, not for combat or rendering. The original engine's
+ * shared RNG can otherwise be modified during the state copy. */
+static int particles_fixture_call(lua_State *L)
+{
+	luaL_checktype(L, 1, LUA_TFUNCTION);
+	int nargs=lua_gettop(L)-1;
+	for (int i=0;i<nb_threads;i++) SDL_mutexP(threads[i].lock);
+	int status=lua_pcall(L,nargs,LUA_MULTRET,0);
+	for (int i=nb_threads-1;i>=0;i--) SDL_mutexV(threads[i].lock);
+	if (status) return lua_error(L);
+	return lua_gettop(L);
+}
+
+/* Test-only read of queued nodes; never walks the worker-owned list. */
+static int particles_fixture_pending(lua_State *L)
+{
+	int count=0;
+	for (int i=0;i<nb_threads;i++) {
+		particle_thread *pt=&threads[i];
+		if (!pt->pending_lock) continue;
+		SDL_mutexP(pt->pending_lock);
+		for (plist *l=pt->pending_head;l;l=l->next) ++count;
+		SDL_mutexV(pt->pending_lock);
+	}
+	lua_pushboolean(L,async_submit);
+	lua_pushinteger(L,count);
+	return 2;
+}
+
 static const struct luaL_Reg particleslib[] =
 {
 	{"newEmitter", particles_new},
+	{"fixtureCall", particles_fixture_call},
+	{"fixtureLocks", particles_fixture_locks},
+	{"fixturePending", particles_fixture_pending},
+	{"fixtureVisual", particles_fixture_visual},
+	{"fixtureVisualFrame", particles_fixture_visual_frame},
+    {"fixtureInstanceStats", particles_fixture_instance_stats},
+    {"fixtureInstancePixelCheck", particles_fixture_instance_pixel_check},
+	{"visualCall", particles_visual_call},
 	{"defineFramebuffer", particles_main_fbo},
 	{"flushLast", particles_flush_last},
 	{"drawAlterings", particles_draw_last},
@@ -696,6 +1246,7 @@ static const struct luaL_Reg particles_reg[] =
 	{"__gc", particles_free},
 	{"toScreen", particles_to_screen},
 	{"isAlive", particles_is_alive},
+	{"stats", particles_stats},
 	{"setSub", particles_set_sub},
 	{"shift", particles_shift},
 	{"die", particles_die},
@@ -923,13 +1474,21 @@ void thread_particle_init(particle_thread *pt, plist *l)
 	lua_pushstring(L, "engine");
 	lua_gettable(L, -2);
 	ps->engine = lua_tonumber(L, -1); lua_pop(L, 1);
+    if (ps->instance_requested && ps->engine == ENGINE_POINTS)
+        ps->instances = calloc(nb, sizeof(particle_instance));
 
 	lua_pushstring(L, "blend_mode");
 	lua_gettable(L, -2);
 	ps->blend_mode = lua_tonumber(L, -1); lua_pop(L, 1);
 
-	lua_pushstring(L, "generator");
-	lua_gettable(L, -2);
+	// Prefer a versioned, allocation-free positional callback when provided.
+	// Old scripts and older engines still use the named-table callback.
+	lua_getfield(L, -1, "generator_packed_v1");
+	l->generator_packed = lua_isfunction(L, -1);
+	if (!l->generator_packed) {
+		lua_pop(L, 1);
+		lua_getfield(L, -1, "generator");
+	}
 	if (lua_isnil(L, -1))
 	{
 		lua_pop(L, 1);
@@ -1045,18 +1604,38 @@ plist * thread_particle_die(particle_thread *pt, plist *l)
 
 	if (ps)
 	{
+		SDL_mutexP(ps->lock);
 		if (ps->texcoords) { free(ps->texcoords); ps->texcoords = NULL; }
 		if (ps->vertices) { free(ps->vertices); ps->vertices = NULL; }
 		if (ps->colors) { free(ps->colors); ps->colors = NULL; }
 		if (ps->particles) { free(ps->particles); ps->particles = NULL; }
+		if (ps->instances) { free(ps->instances); ps->instances = NULL; }
 		free_emitter_definition(ps);
 		ps->init = FALSE;
 		ps->alive = FALSE;
 		ps->l = NULL;
+		SDL_mutexV(ps->lock);
 	}
 
 	free(l);
 	return lnext;
+}
+
+/* Caller holds pt->lock, so GC cannot invalidate a node while it moves
+ * from the producer queue into the worker-owned list. Main-thread enqueue
+ * never grabs pt->lock in queue mode. Preserve newest-first insertion
+ * order, matching successive legacy head insertions. */
+static void thread_drain_pending(particle_thread *pt)
+{
+	if (!async_submit || !pt->pending_lock) return;
+	SDL_mutexP(pt->pending_lock);
+	plist *head=pt->pending_head, *tail=pt->pending_tail;
+	pt->pending_head=pt->pending_tail=NULL;
+	SDL_mutexV(pt->pending_lock);
+	if (head) {
+		tail->next=pt->list;
+		pt->list=head;
+	}
 }
 
 // Runs on particles thread
@@ -1064,6 +1643,8 @@ int thread_particles(void *data)
 {
 	particle_thread *pt = (particle_thread*)data;
 
+	/* This must precede Lua setup and all native/default emission. */
+	sfmt_enter_visual((uint32_t)pt->id + 1);
 	lua_State *L = lua_open();  /* create state */
 	lua_pushlightuserdata(L, pt);
 	lua_setglobal(L, "__threaddata");
@@ -1100,6 +1681,7 @@ int thread_particles(void *data)
 		if (!pt->running) break;
 
 		SDL_mutexP(pt->lock);
+		thread_drain_pending(pt);
 		int nb = 0;
 		l = pt->list;
 		prev = NULL;
@@ -1124,6 +1706,17 @@ int thread_particles(void *data)
 				l = lnext;
 			}
 			nb++;
+			/* Only the worker changes active-list links in queue mode.
+			 * During this handoff, GC may null a node's ps, but not free
+			 * any node; no ps pointers survive from the previous emitter.
+			 * Legacy producer insertion must still hold the entire list.
+			 * Yield only when a main-thread lifetime waiter exists. */
+			if (l && async_submit && pt->pending_lock && gc_yield &&
+			    SDL_AtomicGet(&gc_waiters)>0) {
+				SDL_mutexV(pt->lock);
+				SDL_Delay(0);
+				SDL_mutexP(pt->lock);
+			}
 		}
 //		printf("Particles thread %d has %d systems\n", pt->id, nb);
 		SDL_mutexV(pt->lock);
@@ -1133,6 +1726,7 @@ int thread_particles(void *data)
 
 	// Cleanup
 	SDL_mutexP(pt->lock);
+	thread_drain_pending(pt);
 	l = pt->list;
 	while (l)
 		l = thread_particle_die(pt, l);
@@ -1141,8 +1735,10 @@ int thread_particles(void *data)
 	lua_close(L);
 
 	SDL_DestroySemaphore(pt->keyframes);
+	if (pt->pending_lock) SDL_DestroyMutex(pt->pending_lock);
 	SDL_DestroyMutex(pt->lock);
 	printf("Cleaned up particle thread %d\n", pt->id);
+	sfmt_leave_visual();
 
 	return(0);
 }
@@ -1163,18 +1759,31 @@ void thread_add(particles_type *ps)
 {
 	particle_thread *pt = &threads[cur_thread];
 
-	// Insert it in the head of the list
-	SDL_mutexP(pt->lock);
+	/* Prepare the entire node before publishing it. ps->thread_lock remains
+	 * the worker's lifetime/destruction mutex; pending_lock protects only
+	 * the producer queue. A main-thread GC before worker initialization
+	 * can still null l->ps exactly as with the legacy list. */
 	plist *l = malloc(sizeof(plist));
 	ps->thread_lock = pt->lock;
 	l->ps = ps;
 	l->generator_ref = LUA_NOREF;
+	l->generator_packed = FALSE;
 	l->updator_ref = LUA_NOREF;
 	l->emit_ref = LUA_NOREF;
-	l->next = pt->list;
-	pt->list = l;
-	ps->l = l;
-	SDL_mutexV(pt->lock);
+	if (async_submit && pt->pending_lock) {
+		fixture_lock(pt->pending_lock,&fixture_wait_add,&fixture_add_calls);
+		ps->l = l;
+		l->next = pt->pending_head;
+		if (!pt->pending_head) pt->pending_tail = l;
+		pt->pending_head = l;
+		SDL_mutexV(pt->pending_lock);
+	} else {
+		fixture_lock(pt->lock,&fixture_wait_add,&fixture_add_calls);
+		ps->l = l;
+		l->next = pt->list;
+		pt->list = l;
+		SDL_mutexV(pt->lock);
+	}
 
 //	printf("New particles registered on thread %d: %s\n", cur_thread, ps->name_def);
 
@@ -1222,6 +1831,13 @@ void create_particles_thread()
 		free_particles_thread();
 	}
 
+	const char *queue_mode = SDL_getenv("TE4_PARTICLE_QUEUE");
+	async_submit = !(queue_mode && !strcmp(queue_mode,"legacy"));
+	const char *gc_yield_mode = SDL_getenv("TE4_PARTICLE_GC_YIELD");
+	gc_yield = !(gc_yield_mode && !strcmp(gc_yield_mode,"0"));
+	SDL_AtomicSet(&gc_waiters,0);
+	printf("Particle submission: %s; GC handoff: %s\n",
+	       async_submit ? "queued" : "legacy", async_submit && gc_yield ? "enabled" : "disabled");
 	MAX_THREADS = nb_cpus - 1;
 	MAX_THREADS = (MAX_THREADS < 1) ? 1 : MAX_THREADS;
 	//MAX_THREADS = 1;
@@ -1236,6 +1852,9 @@ void create_particles_thread()
 		pt->id = nb_threads++;
 		pt->list = NULL;
 		pt->lock = SDL_CreateMutex();
+		pt->pending_lock = async_submit ? SDL_CreateMutex() : NULL;
+		pt->pending_head = pt->pending_tail = NULL;
+		if (async_submit && !pt->pending_lock) printf("Particle queue mutex unavailable, legacy insertion on worker %d\n", i);
 		pt->keyframes = SDL_CreateSemaphore(0);
 		pt->running = TRUE;
 

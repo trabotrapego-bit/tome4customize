@@ -897,7 +897,7 @@ function _M:makeAmbientSounds(level, t)
 	end
 end
 
-function _M:playAmbientSounds(level, s, nb_keyframes)
+local function playAmbientSoundsVisual(self, level, s, nb_keyframes)
 	for i = 1, #s do
 		local data = s[i]
 
@@ -919,6 +919,10 @@ function _M:playAmbientSounds(level, s, nb_keyframes)
 			end
 		end
 	end
+end
+
+function _M:playAmbientSounds(level, s, nb_keyframes)
+	return rng.visual(playAmbientSoundsVisual, self, level, s, nb_keyframes)
 end
 
 --------------------------------------------------------------------

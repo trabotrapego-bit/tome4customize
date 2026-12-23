@@ -88,7 +88,12 @@ function _M:loaded()
 		local t = self.args
 		local _
 		setfenv(f, setmetatable(t, {__index=_G}))
-		_, _ , _, gl, _ = f()
+		-- Particle definitions can also draw RNG while finding visual metadata.
+		if core.particles.visualCall then
+			_, _ , _, gl, _ = core.particles.visualCall(f)
+		else
+			_, _ , _, gl, _ = f() -- compatibility with older native binaries
+		end
 		setmetatable(t, nil)
 		if not bytecode then
 			bytecode = string.dump(f)

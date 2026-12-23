@@ -1,0 +1,22 @@
+{
+  "executable": "t-engine",
+  "new_seconds": 19.192,
+  "reload_seconds": 10.038,
+  "combat_regression": "PASS",
+  "save_crc": [
+    "game.teag",
+    "world.teaw"
+  ],
+  "reload": "PASS",
+  "packed_particle": "not requested",
+  "rng_isolation": "PASS",
+  "density": 25,
+  "rng_markers": [
+    "[OH RNG] nested visual and error restoration PASS",
+    "[OH RNG] pending cancellation queued PASS\t0\t128",
+    "[OH RNG] real emitter definitions PASS\t25",
+    "[OH RNG] worker progress\t25\t1\t12\t12\t12",
+    "[OH RNG] pending cancellation drained PASS\t0",
+    "[OH RNG] worker paths PASS\t25\t1\t12\t12\t12"
+  ]
+}

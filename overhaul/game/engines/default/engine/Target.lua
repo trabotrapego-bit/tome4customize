@@ -632,6 +632,38 @@ _M.types_def = {
 	triangle = function(dest, src) dest.triangle = src.tri_points dest.triangle_mode = src.tri_src end,
 }
 
+-- AI previews pass an already-expanded targeting table through getType again.
+-- Only skip the second defaults/handler construction when every affected
+-- field already exists and all stock handlers are still installed. No target,
+-- geometry, hook result, or mutable targeting table is retained.
+local stock_types = {}
+local stock_type_count = 0
+for k, v in pairs(_M.types_def) do stock_types[k] = v stock_type_count = stock_type_count + 1 end
+local stock_table_update = table.update
+local resolved_fields = {
+	hit = {}, bolt = {"stop_block"}, beam = {"line"}, ball = {"ball"},
+	cone = {"cone", "cone_angle"}, widebeam = {"widebeam", "line"},
+	triangle = {"triangle", "triangle_mode"},
+}
+_M.__fast_resolved_targets = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_projection)
+
+local function alreadyResolved(self, t)
+	-- Includes false flags: table.update deliberately leaves booleans alone.
+	if table.update ~= stock_table_update or t.range == nil or t.selffire == nil or t.friendlyfire == nil or t.actorblock == nil
+		or not t.block_path or not t.block_radius then return false end
+	local fields = resolved_fields[t.type]
+	if not fields then return false end -- wall (hex mutates src), unknown or compound types
+	for i = 1, #fields do if t[fields[i]] == nil then return false end end
+	local count = 0
+	for k, v in pairs(self.types_def) do
+		if stock_types[k] ~= v then return false end
+		count = count + 1
+	end
+	if count ~= stock_type_count then return false end
+	for k in pairs(self.defaults) do if t[k] == nil then return false end end
+	return true
+end
+
 --- Interpret a targeting table, applying default fields needed by ActorProject and realDisplay
 -- @param t = targeting table to be interpreted/updated, containing specific target parameters
 -- @param t.type = string target geometric type, populates other default variables (see below), defined types:
@@ -675,6 +707,7 @@ function _M:getType(t)
 
 	-- Add the default values
 	t = table.clone(t)
+	if _M.__fast_resolved_targets and t.block_path and t.block_radius and alreadyResolved(self, t) then return t end
 	-- Default type def
 	local target_type = {
 		range = 20,

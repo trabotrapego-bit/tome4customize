@@ -1,0 +1,1098 @@
+diff --git a/overhaul/CMakeLists.txt b/overhaul/CMakeLists.txt
+new file mode 100644
+index 00000000..ccbae606
+--- /dev/null
++++ b/overhaul/CMakeLists.txt
+@@ -0,0 +1,129 @@
++cmake_minimum_required(VERSION 3.20)
++project(TEngine4 LANGUAGES C CXX ASM)
++
++# First supported target: native Linux x86-64. Keep the established Windows
++# build entrypoint until its resource embedding and regression suite are ported.
++if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$" OR CMAKE_CROSSCOMPILING)
++  message(FATAL_ERROR "This CMake baseline currently supports native Linux x86-64; use the existing Windows build for Windows.")
++endif()
++find_package(Python3 REQUIRED COMPONENTS Interpreter)
++find_package(Threads REQUIRED)
++
++set(CMAKE_C_STANDARD 11)
++set(CMAKE_CXX_STANDARD 11)
++set(CMAKE_C_EXTENSIONS ON)
++set(CMAKE_CXX_EXTENSIONS ON)
++set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
++set(SRC "${CMAKE_CURRENT_SOURCE_DIR}/src")
++set(TE4_LUAJIT21_ROOT "" CACHE PATH "Prepared optional LuaJIT 2.1 source root")
++if(TE4_LUAJIT21_ROOT)
++  set(JIT "${TE4_LUAJIT21_ROOT}")
++  if(NOT EXISTS "${JIT}/src/libluajit.a")
++    message(FATAL_ERROR "Prepare the pinned LuaJIT candidate with tools/linux/prepare_luajit21.py first.")
++  endif()
++  add_library(te4-luajit21 STATIC IMPORTED)
++  set_target_properties(te4-luajit21 PROPERTIES IMPORTED_LOCATION "${JIT}/src/libluajit.a")
++  set(JIT_LINK te4-luajit21)
++else()
++  set(JIT "${SRC}/luajit2")
++endif()
++set(GEN "${CMAKE_CURRENT_BINARY_DIR}/luajit-generated")
++file(MAKE_DIRECTORY "${GEN}")
++
++# Explicit file-system dependencies; allow a normal distro installation or an
++# isolated prefix via CMAKE_PREFIX_PATH.
++find_path(SDL2_INCLUDE SDL.h PATH_SUFFIXES SDL2 REQUIRED)
++find_path(SDL2_CONFIG_INCLUDE SDL2/_real_SDL_config.h PATH_SUFFIXES x86_64-linux-gnu)
++find_path(GL_INCLUDE GL/gl.h REQUIRED)
++find_path(X11_INCLUDE X11/Xlib.h REQUIRED)
++find_path(AL_INCLUDE AL/al.h REQUIRED)
++find_path(VORBIS_INCLUDE vorbis/vorbisfile.h REQUIRED)
++find_path(PNG_INCLUDE png.h PATH_SUFFIXES libpng16 REQUIRED)
++foreach(lib SDL2 SDL2_image SDL2_ttf GL GLU openal vorbisfile png16)
++  find_library(TE4_LIB_${lib} NAMES ${lib} REQUIRED)
++  list(APPEND TE4_DEPS "${TE4_LIB_${lib}}")
++endforeach()
++
++if(NOT TE4_LUAJIT21_ROOT)
++add_executable(te4-minilua "${JIT}/src/host/minilua.c")
++target_link_libraries(te4-minilua PRIVATE m)
++file(GLOB BUILDMV_SOURCES CONFIGURE_DEPENDS "${JIT}/src/host/buildvm*.c")
++add_custom_command(OUTPUT "${GEN}/buildvm_arch.h"
++  COMMAND te4-minilua "${JIT}/dynasm/dynasm.lua" -D P64 -D JIT -D FFI -D FPU -D HFABI -D VER= -o "${GEN}/buildvm_arch.h" "${JIT}/src/vm_x86.dasc"
++  DEPENDS te4-minilua "${JIT}/src/vm_x86.dasc" "${JIT}/dynasm/dynasm.lua" "${JIT}/dynasm/dasm_x86.lua"
++  VERBATIM)
++add_executable(te4-buildvm ${BUILDMV_SOURCES} "${GEN}/buildvm_arch.h")
++target_include_directories(te4-buildvm PRIVATE "${GEN}" "${JIT}/src" "${JIT}/dynasm")
++target_compile_options(te4-buildvm PRIVATE -fno-strict-aliasing)
++set(JIT_LIB_INPUTS)
++foreach(lib base math bit string table io os package debug jit ffi)
++  list(APPEND JIT_LIB_INPUTS "${JIT}/src/lib_${lib}.c")
++endforeach()
++foreach(mode bcdef ffdef libdef recdef)
++  add_custom_command(OUTPUT "${GEN}/lj_${mode}.h"
++    COMMAND te4-buildvm -m ${mode} -o "${GEN}/lj_${mode}.h" ${JIT_LIB_INPUTS}
++    DEPENDS te4-buildvm ${JIT_LIB_INPUTS} VERBATIM)
++  list(APPEND JIT_GENERATED "${GEN}/lj_${mode}.h")
++endforeach()
++add_custom_command(OUTPUT "${GEN}/lj_folddef.h"
++  COMMAND te4-buildvm -m folddef -o "${GEN}/lj_folddef.h" "${JIT}/src/lj_opt_fold.c"
++  DEPENDS te4-buildvm "${JIT}/src/lj_opt_fold.c" VERBATIM)
++add_custom_command(OUTPUT "${GEN}/lj_vm.s"
++  COMMAND te4-buildvm -m elfasm -o "${GEN}/lj_vm.s"
++  DEPENDS te4-buildvm VERBATIM)
++list(APPEND JIT_GENERATED "${GEN}/lj_folddef.h" "${GEN}/lj_vm.s")
++add_custom_target(te4-jit-generated DEPENDS ${JIT_GENERATED})
++endif()
++
++file(GLOB ENGINE CONFIGURE_DEPENDS "${SRC}/*.c")
++set(THIRDPARTY)
++foreach(dir physfs physfs/archivers zlib luasocket fov lpeg luaprofiler libtcod_import expat lxp luamd5 lzlib bzip2)
++  file(GLOB files CONFIGURE_DEPENDS "${SRC}/${dir}/*.c")
++  list(APPEND THIRDPARTY ${files})
++endforeach()
++list(REMOVE_ITEM THIRDPARTY "${SRC}/luasocket/wsocket.c")
++list(APPEND THIRDPARTY "${SRC}/physfs/platform/unix.c" "${SRC}/physfs/platform/posix.c" "${SRC}/utf8proc/utf8proc.c")
++file(GLOB WFC CONFIGURE_DEPENDS "${SRC}/wfc/*.cpp")
++if(NOT TE4_LUAJIT21_ROOT)
++  file(GLOB JIT_SOURCES CONFIGURE_DEPENDS "${JIT}/src/lj_*.c" "${JIT}/src/lib_*.c")
++  list(APPEND THIRDPARTY ${JIT_SOURCES} "${GEN}/lj_vm.s")
++endif()
++add_library(te4-runtime STATIC ${THIRDPARTY} ${WFC})
++if(NOT TE4_LUAJIT21_ROOT)
++  add_dependencies(te4-runtime te4-jit-generated)
++endif()
++
++file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/build/options.lua" CORE_LINE REGEX "^TE4CORE_VERSION = [0-9]+")
++string(REGEX REPLACE "^TE4CORE_VERSION = ([0-9]+).*" "\\1" TE4_CORE "${CORE_LINE}")
++add_executable(t-engine ${ENGINE})
++foreach(target te4-runtime t-engine)
++  target_include_directories(${target} PRIVATE "${SRC}" "${SRC}/fov" "${SRC}/expat" "${SRC}/lxp" "${SRC}/libtcod_import" "${SRC}/physfs" "${SRC}/zlib" "${SRC}/bzip2" "${JIT}/src" "${JIT}/dynasm" "${GEN}" "${SDL2_INCLUDE}" "${GL_INCLUDE}" "${X11_INCLUDE}" "${AL_INCLUDE}" "${VORBIS_INCLUDE}" "${PNG_INCLUDE}")
++  if(SDL2_CONFIG_INCLUDE)
++    target_include_directories(${target} PRIVATE "${SDL2_CONFIG_INCLUDE}")
++  endif()
++  target_compile_definitions(${target} PRIVATE GLEW_STATIC SELFEXE_LINUX TE4CORE_VERSION=${TE4_CORE} TENGINE_HOME_PATH=".t-engine" PHYSFS_SUPPORTS_ZIP HAVE_MEMMOVE HAVE_UNISTD_H)
++  target_compile_options(${target} PRIVATE "-iquote${SRC}/luasocket" -fno-strict-aliasing -fcommon "$<$<COMPILE_LANGUAGE:C>:-fgnu89-inline>" "$<$<COMPILE_LANGUAGE:C>:-Wno-error=incompatible-pointer-types>" "$<$<COMPILE_LANGUAGE:C>:-Wno-error=int-conversion>")
++endforeach()
++# These compatibility flags are confined to the original translation units;
++# new code should not rely on them.
++set_source_files_properties("${SRC}/wfc/lua_wfc.cpp" PROPERTIES COMPILE_OPTIONS -fpermissive)
++# Legacy source calls this before its prototype. Keep the declaration local
++# to the one translation unit until the native interface cleanup.
++set_source_files_properties("${SRC}/particles.c" PROPERTIES COMPILE_OPTIONS "-include;${CMAKE_CURRENT_SOURCE_DIR}/cmake/particle-decl.h")
++target_link_libraries(t-engine PRIVATE te4-runtime ${JIT_LINK} ${TE4_DEPS} Threads::Threads "${CMAKE_DL_LIBS}" m)
++target_link_options(t-engine PRIVATE -Wl,-E)
++target_compile_definitions(t-engine PRIVATE "$<$<CONFIG:Debug>:TE4_LUA_ALLOW_GENERIC_IO>")
++
++# Preserve the upstream self-extracting bootstrap layout. The packaged binary
++# goes under bin/Debug, so bootstrap identifies the unpacked game root.
++if(TE4_LUAJIT21_ROOT)
++  set(TE4_PACKAGED "${CMAKE_CURRENT_SOURCE_DIR}/bin/Debug/t-engine-luajit21")
++else()
++  set(TE4_PACKAGED "${CMAKE_CURRENT_SOURCE_DIR}/bin/Debug/t-engine")
++endif()
++add_custom_command(OUTPUT "${TE4_PACKAGED}"
++  COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/pack_boot.py" "$<TARGET_FILE:t-engine>" "${CMAKE_CURRENT_SOURCE_DIR}/bootstrap/boot.lua" "${TE4_PACKAGED}"
++  DEPENDS t-engine "${CMAKE_CURRENT_SOURCE_DIR}/bootstrap/boot.lua" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/pack_boot.py"
++  VERBATIM)
++add_custom_target(te4-package ALL DEPENDS "${TE4_PACKAGED}")
++
+diff --git a/overhaul/benchmarks/randboss/arena.lua b/overhaul/benchmarks/randboss/arena.lua
+index 920041d5..ab5bcb1b 100644
+--- a/overhaul/benchmarks/randboss/arena.lua
++++ b/overhaul/benchmarks/randboss/arena.lua
+@@ -6 +6,2 @@ local Map = require "engine.Map"
+-local now, stats = core.game.benchClock, core.game.benchStats
++local now = core.game.benchClock or core.game.getTime
++local stats = core.game.benchStats or function() return 0,0,0,0,0,0,0,0,0 end
+@@ -12 +13,24 @@ local function flush(...) emit(...) stats() end
+-local function populate(n,seed)
++-- Runtime test closures are deliberately installed AFTER a fixture is loaded.
++local function installSpectator(g,p)
++    -- Rank > 3 deaths award the player XP even when somebody else makes the kill.
++    p.gainExp=function() end
++    -- An artifact dropped by a dying boss can grant lore to the spectator.
++    local learn=g.party.learnLore
++    g.party.learnLore=function(self,id,nopopup,silent,nostop,...)
++        return learn(self,id,true,silent,true,...)
++    end
++    p.act=function(self) self:useEnergy() end
++    p.playerFOV=function() end
++    g.updateFOV=function() end
++end
++
++local function registerFactions(n)
++    local factions={}
++    for i=1,n do
++        factions[i]=Faction:add{name="Arena "..i, short_name="arena-"..i}
++        for j=1,i-1 do Faction:setInitialReaction(factions[i],factions[j],-100,true) end
++    end
++    return factions
++end
++
++local function populate(n,seed,fixture)
+@@ -43,10 +67 @@ local function populate(n,seed)
+-    -- Rank > 3 deaths award the player XP even when somebody else makes the kill.
+-    p.gainExp=function() end
+-    -- An artifact dropped by a dying boss can grant lore to the spectator.
+-    local learn=g.party.learnLore
+-    g.party.learnLore=function(self,id,nopopup,silent,nostop,...)
+-        return learn(self,id,true,silent,true,...)
+-    end
+-    p.act=function(self) self:useEnergy() end
+-    p.playerFOV=function() end
+-    g.updateFOV=function() end
++    if not fixture then installSpectator(g,p) end
+@@ -74,5 +89 @@ local function populate(n,seed)
+-    local factions,roster={},{}
+-    for i=1,n do
+-        factions[i]=Faction:add{name="Arena "..i, short_name="arena-"..i}
+-        for j=1,i-1 do Faction:setInitialReaction(factions[i],factions[j],-100,true) end
+-    end
++    local factions,roster=registerFactions(n),{}
+@@ -81 +92 @@ local function populate(n,seed)
+-    emit("RENDERER",core.game.benchRenderer())
++    emit("RENDERER",core.game.benchRenderer and core.game.benchRenderer() or "unprofiled")
+@@ -99,0 +111 @@ local function populate(n,seed)
++        if fixture then b.arena_slot=i end
+@@ -249 +261 @@ end
+-return run
++return run, {populate=populate, installSpectator=installSpectator, registerFactions=registerFactions}
+diff --git a/overhaul/benchmarks/randboss/fixture.lua b/overhaul/benchmarks/randboss/fixture.lua
+new file mode 100644
+index 00000000..a81e0b36
+--- /dev/null
++++ b/overhaul/benchmarks/randboss/fixture.lua
+@@ -0,0 +1,186 @@
++-- Disposable normal-save fixture. GPL-3.0-or-later.
++local _,arena=assert(loadfile("/bootstrap/arena.lua"))()
++local Faction=require "engine.Faction"
++local Map=require "engine.Map"
++local md5=require "md5"
++local function log(...) print("@@FIXTURE",...) end
++local function scalar(v)
++    local t=type(v)
++    if t=="number" then return ("%.17g"):format(v) end
++    if t=="boolean" or t=="string" then return tostring(v) end
++    return ""
++end
++-- Canonical small tables (no entity identities, pointer addresses or function
++-- bytecode); the host separately checks the byte-identical save archive.
++local function record(v,depth)
++    if type(v)~="table" or depth<=0 then return scalar(v) end
++    local out={}
++    for k,x in pairs(v) do
++        if type(k)=="string" or type(k)=="number" then
++            local t=type(x)
++            if t=="string" or t=="number" or t=="boolean" or (t=="table" and depth>1 and not x.__CLASSNAME) then
++                out[#out+1]=type(k)..":"..tostring(k).."="..record(x,depth-1)
++            end
++        end
++    end
++    table.sort(out)
++    return "{"..table.concat(out,";").."}"
++end
++local function roster(n)
++    local r={}
++    for _,a in ipairs(game.level.e_array) do
++        if a.arena_slot then assert(not r[a.arena_slot],"duplicate slot"); r[a.arena_slot]=a end
++    end
++    for i=1,n do
++        local a=assert(r[i],"missing boss "..i)
++        assert(a.level==50 and a.randboss and a.faction=="arena-"..i and not a.dead,"invalid boss "..i)
++        assert(game.level:hasEntity(a) and game.level.map(a.x,a.y,Map.ACTOR)==a,"bad map actor "..i)
++    end
++    return r
++end
++local function actorLine(a,full)
++    local out={tostring(a.arena_slot or ""),scalar(a.name),scalar(a.subtype),
++        scalar(a.x),scalar(a.y),scalar(a.life),scalar(a.max_life),scalar(a.level),
++        scalar(a.dead),scalar(a.faction),scalar(a.ai),scalar(a.energyBase),record(a.energy,1),
++        record(a.talents_cd,1),record(a.sustain_talents,1)}
++    if full then
++        out[#out+1]=record(a.descriptor,3)
++        out[#out+1]=record(a.talents,1)
++        out[#out+1]=record(a.stats,1)
++        for k,inv in pairs(a.inven or {}) do
++            if type(k)=="number" and type(inv)=="table" then
++                local items={}
++                for i,o in ipairs(inv) do
++                    items[#items+1]=table.concat({i,scalar(o.name),scalar(o.define_as),
++                        scalar(o.material_level),scalar(o.type),scalar(o.subtype),
++                        record(o.combat,3),record(o.wielder,3)},":")
++                end
++                out[#out+1]="inv"..k.."="..table.concat(items,"|")
++            end
++        end
++        -- Inventory ids are keyed in a Lua hash table, so sort the records.
++        table.sort(out)
++    end
++    return table.concat(out,"\t")
++end
++local function state(r,full)
++    local lines,order={},{}
++    local alive,actors,projectiles=0,0,0
++    for i,a in ipairs(r) do
++        lines[#lines+1]=i.."|"..actorLine(a,full)
++        if not a.dead and game.level:hasEntity(a) then alive=alive+1 end
++    end
++    for _,a in ipairs(game.level.e_array) do
++        if a.__is_actor then actors=actors+1
++        elseif a.__CLASSNAME=="mod.class.Projectile" then projectiles=projectiles+1 end
++        if a.arena_slot then order[#order+1]=a.arena_slot
++        elseif a.__is_actor then order[#order+1]=actorLine(a,false) end
++    end
++    local digest=md5.sumhexa(table.concat(lines,"\n").."\nORDER:"..table.concat(order,"|"))
++    return digest,alive,actors,projectiles,#game.level.map.effects
++end
++local function save(n,seed)
++    assert(game.save_name=="ArenaObserver","fixture must use the isolated observer")
++    game.paused=true
++    -- Schedule after the birth screen's initial automatic save and UI loading.
++    game:onTickEnd(function()
++        local r=arena.populate(n,seed,true)
++        game.paused=true
++        assert(game.player:enoughEnergy(),"observer would auto-unpause")
++        local digest,alive=state(r,true)
++        assert(alive==n)
++        local snapshot=rng.getState()
++        local f={version=1,n=n,seed=seed,turn=game.turn,rng=snapshot,pre_digest=digest}
++        game.level.arena_fixture=f
++        log("SAVED_STATE",n,f.turn,digest,md5.sumhexa(snapshot))
++        game:saveGame()
++        savefile_pipe:forceWait()
++        assert(game.turn==f.turn,"simulation advanced during fixture save")
++        log("SAVE_DONE",n,f.turn)
++        core.game.exit_engine()
++    end)
++end
++local function resume(ticks)
++    assert(game.save_name=="ArenaObserver","fixture must use the isolated observer")
++    local f=assert(game.level.arena_fixture,"fixture metadata missing")
++    assert(f.version==1 and game.turn==f.turn,"fixture turn mismatch")
++    game.paused=true
++    assert(game.player:enoughEnergy(),"observer would auto-unpause")
++    arena.registerFactions(f.n)
++    local r=roster(f.n)
++    local pairs_checked=0
++    for _,a in ipairs(r) do for _,b in ipairs(r) do
++        if a~=b then assert(a:reactionToward(b)<0,"lost hostile faction"); pairs_checked=pairs_checked+1 end
++    end end
++    arena.installSpectator(game,game.player)
++    local pre_digest=f.pre_digest
++    local digest,alive,actors,projectiles,effects=state(r,true)
++    assert(alive==f.n and pairs_checked==f.n*(f.n-1))
++    -- Explicitly restore the exact SFMT state AFTER deserialization and UI
++    -- initialization. Stock game RNG is seeded from wall-clock at startup.
++    local locked=core.particles.fixtureCall or function(fn) return fn() end
++    local function captureRestore()
++        rng.setState(f.rng)
++        assert(rng.getState()==f.rng,"RNG restore mismatch")
++        return md5.sumhexa(rng.getState())
++    end
++    local rng_hash=locked(captureRestore)
++    math.randomseed(f.seed)
++    log("READY",f.n,f.turn,pre_digest,digest,rng_hash,pairs_checked,config.settings.particles_density)
++    log("TRACE",0,digest,rng_hash,alive,actors,projectiles,effects)
++    local initial=f.turn
++    local original=game.tick
++    local original_display=game.display
++    local trace_at={[1]=true,[10]=true,[20]=true,[30]=true,[60]=true,[90]=true,[120]=true}
++    local clock=assert(core.game.fixtureClock, "benchmark high-resolution clock missing")
++    local last,depth=0,0
++    local logic_ms,display_ms,frames,diagnostic_ms=0,0,0,0
++    local step_rows={}
++    core.game.forbidIdleMode(true)
++    local start=clock()
++    game.display=function(self,...)
++        local t=clock()
++        local results={original_display(self,...)}
++        display_ms=display_ms+clock()-t
++        frames=frames+1
++        return unpack(results)
++    end
++    game.tick=function(self)
++        depth=depth+1
++        local t=clock()
++        local result=original(self)
++        local dt=clock()-t
++        depth=depth-1
++        if depth>0 then return result end
++        logic_ms=logic_ms+dt
++        local step=self.turn-initial
++        step_rows[#step_rows+1]={step,dt}
++        if step~=last and (trace_at[step] or step==ticks) then
++            local trace_start=clock()
++            local dh,a,b,c,e=state(r,false)
++            -- Only snapshot outside the timed tick; short worker synchronization
++            -- prevents reading the legacy shared SFMT state during a write.
++            local rh=locked(function() return md5.sumhexa(rng.getState()) end)
++            log("TRACE",step,dh,rh,a,b,c,e)
++            diagnostic_ms=diagnostic_ms+clock()-trace_start
++        end
++        last=step
++        if step>=ticks then
++            local wall=clock()-start-diagnostic_ms
++            self.paused=true
++            game.display=original_display
++            for _,v in ipairs(step_rows) do log("TIMING_STEP",v[1],("%.6f"):format(v[2])) end
++            log("TIMING_SUMMARY",step,("%.6f"):format(wall),("%.6f"):format(logic_ms),
++                ("%.6f"):format(display_ms),frames,("%.6f"):format(diagnostic_ms))
++            log("DONE",step)
++            core.game.exit_engine()
++            return true
++        end
++        if #self.dialogs>0 then error("battle interrupted by dialog") end
++        self.paused=false
++        return false
++    end
++    game.paused=false
++    core.game.requestNextTick()
++end
++return {save=save,resume=resume}
+diff --git a/overhaul/benchmarks/randboss/run_fixture.py b/overhaul/benchmarks/randboss/run_fixture.py
+new file mode 100644
+index 00000000..b73d13c5
+--- /dev/null
++++ b/overhaul/benchmarks/randboss/run_fixture.py
+@@ -0,0 +1,141 @@
++"""Create one isolated, paused 400-Boss save and clone it for paired tests.
++Linux native cloud build (tools/linux/build.sh) is the current validated entry.
++"""
++from __future__ import annotations
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++import zipfile
++
++HERE=Path(__file__).resolve().parent
++ROOT=HERE.parents[2]
++
++def hashes(root):
++    return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
++            for p in sorted(root.rglob("*")) if p.is_file() and
++            (p.suffix in (".teag",".teaw",".teal",".teaz",".teac") or p.name=="desc.lua")}
++
++def settings(home,density):
++    path=home/".t-engine/4.0/settings"
++    path.mkdir(parents=True,exist_ok=True)
++    for name, value in {
++        "resolution":"window.size = '1920x1080 Windowed'\n",
++        "particles_density":f"particles_density = {density}\n",
++        "display_fps":"display_fps = 60\n",
++        "disable_all_connectivity":"disable_all_connectivity = true\n",
++        "offline":"audio.enable = false\ntome = tome or {}\ntome.upload_charsheet = false\nallow_online_events = false\n",
++        "tome.gfx":'tome.gfx = {tiles="shockbolt",size="48x48",tiles_custom_dir="",tiles_custom_moddable=false,tiles_custom_adv=false}\n',
++    }.items():
++        (path/(name+".cfg")).write_text(value)
++
++def game(exe, folder, flags, timeout):
++    env=os.environ.copy()
++    env.setdefault("SDL_VIDEODRIVER","offscreen")
++    env.setdefault("LIBGL_ALWAYS_SOFTWARE","1")
++    env.setdefault("ALSOFT_DRIVERS","null")
++    env["XDG_CACHE_HOME"]=str(folder/"cache")
++    log=folder/"game.log"
++    args=[str(exe),"--home",str(folder/"home"),"--no-steam","--no-web","--flush-stdout",
++          "-Mtome","-uArenaObserver",*flags]
++    print("RUN", folder, flush=True)
++    with log.open("wb") as stream:
++        p=subprocess.Popen(args,cwd=folder,env=env,stdout=stream,stderr=subprocess.STDOUT)
++        try: p.wait(timeout=timeout)
++        except subprocess.TimeoutExpired:
++            p.terminate()
++            try: p.wait(timeout=10)
++            except subprocess.TimeoutExpired: p.kill(); p.wait()
++            raise RuntimeError(f"timeout: {log}")
++    text=log.read_text(errors="replace")
++    errors=[line for line in text.splitlines() if line.startswith(("Lua Error:","ERROR:","PANIC:","@@ARENA\tFAIL"))]
++    if p.returncode or errors:
++        raise RuntimeError(f"{log}, exit={p.returncode}, errors={errors[:3]}")
++    rows=[line.split("\t")[1:] for line in text.splitlines() if line.startswith("@@FIXTURE\t")]
++    (folder/"trace.tsv").write_text("\n".join("\t".join(row) for row in rows)+"\n")
++    for row in rows: print("\t".join(row),flush=True)
++    return rows
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument("--count",type=int,default=400,choices=range(2,421))
++    p.add_argument("--seed",type=int,default=50127)
++    p.add_argument("--ticks",type=int,default=30)
++    p.add_argument("--timeout",type=int,default=240)
++    p.add_argument("--exe",type=Path,default=ROOT/"overhaul/bin/Debug/t-engine")
++    p.add_argument("--fixture",type=Path,help="reuse an existing fixture home (never modified)")
++    p.add_argument("--densities",nargs="+",type=int,default=[100,25],choices=range(1,101))
++    a=p.parse_args()
++    assert a.ticks>=1
++    exe=a.exe.resolve()
++    if not exe.is_file(): p.error("build the native engine first")
++    # Keep the bootstrap's path resolution relative to the unpacked game.
++    target=exe.with_name(exe.name+"-fixture")
++    shutil.copy2(exe,target)
++    with zipfile.ZipFile(target,"a") as z:
++        z.write(HERE/"arena.lua","bootstrap/arena.lua")
++        z.write(HERE/"fixture.lua","bootstrap/fixture.lua")
++    work=ROOT/".linux/tests"
++    work.mkdir(parents=True,exist_ok=True)
++    root=Path(tempfile.mkdtemp(prefix="randboss-fixture-",dir=work))
++    print("PAIR_DIR",root,flush=True)
++    if a.fixture:
++        home=a.fixture.resolve()
++    else:
++        initial=root/"fixture"
++        initial.mkdir()
++        home=initial/"home"
++        settings(home,100)
++        code=f'assert(loadfile("/bootstrap/fixture.lua"))().save({a.count},{a.seed})'
++        extra="-Eno_birth_popup=true;combat_tests=true;scripted_birth=true;birth_done_script="+json.dumps(code)
++        rows=game(target,initial,["-n",extra],a.timeout)
++        assert any(r[0]=="SAVE_DONE" for r in rows),"save completion missing"
++    expected=hashes(home)
++    if a.fixture:
++        manifest=home.parent/"source-hashes.json"
++        if manifest.is_file():
++            assert json.loads(manifest.read_text())==expected,"provided fixture differs from its manifest"
++    assert any(k.endswith("game.teag") for k in expected),"game archive missing"
++    for name in expected:
++        if name.endswith((".teag",".teaw",".teal",".teaz",".teac")):
++            with zipfile.ZipFile(home/name) as z:
++                assert z.testzip() is None,name
++    (root/"source-hashes.json").write_text(json.dumps(expected,indent=2)+"\n")
++    results=[]
++    for i,density in enumerate(a.densities):
++        folder=root/f"run-{i+1}-{density}"
++        folder.mkdir()
++        clone=folder/"home"
++        shutil.copytree(home,clone)
++        settings(clone,density)
++        assert hashes(clone)==expected,"fixture clone changed"
++        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_ticks={a.ticks}"]
++        rows=game(target,folder,flags,a.timeout)
++        ready=next((row for row in rows if row[0]=="READY"),None)
++        traces=[row[1:] for row in rows if row[0]=="TRACE"]
++        done=next((row for row in rows if row[0]=="DONE"),None)
++        assert ready and int(ready[1])==a.count and done and int(done[1])>=a.ticks
++        timing=next((row[1:] for row in rows if row[0]=="TIMING_SUMMARY"),None)
++        assert timing and int(timing[0])>=a.ticks,"timing summary missing"
++        metrics=dict(ticks=int(timing[0]),wall_ms=float(timing[1]),
++                     logic_ms=float(timing[2]),display_ms=float(timing[3]),
++                     frames=int(timing[4]),trace_overhead_ms=float(timing[5]))
++        metrics["fps"]=metrics["frames"]*1000/metrics["wall_ms"]
++        results.append(dict(density=density,initial=ready[1:-1],trace=traces,timing=metrics))
++    assert hashes(home)==expected,"source fixture modified"
++    start_equal=all(x["initial"]==results[0]["initial"] for x in results)
++    trace_equal=all(x["trace"]==results[0]["trace"] for x in results)
++    report=dict(save_bytes_identical=True,initial_state_equal=start_equal,
++                trace_equal=trace_equal,runs=results)
++    (root/"comparison.json").write_text(json.dumps(report,indent=2)+"\n")
++    print(json.dumps(report,ensure_ascii=False),flush=True)
++    if not start_equal or not trace_equal:
++        sys.exit("DIVERGENCE: inspect comparison.json (do not compare performance)")
++
++if __name__=="__main__":main()
+diff --git a/overhaul/cmake/pack_boot.py b/overhaul/cmake/pack_boot.py
+new file mode 100644
+index 00000000..8d23efff
+--- /dev/null
++++ b/overhaul/cmake/pack_boot.py
+@@ -0,0 +1,19 @@
++"""Append the T-Engine bootstrap archive to a freshly linked executable."""
++import os
++import shutil
++import sys
++import tempfile
++import zipfile
++from pathlib import Path
++
++source, boot, output = map(Path, sys.argv[1:])
++output.parent.mkdir(parents=True, exist_ok=True)
++with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as handle:
++    temporary = Path(handle.name)
++try:
++    shutil.copy2(source, temporary)
++    with zipfile.ZipFile(temporary, "a") as archive:
++        archive.write(boot, "bootstrap/boot.lua")
++    os.replace(temporary, output)
++finally:
++    temporary.unlink(missing_ok=True)
+diff --git a/overhaul/cmake/particle-decl.h b/overhaul/cmake/particle-decl.h
+new file mode 100644
+index 00000000..7426dd0a
+--- /dev/null
++++ b/overhaul/cmake/particle-decl.h
+@@ -0,0 +1,2 @@
++struct lua_State;
++int luaopen_shaders(struct lua_State *L);
+diff --git a/overhaul/game/engines/default/engine/Module.lua b/overhaul/game/engines/default/engine/Module.lua
+index 3de80fc5..9a347f0c 100644
+--- a/overhaul/game/engines/default/engine/Module.lua
++++ b/overhaul/game/engines/default/engine/Module.lua
+@@ -1007,0 +1008,13 @@ function _M:instanciate(mod, name, new_game, no_reboot, extra_module_info)
++		-- All existing (unmarked) Overhaul saves were produced with LuaJIT 2.0.2.
++		-- LuaJIT 2.1 cannot load those saved function bytecodes reliably; plain
++		-- loadstring can return nil without throwing and lose saved callbacks.
++		if mod.combat_rules and jit and save_desc then
++			local saved_abi = save_desc.save_bytecode_version or 1
++			local current_abi = string.byte(string.dump(function() end), 4)
++			if saved_abi ~= current_abi then
++				save:close()
++				print("[MODULE] incompatible Lua bytecode version, preserving save", name, saved_abi, current_abi)
++				util.showMainMenu(false)
++				return
++			end
++		end
+diff --git a/overhaul/game/engines/default/engine/Savefile.lua b/overhaul/game/engines/default/engine/Savefile.lua
+index 6fa63d86..c84b0da5 100644
+--- a/overhaul/game/engines/default/engine/Savefile.lua
++++ b/overhaul/game/engines/default/engine/Savefile.lua
+@@ -290,0 +291,5 @@ function _M:saveGame(game, no_dialog)
++	-- Saved objects can contain dumped Lua functions. Record the bytecode
++	-- header version so a different VM cannot silently lose callbacks.
++	if game.__mod_info.combat_rules and jit then
++		f:write(("save_bytecode_version = %d\n"):format(string.byte(string.dump(function() end), 4)))
++	end
+diff --git a/overhaul/game/modules/tome/class/Game.lua b/overhaul/game/modules/tome/class/Game.lua
+index 4d245b22..4036fe87 100644
+--- a/overhaul/game/modules/tome/class/Game.lua
++++ b/overhaul/game/modules/tome/class/Game.lua
+@@ -476,0 +477,7 @@ function _M:loaded()
++	-- Standalone benchmark only: the fixture save is paused before tick zero.
++	if __module_extra_info.randboss_fixture_resume and self.level and self.level.arena_fixture then
++		self.paused = true
++		self:onTickEnd(function()
++			assert(loadfile("/bootstrap/fixture.lua"))().resume(__module_extra_info.randboss_fixture_ticks or 30)
++		end)
++	end
+diff --git a/overhaul/src/SFMT.c b/overhaul/src/SFMT.c
+index 29a83e6f..894006b9 100644
+--- a/overhaul/src/SFMT.c
++++ b/overhaul/src/SFMT.c
+@@ -14,0 +15 @@
++#include <math.h>
+@@ -40,4 +41,28 @@ typedef struct W128_T w128_t;
+-/** the 128-bit internal state array */
+-static w128_t sfmt[N];
+-/** the 32bit integer pointer to the 128-bit internal state array */
+-static uint32_t *psfmt32 = &sfmt[0].u[0];
++/* Keep the original gameplay stream, including its SFMT algorithm and
++ * sequence. Particle workers and the main-thread definition loader select
++ * a private, thread-local visual stream; neither can advance gameplay RNG.
++ * The normal distribution's spare sample belongs to the same stream. */
++#if defined(_MSC_VER)
++# define TE4_TLS __declspec(thread)
++#elif defined(__GNUC__) || defined(__clang__)
++# define TE4_TLS __thread
++#else
++# define TE4_TLS _Thread_local
++#endif
++typedef struct {
++    w128_t words[N];
++    int index;
++    int ready;
++    int normal_stored;
++    double normal_spare;
++} te4_rng_state;
++static te4_rng_state gameplay_rng;
++static TE4_TLS te4_rng_state visual_rng;
++static TE4_TLS unsigned visual_depth;
++
++static inline te4_rng_state *current_rng(void) {
++    return &gameplay_rng; /* baseline: one shared stream */
++}
++
++#define sfmt (current_rng()->words)
++#define psfmt32 (&sfmt[0].u[0])
+@@ -45,2 +70 @@ static uint32_t *psfmt32 = &sfmt[0].u[0];
+-/** the 64bit integer pointer to the 128-bit internal state array */
+-static uint64_t *psfmt64 = (uint64_t *)&sfmt[0].u[0];
++#define psfmt64 ((uint64_t *)&sfmt[0].u[0])
+@@ -48,5 +72,68 @@ static uint64_t *psfmt64 = (uint64_t *)&sfmt[0].u[0];
+-/** index counter to the 32-bit internal state array */
+-static int idx;
+-/** a flag: it is 0 if and only if the internal state is not yet
+- * initialized. */
+-static int initialized = 0;
++#define idx (current_rng()->index)
++#define initialized (current_rng()->ready)
++
++void sfmt_enter_visual(uint32_t stream_id) {
++    ++visual_depth;
++    /* Stream IDs are independent of gameplay seeds and draw counts.
++     * ID 0 is the main-thread preview; workers use IDs starting at 1. */
++    if (!visual_rng.ready)
++        init_gen_rand(UINT32_C(0x6d2b79f5) + stream_id * UINT32_C(0x9e3779b9));
++}
++void sfmt_leave_visual(void) {
++    assert(visual_depth > 0);
++    --visual_depth;
++}
++
++double sfmt_normal_float(double mean, double std) {
++    te4_rng_state *state = current_rng();
++    if (state->normal_stored) {
++        state->normal_stored = 0;
++        return state->normal_spare * std + mean;
++    }
++    const double u1 = genrand_real1(), u2 = genrand_real1();
++    const double radius = sqrt(-2 * log(u1));
++    const double angle = 6.2831853071795862 * u2;
++    state->normal_spare = radius * sin(angle);
++    state->normal_stored = 1;
++    return radius * cos(angle) * std + mean;
++}
++
++/* Canonical little-endian snapshot of the selected SFMT stream, including
++ * its index and cached normal sample. Keep format versioned and reject
++ * wrong sizes, invalid indices or zero state before modifying anything. */
++static void snapshot_put32(unsigned char *p, uint32_t v) {
++    for (int i=0; i<4; ++i) p[i]=(unsigned char)(v >> (8*i));
++}
++static uint32_t snapshot_get32(const unsigned char *p) {
++    return (uint32_t)p[0] | (uint32_t)p[1]<<8 |
++           (uint32_t)p[2]<<16 | (uint32_t)p[3]<<24;
++}
++size_t sfmt_snapshot_size(void) { return 8 + 4*(N32+2) + 8; }
++int sfmt_export_snapshot(unsigned char *out, size_t size) {
++    te4_rng_state *s=current_rng();
++    if (size != sfmt_snapshot_size() || !s->ready || sizeof(double)!=8) return 0;
++    memcpy(out,"TE4SFM01",8);
++    snapshot_put32(out+8,(uint32_t)s->index);
++    snapshot_put32(out+12,(uint32_t)s->normal_stored);
++    for (int i=0;i<N32;++i) snapshot_put32(out+16+4*i, s->words[i/4].u[i%4]);
++    uint64_t bits=0;
++    if (s->normal_stored) memcpy(&bits,&s->normal_spare,8);
++    snapshot_put32(out+16+4*N32,(uint32_t)bits);
++    snapshot_put32(out+20+4*N32,(uint32_t)(bits>>32));
++    return 1;
++}
++int sfmt_import_snapshot(const unsigned char *in, size_t size) {
++    if (size!=sfmt_snapshot_size() || sizeof(double)!=8 || memcmp(in,"TE4SFM01",8)) return 0;
++    uint32_t index=snapshot_get32(in+8), stored=snapshot_get32(in+12), nonzero=0;
++    if (index>N32 || stored>1) return 0;
++    for (int i=0;i<N32;++i) nonzero|=snapshot_get32(in+16+4*i);
++    if (!nonzero) return 0;
++    te4_rng_state *s=current_rng();
++    for (int i=0;i<N32;++i) s->words[i/4].u[i%4]=snapshot_get32(in+16+4*i);
++    s->index=(int)index; s->normal_stored=(int)stored; s->ready=1;
++    uint64_t bits=(uint64_t)snapshot_get32(in+16+4*N32) |
++                  (uint64_t)snapshot_get32(in+20+4*N32)<<32;
++    memcpy(&s->normal_spare,&bits,8);
++    return 1;
++}
++
+@@ -516,0 +604 @@ void init_gen_rand(uint32_t seed) {
++    current_rng()->normal_stored = 0;
+@@ -587,0 +676 @@ void init_by_array(uint32_t init_key[], int key_length) {
++    current_rng()->normal_stored = 0;
+diff --git a/overhaul/src/SFMT.h b/overhaul/src/SFMT.h
+index 1d2b3317..2bfcd6fc 100644
+--- a/overhaul/src/SFMT.h
++++ b/overhaul/src/SFMT.h
+@@ -80,0 +81,9 @@ uint32_t rand_div(uint32_t m);
++/* Scope the existing RNG API to a private thread-local visual stream.
++ * Enter/leave may be nested; always leave on protected-call failure. */
++void sfmt_enter_visual(uint32_t stream_id);
++void sfmt_leave_visual(void);
++double sfmt_normal_float(double mean, double std);
++/* Versioned byte snapshot, no random draws or ABI-specific padding. */
++size_t sfmt_snapshot_size(void);
++int sfmt_export_snapshot(unsigned char *out, size_t size);
++int sfmt_import_snapshot(const unsigned char *in, size_t size);
+diff --git a/overhaul/src/core_lua.c b/overhaul/src/core_lua.c
+index 0c552bae..dfbd015a 100644
+--- a/overhaul/src/core_lua.c
++++ b/overhaul/src/core_lua.c
+@@ -119,24 +119,3 @@ SDL_Surface *SDL_DisplayFormatAlpha(SDL_Surface *surface)
+-typedef struct SDL_VideoInfo
+-{
+-    Uint32 hw_available:1;
+-    Uint32 wm_available:1;
+-    Uint32 UnusedBits1:6;
+-    Uint32 UnusedBits2:1;
+-    Uint32 blit_hw:1;
+-    Uint32 blit_hw_CC:1;
+-    Uint32 blit_hw_A:1;
+-    Uint32 blit_sw:1;
+-    Uint32 blit_sw_CC:1;
+-    Uint32 blit_sw_A:1;
+-    Uint32 blit_fill:1;
+-    Uint32 UnusedBits3:16;
+-    Uint32 video_mem;
+-
+-    SDL_PixelFormat *vfmt;
+-
+-    int current_w;
+-    int current_h;
+-} SDL_VideoInfo;
+-
+-static int
+-GetVideoDisplay()
++/* SDL2 display selection. A legacy explicit fullscreen display preference
++ * still wins when valid; otherwise use the monitor holding our window. */
++static int selected_video_display(void)
+@@ -145,2 +124,5 @@ GetVideoDisplay()
+-    if ( !variable ) {
+-        variable = SDL_getenv("SDL_VIDEO_FULLSCREEN_HEAD");
++    if (!variable) variable = SDL_getenv("SDL_VIDEO_FULLSCREEN_HEAD");
++    int count = SDL_GetNumVideoDisplays();
++    if (variable) {
++        int index = SDL_atoi(variable);
++        if (index >= 0 && index < count) return index;
+@@ -148,84 +130,2 @@ GetVideoDisplay()
+-    if ( variable ) {
+-        return SDL_atoi(variable);
+-    } else {
+-        return 0;
+-    }
+-}
+-
+-const SDL_VideoInfo *SDL_GetVideoInfo(void)
+-{
+-    static SDL_VideoInfo info;
+-    SDL_DisplayMode mode;
+-
+-    /* Memory leak, compatibility code, who cares? */
+-    if (!info.vfmt && SDL_GetDesktopDisplayMode(GetVideoDisplay(), &mode) == 0) {
+-        info.vfmt = SDL_AllocFormat(mode.format);
+-        info.current_w = mode.w;
+-        info.current_h = mode.h;
+-    }
+-    return &info;
+-}
+-
+-SDL_Rect **
+-SDL_ListModes(const SDL_PixelFormat * format, Uint32 flags)
+-{
+-    int i, nmodes;
+-    SDL_Rect **modes;
+-
+-/*    if (!SDL_GetVideoDevice()) {
+-        return NULL;
+-    }
+-  */
+-/*    if (!(flags & SDL_FULLSCREEN)) {
+-        return (SDL_Rect **) (-1);
+-    }
+-*/
+-    if (!format) {
+-        format = SDL_GetVideoInfo()->vfmt;
+-    }
+-
+-    /* Memory leak, but this is a compatibility function, who cares? */
+-    nmodes = 0;
+-    modes = NULL;
+-    for (i = 0; i < SDL_GetNumDisplayModes(GetVideoDisplay()); ++i) {
+-        SDL_DisplayMode mode;
+-        int bpp;
+-
+-        SDL_GetDisplayMode(GetVideoDisplay(), i, &mode);
+-        if (!mode.w || !mode.h) {
+-            return (SDL_Rect **) (-1);
+-        }
+-
+-        /* Copied from src/video/SDL_pixels.c:SDL_PixelFormatEnumToMasks */
+-        if (SDL_BYTESPERPIXEL(mode.format) <= 2) {
+-            bpp = SDL_BITSPERPIXEL(mode.format);
+-        } else {
+-            bpp = SDL_BYTESPERPIXEL(mode.format) * 8;
+-        }
+-
+-        if (bpp != format->BitsPerPixel) {
+-            continue;
+-        }
+-        if (nmodes > 0 && modes[nmodes - 1]->w == mode.w
+-            && modes[nmodes - 1]->h == mode.h) {
+-            continue;
+-        }
+-
+-        modes = SDL_realloc(modes, (nmodes + 2) * sizeof(*modes));
+-        if (!modes) {
+-            return NULL;
+-        }
+-        modes[nmodes] = (SDL_Rect *) SDL_malloc(sizeof(SDL_Rect));
+-        if (!modes[nmodes]) {
+-            return NULL;
+-        }
+-        modes[nmodes]->x = 0;
+-        modes[nmodes]->y = 0;
+-        modes[nmodes]->w = mode.w;
+-        modes[nmodes]->h = mode.h;
+-        ++nmodes;
+-    }
+-    if (modes) {
+-        modes[nmodes] = NULL;
+-    }
+-    return modes;
++    int index = window ? SDL_GetWindowDisplayIndex(window) : 0;
++    return index >= 0 && index < count ? index : 0;
+@@ -234 +133,0 @@ SDL_ListModes(const SDL_PixelFormat * format, Uint32 flags)
+-
+@@ -523,0 +423,7 @@ static int lua_reboot_lua(lua_State *L)
++/* High-resolution wall clock used by the isolated benchmark harness. */
++static int lua_fixture_clock(lua_State *L)
++{
++	lua_pushnumber(L, 1000.0 * (double)SDL_GetPerformanceCounter() / (double)SDL_GetPerformanceFrequency());
++	return 1;
++}
++
+@@ -654,0 +561 @@ static const struct luaL_Reg gamelib[] =
++	{"fixtureClock", lua_fixture_clock},
+@@ -3078 +2985 @@ static int set_safe_mode(lua_State *L)
+-static int sdl_get_modes_list(lua_State *L)
++static void push_display_resolution(lua_State *L, int w, int h, int *count)
+@@ -3080,43 +2987,19 @@ static int sdl_get_modes_list(lua_State *L)
+-	SDL_PixelFormat format;
+-	SDL_Rect **modes = NULL;
+-	int loops = 0;
+-	int bpp = 0;
+-	int nb = 1;
+-	lua_newtable(L);
+-	do
+-	{
+-		//format.BitsPerPixel seems to get zeroed out on my windows box
+-		switch(loops)
+-		{
+-			case 0://32 bpp
+-				format.BitsPerPixel = 32;
+-				bpp = 32;
+-				break;
+-			case 1://24 bpp
+-				format.BitsPerPixel = 24;
+-				bpp = 24;
+-				break;
+-			case 2://16 bpp
+-				format.BitsPerPixel = 16;
+-				bpp = 16;
+-				break;
+-		}
+-
+-		//get available fullscreen/hardware modes
+-		modes = SDL_ListModes(&format, 0);
+-		if (modes)
+-		{
+-			int i;
+-			for(i=0; modes[i]; ++i)
+-			{
+-				printf("Available resolutions: %dx%dx%d\n", modes[i]->w, modes[i]->h, bpp/*format.BitsPerPixel*/);
+-				lua_pushnumber(L, nb++);
+-				lua_newtable(L);
+-
+-				lua_pushliteral(L, "w");
+-				lua_pushnumber(L, modes[i]->w);
+-				lua_settable(L, -3);
+-
+-				lua_pushliteral(L, "h");
+-				lua_pushnumber(L, modes[i]->h);
+-				lua_settable(L, -3);
++    if (w <= 0 || h <= 0) return;
++    /* The Lua consumers only distinguish width and height, not refresh
++     * rate or pixel format. Deduplicate without allocating native arrays. */
++    for (int i = 1; i <= *count; ++i) {
++        lua_rawgeti(L, -1, i);
++        lua_getfield(L, -1, "w");
++        lua_getfield(L, -2, "h");
++        int duplicate = lua_tointeger(L, -2) == w && lua_tointeger(L, -1) == h;
++        lua_pop(L, 3);
++        if (duplicate) return;
++    }
++    printf("Available resolution: %dx%d\n", w, h);
++    lua_createtable(L, 0, 2);
++    lua_pushinteger(L, w);
++    lua_setfield(L, -2, "w");
++    lua_pushinteger(L, h);
++    lua_setfield(L, -2, "h");
++    lua_rawseti(L, -2, ++*count);
++}
+@@ -3124,5 +3007,24 @@ static int sdl_get_modes_list(lua_State *L)
+-				lua_settable(L, -3);
+-			}
+-		}
+-	}while(++loops != 3);
+-	return 1;
++static int sdl_get_modes_list(lua_State *L)
++{
++    int display = selected_video_display();
++    int modes = SDL_GetNumDisplayModes(display);
++    int count = 0;
++    lua_newtable(L);
++    for (int i = 0; i < modes; ++i) {
++        SDL_DisplayMode mode = {0};
++        if (SDL_GetDisplayMode(display, i, &mode) == 0)
++            push_display_resolution(L, mode.w, mode.h, &count);
++    }
++    /* Virtual/headless and some remote displays report no enumerated
++     * modes. Never treat the old SDL 1.2 (-1) sentinel as an array. */
++    if (count == 0) {
++        SDL_DisplayMode mode = {0};
++        if (SDL_GetDesktopDisplayMode(display, &mode) == 0)
++            push_display_resolution(L, mode.w, mode.h, &count);
++    }
++    if (count == 0 && window) {
++        int w, h;
++        SDL_GetWindowSize(window, &w, &h);
++        push_display_resolution(L, w, h, &count);
++    }
++    return 1;
+@@ -3925,4 +3826,0 @@ static int rng_normal_float(lua_State *L)
+-	static const double TWOPI = 6.2831853071795862;
+-	static bool stored = FALSE;
+-	static double z0;
+-	static double z1;
+@@ -3931,17 +3829,10 @@ static int rng_normal_float(lua_State *L)
+-	double u1;
+-	double u2;
+-	if (stored == FALSE)
+-	{
+-		u1 = genrand_real1();
+-		u2 = genrand_real1();
+-		u1 = sqrt(-2 * log(u1));
+-		z0 = u1 * cos(TWOPI * u2);
+-		z1 = u1 * sin(TWOPI * u2);
+-		lua_pushnumber(L, (z0*std)+mean);
+-		stored = TRUE;
+-	}
+-	else
+-	{
+-		lua_pushnumber(L, (z1*std)+mean);
+-		stored = FALSE;
+-	}
++	lua_pushnumber(L, sfmt_normal_float(mean, std));
++	return 1;
++}
++
++static int rng_get_state(lua_State *L)
++{
++	size_t n=sfmt_snapshot_size();
++	unsigned char *buf=(unsigned char*)lua_newuserdata(L,n);
++	if (!sfmt_export_snapshot(buf,n)) return luaL_error(L,"cannot export RNG state");
++	lua_pushlstring(L,(const char*)buf,n);
+@@ -3949,0 +3841,7 @@ static int rng_normal_float(lua_State *L)
++static int rng_set_state(lua_State *L)
++{
++	size_t n;
++	const char *buf=luaL_checklstring(L,1,&n);
++	if (!sfmt_import_snapshot((const unsigned char*)buf,n)) return luaL_error(L,"invalid RNG state");
++	return 0;
++}
+@@ -3957,0 +3856,2 @@ static const struct luaL_Reg rnglib[] =
++	{"getState", rng_get_state},
++	{"setState", rng_set_state},
+diff --git a/overhaul/src/lpeg/lptypes.h b/overhaul/src/lpeg/lptypes.h
+index 90a6eff6..b19ca374 100644
+--- a/overhaul/src/lpeg/lptypes.h
++++ b/overhaul/src/lpeg/lptypes.h
+@@ -16,0 +17 @@
++#include <limits.h>
+diff --git a/overhaul/src/lxp/lxplib.c b/overhaul/src/lxp/lxplib.c
+index a423a671..cbd4c960 100644
+--- a/overhaul/src/lxp/lxplib.c
++++ b/overhaul/src/lxp/lxplib.c
+@@ -69 +69 @@ static void lxpclose (lua_State *L, lxp_userdata *xpu) {
+-  lua_unref(L, xpu->tableref);
++  luaL_unref(L, LUA_REGISTRYINDEX, xpu->tableref);
+@@ -228 +228 @@ static int f_ExternaEntity (XML_Parser p, const char *context,
+-  lua_getref(L, xpu->tableref);  /* child uses the same table of its father */
++  lua_rawgeti(L, LUA_REGISTRYINDEX, xpu->tableref);  /* child uses the same table of its father */
+@@ -452 +452 @@ static int parse_aux (lua_State *L, lxp_userdata *xpu, const char *s,
+-  lua_getref(L, xpu->tableref);  /* to be used by handlers */
++  lua_rawgeti(L, LUA_REGISTRYINDEX, xpu->tableref);  /* to be used by handlers */
+@@ -520 +520 @@ static int lxp_stop (lua_State *L) {
+-static const struct luaL_reg lxp_meths[] = {
++static const luaL_Reg lxp_meths[] = {
+@@ -533 +533 @@ static const struct luaL_reg lxp_meths[] = {
+-static const struct luaL_reg lxp_funcs[] = {
++static const luaL_Reg lxp_funcs[] = {
+diff --git a/overhaul/src/main.c b/overhaul/src/main.c
+index cc783770..d264a099 100644
+--- a/overhaul/src/main.c
++++ b/overhaul/src/main.c
+@@ -1288,0 +1289 @@ void boot_lua(int state, bool rebooting, int argc, char *argv[])
++			printf("WARNING: Bootstrap load failed: %s\n", lua_isstring(L, -1) ? lua_tostring(L, -1) : "(no error text)");
+diff --git a/overhaul/src/particles.c b/overhaul/src/particles.c
+index 93c4bea3..5465d273 100644
+--- a/overhaul/src/particles.c
++++ b/overhaul/src/particles.c
+@@ -684,0 +685,14 @@ static int particles_emit(lua_State *L)
++/* Benchmark-only: hold existing worker mutexes for a short protected
++ * snapshot restore, not for combat or rendering. The original engine's
++ * shared RNG can otherwise be modified during the state copy. */
++static int particles_fixture_call(lua_State *L)
++{
++	luaL_checktype(L, 1, LUA_TFUNCTION);
++	int nargs=lua_gettop(L)-1;
++	for (int i=0;i<nb_threads;i++) SDL_mutexP(threads[i].lock);
++	int status=lua_pcall(L,nargs,LUA_MULTRET,0);
++	for (int i=nb_threads-1;i>=0;i--) SDL_mutexV(threads[i].lock);
++	if (status) return lua_error(L);
++	return lua_gettop(L);
++}
++
+@@ -687,0 +702 @@ static const struct luaL_Reg particleslib[] =
++	{"fixtureCall", particles_fixture_call},
+diff --git a/overhaul/src/physfs/archivers/bind_physfs.c b/overhaul/src/physfs/archivers/bind_physfs.c
+index d02d323a..eed73fad 100644
+--- a/overhaul/src/physfs/archivers/bind_physfs.c
++++ b/overhaul/src/physfs/archivers/bind_physfs.c
+@@ -198 +198 @@ static fvoid *doOpen(dvoid *opaque, const char *name,
+-                     void *(*openFunc)(const char *filename),
++                     PHYSFS_File *(*openFunc)(const char *filename),
+diff --git a/overhaul/src/physfs/physfs.c b/overhaul/src/physfs/physfs.c
+index 03eb86d3..32e2c91e 100644
+--- a/overhaul/src/physfs/physfs.c
++++ b/overhaul/src/physfs/physfs.c
+@@ -70,0 +71 @@ extern const PHYSFS_Archiver       __PHYSFS_Archiver_DIR;
++extern const PHYSFS_ArchiveInfo    __PHYSFS_ArchiveInfo_BIND_PHYSFS;
+@@ -76 +77 @@ static const PHYSFS_ArchiveInfo *supported_types[] =
+-    &__PHYSFS_Archiver_BIND_PHYSFS,
++    &__PHYSFS_ArchiveInfo_BIND_PHYSFS,
+diff --git a/overhaul/src/web.c b/overhaul/src/web.c
+index f12eebba..06019a7f 100644
+--- a/overhaul/src/web.c
++++ b/overhaul/src/web.c
+@@ -21,0 +22,3 @@
++#if !defined(SELFEXE_WINDOWS)
++#include <unistd.h>
++#endif

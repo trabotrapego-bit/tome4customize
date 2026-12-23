@@ -14,6 +14,7 @@
 #endif
 
 #include <assert.h>
+#include <limits.h>
 
 #include "lua.h"
 

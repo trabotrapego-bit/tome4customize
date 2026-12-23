@@ -1,0 +1,102 @@
+PAIR_DIR /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-wiledahv
+RUN /workspace/scratch/be0287d4b2e6/tome4modern/.linux/tests/randboss-fixture-wiledahv/run-1-100
+VIEW_BEFORE	0	360	12	1	40	22
+VIEW_READY	540	540	12	9	40	22
+READY	400	0	c280fd8650c1ecf71b30b0196ddadc03	f974a5071764548fe213fc1ef8560112	e0b456693b4ce5f21df4a7824fa3a6c2	159600	100
+TRACE	0	f974a5071764548fe213fc1ef8560112	e0b456693b4ce5f21df4a7824fa3a6c2	400	444	0	0
+TRACE	1	1e7f32fe854b75437cecbfcecdfa1210	d90295e6a7b2cb91cafccbeba1f78779	400	462	413	8
+TALENT_QUERY_CANONICAL	true
+TALENT_QUERY_SOURCE	/data/talents/techniques/assassination.lua	3
+TALENT_QUERY_SOURCE	/data/talents/cursed/darkness.lua	1
+TALENT_QUERY_SOURCE	/data/talents/gifts/venom-drake.lua	9
+TALENT_QUERY_SOURCE	/data/talents/techniques/skirmisher-slings.lua	5
+TALENT_QUERY_SOURCE	/data/talents/psionic/augmented-mobility.lua	3
+TALENT_QUERY_SOURCE	/data/talents/techniques/archery.lua	29
+TALENT_QUERY_SOURCE	/data/talents/gifts/fire-drake.lua	13
+TALENT_QUERY_SOURCE	/data/talents/psionic/focus.lua	22
+TALENT_QUERY_SOURCE	/data/talents/celestial/guardian.lua	1
+TALENT_QUERY_SOURCE	/data/talents/misc/races.lua	11
+TALENT_QUERY_SOURCE	/data/talents/psionic/distortion.lua	14
+TALENT_QUERY_SOURCE	/data/talents/techniques/unarmed-discipline.lua	1
+TALENT_QUERY_SOURCE	/data/talents/psionic/dream-forge.lua	10
+TALENT_QUERY_SOURCE	/data/talents/cursed/strife.lua	11
+TALENT_QUERY_SOURCE	/data/talents/corruptions/vim.lua	18
+TALENT_QUERY_SOURCE	/data/talents/techniques/buckler-training.lua	3
+TALENT_QUERY_SOURCE	/data/talents/celestial/star-fury.lua	61
+TALENT_QUERY_SOURCE	/data/talents/cunning/dirty.lua	17
+TALENT_QUERY_SOURCE	/data/talents/cursed/dark-sustenance.lua	2
+TALENT_QUERY_SOURCE	/data/talents/cursed/fears.lua	131
+TALENT_QUERY_SOURCE	/data/talents/psionic/slumber.lua	1
+TALENT_QUERY_SOURCE	/data/talents/techniques/grappling.lua	2
+TALENT_QUERY_SOURCE	/data/talents/techniques/2h-assault.lua	1
+TALENT_QUERY_SOURCE	/data/talents/techniques/marksmanship.lua	2
+TALENT_QUERY_SOURCE	/data/talents/psionic/nightmare.lua	6
+TALENT_QUERY_SOURCE	/data/talents/psionic/dream-smith.lua	8
+TALENT_QUERY_SOURCE	/data/talents/techniques/mobility.lua	25
+TALENT_QUERY_SOURCE	/data/talents/psionic/mentalism.lua	3
+TALENT_QUERY_SOURCE	/data/talents/gifts/storm-drake.lua	3
+TALENT_QUERY_SOURCE	/data/talents/celestial/hymns.lua	2
+TALENT_QUERY_SOURCE	/data/talents/celestial/glyphs.lua	12
+TALENT_QUERY_SOURCE	/data/talents/techniques/pugilism.lua	2
+TALENT_QUERY_SOURCE	/data/talents/techniques/combat-techniques.lua	6
+TALENT_QUERY_SOURCE	/mod/class/Actor.lua	2
+TALENT_QUERY_SOURCE	/data/talents/corruptions/torment.lua	4
+TALENT_QUERY_SOURCE	/data/talents/spells/enhancement.lua	2
+TALENT_QUERY_SOURCE	/data/talents/cunning/poisons.lua	3
+TALENT_QUERY_SOURCE	/engine/interface/ActorAI.lua	3271
+TALENT_QUERY_SOURCE	/data/talents/celestial/sun.lua	34
+TALENT_QUERY_SOURCE	/data/talents/techniques/finishing-moves.lua	1
+TALENT_QUERY_SOURCE	/data/talents/cunning/ambush.lua	1
+TALENT_QUERY_SOURCE	/data/talents/techniques/warcries.lua	10
+TALENT_QUERY_SOURCE	/data/talents/celestial/radiance.lua	684
+TALENT_QUERY_SOURCE	/data/talents/chronomancy/temporal-hounds.lua	6
+TALENT_QUERY_SOURCE	/data/talents/chronomancy/spacetime-weaving.lua	1
+TALENT_QUERY_SOURCE	/data/talents/cursed/shadows.lua	1
+TALENT_QUERY_SOURCE	/data/talents/psionic/voracity.lua	37
+TALENT_QUERY_SOURCE	/data/talents/cursed/force-of-will.lua	2
+TALENT_QUERY_SOURCE	/data/talents/corruptions/blood.lua	23
+TALENT_QUERY_SOURCE	/data/talents/cunning/artifice.lua	3
+TALENT_QUERY_SOURCE	/data/talents/psionic/psi-fighting.lua	10
+TALENT_QUERY_SOURCE	/data/talents/psionic/discharge.lua	34
+TALENT_QUERY_SOURCE	/data/talents/corruptions/plague.lua	11
+TALENT_QUERY_SOURCE	/data/talents/spells/fire.lua	17
+TALENT_QUERY_SOURCE	/data/talents/spells/arcane.lua	1
+TALENT_QUERY_SOURCE	/data/talents/techniques/superiority.lua	13
+TALENT_QUERY_SOURCE	/data/damage_types.lua	13
+TALENT_QUERY_SOURCE	/data/talents/gifts/call.lua	1
+TALENT_QUERY_SOURCE	/data/talents/celestial/circles.lua	64
+TALENT_QUERY_SOURCE	/data/talents/misc/misc.lua	80
+TALENT_QUERY_SOURCE	/data/talents/techniques/throwing-knives.lua	6
+TALENT_QUERY_SOURCE	/data/talents/techniques/dualweapon.lua	10
+TALENT_QUERY_SOURCE	/data/talents/spells/earth.lua	13
+TALENT_QUERY_SOURCE	/data/talents/techniques/battle-tactics.lua	1
+TALENT_QUERY_SOURCE	/mod/class/interface/ActorAI.lua	1673
+TALENT_QUERY_SOURCE	/data/talents/techniques/sniper.lua	2
+TALENT_QUERY_SOURCE	/data/talents/corruptions/bone.lua	9
+TALENT_QUERY_SOURCE	/data/talents/spells/phantasm.lua	25
+TALENT_QUERY_SOURCE	/mod/ai//improved_tactical.lua	6398
+TALENT_QUERY_SOURCE	/data/talents/spells/air.lua	5
+TALENT_QUERY_SOURCE	/data/talents/techniques/strength-of-the-berserker.lua	8
+TALENT_QUERY_SOURCE	/data/talents/corruptions/hexes.lua	34
+TALENT_QUERY_SOURCE	/data/talents/psionic/charged-mastery.lua	6
+TALENT_QUERY_SOURCE	/data/talents/techniques/weaponshield.lua	10
+TALENT_QUERY_SOURCE	/data/talents/spells/master-of-flesh.lua	4
+TALENT_QUERY_SOURCE	/data/talents/psionic/kinetic-mastery.lua	8
+TALENT_QUERY_SOURCE	/data/talents/psionic/thermal-mastery.lua	16
+TALENT_QUERY_SOURCE	/data/talents/psionic/dreaming.lua	18
+TALENT_QUERY_SOURCE	/data/talents/corruptions/shadowflame.lua	20
+TALENT_QUERY_SOURCE	/data/talents/psionic/psychic-assault.lua	16
+TALENT_QUERY_SOURCE	/data/talents/techniques/duelist.lua	8
+TALENT_QUERY_SOURCE	/data/talents/celestial/sunlight.lua	31
+TALENT_QUERY_SOURCE	/data/talents/celestial/twilight.lua	12
+TALENT_QUERY_SOURCE	/data/talents/techniques/reflexes.lua	15
+TALENT_QUERY_SOURCE	/data/talents/cursed/slaughter.lua	29
+TALENT_QUERY_SOURCE	/data/talents/gifts/cold-drake.lua	4
+TALENT_QUERY_SOURCE	/data/talents/celestial/light.lua	14
+TALENT_QUERY_SOURCE	/data/talents/celestial/eclipse.lua	12
+TALENT_QUERY_SOURCE	/data/talents/spells/glacial-waste.lua	8
+TALENT_QUERY_SOURCE	/data/talents/techniques/thuggery.lua	5
+TIMING_STEP	1	2922.308876
+TIMING_SUMMARY	1	5482.518896	2922.308876	2558.074346	1	8.784240
+DONE	1
+{"save_bytes_identical": true, "initial_state_equal": true, "trace_equal": true, "runs": [{"density": 100, "initial": ["400", "0", "c280fd8650c1ecf71b30b0196ddadc03", "f974a5071764548fe213fc1ef8560112", "e0b456693b4ce5f21df4a7824fa3a6c2", "159600"], "trace": [["0", "f974a5071764548fe213fc1ef8560112", "e0b456693b4ce5f21df4a7824fa3a6c2", "400", "444", "0", "0"], ["1", "1e7f32fe854b75437cecbfcecdfa1210", "d90295e6a7b2cb91cafccbeba1f78779", "400", "462", "413", "8"]], "timing": {"ticks": 1, "wall_ms": 5482.518896, "logic_ms": 2922.308876, "display_ms": 2558.074346, "frames": 1, "trace_overhead_ms": 8.78424, "fps": 0.1823979121585138}}]}

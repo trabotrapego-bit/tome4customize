@@ -2259,6 +2259,9 @@ function _M:combatGetResistPen(type, straight)
 	return math.min(pen + add, 100)
 end
 
+-- Canonical pure resist-penetration getter (for guarded empty AI evaluation).
+_M.__builtin_resist_pen = _M.combatGetResistPen
+
 --- Returns the damage affinity
 function _M:combatGetAffinity(type)
 	if not self.damage_affinity then return 0 end

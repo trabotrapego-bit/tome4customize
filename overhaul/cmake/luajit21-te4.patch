@@ -1,0 +1,169 @@
+diff --git a/src/lib_package.c b/src/lib_package.c
+index daaa410..cc3ca95 100644
+--- a/src/lib_package.c
++++ b/src/lib_package.c
+@@ -16,6 +16,7 @@
+ #include "lj_obj.h"
+ #include "lj_err.h"
+ #include "lj_lib.h"
++#include "physfs.h"
+ 
+ /* ------------------------------------------------------------------------ */
+ 
+@@ -296,10 +297,7 @@ static int lj_cf_package_unloadlib(lua_State *L)
+ 
+ static int readable(const char *filename)
+ {
+-  FILE *f = fopen(filename, "r");  /* try to open file */
+-  if (f == NULL) return 0;  /* open failed */
+-  fclose(f);
+-  return 1;
++  return PHYSFS_exists(filename);
+ }
+ 
+ static const char *pushnexttemplate(lua_State *L, const char *path)
+@@ -585,8 +583,6 @@ static const lua_CFunction package_loaders[] =
+ {
+   lj_cf_package_loader_preload,
+   lj_cf_package_loader_lua,
+-  lj_cf_package_loader_c,
+-  lj_cf_package_loader_croot,
+   NULL
+ };
+ 
+diff --git a/src/lib_table.c b/src/lib_table.c
+index f6f82d3..8bc362c 100644
+--- a/src/lib_table.c
++++ b/src/lib_table.c
+@@ -179,7 +179,7 @@ static void set2(lua_State *L, int i, int j)
+ 
+ static int sort_comp(lua_State *L, int a, int b)
+ {
+-  if (!lua_isnil(L, 2)) {  /* function? */
++  if (lua_isfunction(L, 2)) {  /* function? */
+     int res;
+     lua_pushvalue(L, 2);
+     lua_pushvalue(L, a-1);  /* -1 to compensate function */
+@@ -188,9 +188,20 @@ static int sort_comp(lua_State *L, int a, int b)
+     res = lua_toboolean(L, -1);
+     lua_pop(L, 1);
+     return res;
+-  } else {  /* a < b? */
+-    return lua_lessthan(L, a, b);
+   }
++  else if (!lua_isnil(L, 2)) {  /* index? */
++    int res;
++    lua_pushvalue(L, 2);
++    lua_gettable(L, a-1);
++
++    lua_pushvalue(L, 2);
++    lua_gettable(L, b-2);
++    res = lua_lessthan(L, -2, -1);
++    lua_pop(L, 2);
++    return res;
++  }
++  else  /* a < b? */
++    return lua_lessthan(L, a, b);
+ }
+ 
+ static void auxsort(lua_State *L, int l, int u)
+@@ -261,8 +272,6 @@ LJLIB_CF(table_sort)
+   GCtab *t = lj_lib_checktab(L, 1);
+   int32_t n = (int32_t)lj_tab_len(t);
+   lua_settop(L, 2);
+-  if (!tvisnil(L->base+1))
+-    lj_lib_checkfunc(L, 2);
+   auxsort(L, 1, n);
+   return 0;
+ }
+diff --git a/src/lj_load.c b/src/lj_load.c
+index ce7814b..29d8457 100644
+--- a/src/lj_load.c
++++ b/src/lj_load.c
+@@ -5,6 +5,7 @@
+ 
+ #include <errno.h>
+ #include <stdio.h>
++#include "physfs.h"
+ 
+ #define lj_load_c
+ #define LUA_CORE
+@@ -82,49 +83,52 @@ LUA_API int lua_load(lua_State *L, lua_Reader reader, void *data,
+ }
+ 
+ typedef struct FileReaderCtx {
+-  FILE *fp;
++  PHYSFS_File *fp;
++  int failed;
+   char buf[LUAL_BUFFERSIZE];
+ } FileReaderCtx;
+ 
+ static const char *reader_file(lua_State *L, void *ud, size_t *size)
+ {
+   FileReaderCtx *ctx = (FileReaderCtx *)ud;
++  PHYSFS_sint64 n;
+   UNUSED(L);
+-  if (feof(ctx->fp)) return NULL;
+-  *size = fread(ctx->buf, 1, sizeof(ctx->buf), ctx->fp);
++  *size = 0;
++  if (PHYSFS_eof(ctx->fp)) return NULL;
++  n = PHYSFS_read(ctx->fp, ctx->buf, 1, sizeof(ctx->buf));
++  if (n < 0) {
++    ctx->failed = 1;
++    return NULL;
++  }
++  *size = (size_t)n;
+   return *size > 0 ? ctx->buf : NULL;
+ }
+ 
+ LUALIB_API int luaL_loadfilex(lua_State *L, const char *filename,
+-			      const char *mode)
++                              const char *mode)
+ {
+-  FileReaderCtx ctx;
++  FileReaderCtx ctx = {0};
+   int status;
+   const char *chunkname;
+-  int err = 0;
+-  if (filename) {
+-    chunkname = lua_pushfstring(L, "@%s", filename);
+-    ctx.fp = fopen(filename, "rb");
+-    if (ctx.fp == NULL) {
+-      L->top--;
+-      lua_pushfstring(L, "cannot open %s: %s", filename, strerror(errno));
+-      return LUA_ERRFILE;
+-    }
+-  } else {
+-    ctx.fp = stdin;
+-    chunkname = "=stdin";
++  /* T-Engine scripts are loaded exclusively through its mounted VFS. */
++  if (!filename) {
++    lua_pushliteral(L, "cannot load stdin through T-Engine VFS");
++    return LUA_ERRFILE;
+   }
+-  status = lua_loadx(L, reader_file, &ctx, chunkname, mode);
+-  if (ferror(ctx.fp)) err = errno;
+-  if (filename) {
+-    fclose(ctx.fp);
+-    L->top--;
+-    copyTV(L, L->top-1, L->top);
++  ctx.fp = PHYSFS_openRead(filename);
++  if (!ctx.fp) {
++    lua_pushfstring(L, "cannot open %s: %s", filename, PHYSFS_getLastError());
++    return LUA_ERRFILE;
+   }
+-  if (err) {
+-    const char *fname = filename ? filename : "stdin";
++  chunkname = lua_pushfstring(L, "@%s", filename);
++  status = lua_loadx(L, reader_file, &ctx, chunkname, mode);
++  L->top--;
++  copyTV(L, L->top-1, L->top);
++  /* The bundled TE4 PhysicsFS fork returns 0 on successful close. */
++  if (PHYSFS_close(ctx.fp)) ctx.failed = 1;
++  if (ctx.failed) {
+     L->top--;
+-    lua_pushfstring(L, "cannot read %s: %s", fname, strerror(err));
++    lua_pushfstring(L, "cannot read %s through T-Engine VFS", filename);
+     return LUA_ERRFILE;
+   }
+   return status;

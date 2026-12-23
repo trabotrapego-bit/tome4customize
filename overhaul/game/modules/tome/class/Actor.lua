@@ -1794,6 +1794,14 @@ end
 
 --- What is our reaction toward the target
 -- This can modify faction reaction using specific actor to actor reactions
+-- All built-in reaction results are bounded to [-100, 100]. For ordinary
+-- actors at the hostility floor the reverse calculation cannot change the
+-- outcome. Do not skip custom methods, attribute hooks, or summoner chains.
+local native_reaction_attr = engine.Entity.attr
+local native_base_reaction = engine.Actor.reactionToward
+local native_faction_reaction = Faction.factionReaction
+local native_reaction_bound = util.bound
+_M.__fast_saturated_reaction = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_logic)
 function _M:reactionToward(target, no_reflection)
 	local rsrc, rtarget = self, target
 	while rsrc.summoner do rsrc = rsrc.summoner end
@@ -1809,6 +1817,15 @@ function _M:reactionToward(target, no_reflection)
 	local v = engine.Actor.reactionToward(rsrc, rtarget)
 
 	if rsrc.reaction_actor and rsrc.reaction_actor[rtarget.unique or rtarget.name] then v = v + rsrc.reaction_actor[rtarget.unique or rtarget.name] end
+
+	if _M.__fast_saturated_reaction and not no_reflection and v <= -100
+		and rsrc == self and rtarget == target
+		and target.reactionToward == _M.reactionToward
+		and self.attr == native_reaction_attr and target.attr == native_reaction_attr
+		and engine.Actor.reactionToward == native_base_reaction
+		and Faction.factionReaction == native_faction_reaction and util.bound == native_reaction_bound then
+		return -100
+	end
 
 	-- Take the lowest of the two just in case
 	if not no_reflection and target.reactionToward then v = math.min(v, target:reactionToward(self, true)) end
@@ -2122,7 +2139,7 @@ function _M:onHeal(value, src)
 	if (not self.resting and (not game.party:hasMember(self) or not game:getPlayer(true).resting)) and value + psi_heal >= 1 and not self:attr("silent_heal") then
 		if game.level.map.seens(self.x, self.y) then
 			local sx, sy = game.level.map:getTileToScreen(self.x, self.y, true)
-			game.flyers:add(sx, sy, 30, rng.float(-3, -2), (rng.range(0,2)-1) * 0.5, tostring(math.ceil(value)), {255,255,0})
+			game.flyers:add(sx, sy, 30, rng.visualFloat(-3, -2), (rng.visualRange(0,2)-1) * 0.5, tostring(math.ceil(value)), {255,255,0})
 		end
 		if psi_heal > 0 then
 			game:delayedLogDamage(src or self, self, -value-psi_heal, ("#LIGHT_GREEN#%d healing #LAST##AQUAMARINE#(%d psi heal)#LAST#"):tformat(value, psi_heal), false)
@@ -2909,7 +2926,7 @@ function _M:die(src, death_note)
 		self:attr("self_resurrect", -1)
 		game.logSeen(self, self.self_resurrect_msg or "#LIGHT_RED#%s rises from the dead!", self:getName():capitalize()) -- src, not self as the source, to make sure the player knows his doom ;>
 		local sx, sy = game.level.map:getTileToScreen(self.x, self.y, true)
-		game.flyers:add(sx, sy, 30, (rng.range(0,2)-1) * 0.5, -3, _t"RESURRECT!", {255,120,0})
+		game.flyers:add(sx, sy, 30, (rng.visualRange(0,2)-1) * 0.5, -3, _t"RESURRECT!", {255,120,0})
 
 		self:removeEffectsSustainsFilter(self, nil, nil, nil, {no_resist=true})
 
@@ -3941,7 +3958,7 @@ function _M:checkEncumbrance()
 
 		if self.x and self.y then
 			local sx, sy = game.level.map:getTileToScreen(self.x, self.y, true)
-			game.flyers:add(sx, sy, 30, (rng.range(0,2)-1) * 0.5, rng.float(-2.5, -1.5), _t"+ENCUMBERED!", {255,0,0}, true)
+			game.flyers:add(sx, sy, 30, (rng.visualRange(0,2)-1) * 0.5, rng.visualFloat(-2.5, -1.5), _t"+ENCUMBERED!", {255,0,0}, true)
 		end
 	elseif self.encumbered and enc <= max then
 		self:removeTemporaryValue("never_move", self.encumbered)
@@ -3950,7 +3967,7 @@ function _M:checkEncumbrance()
 
 		if self.x and self.y then
 			local sx, sy = game.level.map:getTileToScreen(self.x, self.y, true)
-			game.flyers:add(sx, sy, 30, (rng.range(0,2)-1) * 0.5, rng.float(-2.5, -1.5), _t"-ENCUMBERED!", {255,0,0}, true)
+			game.flyers:add(sx, sy, 30, (rng.visualRange(0,2)-1) * 0.5, rng.visualFloat(-2.5, -1.5), _t"-ENCUMBERED!", {255,0,0}, true)
 		end
 	end
 end
@@ -6341,7 +6358,7 @@ function _M:postUseTalent(ab, ret, silent)
 	if config.settings.tome.talents_flyers and not self:attr("save_cleanup") and self.x and self.y and game.level.map.seens(self.x, self.y) and ab.id ~= "T_ATTACK" then
 		local name = (ab.display_entity and ab.display_entity:getDisplayString() or "")..ab.name
 		local sx, sy = game.level.map:getTileToScreen(self.x, self.y, true)
-		game.flyers:add(sx, sy - game.level.map.tile_h / 2, 20, rng.float(-0.1, 0.1), rng.float(-0.5,-0.8), name, colors.simple(colors.OLIVE_DRAB))
+		game.flyers:add(sx, sy - game.level.map.tile_h / 2, 20, rng.visualFloat(-0.1, 0.1), rng.visualFloat(-0.5,-0.8), name, colors.simple(colors.OLIVE_DRAB))
 	end
 
 	if self.shimmer_sustains_hide and self.shimmer_sustains_hide[ab.id] then
