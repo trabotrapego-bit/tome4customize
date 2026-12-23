@@ -117,6 +117,7 @@ def main():
     p.add_argument("--ticks",type=int,default=30)
     p.add_argument("--checker-check",action="store_true",help="checker-only validation before fixture timing")
     p.add_argument("--talent-query-audit",action="store_true",help="count tactical preavailability getter queries")
+    p.add_argument("--meteor-check", action="store_true", help="isolated Anomaly Meteor action/removal regression on a disposable fixture clone")
     p.add_argument("--presentation-checks",action="store_true",help="verify sound/visual RNG isolation and grid target order before restoring fixture")
     p.add_argument("--state-audit-from",type=int,default=0,help="canonical combat state and targeted sanctity/ailment diagnostics")
     p.add_argument("--rng-audit-from",type=int,default=0,help="trace Lua-visible RNG from given logic tick (diagnostic only)")
@@ -140,9 +141,15 @@ def main():
     p.add_argument("--range-modes",nargs="+",choices=("legacy","cache","terrain"),help="compare projection geometry/experimental terrain caches per run")
     p.add_argument("--require-instancing",action="store_true",help="fail if an enabled instancing mode did not actually draw a batch")
     p.add_argument("--fixture",type=Path,help="reuse an existing fixture home (never modified)")
+    p.add_argument("--balanced-classes",action="store_true",help="generate an equal-count roster of all native random-boss eligible classes")
+    p.add_argument("--hp-bonus",type=int,default=0,help="add this HP to both the original current and maximum HP of each generated boss")
+    p.add_argument("--generate-only",action="store_true",help="create and validate the immutable fixture archive without running a battle")
     p.add_argument("--densities",nargs="+",type=int,default=[100,25],choices=range(1,101))
     a=p.parse_args()
     assert a.ticks>=1
+    if a.hp_bonus<0: p.error("--hp-bonus must be nonnegative")
+    if a.fixture and (a.balanced_classes or a.hp_bonus or a.generate_only):
+        p.error("generation options require a new fixture, not --fixture")
     if a.render_modes:
         if len(a.densities)==1: a.densities=a.densities*len(a.render_modes)
         if len(a.render_modes)!=len(a.densities): p.error("render modes and densities must have the same length, or one density")
@@ -173,10 +180,38 @@ def main():
         initial.mkdir()
         home=initial/"home"
         settings(home,100)
-        code=f'assert(loadfile("/bootstrap/fixture.lua"))().save({a.count},{a.seed})'
+        options=""
+        if a.balanced_classes or a.hp_bonus:
+            options=f",{{balanced_classes={str(a.balanced_classes).lower()},hp_bonus={a.hp_bonus}}}"
+        code=f'assert(loadfile("/bootstrap/fixture.lua"))().save({a.count},{a.seed}{options})'
         extra="-Eno_birth_popup=true;combat_tests=true;scripted_birth=true;birth_done_script="+json.dumps(code)
         rows=game(target,initial,["-n",extra],a.timeout)
         assert any(r[0]=="SAVE_DONE" for r in rows),"save completion missing"
+        if a.balanced_classes or a.hp_bonus:
+            boss_rows=[r for r in rows if r[0]=="STRESS_BOSS"]
+            classes={r[1]:int(r[2]) for r in rows if r[0]=="STRESS_COUNT"}
+            excluded=[r[1] for r in rows if r[0]=="STRESS_EXCLUDED"]
+            assert len(boss_rows)==a.count and sum(classes.values())==a.count
+            assert all(int(b[1])==i for i,b in enumerate(boss_rows,1))
+            assert len({(b[4],b[5]) for b in boss_rows})==a.count,"overlapping slots"
+            if a.balanced_classes:
+                assert max(classes.values())-min(classes.values())<=1
+            roster=[]
+            actual={}
+            for _,slot,cls,race,x,y,life0,max0,life,maxlife in boss_rows:
+                old_life,old_max=float(life0),float(max0)
+                new_life,new_max=float(life),float(maxlife)
+                assert new_life==old_life+a.hp_bonus and new_max==old_max+a.hp_bonus
+                assert new_life>=a.hp_bonus and new_life<=new_max
+                roster.append(dict(slot=int(slot),class_name=cls,race=race,x=int(x),y=int(y),
+                    original_life=old_life,original_max_life=old_max,life=new_life,max_life=new_max))
+                actual[cls]=actual.get(cls,0)+1
+            assert actual==classes,"class histogram mismatch"
+            saved=next(r for r in rows if r[0]=="SAVED_STATE")
+            stress=dict(count=a.count,seed=a.seed,balanced_classes=a.balanced_classes,hp_bonus=a.hp_bonus,
+                classes=classes,excluded=excluded,roster=roster,turn=int(saved[2]),
+                pre_digest=saved[3],rng_digest=saved[4])
+            (initial/"stress-roster.json").write_text(json.dumps(stress,indent=2,ensure_ascii=False)+"\n")
     expected=hashes(home)
     if a.fixture:
         manifest=home.parent/"source-hashes.json"
@@ -188,6 +223,13 @@ def main():
             with zipfile.ZipFile(fixture_file(home,name)) as z:
                 assert z.testzip() is None,name
     (root/"source-hashes.json").write_text(json.dumps(expected,indent=2)+"\n")
+    if not a.fixture and (a.generate_only or a.balanced_classes or a.hp_bonus):
+        # Persist the source manifest beside home, so later --fixture runs
+        # independently verify exactly the same archive bytes.
+        (home.parent/"source-hashes.json").write_text(json.dumps(expected,indent=2)+"\n")
+    if a.generate_only:
+        print("GENERATED_FIXTURE",home,flush=True)
+        return
     results=[]
     for i,density in enumerate(a.densities):
         folder=root/f"run-{i+1}-{density}"
@@ -197,10 +239,14 @@ def main():
         platform_clone(clone)
         settings(clone,density)
         assert hashes(clone)==expected,"fixture clone changed"
-        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_ticks={a.ticks};randboss_fixture_rng_audit={a.rng_audit_from};randboss_fixture_state_audit={a.state_audit_from};randboss_fixture_presentation_checks={str(a.presentation_checks).lower()};randboss_fixture_talent_query_audit={str(a.talent_query_audit).lower()};randboss_fixture_profile={str(a.profile or a.deep or a.projection_audit).lower()};randboss_fixture_render_profile={str(a.render_profile).lower()};randboss_fixture_render_checks={str(a.render_checks).lower()};randboss_fixture_render_cpu={str(a.render_cpu).lower()};randboss_fixture_deep={str(a.deep).lower()};randboss_fixture_projection_audit={str(a.projection_audit).lower()};randboss_fixture_legacy_projection={str(a.legacy_projection).lower()};randboss_fixture_projection_checks={str(a.projection_checks).lower()};randboss_fixture_logic_checks={str(a.logic_checks).lower()};randboss_fixture_checker_check={str(a.checker_check).lower()};randboss_fixture_trace_every_step={str(a.trace_every_step).lower()};randboss_fixture_legacy_logic={str(a.legacy_logic).lower()};randboss_fixture_quiet={str(a.quiet_debug).lower()};randboss_fixture_visual={str(a.visual_check).lower()};randboss_fixture_fullview={str(not a.saved_view).lower()}"]
+        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_ticks={a.ticks};randboss_fixture_meteor_check={str(a.meteor_check).lower()};randboss_fixture_rng_audit={a.rng_audit_from};randboss_fixture_state_audit={a.state_audit_from};randboss_fixture_presentation_checks={str(a.presentation_checks).lower()};randboss_fixture_talent_query_audit={str(a.talent_query_audit).lower()};randboss_fixture_profile={str(a.profile or a.deep or a.projection_audit).lower()};randboss_fixture_render_profile={str(a.render_profile).lower()};randboss_fixture_render_checks={str(a.render_checks).lower()};randboss_fixture_render_cpu={str(a.render_cpu).lower()};randboss_fixture_deep={str(a.deep).lower()};randboss_fixture_projection_audit={str(a.projection_audit).lower()};randboss_fixture_legacy_projection={str(a.legacy_projection).lower()};randboss_fixture_projection_checks={str(a.projection_checks).lower()};randboss_fixture_logic_checks={str(a.logic_checks).lower()};randboss_fixture_checker_check={str(a.checker_check).lower()};randboss_fixture_trace_every_step={str(a.trace_every_step).lower()};randboss_fixture_legacy_logic={str(a.legacy_logic).lower()};randboss_fixture_quiet={str(a.quiet_debug).lower()};randboss_fixture_visual={str(a.visual_check).lower()};randboss_fixture_fullview={str(not a.saved_view).lower()}"]
         render_mode=a.render_modes[i] if a.render_modes else None
         range_mode=a.range_modes[i] if a.range_modes else None
         rows=game(target,folder,flags,a.timeout,render_mode,range_mode)
+        if a.meteor_check:
+            assert any(row[0]=="METEOR_LOGIC_CHECK" for row in rows), "meteor action/removal check missing"
+            assert hashes(home)==expected, "source fixture modified"
+            return
         ready=next((row for row in rows if row[0]=="READY"),None)
         traces=[row[1:] for row in rows if row[0]=="TRACE"]
         done=next((row for row in rows if row[0]=="DONE"),None)
@@ -211,7 +257,7 @@ def main():
                      logic_ms=float(timing[2]),display_ms=float(timing[3]),
                      frames=int(timing[4]),trace_overhead_ms=float(timing[5]))
         metrics["fps"]=metrics["frames"]*1000/metrics["wall_ms"]
-        stats={row[0]:row[1:] for row in rows if row[0] in ("GROUND_RENDER_STATS","PARTICLE_INSTANCE_STATS","RENDER_CPU_SUMMARY","RANGE_CACHE_STATS","TERRAIN_RANGE_STATS","DISPLAY_RNG_CHECKED","SHADER_MATERIAL_STATS","SHADER_MATERIAL_SWITCHES")}
+        stats={row[0]:row[1:] for row in rows if row[0] in ("GROUND_RENDER_STATS","PARTICLE_INSTANCE_STATS","RENDER_CPU_SUMMARY","RANGE_CACHE_STATS","TERRAIN_RANGE_STATS","DISPLAY_RNG_CHECKED","SHADER_MATERIAL_STATS","SHADER_MATERIAL_SWITCHES","PARTICLE_GENERATOR_STATS","PARTICLE_COORD_CACHE_STATS")}
         if a.require_instancing and render_mode in (None,"particle","both"):
             inst=stats.get("PARTICLE_INSTANCE_STATS",[])
             if len(inst)<7 or inst[0].lower() not in ("true","1") or int(float(inst[1]))<=0 or int(float(inst[4]))<=0:

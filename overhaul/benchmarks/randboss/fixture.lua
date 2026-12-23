@@ -80,18 +80,53 @@ local function state(r,full)
     local digest=md5.sumhexa(table.concat(lines,"\n").."\nORDER:"..table.concat(order,"|"))
     return digest,alive,actors,projectiles,#game.level.map.effects
 end
-local function save(n,seed)
+local function checkStress(stress,r,label)
+    local counts={}
+    local max_hp_error=0
+    local function hpEqual(a,b)
+        local err=math.abs(a-b)
+        max_hp_error=math.max(max_hp_error,err)
+        return err <= (label=="save" and 0 or 1e-7)
+    end
+    for i,a in ipairs(r) do
+        local s=assert(stress.roster[i],"stress roster missing slot")
+        assert(s.slot==i and a.arena_slot==i and a.descriptor.classes[1]==s.class
+            and #a.descriptor.classes==1 and a.subtype==s.race and a.x==s.x and a.y==s.y
+            and hpEqual(a.life,s.life) and hpEqual(a.max_life,s.max_life) and hpEqual(s.life,s.life_before+stress.hp_bonus)
+            and hpEqual(s.max_life,s.max_before+stress.hp_bonus),"stress roster mismatch at slot "..i.." hp="..scalar(a.life).."/"..scalar(s.life).." error="..scalar(max_hp_error))
+        counts[s.class]=(counts[s.class] or 0)+1
+    end
+    assert(#stress.roster==#r,"stress roster length mismatch")
+    for c,n in pairs(stress.counts) do assert(counts[c]==n,"stress class count mismatch: "..c) end
+    for c,n in pairs(counts) do assert(stress.counts[c]==n,"unexpected class: "..c) end
+    log("STRESS_CHECK",label,#r,stress.balanced,stress.hp_bonus,scalar(max_hp_error))
+end
+
+local function save(n,seed,options)
     assert(game.save_name=="ArenaObserver","fixture must use the isolated observer")
     game.paused=true
     -- Schedule after the birth screen's initial automatic save and UI loading.
     game:onTickEnd(function()
-        local r=arena.populate(n,seed,true)
+        local r,stress=arena.populate(n,seed,true,options)
+        if stress then
+            checkStress(stress,r,"save")
+            log("STRESS_SPEC",stress.balanced,stress.hp_bonus)
+            for _,c in ipairs(stress.excluded or {}) do log("STRESS_EXCLUDED",c) end
+            local keys={}
+            for c in pairs(stress.counts) do keys[#keys+1]=c end
+            table.sort(keys)
+            for _,c in ipairs(keys) do log("STRESS_COUNT",c,stress.counts[c]) end
+            for _,e in ipairs(stress.roster) do
+                log("STRESS_BOSS",e.slot,e.class,e.race,e.x,e.y,scalar(e.life_before),
+                    scalar(e.max_before),scalar(e.life),scalar(e.max_life))
+            end
+        end
         game.paused=true
         assert(game.player:enoughEnergy(),"observer would auto-unpause")
         local digest,alive=state(r,true)
         assert(alive==n)
         local snapshot=rng.getState()
-        local f={version=1,n=n,seed=seed,turn=game.turn,rng=snapshot,pre_digest=digest}
+        local f={version=1,n=n,seed=seed,turn=game.turn,rng=snapshot,pre_digest=digest,stress=stress}
         game.level.arena_fixture=f
         log("SAVED_STATE",n,f.turn,digest,md5.sumhexa(snapshot))
         game:saveGame()
@@ -109,6 +144,7 @@ local function resume(ticks)
     assert(game.player:enoughEnergy(),"observer would auto-unpause")
     arena.registerFactions(f.n)
     local r=roster(f.n)
+    if f.stress then checkStress(f.stress,r,"resume") end
     local pairs_checked=0
     for _,a in ipairs(r) do for _,b in ipairs(r) do
         if a~=b then assert(a:reactionToward(b)<0,"lost hostile faction"); pairs_checked=pairs_checked+1 end
@@ -324,8 +360,44 @@ local function resume(ticks)
     end
     if core.display.groundEffectStats then core.display.groundEffectStats(true) end
     if core.particles.fixtureInstanceStats then core.particles.fixtureInstanceStats(true) end
+    if core.particles.fixtureGeneratorStats then core.particles.fixtureGeneratorStats(true) end
+    if core.particles.fixtureCoordCacheStats then core.particles.fixtureCoordCacheStats(true) end
     local rng_hash=locked(captureRestore)
     math.randomseed(f.seed)
+    -- Isolated on a disposable save clone. Meteor effects must resolve in
+    -- the talent action even if its visual emitter is removed immediately.
+    if __module_extra_info.randboss_fixture_meteor_check then
+        local src
+        for _,a in ipairs(r) do if a.descriptor.classes[1]=="Paradox Mage" then src=a break end end
+        assert(src,"meteor check requires a Paradox Mage")
+        local talent=assert(src:getTalentFromId(src.T_ANOMALY_METEOR))
+        local map=game.level.map
+        local old_project,raw_project=src.project,rawget(src,"project")
+        local old_emit,raw_emit=map.particleEmitter,rawget(map,"particleEmitter")
+        local meteor,projects=nil,0
+        src.project=function(self,...)
+            projects=projects+1
+            return old_project(self,...)
+        end
+        map.particleEmitter=function(self,x,y,radius,def,...)
+            local e=old_emit(self,x,y,radius,def,...)
+            if def=="meteor" then meteor=e end
+            return e
+        end
+        assert(talent.doAction(src,talent),"meteor action failed")
+        src.project=raw_project
+        map.particleEmitter=raw_emit
+        assert(meteor and not meteor.on_remove,"meteor retains gameplay callback on visual emitter")
+        assert(projects>=2,"meteor action did not resolve damage and stun immediately")
+        local before=rng.getState()
+        local dh=state(r,false)
+        assert(map:removeParticleEmitter(meteor))
+        map:removeParticleEmitters()
+        assert(rng.getState()==before and state(r,false)==dh,"meteor removal changed battle state")
+        log("METEOR_LOGIC_CHECK",projects,"impact_in_action","remove_rng_and_state_unchanged")
+        core.game.exit_engine()
+        return
+    end
     log("READY",f.n,f.turn,pre_digest,digest,rng_hash,pairs_checked,config.settings.particles_density)
     log("TRACE",0,digest,rng_hash,alive,actors,projectiles,effects)
     local initial=f.turn
@@ -525,6 +597,8 @@ local function resume(ticks)
             end
             if core.display.groundEffectStats then log("GROUND_RENDER_STATS",core.display.groundEffectStats()) end
             if core.particles.fixtureInstanceStats then log("PARTICLE_INSTANCE_STATS",core.particles.fixtureInstanceStats()) end
+            if core.particles.fixtureGeneratorStats then log("PARTICLE_GENERATOR_STATS",core.particles.fixtureGeneratorStats()) end
+            if core.particles.fixtureCoordCacheStats then log("PARTICLE_COORD_CACHE_STATS",core.particles.fixtureCoordCacheStats()) end
             if talent_report then talent_report() end
             for _,v in ipairs(render_rows) do log("RENDER_COST",unpack(v)) end
             for _,v in ipairs(frame_rows) do log("TIMING_FRAME",v[1],v[2],("%.6f"):format(v[3])) end

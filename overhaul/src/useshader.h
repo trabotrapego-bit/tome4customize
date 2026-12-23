@@ -24,6 +24,10 @@ typedef struct s_shader_type {
      * retain their prototype through the existing Lua parent reference. */
     struct s_shader_type *material_root, *material, *last_material;
     bool material_override;
+    /* Audited intermediate-coordinate shader. Locations, never values. */
+    int coord_family, coord_count;
+    GLint coord_mode, coord_sampler, coord_rect;
+    GLint coord_params[8];
 } shader_type;
 
 extern bool shaders_active;

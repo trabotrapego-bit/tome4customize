@@ -71,7 +71,38 @@ local function arenaView(g)
     return seen,inside,m.mx,m.my,m.viewport.mwidth,m.viewport.mheight
 end
 
-local function populate(n,seed,fixture)
+-- Balanced pressure fixtures are deliberately separate from the historical
+-- random roster. Use the same set that the native random-boss selector can
+-- pick, including installed DLC descriptors and rare eligible classes.
+local function balancedClasses(n)
+    local classes,excluded,seen={},{},{}
+    local Birther=require "engine.Birther"
+    for _,desc in ipairs(Birther.birth_descriptor_def.subclass) do
+        local name=assert(desc.name)
+        assert(not seen[name],"duplicate subclass descriptor: "..name)
+        seen[name]=true
+        if desc.not_on_random_boss then excluded[#excluded+1]=name
+        else classes[#classes+1]=name end
+    end
+    table.sort(classes)
+    table.sort(excluded)
+    assert(#classes>0 and n>=#classes,"balanced roster is smaller than eligible classes")
+    local planned,counts={},{}
+    for i=1,n do
+        local name=classes[((i-1)%#classes)+1]
+        planned[i]=name
+        counts[name]=(counts[name] or 0)+1
+    end
+    -- Shuffle the equal-count roster before generation; the arena uses a
+    -- separately shuffled fixed grid, rather than placing a class in a block.
+    for i=#planned,2,-1 do
+        local j=rng.range(1,i)
+        planned[i],planned[j]=planned[j],planned[i]
+    end
+    return planned,classes,excluded,counts
+end
+
+local function populate(n,seed,fixture,options)
     local g, p, z, level = game, game.player, game.zone, game.level
     local m = level.map
     local cx,cy = math.floor(m.w/2), math.floor(m.h/2)
@@ -118,6 +149,18 @@ local function populate(n,seed,fixture)
         local j=rng.range(1,i)
         spots[i],spots[j]=spots[j],spots[i]
     end
+    local plan,classes,excluded,planned_counts
+    local bonus=options and options.hp_bonus or 0
+    local balanced=options and options.balanced_classes
+    assert(type(bonus)=="number" and bonus>=0 and bonus%1==0,"invalid fixture HP bonus")
+    local stress
+    if balanced or bonus>0 then
+        stress={balanced=balanced and true or false,hp_bonus=bonus,roster={}}
+        if balanced then
+            plan,classes,excluded,planned_counts=balancedClasses(n)
+            stress.eligible,stress.excluded,stress.counts=classes,excluded,planned_counts
+        end
+    end
     local factions,roster=registerFactions(n),{}
     flush("START",n,seed,g.w,g.h,m.w,m.h,m.tile_w,m.tile_h,p.x,p.y)
     emit("SETTINGS",config.settings.particles_density,config.settings.display_fps)
@@ -128,7 +171,14 @@ local function populate(n,seed,fixture)
     for i=1,n do
         resolvers.current_level=50
         local base=rng.table(bases)
-        local b=g.state:entityFilterPost(z,level,"actor",base,{random_elite={level=50,nb_rares=0}})
+        local elite={level=50,nb_rares=0}
+        if plan then
+            -- force_classes are applied before the native random selection;
+            -- Lua's numeric zero is truthy, preventing extra random classes.
+            elite.nb_classes=0
+            elite.force_classes={plan[i]}
+        end
+        local b=g.state:entityFilterPost(z,level,"actor",base,{random_elite=elite})
         b.faction=factions[i]
         b.level_range={50,50}
         b=z:finishEntity(level,"actor",b)
@@ -139,6 +189,7 @@ local function populate(n,seed,fixture)
         b:resetToFull()
         local cls=assert(b.descriptor.classes[1])
         assert(b.randboss and b.level==50 and b.rank==3.2 and #b.descriptor.classes==1 and not b.dead,b.name.." "..b.level.." "..b.rank)
+        if plan then assert(cls==plan[i],"forced class mismatch: "..tostring(cls).." expected "..plan[i]) end
         roster[i]=b
         if fixture then b.arena_slot=i end
         diversity[cls]=true
@@ -159,9 +210,31 @@ local function populate(n,seed,fixture)
     end
     local classes=0
     for _ in pairs(diversity) do classes=classes+1 end
+    if stress then
+        local actual={}
+        for i,b in ipairs(roster) do
+            -- Native ActorLife stores actual max_life and life directly; the
+            -- normal Actor level-up and permanent bonuses use this same field.
+            -- Add once only after every boss and its birth summons exist.
+            local cls=b.descriptor.classes[1]
+            local old_life,old_max=b.life,b.max_life
+            b.max_life=old_max+bonus
+            b.life=old_life+bonus
+            assert(b.max_life>=bonus and b.life>=bonus and b.life<=b.max_life,"invalid pressure health")
+            stress.roster[i]={slot=i,class=cls,race=b.subtype,x=b.x,y=b.y,
+                life_before=old_life,max_before=old_max,life=b.life,max_life=b.max_life}
+            actual[cls]=(actual[cls] or 0)+1
+        end
+        if plan then
+            for name,count in pairs(planned_counts) do
+                assert(actual[name]==count,"wrong count for "..name)
+            end
+            assert(classes==#stress.eligible,"missing eligible boss class")
+        else stress.counts=actual end
+    end
     m:centerViewAround(cx,cy)
     flush("READY",n,classes,skills,pairs_checked,elapsed,m.viewport.mwidth,m.viewport.mheight,#level.e_array)
-    return roster
+    return roster,stress
 end
 
 local function screen(label)

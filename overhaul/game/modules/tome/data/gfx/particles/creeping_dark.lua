@@ -24,28 +24,27 @@ local toggle = false
 r = 0 g = 0 b = 0
 if is_ascii then r = 32 g = 0 b = 64 end
 
-return { generator = function()
+-- Packed ABI and named fallback share identical sampling and field order.
+local function sample()
 	local ad = rng.range(0, 360)
 	local a = math.rad(ad)
 	local size = 12
 	local halfSize = size / 2
+	local p_size_2 = size
+	local p_x_5 = rng.range(-engine.Map.tile_w * 0.4 - halfSize, engine.Map.tile_w * 0.4 - halfSize)
+	local p_y_8 = rng.range(-engine.Map.tile_h * 0.4 - halfSize, engine.Map.tile_h * 0.4 - halfSize)
+	local p_r_17 = r / 255
+	local p_g_20 = g / 255
+	local p_b_23 = b / 255
+	local p_a_26 = rng.range(64, 120) / 255
+	local p_av_27 = -1 / 255
+	return 1, 35, p_size_2, 0.3, -0.05, p_x_5, 0, 0, p_y_8, 0, 0, 0, 0, 0, 0, 0, 0, p_r_17, 0, 0, p_g_20, 0, 0, p_b_23, 0, 0, p_a_26, p_av_27, 0
+end
 
-	return {
-		trail = 1,
-		life = 35,
-		size = size, sizev = 0.3, sizea = -0.05,
-
-		x = rng.range(-engine.Map.tile_w * 0.4 - halfSize, engine.Map.tile_w * 0.4 - halfSize), xv = 0, xa = 0,
-		y = rng.range(-engine.Map.tile_h * 0.4 - halfSize, engine.Map.tile_h * 0.4 - halfSize), yv = 0, ya = 0,
-		dir = 0, dirv = 0, dira = 0,
-		vel = 0, velv = 0, vela = 0,
-
-		r = r / 255,  rv = 0, ra = 0,
-		g = g / 255,  gv = 0, ga = 0,
-		b = b / 255,  bv = 0, ba = 0,
-		a = rng.range(64, 120) / 255,  av = -1 / 255, aa = 0
-	}
-end, },
+return { generator = function()
+	local p_trail, p_life, p_size, p_sizev, p_sizea, p_x, p_xv, p_xa, p_y, p_yv, p_ya, p_dir, p_dirv, p_dira, p_vel, p_velv, p_vela, p_r, p_rv, p_ra, p_g, p_gv, p_ga, p_b, p_bv, p_ba, p_a, p_av, p_aa = sample()
+	return { trail = p_trail, life = p_life, size = p_size, sizev = p_sizev, sizea = p_sizea, x = p_x, xv = p_xv, xa = p_xa, y = p_y, yv = p_yv, ya = p_ya, dir = p_dir, dirv = p_dirv, dira = p_dira, vel = p_vel, velv = p_velv, vela = p_vela, r = p_r, rv = p_rv, ra = p_ra, g = p_g, gv = p_gv, ga = p_ga, b = p_b, bv = p_bv, ba = p_ba, a = p_a, av = p_av, aa = p_aa }
+end, generator_packed_v1 = sample, },
 function(self)
 	self.ps:emit(2)
 end,

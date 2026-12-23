@@ -19,28 +19,26 @@
 
 base_size = 32
 
-return { generator = function()
+-- Packed ABI and named fallback share identical sampling and field order.
+local function sample()
 	local ad = rng.range(0, 360)
 	local a = math.rad(ad)
 	local dir = math.rad(ad + 90)
 	local r = rng.range(15, 20)
+	local p_x_5 = r * math.cos(a)
+	local p_y_8 = r * math.sin(a)
+	local p_dir_11 = dir
+	local p_r_17 = rng.float(0.9, 1)
+	local p_g_20 = rng.float(0.9, 1)
+	local p_b_23 = rng.float(0.9, 1)
+	local p_a_26 = rng.float(0.7, 1)
+	return 1, 6, 4, -0.1, 0, p_x_5, 0, 0, p_y_8, 0, 0, p_dir_11, 1, 0, 1, 0, 0, p_r_17, 0, 0, p_g_20, 0, 0, p_b_23, 0, 0, p_a_26, 0, 0
+end
 
-	return {
-		trail = 1,
-		life = 6,
-		size = 4, sizev = -0.1, sizea = 0,
-
-		x = r * math.cos(a), xv = 0, xa = 0,
-		y = r * math.sin(a), yv = 0, ya = 0,
-		dir = dir, dirv = 1, dira = 0,
-		vel = 1, velv = 0, vela = 0,
-
-		r = rng.float(0.9, 1), rv = 0, ra = 0,
-		g = rng.float(0.9, 1), gv = 0, ga = 0,
-		b = rng.float(0.9, 1), bv = 0, ba = 0,
-		a = rng.float(0.7, 1),   av = 0, aa = 0,
-	}
-end, },
+return { generator = function()
+	local p_trail, p_life, p_size, p_sizev, p_sizea, p_x, p_xv, p_xa, p_y, p_yv, p_ya, p_dir, p_dirv, p_dira, p_vel, p_velv, p_vela, p_r, p_rv, p_ra, p_g, p_gv, p_ga, p_b, p_bv, p_ba, p_a, p_av, p_aa = sample()
+	return { trail = p_trail, life = p_life, size = p_size, sizev = p_sizev, sizea = p_sizea, x = p_x, xv = p_xv, xa = p_xa, y = p_y, yv = p_yv, ya = p_ya, dir = p_dir, dirv = p_dirv, dira = p_dira, vel = p_vel, velv = p_velv, vela = p_vela, r = p_r, rv = p_rv, ra = p_ra, g = p_g, gv = p_gv, ga = p_ga, b = p_b, bv = p_bv, ba = p_ba, a = p_a, av = p_av, aa = p_aa }
+end, generator_packed_v1 = sample, },
 function(self)
 	self.nb = (self.nb or 0) + 1
 	if self.nb < 6 then

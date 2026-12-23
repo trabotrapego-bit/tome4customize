@@ -33,7 +33,23 @@ _M.progsreset = {}
 -- Opt-in until a representative hardware run proves the extra material
 -- switches are worthwhile. Only audited particle-only shaders are shared.
 local shared_material_enabled = core.shader.materialCacheEnabled and core.shader.materialCacheEnabled() or false
-local shared_families = {healing=true, tentacles=true, rotatingshield=true}
+-- Multiple Lua shader definitions may have the exact same source program
+-- (fireflash/fireball); keep a separate material variant for their parameters.
+local shared_families = {healing="healing", tentacles="tentacles", rotatingshield="rotatingshield",
+    shockwave2="shockwave2", fireflash="fireball", fireball="fireball",
+    spinningwinds="spinningwinds", spinningwinds2="spinningwinds",
+    flames="sparks", sparks="sparks", stone="stone",
+    lightningshield="lightningshield", circular_flames="circular_flames",
+    flamehands="flamehands", flamewings="flamewings", awesomeaura="awesomeaura",
+    crystalineaura="crystalineaura", shadow_simulacrum="shadow_simulacrum",
+    sunaura="sunaura"}
+-- Every bundled volumetric alias has the exact same 12 static uniform
+-- fields and tick_start reset, and the same fragment source.
+for _,name in ipairs({"bright_cylinder","conic_cylinder","dense_cylinder","fast_sphere",
+        "ground_aura","horizontal_ellipsoid","no_idea_but_looks_cool","regular_cylinder",
+        "sphere","thin_ground_aura","transparent_cylinder","vertical_and_awesome","volumetric"}) do
+    shared_families["volumetric/"..name]="volumetric/volumetric"
+end
 local material_programs, material_variants = {}, {}
 
 function _M:setParticleMaterialCache(enabled)
@@ -151,7 +167,12 @@ function _M:getFragment(name)
 	-- 	local nb = 1 for line in table.concat(code):gmatch("([^\n]*)\n") do print(nb, line) nb = nb + 1 end
 	-- 	print("======")
 	-- end
-	self.frags[name] = core.shader.newShader(table.concat(code))
+    local source=table.concat(code)
+    if (name=="shockwave2" or name=="fireball") and core.particles and
+        core.particles.fixtureCoordCacheEnabled and core.particles.fixtureCoordCacheEnabled() then
+        source="#define TE4_PARTICLE_COORD_CACHE 1\n"..source
+    end
+	self.frags[name] = core.shader.newShader(source)
 	print("[SHADER] created fragment shader from /data/gfx/shaders/"..name..".frag")
 	return self.frags[name]
 end
@@ -197,9 +218,13 @@ function _M:loadParticleMaterial()
         if not f then return false end
         setfenv(f, setmetatable(table.clone(self.args), {__index=_G}))
         local def = f()
-        if type(def) ~= "table" or def.frag ~= self.name or def.vert or def.permanent or
+        if type(def) ~= "table" or def.frag ~= shared_families[self.name] or def.vert or def.permanent or
             def.require_shader or def.require_kind or type(def.args) ~= "table" then return false end
         local samplers = {}
+        if (def.frag=="sparks" or def.frag=="lightningshield" or
+            def.frag=="stone" or def.frag=="shadow_simulacrum") and not def.args.tex then
+            def.args.tex={texture=0}
+        end
         for k,v in pairs(def.args) do
             if type(v) == "table" and v.texture ~= nil then
                 if type(v.texture) ~= "number" or v.is3d then return false end
@@ -212,7 +237,7 @@ function _M:loadParticleMaterial()
         -- Include the complete sampler layout. These are actual sampler unit
         -- values, not textures, which remain bound independently at draw.
         table.sort(samplers)
-        local key = self.name..":"..table.concat(samplers,",")
+        local key = def.frag..":"..table.concat(samplers,",")
         local root = material_programs[key]
         if not root then
             root = self:createProgram(def)

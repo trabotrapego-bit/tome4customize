@@ -1,0 +1,3177 @@
+[CPU] Detected 9 CPUs
+OpenAL device available: OpenAL Soft (default OpenAL Soft)
+Available video driver: x11
+Available video driver: wayland
+Available video driver: KMSDRM
+Available video driver: offscreen
+Available video driver: dummy
+Available video driver: evdev
+Creating save thread
+===top 0
+Booting T-Engine from: test-tree/overhaul/bin/Debug/t-engine-test
+SelfExe gave us app directory of:	test-tree/overhaul/
+LuaVM:	LuaJIT 2.0.2	x64
+Particle submission: queued; GC handoff: enabled
+Creating particles thread 0
+Creating particles thread 1
+Creating particles thread 2
+Creating particles thread 3
+Creating particles thread 4
+Creating particles thread 5
+Creating particles thread 6
+Creating particles thread 7
+[DO RESIZE] Requested: 800x600 (0, 0); zoom 100%
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+LuaVM:	LuaJIT 2.0.2	x64
+Failed to create /home/agent/.cache/mesa_shader_cache for shader cache (Read-only file system)---disabling.
+Failed to create /home/agent/.cache/mesa_shader_cache_db for shader cache (Read-only file system)---disabling.
+OpenGL context: version=4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1 renderer=llvmpipe (LLVM 19.1.7, 256 bits)
+[GAMMA] Getting desktop gamma of 1.000000
+[DO RESIZE] Got: 800x600 (0, 0)
+OpenGL max texture size: 16384
+OpenGL max texture size: 16384
+Upgrading black texture to size 64
+Running lua loader code...
+===	no_birth_popup=true;combat_tests=true;scripted_birth=true;birth_done_script="game:onTickEnd(function() assert(loadfile([[/bootstrap/shader_material_checks.lua]]))()(); assert(loadfile([[/bootstrap/particle_coord_checks.lua]]))()(); assert(loadfile([[/bootstrap/shader_alias_checks.lua]]))()(); core.game.exit_engine() end)"
+ * Module extra info	scripted_birth	:=:	true
+ * Module extra info	combat_tests	:=:	true
+ * Module extra info	no_birth_popup	:=:	true
+ * Module extra info	birth_done_script	:=:	game:onTickEnd(function() assert(loadfile([[/bootstrap/shader_material_checks.lua]]))()(); assert(loadfile([[/bootstrap/particle_coord_checks.lua]]))()(); assert(loadfile([[/bootstrap/shader_alias_checks.lua]]))()(); core.game.exit_engine() end)
+Reboot using	te4	LATEST	tome	ShaderCoordTest	true
+[ENGINE LOADER] available from dir: 	te4-1.7.6
+[ENGINE LOADER] found engines	te4={[1]={[1]=1.000000 , [2]=7.000000 , [3]=6.000000 , [4]="te4" , [5]=17.000000 , ["load_dir"]="/engines/default/" , } , } __byname={["te4-1.7.6"]=true , } 
+[ENGINE LOADER] looked in:
+	test-tree/run-final/home/.t-engine/4.0
+	test-tree/overhaul/bin/Debug/t-engine-test
+	test-tree/overhaul//game/thirdparty
+	test-tree/overhaul//game
+[ENGINE LOADER] sorted:	te4	1	7	6
+[ENGINE LOADER] loading engine:	1	7	6	te4
+[ENGINE LOADER] using directory engine:	/engines/default/
+Available resolution: 1024x768
+0==WRITEPATH==allowed== test-tree/overhaul/game/addons/
+1==WRITEPATH==allowed== test-tree/overhaul/game/modules/
+2==WRITEPATH==allowed== test-tree/run-final/home/.t-engine/4.0/
+3==WRITEPATH==allowed== test-tree/overhaul/game/addons/
+4==WRITEPATH==allowed== test-tree/overhaul/game/modules/
+0==READPATH==allowed== test-tree/overhaul/game/
+1==READPATH==allowed== test-tree/overhaul/game/engines/
+2==READPATH==allowed== test-tree/overhaul/game/thirdparty/
+3==READPATH==allowed== test-tree/overhaul/game/addons/
+4==READPATH==allowed== test-tree/overhaul/game/modules/
+5==READPATH==allowed== test-tree/run-final/home/.t-engine/4.0/
+6==READPATH==allowed== test-tree/overhaul/game/addons/
+7==READPATH==allowed== test-tree/overhaul/game/modules/
+8==READPATH==allowed== test-tree/overhaul/game/engines/default/
+9==READPATH==allowed== test-tree/overhaul/bin/Debug/t-engine-test/
+10==READPATH==allowed== test-tree/overhaul/game/thirdparty/
+11==READPATH==allowed== test-tree/overhaul/game/
+[KEYBINDER] Loaded keybinds: move
+[KEYBINDER] Loaded keybinds: hotkeys
+[KEYBINDER] Loaded keybinds: inventory
+[KEYBINDER] Loaded keybinds: actions
+[KEYBINDER] Loaded keybinds: interface
+[KEYBINDER] Loaded keybinds: debug
+setResolution: switching resolution to	1280x800 Windowed	1280	800	false	false	(forced)
+Setting resolution to 1280x800 (windowed, with borders)
+[DO RESIZE] Requested: 1280x800 (0, 0); zoom 100%
+[DO RESIZE] Got: 1280x800 (0, 0)
+OpenGL max texture size: 16384
+setResolution: performing onResolutionChange...
+
+onResolutionChange: resolution changed to 	1280	800	from	nil	nil
+onResolutionChange: no game yet!
+[ONLINE PROFILE] fun facts	nil
+[PROFILE] mounted 	online	on /current-profile
+[PROFILE] unmounted 	online	from /current-profile
+[ENGINE] Setting requested FPS to 30 (33 ms)
+[ENGINE] Switching to turn based
+[SAVEFILE PIPE] force waiting
+Creating module	boot	:: (as dir)	true	:: (as team)	nil	
+Module mismatch engine version boot-1.0.0 using engine te4-1.0.1
+Loaded module definition for boot-1.0.0 using engine te4-1.0.1
+Creating module	example	:: (as dir)	true	:: (as team)	nil	
+Module mismatch engine version example-1.1.5 using engine te4-1.1.5
+Loaded module definition for example-1.1.5 using engine te4-1.1.5
+Creating module	example_realtime	:: (as dir)	true	:: (as team)	nil	
+Module mismatch engine version example_realtime-1.1.5 using engine te4-1.1.5
+Loaded module definition for example_realtime-1.1.5 using engine te4-1.1.5
+Creating module	tome	:: (as dir)	true	:: (as team)	nil	
+Loaded module definition for tome-1.7.6 using engine te4-1.7.6
+* Module: tome
+ ** 1.7.6
+* Module: boot
+ ** 1.0.0
+* Module: example
+ ** 1.1.5
+* Module: example_realtime
+ ** 1.1.5
+After fs.reset
+[1] = {
+  [path] = test-tree/overhaul//game/engines/default/
+}
+[MODULE] booting module version	tome-1.7.6
+[ENGINE] Switching to turn based
+Loading savefile 	/save//
+Loading savefile 	/save/shadercoordtest/
+Upgrading black texture to size 32768
+Make wait background texture 6 : 2048x1024 (112, 129)
+Upgrading black texture to size 1048576
+Upgrading black texture to size 16777216
+table: 0x41e449a0	normal
+table: 0x403ef3a8	normal
+[MODULE LOADER] module MD5	d5cf77e582f2a9a7c76340ec590ced30	computed in 	2465
+Checking addon	tome-addon-dev	:: (as dir)	true	:: (as teaa)	nil	
+Checking addon	tome-items-vault	:: (as dir)	true	:: (as teaa)	nil	
+Checking addon	tome-possessors	:: (as dir)	true	:: (as teaa)	nil	
+Checking addon	tome-remote-designer	:: (as dir)	true	:: (as teaa)	nil	
+Removing addon remote-designer: cheat mode required
+Removing addon possessors: donator required
+Removing addon addon-dev: cheat mode required
+Binding addon	Items Vault	nil	tome-items-vault-1.7.6
+ * with data
+ * with overload
+ * with hooks
+[MODULE LOADER] computing addon md5 from	test-tree/overhaul/game/addons/tome-items-vault
+[1] = /loaded-addons/items-vault/data/entities/fortress-grids.lua:6dd209b4bcea94d3525f2260b1008f23
+[2] = /loaded-addons/items-vault/data/locales/ja_JP.lua:a05171ceed9f0256e3f73b986c94965a
+[3] = /loaded-addons/items-vault/data/locales/ko_KR.lua:e3d0731fd64b76a1bff86146961099c8
+[4] = /loaded-addons/items-vault/data/locales/zh_hans.lua:34d7b0897fc647758f4337531adc8a5b
+[5] = /loaded-addons/items-vault/data/locales/zh_hant.lua:562b7178cad84f9f929e10c6b861ebda
+[6] = /loaded-addons/items-vault/hooks/load.lua:d5acb6a3cbbed32d51bccc56d383b391
+[7] = /loaded-addons/items-vault/init.lua:e8b89ebbcf7bff68175590e2f4c46703
+[8] = /loaded-addons/items-vault/overload/data/chats/items-vault-command-orb-offline.lua:0313ddd47e72d9c51dbfbcca797961d3
+[9] = /loaded-addons/items-vault/overload/data/chats/items-vault-command-orb.lua:2a335389b7d9136222feff23b012d013
+[10] = /loaded-addons/items-vault/overload/data/maps/items-vault/fortress.lua:50a632d86dbd53d51dab49e3967ae873
+[11] = /loaded-addons/items-vault/overload/engine/EntityVaultSave.lua:cd5eadfe2a736f7679501d87fe51d93d
+[12] = /loaded-addons/items-vault/overload/mod/class/ItemsVaultDLC.lua:9403126e2ed2fb6c01ca1490b50ec2b0
+[13] = /loaded-addons/items-vault/overload/mod/dialogs/ItemsVault.lua:db0baebd5e68acbe334399fd3d90c160
+[14] = /loaded-addons/items-vault/overload/mod/dialogs/ItemsVaultOffline.lua:e840b0f5b0d22e85f2321c015184cc2f
+[MODULE LOADER] addon 	items-vault	 MD5	398d6ee2eeee52d730f4b2c3fff20c66	computed in 	4	nil
+Post-processing hooks.
+[MODULE] All hashes validation: 	nil	no online profile active
+[PROFILE] mounted 	offline	on /current-profile
+[PROFILE] unmounted 	offline	from /current-profile
+[PROFILE] mounted 	online	on /current-profile
+[PROFILE] unmounted 	online	from /current-profile
+[PROFILE] mounted 	online	on /current-profile
+[PROFILE] unmounted 	online	from /current-profile
+[TOME] Loaded default settings
+table: 0x403ef3a8	normal
+Using cached font	/data/font/Salsa-Regular.ttf	16
+table: 0x403dde68	normal
+Using cached font	/data/font/Salsa-Regular.ttf	16
+table: 0x40bc0e98	normal
+[INVENTORY] define slot	1	In inventory
+Made 44 last hope graveyard stones
+[KEYBINDER] Loaded keybinds: tome
+[KEYBINDER] Loaded keybinds: mtxn
+[INVENTORY] define slot	2	In main hand
+[INVENTORY] define slot	3	In off hand
+[INVENTORY] define slot	4	Psionic focus
+[INVENTORY] define slot	5	On fingers
+[INVENTORY] define slot	6	Around neck
+[INVENTORY] define slot	7	Light source
+[INVENTORY] define slot	8	Main armor
+[INVENTORY] define slot	9	Cloak
+[INVENTORY] define slot	10	On head
+[INVENTORY] define slot	11	Around waist
+[INVENTORY] define slot	12	On hands
+[INVENTORY] define slot	13	On feet
+[INVENTORY] define slot	14	Tool
+[INVENTORY] define slot	15	Quiver
+[INVENTORY] define slot	16	Socketed Gems
+[INVENTORY] define slot	17	Second weapon set: In main hand
+[INVENTORY] define slot	18	Second weapon set: In off hand
+[INVENTORY] define slot	19	Second weapon set: psionic focus
+[INVENTORY] define slot	20	Second weapon set: Quiver
+[INVENTORY] define slot	21	Swift Hands
+[Talents] Defined	50	ActorObjectUse Talents base_name:	Activate Object
+===	magical	LIGHT_BURST
+===	magical	GLYPH_OF_MOONLIGHT
+===	magical	NECROTIC_AURA
+===	magical	FROST_CUT
+===	physical	SKIRMISHER_STUN_INCREASE
+===	physical	STONE_VINE
+===	physical	MAIM
+===	physical	ELDORAL
+===	other	AEONS_STASIS
+===	other	FLARE
+[Resources] Defining Actor Resources
+[ActorResource] Defined Resource:	air
+[ActorResource] Defined Resource:	stamina
+[ActorResource] Defined Resource:	mana
+[ActorResource] Defined Resource:	equilibrium
+[ActorResource] Defined Resource:	vim
+[ActorResource] Defined Resource:	positive
+[ActorResource] Defined Resource:	negative
+[ActorResource] Defined Resource:	hate
+[ActorResource] Defined Resource:	paradox
+[ActorResource] Defined Resource:	psi
+[ActorResource] Defined Resource:	soul
+[FACTION] tried to redefine	Enemies
+[FACTION] added	enemies	Enemies
+[FACTION] added	undead	Undead
+[FACTION] added	allied-kingdoms	Allied Kingdoms
+[FACTION] added	shalore	Shalore
+[FACTION] added	thalore	Thalore
+[FACTION] added	iron-throne	Iron Throne
+[FACTION] added	the-way	The Way
+[FACTION] added	angolwen	Angolwen
+[FACTION] added	keepers-of-reality	Keepers of Reality
+[FACTION] added	dreadfell	Dreadfell
+[FACTION] added	temple-of-creation	Temple of Creation
+[FACTION] added	water-lair	Water lair
+[FACTION] added	assassin-lair	Assassin lair
+[FACTION] added	rhalore	Rhalore
+[FACTION] added	zigur	Zigur
+[FACTION] added	vargh-republic	Vargh Republic
+[FACTION] added	sunwall	Sunwall
+[FACTION] added	orc-pride	Orc Pride
+[FACTION] added	sandworm-burrowers	Sandworm Burrowers
+[FACTION] added	victim	Victim
+[FACTION] added	slavers	Slavers
+[FACTION] added	sorcerers	Sorcerers
+[FACTION] added	fearscape	Fearscape
+[FACTION] added	sher'tul	Sher'Tul
+[FACTION] added	cosmic-fauna	Cosmic Fauna
+[FACTION] added	horrors	Horrors
+Loading entities file from file	/data/general/stores/basic.lua
+[AI_InitializeData] updating talent definitions and data for AIs
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_THERMAL_AURA	nil	nil
+   => because of error	/data/talents/psionic/projection.lua:78: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_HYMN_OF_SHADOWS	nil	nil
+   => because of error	/data/talents/celestial/hymns.lua:30: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_VENOMOUS_STRIKE	nil	nil
+   => because of error	/data/talents/cunning/poisons.lua:305: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_ROLL_WITH_IT	nil	nil
+   => because of error	/data/talents/uber/dex.lua:231: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_HYMN_OF_DETECTION	nil	nil
+   => because of error	/data/talents/celestial/hymns.lua:30: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_FRENZIED_FOCUS	nil	nil
+   => because of error	/data/talents/psionic/projection.lua:554: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_CHARGED_AURA	nil	nil
+   => because of error	/data/talents/psionic/projection.lua:78: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_KINETIC_AURA	nil	nil
+   => because of error	/data/talents/psionic/projection.lua:78: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_HIDDEN_RESOURCES	nil	nil
+   => because of error	/data/talents/uber/wil.lua:184: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_SUN_BEAM	nil	nil
+   => because of error	/data/talents/celestial/sun.lua:36: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_HIGHBORN_S_BLOOM	nil	nil
+   => because of error	/data/talents/misc/races.lua:142: attempt to index local 'self' (a nil value)
+[aiParseTalent] FAILED TO PARSE tactical table function for	T_HYMN_OF_PERSEVERANCE	nil	nil
+   => because of error	/data/talents/celestial/hymns.lua:30: attempt to index local 'self' (a nil value)
+[AI_InitializeData] DETECTED TALENT TACTICS:
+	TACTIC			BENEFIT		WANT CALCULATION
+	* cure           	1		AI auto
+	* mana           	1		AI auto
+	* heal           	1		AI auto
+	* special        	1		AI auto
+	* paradox        	1		AI auto
+	* protect        	1		AI auto
+	* hate           	1		AI auto
+	* ammo           	1		AI auto
+	* positive       	1		AI auto
+	* stamina        	1		AI auto
+	* closein        	-1		AI auto
+	* feedback       	1		AI auto
+	* negative       	1		AI auto
+	* attack         	-1		AI auto
+	* escape         	-1		AI auto
+	* psi            	1		AI auto
+	* disable        	-1		AI auto
+	* soul           	1		AI auto
+	* defend         	1		AI auto
+	* vim            	1		AI auto
+	* equilibrium    	1		AI auto
+	* surrounded     	-1		AI auto
+	* buff           	1		AI auto
+	* attackarea     	-1		AI auto
+	* __wt_cache_turns	false		AI auto
+	* defense        	-1		AI auto
+[Tome:load] Updated AI tactics list:
+[cure] = 1
+[mana] = 1
+[heal] = 1
+[defense] = -1
+[special] = 1
+[feedback] = 1
+[protect] = 1
+[none] = 0
+[areaattack] = -1
+[ammo] = 1
+[_no_tp_cache] = false
+[psi] = 1
+[positive] = 1
+[stamina] = 1
+[paradox] = 1
+[closein] = -1
+[hate] = 1
+[negative] = 1
+[attack] = -1
+[escape] = -1
+[vim] = 1
+[equilibrium] = 1
+[soul] = 1
+[defend] = 1
+[disable] = -1
+[air] = 1
+[surrounded] = -1
+[buff] = 1
+[attackarea] = -1
+[__wt_cache_turns] = false
+[attackall] = -1
+[MODULE LOADER] loading module	Tales of Maj'Eyal: Age of Ascendancy	[mod.load]	::	nil	nil
+[GAMMA] Not setting gamma correction yet, no fullscreen shader found	1.2
+table: 0x41e58990	normal
+table: 0x41e59ac8	normal
+[Minimalist] resource ui:	air	gfx file	/data/gfx/dark-ui/minimalist/resources/front_air.png	found
+[Minimalist] resource ui:	air	gfx file	/data/gfx/dark-ui/minimalist/resources/front_air_dark.png	found
+[Minimalist] resource ui:	stamina	gfx file	/data/gfx/dark-ui/minimalist/resources/front_stamina.png	found
+[Minimalist] resource ui:	stamina	gfx file	/data/gfx/dark-ui/minimalist/resources/front_stamina_dark.png	found
+[Minimalist] resource ui:	mana	gfx file	/data/gfx/dark-ui/minimalist/resources/front_mana.png	found
+[Minimalist] resource ui:	mana	gfx file	/data/gfx/dark-ui/minimalist/resources/front_mana_dark.png	found
+[Minimalist] resource ui:	equilibrium	gfx file	/data/gfx/dark-ui/minimalist/resources/front_nature.png	found
+[Minimalist] resource ui:	equilibrium	gfx file	/data/gfx/dark-ui/minimalist/resources/front_nature_dark.png	found
+[Minimalist] resource ui:	vim	gfx file	/data/gfx/dark-ui/minimalist/resources/front_vim.png	found
+[Minimalist] resource ui:	vim	gfx file	/data/gfx/dark-ui/minimalist/resources/front_vim_dark.png	found
+[Minimalist] resource ui:	positive	gfx file	/data/gfx/dark-ui/minimalist/resources/front_positive.png	found
+[Minimalist] resource ui:	positive	gfx file	/data/gfx/dark-ui/minimalist/resources/front_positive_dark.png	found
+[Minimalist] resource ui:	negative	gfx file	/data/gfx/dark-ui/minimalist/resources/front_negative.png	found
+[Minimalist] resource ui:	negative	gfx file	/data/gfx/dark-ui/minimalist/resources/front_negative_dark.png	found
+[Minimalist] resource ui:	hate	gfx file	/data/gfx/dark-ui/minimalist/resources/front_hate.png	found
+[Minimalist] resource ui:	hate	gfx file	/data/gfx/dark-ui/minimalist/resources/front_hate_dark.png	found
+[Minimalist] resource ui:	paradox	gfx file	/data/gfx/dark-ui/minimalist/resources/front_paradox.png	found
+[Minimalist] resource ui:	paradox	gfx file	/data/gfx/dark-ui/minimalist/resources/front_paradox_dark.png	found
+[Minimalist] resource ui:	psi	gfx file	/data/gfx/dark-ui/minimalist/resources/front_psi.png	found
+[Minimalist] resource ui:	psi	gfx file	/data/gfx/dark-ui/minimalist/resources/front_psi_dark.png	found
+[Minimalist] resource ui:	soul	gfx file	/data/gfx/dark-ui/minimalist/resources/front_souls.png	found
+[Minimalist] resource ui:	soul	gfx file	/data/gfx/dark-ui/minimalist/resources/front_souls_dark.png	found
+Using cached font	/data/font/DroidSansMono.ttf	14
+Using cached font	/data/font/DroidSansMono.ttf	14
+Using cached font	/data/font/DroidSansMono.ttf	14
+Using cached font	/data/font/DroidSansMono.ttf	14
+[DISPLAY MODE] Tileset: shockbolt
+[DISPLAY MODE] Size: 64x64
+Loading tileset attachements from 	/data/gfx/shockbolt/attachements.lua
+Loading tileset facings from 	/data/gfx/shockbolt/facings.lua
+[MAP] Reseting tiles caches
+Using cached font	/data/font/DroidSansMono.ttf	49
+Using cached font	/data/font/DroidSansMono.ttf	49
+Using cached font	/data/font/DroidSansMono.ttf	49
+[GAME] Creating FBOs
+[SHADER] Loading from /data/gfx/shaders/main_fbo.lua
+[SHADER] Loaded shader with totalname	main_fbo[]
+New GL Shader program 1
+New GL Shader 2 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo.frag
+*p 1: Uniform: 0: 1406 hp_warning
+*p 1: Uniform: 1: 1406 air_warning
+*p 1: Uniform: 2: 1406 solipsism_warning
+*p 1: Uniform: 3: 8B5E tex
+*p 1: Uniform: 4: 8B52 colorize
+*p 1: Uniform: 5: 8B52 intensify
+[SHADER] Loading from /data/gfx/shaders/main_fbo/wobbling.lua
+[SHADER] Loaded shader with totalname	main_fbo/wobbling[]
+New GL Shader program 3
+New GL Shader 4 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/wobbling.frag
+*p 3: Uniform: 0: 1406 wobbling
+*p 3: Uniform: 1: 1406 tick
+*p 3: Uniform: 2: 8B50 texSize
+*p 3: Uniform: 3: 8B5E tex
+[SHADER] Loading from /data/gfx/shaders/main_fbo/underwater.lua
+[SHADER] Loaded shader with totalname	main_fbo/underwater[]
+New GL Shader program 5
+New GL Shader 6 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/underwater.frag
+*p 5: Uniform: 0: 1406 tick
+*p 5: Uniform: 1: 8B50 texSize
+*p 5: Uniform: 2: 8B5E tex
+*p 5: Uniform: 3: 8B50 mapCoord
+[SHADER] Loading from /data/gfx/shaders/main_fbo/motionblur.lua
+[SHADER] Loaded shader with totalname	main_fbo/motionblur[]
+New GL Shader program 7
+New GL Shader 8 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/motionblur.frag
+*p 7: Uniform: 0: 1406 motionblur
+*p 7: Uniform: 1: 1406 tick
+*p 7: Uniform: 2: 8B5E noisevol
+*p 7: Uniform: 3: 8B50 texSize
+*p 7: Uniform: 4: 8B5E tex
+[SHADER] Loading from /data/gfx/shaders/main_fbo/blur.lua
+[SHADER] Loaded shader with totalname	main_fbo/blur[]
+New GL Shader program 9
+New GL Shader 10 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/blur.frag
+*p 9: Uniform: 0: 1406 blur
+*p 9: Uniform: 1: 8B50 texSize
+*p 9: Uniform: 2: 8B5E tex
+[SHADER] Loading from /data/gfx/shaders/main_fbo/timestop.lua
+[SHADER] Loaded shader with totalname	main_fbo/timestop[]
+New GL Shader program 11
+New GL Shader 12 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/timestop.frag
+*p 11: Uniform: 0: 8B5E tex
+*p 11: Uniform: 1: 8B50 texSize
+*p 11: Uniform: 2: 8B50 playerPos
+*p 11: Uniform: 3: 1406 innerRadius
+*p 11: Uniform: 4: 1406 outerRadius
+*p 11: Uniform: 5: 1406 tick_start
+*p 11: Uniform: 6: 1406 tick_real
+*p 11: Uniform: 7: 1406 growSpeed
+[SHADER] Loading from /data/gfx/shaders/main_fbo/line_grids.lua
+[SHADER] Loaded shader with totalname	main_fbo/line_grids[]
+New GL Shader program 13
+New GL Shader 14 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/line_grids.frag
+*p 13: Uniform: 0: 8B5E tex
+[SHADER] Loading from /data/gfx/shaders/main_fbo/gestures.lua
+[SHADER] Loaded shader with totalname	main_fbo/gestures[]
+New GL Shader program 15
+New GL Shader 16 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/gestures.frag
+*p 15: Uniform: 0: 8B5E tex
+*p 15: Uniform: 1: 1406 intensity
+*p 15: Uniform: 2: 1406 fade
+[SHADER] Loading from /data/gfx/shaders/main_fbo/sharpen.lua
+[SHADER] Loaded shader with totalname	main_fbo/sharpen[]
+New GL Shader program 17
+New GL Shader 18 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/main_fbo/sharpen.frag
+*p 17: Uniform: 0: 1406 sharpen_power
+*p 17: Uniform: 1: 8B50 texSize
+*p 17: Uniform: 2: 8B5E tex
+[SHADER] Loading from /data/gfx/shaders/full_fbo.lua
+[SHADER] Loaded shader with totalname	full_fbo[]
+New GL Shader program 19
+New GL Shader 20 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/full_fbo.frag
+*p 19: Uniform: 0: 8B5E sceneBuffer
+*p 19: Uniform: 1: 1406 gamma
+[SHADER] Loading from /data/gfx/shaders/target_fbo.lua
+[SHADER] Loaded shader with totalname	target_fbo[]
+New GL Shader program 21
+New GL Shader 22 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/target_fbo.frag
+*p 21: Uniform: 0: 8B5E fboTex
+*p 21: Uniform: 1: 8B5E targetSkin
+*p 21: Uniform: 2: 8B50 mapCoord
+*p 21: Uniform: 3: 8B50 tileSize
+*p 21: Uniform: 4: 8B50 scrollOffset
+[GAMMA] Setting gamma correction using fullscreen shader	1.2
+[Minimalist] resource ui:	air	gfx file	/data/gfx/dark-ui/minimalist/resources/front_air.png	found
+[Minimalist] resource ui:	air	gfx file	/data/gfx/dark-ui/minimalist/resources/front_air_dark.png	found
+[Minimalist] resource ui:	stamina	gfx file	/data/gfx/dark-ui/minimalist/resources/front_stamina.png	found
+[Minimalist] resource ui:	stamina	gfx file	/data/gfx/dark-ui/minimalist/resources/front_stamina_dark.png	found
+[Minimalist] resource ui:	mana	gfx file	/data/gfx/dark-ui/minimalist/resources/front_mana.png	found
+[Minimalist] resource ui:	mana	gfx file	/data/gfx/dark-ui/minimalist/resources/front_mana_dark.png	found
+[Minimalist] resource ui:	equilibrium	gfx file	/data/gfx/dark-ui/minimalist/resources/front_nature.png	found
+[Minimalist] resource ui:	equilibrium	gfx file	/data/gfx/dark-ui/minimalist/resources/front_nature_dark.png	found
+[Minimalist] resource ui:	vim	gfx file	/data/gfx/dark-ui/minimalist/resources/front_vim.png	found
+[Minimalist] resource ui:	vim	gfx file	/data/gfx/dark-ui/minimalist/resources/front_vim_dark.png	found
+[Minimalist] resource ui:	positive	gfx file	/data/gfx/dark-ui/minimalist/resources/front_positive.png	found
+[Minimalist] resource ui:	positive	gfx file	/data/gfx/dark-ui/minimalist/resources/front_positive_dark.png	found
+[Minimalist] resource ui:	negative	gfx file	/data/gfx/dark-ui/minimalist/resources/front_negative.png	found
+[Minimalist] resource ui:	negative	gfx file	/data/gfx/dark-ui/minimalist/resources/front_negative_dark.png	found
+[Minimalist] resource ui:	hate	gfx file	/data/gfx/dark-ui/minimalist/resources/front_hate.png	found
+[Minimalist] resource ui:	hate	gfx file	/data/gfx/dark-ui/minimalist/resources/front_hate_dark.png	found
+[Minimalist] resource ui:	paradox	gfx file	/data/gfx/dark-ui/minimalist/resources/front_paradox.png	found
+[Minimalist] resource ui:	paradox	gfx file	/data/gfx/dark-ui/minimalist/resources/front_paradox_dark.png	found
+[Minimalist] resource ui:	psi	gfx file	/data/gfx/dark-ui/minimalist/resources/front_psi.png	found
+[Minimalist] resource ui:	psi	gfx file	/data/gfx/dark-ui/minimalist/resources/front_psi_dark.png	found
+[Minimalist] resource ui:	soul	gfx file	/data/gfx/dark-ui/minimalist/resources/front_souls.png	found
+[Minimalist] resource ui:	soul	gfx file	/data/gfx/dark-ui/minimalist/resources/front_souls_dark.png	found
+Using cached font	/data/font/DroidSansMono.ttf	49
+Using cached font	/data/font/DroidSansMono.ttf	49
+Using cached font	/data/font/DroidSansMono.ttf	49
+Using cached font	/data/font/DroidSansMono.ttf	49
+[DISPLAY MODE] Tileset: shockbolt
+[DISPLAY MODE] Size: 64x64
+Loading tileset attachements from 	/data/gfx/shockbolt/attachements.lua
+Loading tileset facings from 	/data/gfx/shockbolt/facings.lua
+[GAME] Creating FBOs
+Loading savefile 	/save//
+[QUICK HOTKEYS] Loading quick hotkey settings for module "tome" from /save/quick_hotkeys...
+[QUICK HOTKEYS] Failed to load quick hotkey settings.
+Loading savefile 	/save/shadercoordtest/
+[SHADER] Loading from /data/gfx/shaders/textoutline.lua
+[SHADER] Loaded shader with totalname	textoutline[]
+New GL Shader program 23
+New GL Shader 24 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/textoutline.frag
+*p 23: Uniform: 0: 8B5E tex
+*p 23: Uniform: 1: 8B50 textSize
+*p 23: Uniform: 2: 1406 intensity
+*p 23: Uniform: 3: 8B50 outlineSize
+*p 23: Uniform: 4: 8B52 outlineColor
+table: 0x403ef3a8	normal
+table: 0x41e40e58	normal
+Using cached font	/data/font/Salsa-Regular.ttf	16
+Using cached font	/data/font/Salsa-Mono.ttf	14
+Using cached font	/data/font/Salsa-Mono.ttf	14
+Using cached font	/data/font/Salsa-Mono.ttf	14
+Using cached font	/data/font/Salsa-Regular.ttf	16
+Using cached font	/data/font/Salsa-Regular.ttf	16
+Using cached font	/data/font/Salsa-Mono.ttf	14
+table: 0x40bb7ec8	normal
+Using cached font	/data/font/Salsa-Mono.ttf	14
+Using cached font	/data/font/Salsa-Mono.ttf	14
+table: 0x41e58300	normal
+[DISPLAY MODE] Tileset: shockbolt
+[DISPLAY MODE] Size: 64x64
+Loading tileset attachements from 	/data/gfx/shockbolt/attachements.lua
+Loading tileset facings from 	/data/gfx/shockbolt/facings.lua
+[GAME] Creating FBOs
+Using cached font	/data/font/DroidSans.ttf	12
+[SHADER] Loading from /data/gfx/shaders/objectsoutline.lua
+[SHADER] Loaded shader with totalname	objectsoutline[]
+New GL Shader program 25
+New GL Shader 26 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/objectsoutline.frag
+*p 25: Uniform: 0: 8B5E tex
+*p 25: Uniform: 1: 8B50 textSize
+*p 25: Uniform: 2: 1406 intensity
+*p 25: Uniform: 3: 8B50 outlineSize
+*p 25: Uniform: 4: 8B52 outlineColor
+*p 25: Uniform: 5: 8B52 texCoord
+[SORTING HOTKEYS] actor = "ShaderCoordTest"
+[LOG]	#MOCCASIN#Character control switched to ShaderCoordTest.
+Using cached font	/data/font/DroidSansMono.ttf	14
+Loading entities file from file	/data/general/objects/objects.lua
+Loading entities file from file	/data/general/objects/money.lua
+Loading entities file from file	/data/general/objects/gem.lua
+Loading entities file from file	/data/general/objects/lites.lua
+Loading entities file from file	/data/general/objects/potions.lua
+Loading entities file from file	/data/general/objects/scrolls.lua
+Loading entities file from file	/data/general/objects/rods.lua
+Loading entities file from file	/data/general/objects/wands.lua
+Loading entities file from file	/data/general/objects/totems.lua
+Loading entities file from file	/data/general/objects/torques.lua
+Loading entities file from file	/data/general/objects/digger.lua
+Loading entities file from file	/data/general/objects/misc-tools.lua
+Loading entities file from file	/data/general/objects/jewelry.lua
+Loading entities file from file	/data/general/objects/staves.lua
+Loading entities file from file	/data/general/objects/mindstars.lua
+Loading entities file from file	/data/general/objects/knifes.lua
+Loading entities file from file	/data/general/objects/whips.lua
+Loading entities file from file	/data/general/objects/swords.lua
+Loading entities file from file	/data/general/objects/2hswords.lua
+Loading entities file from file	/data/general/objects/maces.lua
+Loading entities file from file	/data/general/objects/2hmaces.lua
+Loading entities file from file	/data/general/objects/axes.lua
+Loading entities file from file	/data/general/objects/2haxes.lua
+Loading entities file from file	/data/general/objects/2htridents.lua
+Loading entities file from file	/data/general/objects/bows.lua
+Loading entities file from file	/data/general/objects/slings.lua
+Loading entities file from file	/data/general/objects/shields.lua
+Loading entities file from file	/data/general/objects/cloth-armors.lua
+Loading entities file from file	/data/general/objects/light-armors.lua
+Loading entities file from file	/data/general/objects/heavy-armors.lua
+Loading entities file from file	/data/general/objects/massive-armors.lua
+Loading entities file from file	/data/general/objects/leather-caps.lua
+Loading entities file from file	/data/general/objects/helms.lua
+Loading entities file from file	/data/general/objects/wizard-hat.lua
+Loading entities file from file	/data/general/objects/leather-boots.lua
+Loading entities file from file	/data/general/objects/heavy-boots.lua
+Loading entities file from file	/data/general/objects/gloves.lua
+Loading entities file from file	/data/general/objects/gauntlets.lua
+Loading entities file from file	/data/general/objects/cloak.lua
+Loading entities file from file	/data/general/objects/leather-belt.lua
+Loading entities file from file	/data/general/objects/world-artifacts.lua
+Loading entities file from file	/data/general/objects/boss-artifacts.lua
+Loading entities file from file	/data/general/objects/quest-artifacts.lua
+Loading entities file from file	/data/general/objects/special-artifacts.lua
+Loading entities file from memory	/data/general/objects/staves.lua
+[BIRTHER] checking allowance for 	Maj'Eyal	world	::	permadeath=true difficulty=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Infinite	world	::	permadeath=true difficulty=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Arena	world	::	permadeath=true difficulty=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Tutorial	difficulty	::	permadeath=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Easy	difficulty	::	permadeath=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Normal	difficulty	::	permadeath=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Nightmare	difficulty	::	permadeath=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Insane	difficulty	::	permadeath=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Madness	difficulty	::	permadeath=true subclass=true class=true subrace=true race=true 
+[BIRTHER] checking allowance for 	Exploration	permadeath	::	subrace=true class=true subclass=true race=true 
+[BIRTHER] checking allowance for 	Adventure	permadeath	::	subrace=true class=true subclass=true race=true 
+[BIRTHER] checking allowance for 	Roguelike	permadeath	::	subrace=true class=true subclass=true race=true 
+[BIRTHER] set descriptor	base	base
+Missing 	world
+[BIRTHER] set descriptor	world	Maj'Eyal
+Missing 	difficulty
+[BIRTHER] set descriptor	difficulty	Normal
+Missing 	permadeath
+[BIRTHER] set descriptor	permadeath	Adventure
+Missing 	race
+[BIRTHER] set descriptor	sex	Female
+Missing 	race
+[BIRTHER] checking allowance for 	Tutorial Human	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	disallow	false
+[BIRTHER] test against 	Normal	=>	forbid	nil
+[BIRTHER] checking allowance for 	Human	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Elf	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Halfling	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Dwarf	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Yeek	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Giant	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Undead	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Construct	race	::	subclass=true class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Tutorial Adventurer	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	disallow	false
+[BIRTHER] test against 	Normal	=>	forbid	nil
+[BIRTHER] checking allowance for 	Warrior	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Berserker	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Berserker	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Bulwark	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Bulwark	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Archer	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Archer	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Arcane Blade	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Arcane Blade	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Brawler	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Rogue	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Rogue	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Rogue	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Shadowblade	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Shadowblade	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Marauder	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Skirmisher	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Mage	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Alchemist	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Alchemist	subclass	::	class=true 
+[BIRTHER] test against 	Maj'Eyal	=>	nil	true
+[BIRTHER] checking allowance for 	Archmage	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Necromancer	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Wilder	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Summoner	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Wyrmic	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Oozemancer	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Stone Warden	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Celestial	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Sun Paladin	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Anorithil	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Defiler	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Reaver	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Corruptor	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Afflicted	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Cursed	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Doomed	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Chronomancer	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Paradox Mage	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Temporal Warden	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Psionic	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Mindslayer	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Solipsist	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Adventurer	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	nil	true
+[BIRTHER] test against 	Maj'Eyal	=>	allow	true
+[BIRTHER] test against 	Normal	=>	nil	true
+[BIRTHER] checking allowance for 	Adventurer	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	Wanderer	subclass	::	class=true subclass=true 
+[BIRTHER] checking allowance for 	None	class	::	subclass=true 
+[BIRTHER] test against 	base	=>	disallow	false
+[BIRTHER] test against 	Maj'Eyal	=>	disallow	false
+[BIRTHER] test against 	Normal	=>	nil	false
+Loading tile	class-icons/berserker_32_bg.png
+Loading tile	class-icons/bulwark_32_bg.png
+Loading tile	class-icons/archer_32_bg.png
+Loading tile	class-icons/arcane_blade_32_bg.png
+Loading tile	class-icons/rogue_32_bg.png
+Loading tile	class-icons/shadowblade_32_bg.png
+Loading tile	class-icons/alchemist_32_bg.png
+table: 0x41e58300	normal
+table: 0x403ef3a8	normal
+Using cached font	/data/font/Salsa-Regular.ttf	16
+[KEYBINDER] Loaded keybinds: chat
+[LOG]	#LIGHT_RED#Online profile disabled(switching to offline profile) due to no online profile active.
+[MODULE LOADER] done loading module	Tales of Maj'Eyal: Age of Ascendancy
+[PROFILE] mounted 	online	on /current-profile
+[PROFILE] unmounted 	online	from /current-profile
+Wait finished, counted 647, 4319 ticks
+Command line: 	--home
+Command line: 	test-tree/run-final/home
+Command line: 	--no-steam
+Command line: 	--no-web
+Command line: 	--flush-stdout
+Command line: 	-Mtome
+Command line: 	-uShaderCoordTest
+Command line: 	-n
+Command line: 	-Eno_birth_popup=true;combat_tests=true;scripted_birth=true;birth_done_script="game:onTickEnd(function() assert(loadfile([[/bootstrap/shader_material_checks.lua]]))()(); assert(loadfile([[/bootstrap/particle_coord_checks.lua]]))()(); assert(loadfile([[/bootstrap/shader_alias_checks.lua]]))()(); core.game.exit_engine() end)"
+Loading tile	player/human_female/base_shadow_01.png
+Loading tile	player/human_female/base_01.png
+Loading tile	player/human_female/lower_body_16.png
+Loading tile	player/human_female/upper_body_25.png
+Loading tile	player/human_female/right_2hsword_01.png
+Loading tile from tileset	/data/gfx/shockbolt/invis.png
+Upgrading black texture to size 67108864
+Loading tileset	/data/gfx/ts-gfx-terrain2.png
+[BIRTHER] set descriptor	sex	Female
+Missing 	race
+[BIRTHER] set descriptor	world	Maj'Eyal
+Missing 	race
+[BIRTHER] set descriptor	difficulty	Normal
+Missing 	race
+[BIRTHER] set descriptor	permadeath	Adventure
+Missing 	race
+[BIRTHER] set descriptor	race	Human
+Missing 	subrace
+[BIRTHER] set descriptor	subrace	Cornac
+Missing 	class
+[BIRTHER] set descriptor	class	Warrior
+Missing 	subclass
+[BIRTHER] set descriptor	subclass	Berserker
+[SHADER] Loading from /data/gfx/shaders/tentacles.lua
+[SHADER] Loaded shader with totalname	tentacles[appearTime=0.3,noup=2,time_factor=500,wobblingType=0]
+New GL Shader program 27
+New GL Shader 28 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/tentacles.frag
+*p 27: Uniform: 0: 8B5E tex
+*p 27: Uniform: 1: 1406 tick
+*p 27: Uniform: 2: 1406 tick_start
+*p 27: Uniform: 3: 1406 time_factor
+*p 27: Uniform: 4: 1406 noup
+*p 27: Uniform: 5: 1406 wobblingType
+*p 27: Uniform: 6: 1406 appearTime
+*p 27: Uniform: 7: 1406 backgroundLayersCount
+[SHADER] setting reset param	tick_start	4941
+[SHADER] Loading from /data/gfx/shaders/tentacles.lua
+[SHADER] Loaded shader with totalname	tentacles[appearTime=0.3,noup=1,time_factor=500,wobblingType=0]
+New GL Shader program 29
+*p 29: Uniform: 0: 8B5E tex
+*p 29: Uniform: 1: 1406 tick
+*p 29: Uniform: 2: 1406 tick_start
+*p 29: Uniform: 3: 1406 time_factor
+*p 29: Uniform: 4: 1406 noup
+*p 29: Uniform: 5: 1406 wobblingType
+*p 29: Uniform: 6: 1406 appearTime
+*p 29: Uniform: 7: 1406 backgroundLayersCount
+[SHADER] setting reset param	tick_start	4941
+[BIRTHER] Applying descriptor base.base
+[BIRTHER] Applying descriptor world.Maj'Eyal
+[BIRTHER] Applying descriptor difficulty.Normal
+[BIRTHER] Applying descriptor permadeath.Adventure
+[BIRTHER] Applying descriptor sex.Female
+[BIRTHER] Applying descriptor race.Human
+[BIRTHER] Applying descriptor subrace.Cornac
+[BIRTHER] Applying descriptor class.Warrior
+[BIRTHER] Applying descriptor subclass.Berserker
+[BIRTHER} learning talent	T_ARMOUR_TRAINING	1
+[BIRTHER} learning talent	T_WEAPON_COMBAT	1
+[BIRTHER} learning talent	T_WARSHOUT_BERSERKER	1
+[BIRTHER} learning talent	T_WEAPONS_MASTERY	1
+[BIRTHER} learning talent	T_STUNNING_BLOW_ASSAULT	1
+Loading savefile 	/save/shadercoordtest/
+Registering on level load	wilderness-1	function: 0x424c9248	nil
+Loading savefile 	/save/shadercoordtest/
+Loading entities file from file	/data/zones/trollmire/npcs.lua
+Loading entities file from file	/data/general/npcs/rodent.lua
+Loading entities file from file	/data/general/npcs/vermin.lua
+Loading entities file from file	/data/general/npcs/canine.lua
+Loading entities file from file	/data/general/npcs/troll.lua
+Loading entities file from file	/data/general/npcs/snake.lua
+Loading entities file from file	/data/general/npcs/plant.lua
+Loading entities file from file	/data/general/npcs/swarm.lua
+Loading entities file from file	/data/general/npcs/bear.lua
+Loading entities file from file	/data/general/npcs/all.lua
+Loading entities file from file	/data/general/npcs/ant.lua
+Loading entities file from file	/data/general/npcs/bird.lua
+Loading entities file from file	/data/general/npcs/cold-drake.lua
+Loading entities file from file	/data/general/npcs/fire-drake.lua
+Loading entities file from file	/data/general/npcs/ghost.lua
+Loading entities file from file	/data/general/npcs/ghoul.lua
+Loading entities file from file	/data/general/npcs/horror.lua
+Loading entities file from file	/data/general/npcs/horror_temporal.lua
+Loading entities file from file	/data/general/npcs/jelly.lua
+Loading entities file from file	/data/general/npcs/lich.lua
+Loading entities file from file	/data/general/npcs/minor-demon.lua
+Loading entities file from file	/data/general/npcs/major-demon.lua
+Loading entities file from file	/data/general/npcs/minotaur.lua
+Loading entities file from file	/data/general/npcs/molds.lua
+Loading entities file from file	/data/general/npcs/multihued-drake.lua
+Loading entities file from file	/data/general/npcs/naga.lua
+Loading entities file from file	/data/general/npcs/ooze.lua
+Loading entities file from file	/data/general/npcs/orc-grushnak.lua
+Loading entities file from file	/data/general/npcs/orc-gorbat.lua
+Loading entities file from file	/data/general/npcs/orc.lua
+Loading entities file from file	/data/general/npcs/orc-rak-shor.lua
+Loading entities file from file	/data/general/npcs/orc-vor.lua
+Loading entities file from file	/data/general/npcs/sandworm.lua
+Loading entities file from file	/data/general/npcs/skeleton.lua
+Loading entities file from file	/data/general/npcs/snow-giant.lua
+Loading entities file from file	/data/general/npcs/spider.lua
+Loading entities file from file	/data/general/npcs/storm-drake.lua
+Loading entities file from file	/data/general/npcs/thieve.lua
+Loading entities file from file	/data/general/npcs/vampire.lua
+Loading entities file from file	/data/general/npcs/venom-drake.lua
+Loading entities file from file	/data/general/npcs/wight.lua
+Loading entities file from file	/data/general/npcs/wild-drake.lua
+Loading entities file from file	/data/general/npcs/xorn.lua
+Loading entities file from file	/data/general/npcs/humanoid_random_boss.lua
+Loading entities file from file	/data/zones/trollmire/grids.lua
+Loading entities file from file	/data/general/grids/basic.lua
+Loading entities file from file	/data/general/grids/forest.lua
+Loading entities file from file	/data/general/grids/autumn_forest.lua
+Loading entities file from file	/data/general/grids/water.lua
+Loading entities file from file	/data/zones/trollmire/objects.lua
+Loading entities file from file	/data/general/objects/objects-maj-eyal.lua
+Loading entities file from memory	/data/general/objects/objects.lua
+Loading entities file from memory	/data/general/objects/money.lua
+Loading entities file from memory	/data/general/objects/gem.lua
+Loading entities file from memory	/data/general/objects/lites.lua
+Loading entities file from memory	/data/general/objects/potions.lua
+Loading entities file from memory	/data/general/objects/scrolls.lua
+Loading entities file from memory	/data/general/objects/rods.lua
+Loading entities file from memory	/data/general/objects/wands.lua
+Loading entities file from memory	/data/general/objects/totems.lua
+Loading entities file from memory	/data/general/objects/torques.lua
+Loading entities file from memory	/data/general/objects/digger.lua
+Loading entities file from memory	/data/general/objects/misc-tools.lua
+Loading entities file from memory	/data/general/objects/jewelry.lua
+Loading entities file from memory	/data/general/objects/staves.lua
+Loading entities file from memory	/data/general/objects/mindstars.lua
+Loading entities file from memory	/data/general/objects/knifes.lua
+Loading entities file from memory	/data/general/objects/whips.lua
+Loading entities file from memory	/data/general/objects/swords.lua
+Loading entities file from memory	/data/general/objects/2hswords.lua
+Loading entities file from memory	/data/general/objects/maces.lua
+Loading entities file from memory	/data/general/objects/2hmaces.lua
+Loading entities file from memory	/data/general/objects/axes.lua
+Loading entities file from memory	/data/general/objects/2haxes.lua
+Loading entities file from memory	/data/general/objects/2htridents.lua
+Loading entities file from memory	/data/general/objects/bows.lua
+Loading entities file from memory	/data/general/objects/slings.lua
+Loading entities file from memory	/data/general/objects/shields.lua
+Loading entities file from memory	/data/general/objects/cloth-armors.lua
+Loading entities file from memory	/data/general/objects/light-armors.lua
+Loading entities file from memory	/data/general/objects/heavy-armors.lua
+Loading entities file from memory	/data/general/objects/massive-armors.lua
+Loading entities file from memory	/data/general/objects/leather-caps.lua
+Loading entities file from memory	/data/general/objects/helms.lua
+Loading entities file from memory	/data/general/objects/wizard-hat.lua
+Loading entities file from memory	/data/general/objects/leather-boots.lua
+Loading entities file from memory	/data/general/objects/heavy-boots.lua
+Loading entities file from memory	/data/general/objects/gloves.lua
+Loading entities file from memory	/data/general/objects/gauntlets.lua
+Loading entities file from memory	/data/general/objects/cloak.lua
+Loading entities file from memory	/data/general/objects/leather-belt.lua
+Loading entities file from memory	/data/general/objects/world-artifacts.lua
+Loading entities file from memory	/data/general/objects/boss-artifacts.lua
+Loading entities file from memory	/data/general/objects/quest-artifacts.lua
+Loading entities file from memory	/data/general/objects/special-artifacts.lua
+Loading entities file from memory	/data/general/objects/staves.lua
+Loading entities file from file	/data/general/objects/lore/spellhunt.lua
+Loading entities file from file	/data/general/objects/lore/fun.lua
+Loading entities file from file	/data/general/objects/lore/misc.lua
+Loading entities file from file	/data/general/objects/lore/maj-eyal.lua
+Loading entities file from file	/data/general/objects/world-artifacts-maj-eyal.lua
+Loading entities file from file	/data/general/objects/boss-artifacts-maj-eyal.lua
+Loading entities file from file	/data/zones/trollmire/traps.lua
+Loading entities file from file	/data/general/traps/natural_forest.lua
+Initiated zone	Trollmire	with base_level	1
+[ZONE] persisting to persist_last_zones	trollmire
+Loading zone persistance level	trollmire	1
+Make wait background texture 4 : 2048x1024 (112, -1182987352)
+Wait finished, counted 0, 15 ticks
+Creating level	trollmire	1
+Make wait background texture 309 : 2048x1024 (112, -1188960088)
+[Zone:newLevel]	trollmire	beginning level generation, count:	1
+C Map size 20:12 :: 240
+C Map seens texture: 345 (75x50)
+Loading entities file from file	/data/general/objects/egos/lite.lua
+Loading entities file from file	/data/general/objects/egos/infusions.lua
+Loading entities file from file	/data/general/objects/egos/wands.lua
+Loading entities file from file	/data/general/objects/egos/charms.lua
+Loading entities file from file	/data/general/objects/egos/wands-powers.lua
+Loading entities file from file	/data/general/objects/egos/totems.lua
+Loading entities file from memory	/data/general/objects/egos/charms.lua
+Loading entities file from file	/data/general/objects/egos/totems-powers.lua
+Loading entities file from file	/data/general/objects/egos/torques.lua
+Loading entities file from memory	/data/general/objects/egos/charms.lua
+Loading entities file from file	/data/general/objects/egos/torques-powers.lua
+Loading entities file from file	/data/general/objects/egos/digger.lua
+Loading entities file from file	/data/general/objects/egos/rings.lua
+Loading entities file from file	/data/general/objects/egos/amulets.lua
+Loading entities file from file	/data/general/objects/egos/staves.lua
+Loading entities file from file	/data/general/objects/egos/mindstars.lua
+Loading entities file from file	/data/general/objects/egos/weapon.lua
+Loading entities file from file	/data/general/objects/egos/bow.lua
+Loading entities file from file	/data/general/objects/egos/ranged.lua
+Loading entities file from file	/data/general/objects/egos/ammo.lua
+Loading entities file from file	/data/general/objects/egos/sling.lua
+Loading entities file from memory	/data/general/objects/egos/ranged.lua
+Loading entities file from file	/data/general/objects/egos/shield.lua
+Loading entities file from file	/data/general/objects/egos/robe.lua
+Loading entities file from file	/data/general/objects/egos/light-armor.lua
+Loading entities file from file	/data/general/objects/egos/armor.lua
+Loading entities file from file	/data/general/objects/egos/heavy-armor.lua
+Loading entities file from memory	/data/general/objects/egos/armor.lua
+Loading entities file from file	/data/general/objects/egos/massive-armor.lua
+Loading entities file from memory	/data/general/objects/egos/armor.lua
+Loading entities file from file	/data/general/objects/egos/helm.lua
+Loading entities file from file	/data/general/objects/egos/wizard-hat.lua
+Loading entities file from file	/data/general/objects/egos/light-boots.lua
+Loading entities file from file	/data/general/objects/egos/boots.lua
+Loading entities file from memory	/data/general/objects/egos/boots.lua
+Loading entities file from file	/data/general/objects/egos/gloves.lua
+Loading entities file from file	/data/general/objects/egos/cloak.lua
+Loading entities file from file	/data/general/objects/egos/belt.lua
+[lesser_vault] initializing auto list:
+---[1] = circle
+---[2] = crystal-cabal
+---[3] = loot-vault
+---[4] = mage-hideout
+---[5] = perilous-cliffs
+---[6] = rat-nest
+---[7] = skeleton-mage-cabal
+---[8] = snow-giant-camp
+---[9] = thief-hideout
+---[10] = worms
+---[11] = xorn-trap
+loaded room generator	lesser_vault	function: 0x426dfce0
+[RoomsLoader:init] loaded room:	lesser_vault	function: 0x426dfce0
+[Forest] generating map:	0	rooms
+End Room:	nil
+[Forest] placed	0	rooms
+Axis : 	x	 from 	0	 to 	65
+Possible waypoint	1	0	6
+Waypoint	1	0	6	rejected: 	not enough progress from previous waypoint
+Possible waypoint	2	4	9
+Waypoint	2	4	9	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	3	4	16
+Waypoint	3	4	16	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	4	5	15
+Waypoint	4	5	15	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	5	6	30
+Waypoint	5	6	30	accepted
+Possible waypoint	6	7	21
+Waypoint	6	7	21	rejected: 	not enough progress from previous waypoint
+Possible waypoint	7	11	30
+Waypoint	7	11	30	accepted
+Possible waypoint	8	15	0
+Waypoint	8	15	0	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	9	20	19
+Waypoint	9	20	19	accepted
+Possible waypoint	10	20	10
+Waypoint	10	20	10	rejected: 	not enough progress from previous waypoint
+Possible waypoint	11	20	35
+Waypoint	11	20	35	rejected: 	not enough progress from previous waypoint
+Possible waypoint	12	20	2
+Waypoint	12	20	2	rejected: 	not enough progress from previous waypoint
+Possible waypoint	13	22	27
+Waypoint	13	22	27	rejected: 	not enough progress from previous waypoint
+Possible waypoint	14	23	17
+Waypoint	14	23	17	accepted
+Possible waypoint	15	24	23
+Waypoint	15	24	23	rejected: 	not enough progress from previous waypoint
+Possible waypoint	16	24	14
+Waypoint	16	24	14	rejected: 	not enough progress from previous waypoint
+Possible waypoint	17	26	30
+Waypoint	17	26	30	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	18	27	16
+Waypoint	18	27	16	accepted
+Possible waypoint	19	29	11
+Waypoint	19	29	11	rejected: 	not enough progress from previous waypoint
+Possible waypoint	20	34	21
+Waypoint	20	34	21	accepted
+Possible waypoint	21	37	10
+Waypoint	21	37	10	accepted
+Possible waypoint	22	37	3
+Waypoint	22	37	3	rejected: 	not enough progress from previous waypoint
+Possible waypoint	23	39	13
+Waypoint	23	39	13	rejected: 	not enough progress from previous waypoint
+Possible waypoint	24	42	32
+Waypoint	24	42	32	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	25	43	8
+Waypoint	25	43	8	accepted
+Possible waypoint	26	46	24
+Waypoint	26	46	24	rejected: 	on non-progress axis, the measure was more than 20% different from previous
+Possible waypoint	27	51	16
+Waypoint	27	51	16	accepted
+Possible waypoint	28	52	10
+Waypoint	28	52	10	rejected: 	not enough progress from previous waypoint
+Possible waypoint	29	58	4
+Waypoint	29	58	4	accepted
+Possible waypoint	30	60	22
+Waypoint	30	60	22	rejected: 	not enough progress from previous waypoint
+tunnel waypoint 	1	 from 	0	34	 to 	6	30
+tunnel waypoint 	2	 from 	6	30	 to 	11	30
+tunnel waypoint 	3	 from 	11	30	 to 	20	19
+tunnel waypoint 	4	 from 	20	19	 to 	23	17
+tunnel waypoint 	5	 from 	23	17	 to 	27	16
+tunnel waypoint 	6	 from 	27	16	 to 	34	21
+tunnel waypoint 	7	 from 	34	21	 to 	37	10
+tunnel waypoint 	8	 from 	37	10	 to 	43	8
+tunnel waypoint 	9	 from 	43	8	 to 	51	16
+tunnel waypoint 	10	 from 	51	16	 to 	58	4
+tunnel waypoint 	11	 from 	58	4	 to 	64	19
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass.png
+Loading tileset	/data/gfx/ts-gfx-terrain1.png
+Loading tile	terrain/tree.png
+Loading tile	terrain/flower.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/worldmap.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/water_grass_5_1.png
+[SHADER] Loading from /data/gfx/shaders/water.lua
+[SHADER] Loaded shader with totalname	water[]
+New GL Shader program 30
+New GL Shader 31 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/water.frag
+*p 30: Uniform: 0: 8B50 texSize
+*p 30: Uniform: 1: 1406 tick
+*p 30: Uniform: 2: 8B5E tex
+*p 30: Uniform: 3: 8B50 mapCoord
+*p 30: Uniform: 4: 8B52 texCoord
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/way_next_6.png
+[resolveObject] CREATE FOR	5470	forest troll	do_wear/tries:	nil	2	filter:
+	{type="money"}
+[TOME ENTITY FILTER] selected basic	93.561881434536	103.5
+[resolveObject] CREATED OBJECT:	5471	gold pieces	tries left:	1
+[resolveObject] adding to main inventory:	5471	gold pieces
+Loading tile from tileset	/data/gfx/shockbolt/npc/troll_f.png
+Loading tileset	/data/gfx/ts-gfx-npc1.png
+Loading tile from tileset	/data/gfx/shockbolt/invis.png
+[Actor:move]	5470	forest troll	(forced) move from	nil	nil	to	9	27
+[Actor:wearAllInventory]	5470	forest troll	wearing main inventory
+Spawning 	white worm mass	 near 	clearing	clearing	 at 	34	29
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_worms_white_worm_mass.png
+[Actor:move]	5472	white worm mass	(forced) move from	nil	nil	to	34	29
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_rodent_giant_crystal_rat.png
+[Actor:move]	5473	giant crystal rat	(forced) move from	nil	nil	to	53	9
+Spawning 	wolf	 near 	clearing	clearing	 at 	30	32
+Loading tile from tileset	/data/gfx/shockbolt/npc/canine_w.png
+[Actor:move]	5474	wolf	(forced) move from	nil	nil	to	30	32
+Loading tile from tileset	/data/gfx/shockbolt/npc/salmon-snake.png
+[Actor:move]	5475	copperhead snake	(forced) move from	nil	nil	to	16	26
+Loading tile from tileset	/data/gfx/shockbolt/npc/canine_fox.png
+[Actor:move]	5476	fox	(forced) move from	nil	nil	to	18	20
+Spawning 	giant grey mouse	 near 	clearing	clearing	 at 	5	10
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_rodent_giant_grey_mouse.png
+[Actor:move]	5477	giant grey mouse	(forced) move from	nil	nil	to	5	10
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_rodent_giant_brown_rat.png
+[Actor:move]	5478	giant brown rat	(forced) move from	nil	nil	to	48	20
+[Actor:move]	5479	wolf	(forced) move from	nil	nil	to	48	9
+[Actor:move]	5480	wolf	(forced) move from	nil	nil	to	32	4
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_rodent_giant_brown_mouse.png
+[Actor:move]	5481	giant brown mouse	(forced) move from	nil	nil	to	46	24
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_rodent_giant_white_mouse.png
+[Actor:move]	5482	giant white mouse	(forced) move from	nil	nil	to	48	24
+[resolveObject] CREATE FOR	5483	red ooze	do_wear/tries:	nil	2	filter:
+	{}
+[TOME ENTITY FILTER] selected Double Ego	10.910274536212	20.5
+[resolveObject] CREATED OBJECT:	5484	ametrine	tries left:	1
+[resolveObject] adding to main inventory:	5484	ametrine
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_oozes_red_ooze.png
+[Actor:move]	5483	red ooze	(forced) move from	nil	nil	to	30	6
+[Actor:wearAllInventory]	5483	red ooze	wearing main inventory
+Loading tile from tileset	/data/gfx/shockbolt/npc/jelly-darkgrey.png
+[Actor:move]	5485	black jelly	(forced) move from	nil	nil	to	4	26
+[resolveObject] CREATE FOR	5486	forest troll	do_wear/tries:	nil	2	filter:
+	{type="money"}
+[TOME ENTITY FILTER] selected Double Ego	19.436948940725	20.5
+[resolveObject] CREATED OBJECT:	5487	gold pieces	tries left:	1
+[resolveObject] adding to main inventory:	5487	gold pieces
+Spawning 	forest troll	 near 	clearing	clearing	 at 	9	13
+[Actor:move]	5486	forest troll	(forced) move from	nil	nil	to	9	13
+[Actor:wearAllInventory]	5486	forest troll	wearing main inventory
+[Actor:move]	5488	giant crystal rat	(forced) move from	nil	nil	to	16	23
+Spawning 	fox	 near 	clearing	clearing	 at 	33	29
+[Actor:move]	5489	fox	(forced) move from	nil	nil	to	33	29
+Spawning 	white worm mass	 near 	clearing	clearing	 at 	35	28
+[Actor:move]	5490	white worm mass	(forced) move from	nil	nil	to	35	28
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_rodent_giant_white_rat.png
+[Actor:move]	5491	giant white rat	(forced) move from	nil	nil	to	24	22
+[resolveObject] CREATE FOR	5492	black ooze	do_wear/tries:	nil	2	filter:
+	{}
+[TOME ENTITY FILTER] selected basic	98.121420968818	112.5
+[resolveObject] CREATED OBJECT:	5493	citrine	tries left:	1
+[resolveObject] adding to main inventory:	5493	citrine
+[resolveObject] CREATE FOR	5492	black ooze	do_wear/tries:	nil	2	filter:
+	{type="money"}
+[TOME ENTITY FILTER] selected Ego	30.319650086416	65.5
+[resolveObject] CREATED OBJECT:	5494	gold pieces	tries left:	1
+[resolveObject] adding to main inventory:	5494	gold pieces
+Spawning 	black ooze	 near 	clearing	clearing	 at 	33	26
+Loading tile from tileset	/data/gfx/shockbolt/npc/vermin_oozes_black_ooze.png
+[Actor:move]	5492	black ooze	(forced) move from	nil	nil	to	33	26
+[Actor:wearAllInventory]	5492	black ooze	wearing main inventory
+Loading tile from tileset	/data/gfx/shockbolt/npc/white-snake.png
+[Actor:move]	5495	large white snake	(forced) move from	nil	nil	to	32	9
+[resolveObject] CREATE FOR	5496	red ooze	do_wear/tries:	nil	2	filter:
+	{}
+[TOME ENTITY FILTER] selected basic	101.17097045322	112.5
+[resolveObject] CREATED OBJECT:	5497	iron longsword	tries left:	1
+[resolveObject] adding to main inventory:	5497	iron longsword
+[resolveObject] CREATE FOR	5496	red ooze	do_wear/tries:	nil	2	filter:
+	{type="money"}
+[TOME ENTITY FILTER] selected Double Ego	3.547326996235	20.5
+[resolveObject] CREATED OBJECT:	5498	gold pieces	tries left:	1
+[resolveObject] adding to main inventory:	5498	gold pieces
+[Actor:move]	5496	red ooze	(forced) move from	nil	nil	to	20	16
+[Actor:wearAllInventory]	5496	red ooze	wearing main inventory
+[Actor:move]	5499	giant grey mouse	(forced) move from	nil	nil	to	32	19
+[resolveObject] CREATE FOR	5500	red jelly	do_wear/tries:	nil	2	filter:
+	{type="money"}
+[TOME ENTITY FILTER] selected Ego	38.486572942693	65.5
+[resolveObject] CREATED OBJECT:	5501	gold pieces	tries left:	1
+[resolveObject] adding to main inventory:	5501	gold pieces
+Spawning 	red jelly	 near 	clearing	clearing	 at 	9	11
+Loading tile from tileset	/data/gfx/shockbolt/npc/jelly-red.png
+[Actor:move]	5500	red jelly	(forced) move from	nil	nil	to	9	11
+[Actor:wearAllInventory]	5500	red jelly	wearing main inventory
+[Actor:move]	5502	wolf	(forced) move from	nil	nil	to	36	15
+[TOME ENTITY FILTER] selected Ego	61.580556962658	65.5
+Loading tile from tileset	/data/gfx/shockbolt/object/arrow_elm.png
+Loading tileset	/data/gfx/ts-gfx-object1.png
+[TOME ENTITY FILTER] selected basic	107.79713423289	112.5
+Loading tile from tileset	/data/gfx/shockbolt/object/boots_rough.png
+[TOME ENTITY FILTER] selected Double Ego	3.6560619549491	20.5
+Loading tile from tileset	/data/gfx/shockbolt/object/shot_iron.png
+[TOME ENTITY FILTER] selected Double Ego	6.7059043082888	20.5
+Loading tile from tileset	/data/gfx/shockbolt/object/ametrine.png
+[TOME ENTITY FILTER] selected Ego	37.709308014067	65.5
+Spawning 	brass lantern of health	 near 	clearing	clearing	 at 	nil	nil
+[TOME ENTITY FILTER] selected basic	108.01893832873	112.5
+Loading tile from tileset	/data/gfx/shockbolt/object/axe_iron.png
+[TOME ENTITY FILTER] selected Ego	39.712566711174	65.5
+Loading tile from tileset	/data/gfx/shockbolt/object/staff_elm.png
+[TOME ENTITY FILTER] selected basic	110.8126948118	112.5
+Loading tile from tileset	/data/gfx/shockbolt/object/ring_copper.png
+Loading tile from tileset	/data/gfx/shockbolt/object/scroll-lore.png
+Placed lore	tattered paper scrap	23	11
+[Identify]	tattered paper scrap	true
+Particle drawing: instanced compatibility-profile eligible batches enabled
+Wait finished, counted 1393, 1600 ticks
+[STARTEVENTS] Zone compiled events list: one_per_level=	true
+[1] = {
+  [minor] = true
+  [name] = font-life
+  [percent] = 60
+}
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_05.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_07.png
+Loading tile from tileset	/data/gfx/shockbolt/invis.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_wider_pine_shadow.png
+Loading tile	terrain/trees/light_small_wider_pine_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_trunk_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/elm_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/elm_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_wider_pine_foliage_03.png
+[SHADER] Loading from /data/gfx/shaders/tree.lua
+[SHADER] Loaded shader with totalname	tree[]
+New GL Shader program 35
+New GL Shader 36 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/tree.frag
+*p 35: Uniform: 0: 8B5E tex
+*p 35: Uniform: 1: 1406 tick
+*p 35: Uniform: 2: 8B50 mapCoord
+*p 35: Uniform: 3: 8B52 texCoord
+*p 35: Uniform: 4: 1406 attenuation
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_foliage_summer_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/elm_foliage_summer.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_foliage_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_14.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_09.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/cypress_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/cypress_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/cypress_foliage_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_trunk_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_wider_pine_foliage_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_foliage_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_foliage_summer_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_12.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_10.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_13.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_06.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_trunk_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_foliage_summer_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_elm_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_elm_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_elm_foliage_summer.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_pine_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_pine_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_trunk_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_pine_foliage_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_foliage_summer_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_11.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_foliage_summer_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_foliage_summer_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_wider_pine_foliage_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_foliage_summer_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_narrow_pine_shadow.png
+Loading tile	terrain/trees/light_small_narrow_pine_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_narrow_pine_foliage_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_main_08.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_05.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_wider_pine_foliage_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_oak_foliage_summer_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_07.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_cypress_shadow.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_cypress_trunk.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/small_cypress_foliage_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_foliage_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_narrow_pine_foliage_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_foliage_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_05.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_04.png
+Loading tile	terrain/flower_06.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/mushroom_06.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_end_a_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_a_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_c_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_c_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_horizontal_a_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_horizontal_a_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_a_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_vertical_a_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_d_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_b_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_b_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_1_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_7_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_4_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_t_section_a_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_2_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_8_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_inner_3_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_vertical_a_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_t_section_b_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_inner_9_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_6_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_inner_7_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_inner_1_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_3_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/grass/grass_9_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_turn_d_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_horizontal_a_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_end_a_04.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_t_section_c_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_end_a_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/road_dirt/road_end_a_02.png
+[STARTEVENTS] Assigned events list:
+[1] = {
+  [params] = {
+  }
+  [1] = font-life
+}
+[2] = {
+  [params] = {
+  }
+  [1] = font-life
+}
+[3] = {
+  [params] = {
+  }
+}
+Loading tile from tileset	/data/gfx/shockbolt/terrain/terrain_pot_03_01_64.png
+[SHADER] Loading from /data/gfx/shaders/flames.lua
+[SHADER] Loaded shader with totalname	flames[aam=0.5,color1=vec4(0.2,0.7,0,1),color2=vec4(0,1,0.3,1),hide_center=0,npow=4,time_factor=4000,zoom=3]
+New GL Shader program 37
+New GL Shader 38 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/sparks.frag
+*p 37: Uniform: 0: 8B5E tex
+*p 37: Uniform: 1: 1406 tick
+*p 37: Uniform: 2: 8B52 color1
+*p 37: Uniform: 3: 8B52 color2
+*p 37: Uniform: 4: 1406 npow
+*p 37: Uniform: 5: 1406 zoom
+*p 37: Uniform: 6: 1406 time_factor
+*p 37: Uniform: 7: 1406 hide_center
+*p 37: Uniform: 8: 1406 aam
+*p 37: Uniform: 9: 8B50 xy
+[EVENT] font-life centered at 	31	15
+Not gone east, no backup guardian
+Running on level loads	trollmire-1
+Loading tile	npc/humanoid_player_shadercoordtest.png
+[Actor:move]	2395	ShaderCoordTest	(forced) move from	nil	nil	to	0	34
+[PARTY] New member, add after	ShaderCoordTest	ShaderCoordTest
+Adding entity	2395	after	2395
+Entering tier1 zone for escort	tier1.1	1	0
+[MUSIC] loading	Rainy Day.ogg	Error loading sound "/data/music/Rainy Day.ogg": Path not found
+[PLAYER BIRTH] resolve...
+[resolveObject] CREATE FOR	2395	ShaderCoordTest	do_wear/tries:	true	5	filter:
+	{subtype="lite", type="lite", ego_chance=-1000, name="brass lantern", ignore_material_restriction=true}
+[resolveObject] CREATED OBJECT:	6453	brass lantern	tries left:	4
+Loading tile	player/human_female/base_shadow_01.png
+Loading tile	player/human_female/base_01.png
+Loading tile	player/human_female/lower_body_01.png
+Loading tile	player/human_female/upper_body_01.png
+Loading tile	player/human_female/hair_cornac_01.png
+[SOUND] loading from	/data/sound/actions/wear.ogg	:=:	sound "/data/sound/actions/wear.ogg" : <static>
+[resolveObject]	6453	brass lantern	added to inventory	LITE
+[Identify]	brass lantern	true
+[resolveObject] CREATE FOR	2395	ShaderCoordTest	do_wear/tries:	false	2	filter:
+	{defined="ORB_SCRYING"}
+[resolveObject] CREATED OBJECT:	6454	Scrying Orb	tries left:	1
+[resolvers.inventory] created object:	6454	orb of scrying	inventory:	nil	keep:	nil
+[PROFILE] mounted 	online	on /current-profile
+[PROFILE] unmounted 	online	from /current-profile
+Added unique	mod.class.Object/Scrying Orb	::	1
+[Identify]	Scrying Orb	true
+[resolveObject] CREATE FOR	2395	ShaderCoordTest	do_wear/tries:	true	5	filter:
+	{ego_chance=-1000, name="iron greatsword", type="weapon", autoreq=true, subtype="greatsword", ignore_material_restriction=true}
+[resolveObject] CREATED OBJECT:	6455	iron greatsword	tries left:	4
+fight: 	iron greatsword	brass lantern	::	nil	MAINHAND
+Loading tile	player/human_female/right_2hsword_01.png
+[resolveObject]	6455	iron greatsword	added to inventory	MAINHAND
+[Identify]	iron greatsword	true
+[resolveObject] CREATE FOR	2395	ShaderCoordTest	do_wear/tries:	true	5	filter:
+	{ego_chance=-1000, name="iron mail armour", type="armor", autoreq=true, subtype="heavy", ignore_material_restriction=true}
+[resolveObject] CREATED OBJECT:	6456	iron mail armour	tries left:	4
+fight: 	iron mail armour	iron greatsword	::	OFFHAND	BODY
+fight: 	iron mail armour	brass lantern	::	nil	BODY
+Loading tile	player/human_female/lower_body_16.png
+Loading tile	player/human_female/upper_body_25.png
+[resolveObject]	6456	iron mail armour	added to inventory	BODY
+[Identify]	iron mail armour	true
+[PLAYER BIRTH] resolved!
+[PROFILE] mounted 	online	on /current-profile
+[PROFILE] unmounted 	online	from /current-profile
+Random escort on	dreadfell	5
+Random escort on	dreadfell	8
+Random escort on	tier1.2	1
+Random escort on	dreadfell	3
+Random escort on	tier1.1	1
+Random escort on	dreadfell	2
+Random escort on	dreadfell	1
+Random escort on	reknor	2
+Random escort on	old-forest	1
+[COROUTINE] registering	savefilepipe	thread: 0x42ffd1c8
+===	nil	nil
+[QUEST] given to	table: 0x4041b210	start-allied
+[LOG]	#LIGHT_GREEN#Accepted quest 'Of trolls and damp caves'! #WHITE#(Press 'j' to see the quest log)
+Loading entities file from file	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	30	egos =	3	gr egos =	2	rand themes = 	2	points = 	15	nb_powers = 	6
+ * using themes	antimagic,defense
+ * forbid power sources:	arcane
+Creating randart Gloretta the %s(rune-covered silk robe) with no themename
+ ** selected ego	verdant 	(greater)	nature
+ ** selected ego	dreamer's 	(greater)	psionic
+ ** selected ego	 of corrosion (#RESIST#)	(normal)	nature
+ * adding power: generic life regeneration(1 points), 8 remaining
+ * adding power: generic resist physical(2 points), 7 remaining
+ * adding power: generic resist acid(1 points), 5 remaining
+ * adding power: generic save mental(1 points), 4 remaining
+ * adding power: generic resist acid(1 points), 3 remaining
+ * adding power: generic resist arcane(1 points), 2 remaining
+ * adding power: generic life regeneration(1.5 points), 1 remaining
+ * adding bias power: generic save mental(1.5 points), 8 remaining
+ * adding bias power: generic resist arcane(1.5 points), 6.5 remaining
+Removing power from bias list , 	generic resist arcane
+ * adding bias power: generic life regeneration(2.25 points), 5 remaining
+Removing power from bias list , 	generic life regeneration
+ * adding bias power: generic save mental(1.8 points), 2.75 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	46	egos =	3	gr egos =	2	rand themes = 	3	points = 	23	nb_powers = 	5
+ * using themes	arcane,fire,acid
+ * forbid power sources:	antimagic
+Creating randart Lavastoker(glistening voratun mail armour) with fire
+ ** selected ego	 of spell shielding	(normal)	arcane
+ ** selected ego	 of delving	(greater)	technique
+ ** selected ego	 of fire resistance	(normal)	technique
+ * adding power: generic resists pen fire(1 points), 12 remaining
+ * adding power: generic acid retribution(1 points), 11 remaining
+ * adding power: generic resists pen fire(1 points), 10 remaining
+ * adding power: generic resist arcane(1 points), 9 remaining
+ * adding power: generic arcane retribution(2 points), 8 remaining
+ * adding power: generic resists pen fire(1.5 points), 6 remaining
+ * adding power: generic acid retribution(1.5 points), 4.5 remaining
+ * adding power: generic resists pen fire(1.5 points), 3 remaining
+ * adding power: generic resist arcane(1.5 points), 1.5 remaining
+Removing power from the list, 	generic resist arcane	==	table: 0x431c69e0	remaining:
+ * adding bias power: generic acid retribution(2.25 points), 12 remaining
+ * adding bias power: generic arcane retribution(3 points), 9.75 remaining
+ * adding bias power: generic arcane retribution(3.6 points), 6.75 remaining
+ * adding bias power: generic acid retribution(2.7 points), 3.15 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	33	egos =	3	gr egos =	2	rand themes = 	2	points = 	13	nb_powers = 	6
+ * using themes	spell,lightning
+ * forbid power sources:	antimagic
+Creating randart %s 'Strikemarrow'(twisted silk robe) with lightning
+ ** selected ego	 of alchemy	(greater)	arcane
+ ** selected ego	stargazer's 	(greater)	arcane
+ ** selected ego	 of darkness (#RESIST#)	(normal)	arcane
+ * adding power: generic spellcrit(1 points), 7 remaining
+ * adding power: generic increased mana(1 points), 6 remaining
+ * adding power: generic increased vim(1 points), 5 remaining
+ * adding power: generic resists pen lightning(1 points), 4 remaining
+ * adding power: generic inc damage blight(1 points), 3 remaining
+ * adding power: generic increased mana(1 points), 2 remaining
+ * adding power: generic spellcrit(1.5 points), 1 remaining
+ * adding bias power: generic spellcrit(2.25 points), 7 remaining
+ * adding bias power: generic increased vim(1.5 points), 4.75 remaining
+ * adding bias power: generic increased vim(1.8 points), 3.25 remaining
+ * adding bias power: generic increased mana(1.5 points), 1.45 remaining
+Loading entities file from file	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	48	egos =	3	gr egos =	2	rand themes = 	3	points = 	22	nb_powers = 	5
+ * using themes	arcane,spell,physical
+ * forbid power sources:	antimagic
+Creating randart Dairumagas(faded voratun waraxe) with no themename
+ ** selected ego	warbringer's 	(greater)	technique
+ ** selected ego	stormbringer's 	(greater)	nature
+ ** selected ego	blazebringer's 	(greater)	nature
+ * adding power: physical burst (crit)(1 points), 11 remaining
+ * adding power: generic resist physical(2 points), 10 remaining
+ * adding power: apr(1 points), 8 remaining
+ * adding power: generic spellsurge(1 points), 7 remaining
+ * adding power: generic resists pen arcane(1 points), 6 remaining
+ * adding power: physical burst (crit)(1.5 points), 5 remaining
+ * adding power: generic resist physical(3 points), 3.5 remaining
+ * adding bias power: generic resist physical(4.5 points), 11 remaining
+ * adding bias power: generic resist physical(5.4 points), 6.5 remaining
+ * adding bias power: generic spellsurge(1.5 points), 1.1 remaining
+Loading entities file from file	/data/general/objects/random-artifacts/ranged.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	30	egos =	3	gr egos =	2	rand themes = 	2	points = 	18	nb_powers = 	6
+ * using themes	mind,blight
+ * forbid power sources:	antimagic
+Creating randart Haluruiran(rune-covered yew longbow) with no themename
+ ** selected ego	blazebringer's 	(greater)	nature
+ ** selected ego	fungal 	(normal)	nature
+ ** selected ego	 of piercing	(greater)	technique
+ * adding power: blight burst(1 points), 9 remaining
+ * adding power: generic inc damage mind(1 points), 8 remaining
+ * adding power: corrupted blood melee(2 points), 7 remaining
+ * adding power: generic mind expose melee(2 points), 5 remaining
+ * adding power: generic resist mind(2 points), 3 remaining
+ * adding power: corrupted blood melee(2 points), 1 remaining
+ * adding bias power: corrupted blood melee(3 points), 9 remaining
+Removing power from bias list , 	corrupted blood melee
+ * adding bias power: blight burst(1.5 points), 6 remaining
+ * adding bias power: generic inc damage mind(1.5 points), 4.5 remaining
+ * adding bias power: generic resist mind(3 points), 3 remaining
+Loading entities file from file	/data/general/objects/random-artifacts/staves.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	21	egos =	3	gr egos =	2	rand themes = 	2	points = 	11	nb_powers = 	4
+ * using themes	fire,arcane
+ * forbid power sources:	antimagic
+Creating randart %s 'Hellsoozer'(gleaming yew staff) with fire
+ ** selected ego	potent 	(normal)	arcane
+ ** selected ego	earthen 	(normal)	arcane
+ ** selected ego	 of might	(normal)	arcane
+ * adding power: generic inc damage fire(1 points), 6 remaining
+ * adding power: stave resists pen fire(1 points), 5 remaining
+ * adding power: generic inc damage arcane(1 points), 4 remaining
+ * adding power: stave resists pen arcane(1 points), 3 remaining
+ * adding power: generic inc damage fire(1.5 points), 2 remaining
+ * adding bias power: stave resists pen arcane(1.5 points), 6 remaining
+ * adding bias power: generic inc damage arcane(1.5 points), 4.5 remaining
+ * adding bias power: generic inc damage arcane(1.8 points), 3 remaining
+ * adding bias power: stave resists pen arcane(1.8 points), 1.2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	37	egos =	3	gr egos =	2	rand themes = 	2	points = 	16	nb_powers = 	6
+ * using themes	mental,defense
+Creating randart Samerand the %s(rune-covered living mindstar) with no themename
+ ** selected ego	 of disruption	(greater)	antimagic
+ ** selected ego	gifted 	(normal)	nature
+ ** selected ego	 of clarity	(normal)	psionic
+ * adding power: generic immune pin(2 points), 8 remaining
+ * adding power: generic inc damage mind(1 points), 6 remaining
+ * adding power: generic resist physical(2 points), 5 remaining
+ * adding power: generic void(1 points), 3 remaining
+ * adding power: generic def(1 points), 2 remaining
+ * adding power: generic increased life(1 points), 1 remaining
+ * adding bias power: generic inc damage mind(1.5 points), 8 remaining
+ * adding bias power: generic inc damage mind(1.8 points), 6.5 remaining
+ * adding bias power: generic void(1.5 points), 4.7 remaining
+ * adding bias power: generic immune pin(3 points), 3.2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	45	egos =	3	gr egos =	2	rand themes = 	2	points = 	20	nb_powers = 	4
+ * using themes	mental,defense
+Creating randart Polata(unblemished pair of voratun boots) with no themename
+ ** selected ego	 of void walking	(greater)	arcane
+ ** selected ego	 of invasion	(greater)	technique
+ ** selected ego	scholar's 	(normal)	arcane
+ * adding power: generic stat wil(1 points), 10 remaining
+ * adding power: generic mindpower(1 points), 9 remaining
+ * adding power: generic resist fire(1 points), 8 remaining
+ * adding power: generic stat cun(1 points), 7 remaining
+ * adding power: generic stat wil(1.5 points), 6 remaining
+ * adding power: generic mindpower(1.5 points), 4.5 remaining
+ * adding power: generic resist fire(1.5 points), 3 remaining
+ * adding power: generic stat cun(1.5 points), 1.5 remaining
+ * adding bias power: generic stat cun(2.25 points), 10 remaining
+ * adding bias power: generic resist fire(2.25 points), 7.75 remaining
+ * adding bias power: generic resist fire(2.7 points), 5.5 remaining
+ * adding bias power: generic stat cun(2.7 points), 2.8 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	31	egos =	3	gr egos =	2	rand themes = 	2	points = 	16	nb_powers = 	6
+ * using themes	light,arcane
+ * forbid power sources:	antimagic
+Creating randart Cuthundil the Gleamire(twisted voratun plate armour) with light
+ ** selected ego	 of clarity	(normal)	psionic
+ ** selected ego	 of the deep	(greater)	nature
+ ** selected ego	 of stability	(normal)	technique
+ * adding power: generic resist light(2 points), 8 remaining
+ * adding power: generic resists pen arcane(1 points), 6 remaining
+ * adding power: generic inc damage arcane(1 points), 5 remaining
+ * adding power: generic inc damage light(1 points), 4 remaining
+ * adding power: generic inc damage arcane(1 points), 3 remaining
+ * adding power: generic lite radius(1 points), 2 remaining
+ * adding power: generic resists pen arcane(1.5 points), 1 remaining
+ * adding bias power: generic inc damage arcane(1.5 points), 8 remaining
+ * adding bias power: generic resist light(3 points), 6.5 remaining
+ * adding bias power: generic inc damage light(1.5 points), 3.5 remaining
+ * adding bias power: generic resist light(3.6 points), 2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	27	egos =	3	gr egos =	2	rand themes = 	2	points = 	15	nb_powers = 	6
+ * using themes	spell,arcane
+ * forbid power sources:	antimagic
+Creating randart Ce'Neba(immaculate dwarven-steel greatsword) with no themename
+ ** selected ego	 of daylight	(normal)	arcane
+ ** selected ego	 of crippling	(greater)	technique
+ ** selected ego	plaguebringer's 	(greater)	arcane
+ * adding power: generic inc damage blight(1 points), 8 remaining
+ * adding power: generic void(1 points), 7 remaining
+ * adding power: generic resists pen arcane(1 points), 6 remaining
+ * adding power: generic spellsurge(1 points), 5 remaining
+ * adding power: generic inc damage arcane(1 points), 4 remaining
+ * adding power: generic mana regeneration(1 points), 3 remaining
+ * adding power: generic inc damage blight(1.5 points), 2 remaining
+ * adding bias power: generic inc damage arcane(1.5 points), 8 remaining
+ * adding bias power: generic spellsurge(1.5 points), 6.5 remaining
+ * adding bias power: generic spellsurge(1.8 points), 5 remaining
+ * adding bias power: generic inc damage blight(2.25 points), 3.2 remaining
+ * adding bias power: generic inc damage arcane(1.8 points), 0.95 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	21	egos =	3	gr egos =	2	rand themes = 	2	points = 	15	nb_powers = 	4
+ * using themes	light,antimagic
+ * forbid power sources:	arcane
+Creating randart Glitterglory the %s(gleaming totem) with light
+ ** selected ego	focusing 	(greater)	nil
+ ** selected ego	piercing 	(normal)	nil
+ ** selected ego	cleansing 	(normal)	nil
+ * adding power: generic resist light(2 points), 8 remaining
+ * adding power: generic lite radius(1 points), 6 remaining
+ * adding power: generic resist acid(1 points), 5 remaining
+ * adding power: generic resist fire(1 points), 4 remaining
+ * adding power: generic resist light(3 points), 3 remaining
+ * adding bias power: generic resist fire(1.5 points), 8 remaining
+ * adding bias power: generic resist fire(1.8 points), 6.5 remaining
+ * adding bias power: generic resist light(4.5 points), 4.7 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	43	egos =	3	gr egos =	2	rand themes = 	2	points = 	16	nb_powers = 	5
+ * using themes	light,temporal
+ * forbid power sources:	antimagic
+Creating randart Blindspitter(shadowy wand) with light
+ ** selected ego	powerful 	(normal)	nil
+ ** selected ego	supercharged 	(greater)	nil
+ ** selected ego	extending 	(normal)	nil
+ * adding power: generic inc damage temporal(1 points), 8 remaining
+ * adding power: generic resists pen light(1 points), 7 remaining
+ * adding power: generic lite radius(1 points), 6 remaining
+ * adding power: generic lite radius(1 points), 5 remaining
+ * adding power: generic inc damage light(1 points), 4 remaining
+ * adding power: generic inc damage temporal(1.5 points), 3 remaining
+ * adding power: generic resists pen light(1.5 points), 1.5 remaining
+ * adding bias power: generic inc damage temporal(2.25 points), 8 remaining
+ * adding bias power: generic inc damage light(1.5 points), 5.75 remaining
+ * adding bias power: generic resists pen light(2.25 points), 4.25 remaining
+ * adding bias power: generic inc damage temporal(2.7 points), 2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	48	egos =	3	gr egos =	2	rand themes = 	3	points = 	22	nb_powers = 	7
+ * using themes	blight,lightning,nature
+ * forbid power sources:	antimagic
+Creating randart Tempestmarrow(glistening drakeskin leather cap) with lightning
+ ** selected ego	grounding 	(normal)	nature
+ ** selected ego	bladed 	(greater)	technique
+ ** selected ego	bladed 	(greater)	technique
+ * adding power: generic resist blight(2 points), 11 remaining
+ * adding power: generic resist blight(2 points), 9 remaining
+ * adding power: generic slime melee(2 points), 7 remaining
+ * adding power: generic resist lightning(1 points), 5 remaining
+ * adding power: generic inc damage lightning(1 points), 4 remaining
+ * adding power: generic inc damage blight(1 points), 3 remaining
+ * adding power: generic resists pen blight(1 points), 2 remaining
+ * adding power: generic resist lightning(1.5 points), 1 remaining
+ * adding bias power: generic resist lightning(2.25 points), 11 remaining
+ * adding bias power: generic inc damage lightning(1.5 points), 8.75 remaining
+ * adding bias power: generic inc damage lightning(1.8 points), 7.25 remaining
+ * adding bias power: generic resist lightning(2.7 points), 5.45 remaining
+ * adding bias power: generic resist blight(3 points), 2.75 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	23	egos =	3	gr egos =	2	rand themes = 	2	points = 	15	nb_powers = 	4
+ * using themes	fire,acid
+Creating randart Lavaobeisance the %s(jewel-encrusted dwarven-steel battleaxe) with fire
+ ** selected ego	balanced 	(normal)	technique
+ ** selected ego	 of dampening	(normal)	antimagic
+ ** selected ego	 of projection	(greater)	psionic
+ * adding power: fire burst(1 points), 8 remaining
+ * adding power: generic resist fire(1 points), 7 remaining
+ * adding power: acid melee(1 points), 6 remaining
+ * adding power: generic acid corrode melee(2 points), 5 remaining
+ * adding power: fire burst(1.5 points), 3 remaining
+ * adding power: generic resist fire(1.5 points), 1.5 remaining
+ * adding bias power: acid melee(1.5 points), 8 remaining
+ * adding bias power: fire burst(2.25 points), 6.5 remaining
+ * adding bias power: acid melee(1.8 points), 4.25 remaining
+ * adding bias power: generic acid corrode melee(3 points), 2.45 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	32	egos =	3	gr egos =	2	rand themes = 	2	points = 	14	nb_powers = 	5
+ * using themes	lightning,defense
+Creating randart Berihell(glistening pulsing mindstar) with no themename
+ ** selected ego	 of clarity	(normal)	psionic
+ ** selected ego	 of life	(normal)	nature
+ ** selected ego	blooming 	(normal)	nature
+ * adding power: generic resist blight(2 points), 7 remaining
+ * adding power: generic def(1 points), 5 remaining
+ * adding power: generic resist arcane(1 points), 4 remaining
+ * adding power: generic resist physical(2 points), 3 remaining
+ * adding power: generic resist mind(2 points), 1 remaining
+ * adding bias power: generic resist blight(3 points), 7 remaining
+ * adding bias power: generic resist mind(3 points), 4 remaining
+ * adding bias power: generic resist arcane(1.5 points), 1 remaining
+Removing power from bias list , 	generic resist arcane
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	25	egos =	3	gr egos =	2	rand themes = 	2	points = 	12	nb_powers = 	3
+ * using themes	arcane,dark
+ * forbid power sources:	antimagic
+Creating randart Umbragasher the %s(rune-covered dwarven-steel battleaxe) with dark
+ ** selected ego	flaming 	(normal)	arcane
+ ** selected ego	 of evisceration	(greater)	technique
+ ** selected ego	 of phasing	(normal)	arcane
+ * adding power: dark burst (crit)(1 points), 6 remaining
+ * adding power: dark burst(1 points), 5 remaining
+ * adding power: generic resists pen arcane(1 points), 4 remaining
+ * adding power: dark burst (crit)(1.5 points), 3 remaining
+ * adding power: dark burst(1.5 points), 1.5 remaining
+ * adding bias power: generic resists pen arcane(1.5 points), 6 remaining
+ * adding bias power: dark burst(2.25 points), 4.5 remaining
+ * adding bias power: dark burst (crit)(2.25 points), 2.25 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/staves.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	45	egos =	3	gr egos =	2	rand themes = 	2	points = 	23	nb_powers = 	5
+ * using themes	light,spell
+ * forbid power sources:	antimagic
+Creating randart Xeryyatha the %s(rune-covered dragonbone staff) with no themename
+ ** selected ego	earthen 	(normal)	arcane
+ ** selected ego	shimmering 	(normal)	arcane
+ ** selected ego	 of fate	(normal)	arcane
+ * adding power: stave resists pen blight(1 points), 12 remaining
+ * adding power: generic void(1 points), 11 remaining
+ * adding power: generic mana regeneration(1 points), 10 remaining
+ * adding power: generic mana regeneration(1 points), 9 remaining
+ * adding power: generic spellcrit(1 points), 8 remaining
+ * adding power: stave resists pen blight(1.5 points), 7 remaining
+ * adding power: generic void(1.5 points), 5.5 remaining
+ * adding power: generic mana regeneration(1.5 points), 4 remaining
+ * adding power: generic mana regeneration(1.5 points), 2.5 remaining
+ * adding power: generic spellcrit(1.5 points), 1 remaining
+ * adding bias power: generic void(2.25 points), 12 remaining
+ * adding bias power: generic mana regeneration(2.25 points), 9.75 remaining
+ * adding bias power: generic spellcrit(2.25 points), 7.5 remaining
+ * adding bias power: generic mana regeneration(2.7 points), 5.25 remaining
+ * adding bias power: generic void(2.7 points), 2.55 remaining
+Removing power from bias list , 	generic void
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	31	egos =	3	gr egos =	2	rand themes = 	2	points = 	12	nb_powers = 	5
+ * using themes	blight,physical
+ * forbid power sources:	antimagic
+Creating randart Lisalle(laminated wand) with no themename
+ ** selected ego	evasive 	(greater)	nil
+ ** selected ego	powerful 	(greater)	nil
+ ** selected ego	soothing 	(greater)	nil
+ * adding power: generic die at(1 points), 6 remaining
+ * adding power: generic def(1 points), 5 remaining
+ * adding power: generic inc damage blight(1 points), 4 remaining
+ * adding power: generic armor(1 points), 3 remaining
+ * adding power: generic die at(1 points), 2 remaining
+ * adding power: generic die at(1.5 points), 1 remaining
+ * adding bias power: generic die at(1.5 points), 6 remaining
+ * adding bias power: generic die at(2.25 points), 4.5 remaining
+Removing power from bias list , 	generic die at
+ * adding bias power: generic inc damage blight(1.5 points), 2.25 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	26	egos =	3	gr egos =	2	rand themes = 	2	points = 	17	nb_powers = 	4
+ * using themes	mental,blight
+ * forbid power sources:	antimagic
+Creating randart Siloyavena(plated woollen robe) with no themename
+ ** selected ego	verdant 	(greater)	nature
+ ** selected ego	dreamer's 	(greater)	psionic
+ ** selected ego	mindwoven 	(normal)	psionic
+ * adding power: generic stat cun(1 points), 9 remaining
+ * adding power: generic mindcrit(1 points), 8 remaining
+ * adding power: generic equilibrium on hit(1 points), 7 remaining
+ * adding power: generic mindcrit(1 points), 6 remaining
+ * adding power: generic stat cun(1.5 points), 5 remaining
+ * adding power: generic mindcrit(1.5 points), 3.5 remaining
+ * adding power: generic equilibrium on hit(1.5 points), 2 remaining
+ * adding bias power: generic equilibrium on hit(2.25 points), 9 remaining
+ * adding bias power: generic mindcrit(2.25 points), 6.75 remaining
+ * adding bias power: generic stat cun(2.25 points), 4.5 remaining
+ * adding bias power: generic stat cun(2.7 points), 2.25 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	46	egos =	3	gr egos =	2	rand themes = 	2	points = 	27	nb_powers = 	6
+ * using themes	dark,physical
+Creating randart Beluthel the %s(crackling hardened leather cap) with no themename
+ ** selected ego	 of might	(greater)	technique
+ ** selected ego	 of precognition	(greater)	nature
+ ** selected ego	miner's 	(normal)	technique
+ * adding power: generic stamina regeneration(1 points), 14 remaining
+ * adding power: generic physical retribution(1 points), 13 remaining
+ * adding power: generic stamina regeneration(1 points), 12 remaining
+ * adding power: generic resists pen physical(1 points), 11 remaining
+ * adding power: generic stat dex(1 points), 10 remaining
+ * adding power: generic stat str(1 points), 9 remaining
+ * adding power: generic stamina regeneration(1.5 points), 8 remaining
+ * adding power: generic physical retribution(1.5 points), 6.5 remaining
+ * adding power: generic stamina regeneration(1.5 points), 5 remaining
+Removing power from the list, 	generic stamina regeneration	==	table: 0x436cb228	remaining:
+ * adding power: generic stat str(1.5 points), 3.5 remaining
+ * adding power: generic physical retribution(2.25 points), 2 remaining
+ * adding bias power: generic physical retribution(3.375 points), 14 remaining
+ * adding bias power: generic physical retribution(4.05 points), 10.625 remaining
+ * adding bias power: generic stat str(2.25 points), 6.575 remaining
+ * adding bias power: generic physical retribution(4.86 points), 4.325 remaining
+Removing power from bias list , 	generic physical retribution
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	19	egos =	3	gr egos =	2	rand themes = 	2	points = 	10	nb_powers = 	5
+ * using themes	blight,defense
+ * forbid power sources:	antimagic
+Creating randart Dairylathandil(unblemished steel ring) with no themename
+ ** selected ego	 of pilfering	(greater)	technique
+ ** selected ego	 of power	(normal)	arcane
+ ** selected ego	 of tenacity	(normal)	technique
+ * adding power: generic resist mind(2 points), 5 remaining
+ * adding power: generic immune teleport(2 points), 3 remaining
+ * adding power: generic immune confusion(2 points), 1 remaining
+ * adding bias power: generic resist temporal(2 points), 5 remaining
+ * adding bias power: generic resist temporal(2.4 points), 3 remaining
+ * adding bias power: generic resists pen blight(1 points), 0.6 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	46	egos =	3	gr egos =	2	rand themes = 	2	points = 	27	nb_powers = 	5
+ * using themes	blight,nature
+ * forbid power sources:	antimagic
+Creating randart Bileblow the %s(plated elven-silk robe) with nature
+ ** selected ego	stargazer's 	(greater)	arcane
+ ** selected ego	ancient 	(greater)	arcane
+ ** selected ego	mindwoven 	(normal)	psionic
+ * adding power: generic resist nature(2 points), 14 remaining
+ * adding power: generic resists pen blight(1 points), 12 remaining
+ * adding power: generic resists pen nature(1 points), 11 remaining
+ * adding power: generic nature retribution(1 points), 10 remaining
+ * adding power: generic inc damage nature(1 points), 9 remaining
+ * adding power: generic resist nature(3 points), 8 remaining
+ * adding power: generic resists pen blight(1.5 points), 5 remaining
+ * adding power: generic resists pen nature(1.5 points), 3.5 remaining
+ * adding power: generic nature retribution(1.5 points), 2 remaining
+ * adding bias power: generic nature retribution(2.25 points), 14 remaining
+ * adding bias power: generic resists pen nature(2.25 points), 11.75 remaining
+ * adding bias power: generic resists pen nature(2.7 points), 9.5 remaining
+ * adding bias power: generic resist nature(4.5 points), 6.8 remaining
+ * adding bias power: generic nature retribution(2.7 points), 2.3 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	32	egos =	3	gr egos =	2	rand themes = 	2	points = 	15	nb_powers = 	5
+ * using themes	mind,misc
+Creating randart Daimelar(immaculate cashmere wizard hat) with no themename
+ ** selected ego	 of decomposition	(greater)	arcane
+ ** selected ego	 of blight (#RESIST#)	(normal)	arcane
+ ** selected ego	 of light (#RESIST#)	(normal)	arcane
+ * adding power: generic stat str(1 points), 8 remaining
+ * adding power: generic stat wil(1 points), 7 remaining
+ * adding power: generic mind retribution(1 points), 6 remaining
+ * adding power: generic stat con(1 points), 5 remaining
+ * adding power: generic stat con(1 points), 4 remaining
+ * adding power: generic stat str(1.5 points), 3 remaining
+ * adding power: generic stat wil(1.5 points), 1.5 remaining
+ * adding bias power: generic stat str(2.25 points), 8 remaining
+ * adding bias power: generic mind retribution(1.5 points), 5.75 remaining
+ * adding bias power: generic stat con(1.5 points), 4.25 remaining
+ * adding bias power: generic stat con(1.5 points), 2.75 remaining
+ * adding bias power: generic stat wil(2.25 points), 1.25 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	18	egos =	3	gr egos =	2	rand themes = 	2	points = 	9	nb_powers = 	4
+ * using themes	spell,acid
+ * forbid power sources:	antimagic
+Creating randart %s 'Zuburiawyn'(faded dwarven-steel mace) with no themename
+ ** selected ego	warbringer's 	(greater)	technique
+ ** selected ego	 of erosion	(normal)	nature
+ ** selected ego	truestriking 	(greater)	technique
+ * adding power: generic inc damage blight(1 points), 5 remaining
+ * adding power: generic spell crit magnitude(2 points), 4 remaining
+ * adding power: generic stat wil(1 points), 2 remaining
+ * adding power: generic stat mag(1 points), 1 remaining
+ * adding bias power: generic spell crit magnitude(3 points), 5 remaining
+ * adding bias power: generic stat wil(1.5 points), 2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	41	egos =	3	gr egos =	2	rand themes = 	2	points = 	17	nb_powers = 	4
+ * using themes	mind,nature
+Creating randart Undeathmight the %s(humming elven-silk wizard hat) with nature
+ ** selected ego	 of madness	(greater)	psionic
+ ** selected ego	 of knowledge	(greater)	psionic
+ ** selected ego	 of blight (#RESIST#)	(normal)	arcane
+ * adding power: generic inc damage nature(1 points), 9 remaining
+ * adding power: generic inc damage nature(1 points), 8 remaining
+ * adding power: generic resist nature(2 points), 7 remaining
+ * adding power: generic inc damage mind(1 points), 5 remaining
+ * adding power: generic inc damage nature(1.5 points), 4 remaining
+ * adding power: generic inc damage nature(1.5 points), 2.5 remaining
+ * adding power: generic inc damage mind(1.5 points), 1 remaining
+ * adding bias power: generic inc damage nature(2.25 points), 9 remaining
+ * adding bias power: generic inc damage nature(2.25 points), 6.75 remaining
+ * adding bias power: generic inc damage nature(2.7 points), 4.5 remaining
+ * adding bias power: generic inc damage nature(2.7 points), 1.8 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	31	egos =	3	gr egos =	2	rand themes = 	2	points = 	16	nb_powers = 	5
+ * using themes	fire,blight
+ * forbid power sources:	antimagic
+Creating randart Lavabutcher the %s(glowing wand) with fire
+ ** selected ego	evasive 	(normal)	nil
+ ** selected ego	soothing 	(greater)	nil
+ ** selected ego	overpowered 	(greater)	nil
+ * adding power: generic resist fire(1 points), 8 remaining
+ * adding power: generic inc damage blight(1 points), 7 remaining
+ * adding power: generic inc damage blight(1 points), 6 remaining
+ * adding power: generic resists pen fire(1 points), 5 remaining
+ * adding power: generic resists pen fire(1 points), 4 remaining
+ * adding power: generic resist fire(1.5 points), 3 remaining
+ * adding power: generic inc damage blight(1.5 points), 1.5 remaining
+ * adding bias power: generic resists pen fire(1.5 points), 8 remaining
+ * adding bias power: generic resists pen fire(1.8 points), 6.5 remaining
+ * adding bias power: generic resists pen fire(2.16 points), 4.7 remaining
+ * adding bias power: generic resist fire(2.25 points), 2.54 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	46	egos =	3	gr egos =	2	rand themes = 	2	points = 	20	nb_powers = 	5
+ * using themes	acid,temporal
+ * forbid power sources:	antimagic
+Creating randart Bregebers(shadowy torque) with no themename
+ ** selected ego	evasive 	(normal)	nil
+ ** selected ego	focusing 	(greater)	nil
+ ** selected ego	quick 	(greater)	nil
+ * adding power: generic temporal retribution(2 points), 10 remaining
+ * adding power: generic acid retribution(1 points), 8 remaining
+ * adding power: generic resists pen acid(1 points), 7 remaining
+ * adding power: generic resist temporal(2 points), 6 remaining
+ * adding power: generic acid corrode melee(2 points), 4 remaining
+ * adding power: generic temporal retribution(3 points), 2 remaining
+ * adding bias power: generic resist temporal(3 points), 10 remaining
+ * adding bias power: generic resists pen acid(1.5 points), 7 remaining
+ * adding bias power: generic resist temporal(3.6 points), 5.5 remaining
+ * adding bias power: generic acid retribution(1.5 points), 1.9 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	12	egos =	3	gr egos =	2	rand themes = 	2	points = 	8	nb_powers = 	4
+ * using themes	fire,antimagic
+ * forbid power sources:	arcane
+Creating randart Brandlace(crackling vined mindstar) with fire
+ ** selected ego	 of balance	(normal)	nature
+ ** selected ego	creative 	(normal)	psionic
+ ** selected ego	 of balance	(normal)	nature
+ * adding power: generic inc damage fire(1 points), 4 remaining
+ * adding power: generic resist fire(1 points), 3 remaining
+ * adding power: generic resist fire(1 points), 2 remaining
+ * adding power: slime melee(2 points), 1 remaining
+ * adding bias power: generic inc damage fire(1.5 points), 4 remaining
+ * adding bias power: slime melee(3 points), 2.5 remaining
+Loading entities file from file	/data/general/objects/random-artifacts/shields.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	38	egos =	3	gr egos =	2	rand themes = 	3	points = 	23	nb_powers = 	7
+ * using themes	lightning,light,temporal
+ * forbid power sources:	antimagic
+Creating randart Stormsaw(glowing stralite shield) with lightning
+ ** selected ego	wrathful 	(greater)	arcane
+ ** selected ego	crackling 	(greater)	arcane
+ ** selected ego	exposing 	(normal)	psionic
+ * adding power: lightning burst (crit)(1 points), 12 remaining
+ * adding power: generic inc damage lightning(1 points), 11 remaining
+ * adding power: lightning melee(1 points), 10 remaining
+ * adding power: light burst (crit)(1 points), 9 remaining
+ * adding power: light melee(1 points), 8 remaining
+ * adding power: light burst (crit)(1 points), 7 remaining
+ * adding power: lightning burst (crit)(1 points), 6 remaining
+ * adding power: lightning burst (crit)(1.5 points), 5 remaining
+ * adding power: generic inc damage lightning(1.5 points), 3.5 remaining
+ * adding power: lightning melee(1.5 points), 2 remaining
+ * adding bias power: lightning burst (crit)(2.25 points), 12 remaining
+ * adding bias power: lightning burst (crit)(1.5 points), 9.75 remaining
+ * adding bias power: generic inc damage lightning(2.25 points), 8.25 remaining
+ * adding bias power: light burst (crit)(1.5 points), 6 remaining
+ * adding bias power: light melee(1.5 points), 4.5 remaining
+ * adding bias power: lightning burst (crit)(1.8 points), 3 remaining
+Removing power from bias list , 	lightning burst (crit)
+ * adding bias power: light burst (crit)(1.8 points), 1.2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	13	egos =	3	gr egos =	2	rand themes = 	2	points = 	9	nb_powers = 	5
+ * using themes	cold,mental
+Creating randart Salevea the Frigidwilter(glowing steel mail armour) with cold
+ ** selected ego	cleansing 	(normal)	antimagic
+ ** selected ego	 of clarity	(normal)	psionic
+ ** selected ego	 of Eyal	(greater)	nature
+ * adding power: generic stat wil(1 points), 5 remaining
+ * adding power: generic mindcrit(1 points), 4 remaining
+ * adding power: generic inc damage cold(1 points), 3 remaining
+ * adding power: generic inc damage mind(1 points), 2 remaining
+ * adding power: generic stat cun(1 points), 1 remaining
+ * adding bias power: generic stat cun(1.5 points), 5 remaining
+ * adding bias power: generic inc damage cold(1.5 points), 3.5 remaining
+ * adding bias power: generic stat cun(1.8 points), 2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	26	egos =	3	gr egos =	2	rand themes = 	2	points = 	14	nb_powers = 	5
+ * using themes	defense,nature
+Creating randart Fulisarion the Morbuswisp(faded dwarven-steel waraxe) with nature
+ ** selected ego	balanced 	(normal)	technique
+ ** selected ego	 of erosion	(normal)	nature
+ ** selected ego	thought-forged 	(normal)	psionic
+ * adding power: generic save physical(1 points), 7 remaining
+ * adding power: generic resist temporal(2 points), 6 remaining
+ * adding power: generic resist arcane(1 points), 4 remaining
+ * adding power: generic resist nature(2 points), 3 remaining
+ * adding power: generic save physical(1 points), 1 remaining
+ * adding bias power: generic save physical(1.5 points), 7 remaining
+ * adding bias power: generic save physical(1.5 points), 5.5 remaining
+ * adding bias power: generic save physical(1.8 points), 4 remaining
+ * adding bias power: generic save physical(2.16 points), 2.2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/staves.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	41	egos =	3	gr egos =	2	rand themes = 	3	points = 	15	nb_powers = 	5
+ * using themes	blight,mind,defense
+ * forbid power sources:	antimagic
+Creating randart %s 'Chagar'(twisted elven-wood staff) with no themename
+ ** selected ego	 of wizardry	(greater)	arcane
+ ** selected ego	infernal 	(greater)	arcane
+ ** selected ego	shimmering 	(normal)	arcane
+ * adding power: generic immune disease(2 points), 8 remaining
+ * adding power: generic resist cold(1 points), 6 remaining
+ * adding power: stave inc damage blight(1 points), 5 remaining
+ * adding power: generic immune knockback(2 points), 4 remaining
+ * adding power: generic resist nature(2 points), 2 remaining
+ * adding bias power: generic resist cold(1.5 points), 8 remaining
+ * adding bias power: stave inc damage blight(1.5 points), 6.5 remaining
+ * adding bias power: generic immune disease(3 points), 5 remaining
+ * adding bias power: generic resist cold(1.8 points), 2 remaining
+Loading entities file from file	/data/general/objects/random-artifacts/ammo.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	18	egos =	3	gr egos =	2	rand themes = 	2	points = 	11	nb_powers = 	4
+ * using themes	mental,cold
+Creating randart Quenchwarden(faceted quiver of ash arrows) with cold
+ ** selected ego	barbed 	(greater)	technique
+ ** selected ego	 of accuracy	(normal)	technique
+ ** selected ego	 of corruption	(greater)	arcane
+ * adding power: mind burst (crit)(1 points), 6 remaining
+ * adding power: mind melee(1 points), 5 remaining
+ * adding power: cold melee(1 points), 4 remaining
+ * adding power: cold burst(1 points), 3 remaining
+ * adding power: mind burst (crit)(1.5 points), 2 remaining
+ * adding bias power: mind melee(1.5 points), 6 remaining
+ * adding bias power: cold burst(1.5 points), 4.5 remaining
+ * adding bias power: cold melee(1.5 points), 3 remaining
+ * adding bias power: mind melee(1.8 points), 1.5 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	42	egos =	3	gr egos =	2	rand themes = 	3	points = 	20	nb_powers = 	5
+ * using themes	spell,fire,mental
+ * forbid power sources:	antimagic
+Creating randart Ivariara the %s(immaculate voratun mail armour) with no themename
+ ** selected ego	rejuvenating 	(normal)	nature
+ ** selected ego	searing 	(greater)	arcane
+ ** selected ego	enlightening 	(greater)	psionic
+ * adding power: generic mana on crit(1 points), 10 remaining
+ * adding power: generic mind crit magnitude(2 points), 9 remaining
+ * adding power: generic equilibrium on hit(1 points), 7 remaining
+ * adding power: generic vim on crit(1 points), 6 remaining
+ * adding power: generic inc damage arcane(1 points), 5 remaining
+ * adding power: generic mana on crit(1.5 points), 4 remaining
+ * adding power: generic mind crit magnitude(3 points), 2.5 remaining
+ * adding bias power: generic vim on crit(1.5 points), 10 remaining
+ * adding bias power: generic equilibrium on hit(1.5 points), 8.5 remaining
+ * adding bias power: generic mind crit magnitude(4.5 points), 7 remaining
+ * adding bias power: generic vim on crit(1.8 points), 2.5 remaining
+Removing power from bias list , 	generic vim on crit
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	42	egos =	3	gr egos =	2	rand themes = 	2	points = 	19	nb_powers = 	5
+ * using themes	defense,dark
+Creating randart %s 'Bethamira'(scintillating voratun amulet) with no themename
+ ** selected ego	serendipitous 	(greater)	nature
+ ** selected ego	restful 	(normal)	technique
+ ** selected ego	protective 	(greater)	technique
+ * adding power: generic immune cut(2 points), 10 remaining
+ * adding power: generic resist nature(2 points), 8 remaining
+ * adding power: generic def(1 points), 6 remaining
+ * adding power: generic armor(1 points), 5 remaining
+ * adding power: generic improve heal(1 points), 4 remaining
+ * adding power: generic immune cut(3 points), 3 remaining
+ * adding bias power: generic def(1.5 points), 10 remaining
+ * adding bias power: generic resist nature(3 points), 8.5 remaining
+ * adding bias power: generic immune cut(4.5 points), 5.5 remaining
+Removing power from bias list , 	generic immune cut
+ * adding bias power: generic def(1.8 points), 1 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/staves.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	40	egos =	3	gr egos =	2	rand themes = 	2	points = 	18	nb_powers = 	6
+ * using themes	mental,acid
+Creating randart %s 'Elenigrim'(laminated dragonbone staff) with no themename
+ ** selected ego	void walker's 	(greater)	arcane
+ ** selected ego	 of fate	(normal)	arcane
+ ** selected ego	 of fate	(normal)	arcane
+ * adding power: generic acid corrode melee(2 points), 9 remaining
+ * adding power: generic psi on hit(1 points), 7 remaining
+ * adding power: generic mindcrit(1 points), 6 remaining
+ * adding power: generic acid corrode melee(2 points), 5 remaining
+ * adding power: generic acid corrode melee(2 points), 3 remaining
+Removing power from the list, 	generic acid corrode melee	==	table: 0x438d6b88	remaining:
+ * adding power: generic psi on hit(1.5 points), 1 remaining
+ * adding bias power: generic psi on hit(2.25 points), 9 remaining
+ * adding bias power: generic psi on hit(2.7 points), 6.75 remaining
+ * adding bias power: generic mindcrit(1.5 points), 4.05 remaining
+ * adding bias power: generic psi on hit(3.24 points), 2.55 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	46	egos =	3	gr egos =	2	rand themes = 	2	points = 	16	nb_powers = 	4
+ * using themes	antimagic,acid
+ * forbid power sources:	arcane
+Creating randart Olerim the %s(faded reinforced leather armour) with no themename
+ ** selected ego	 of Toknor	(greater)	technique
+ ** selected ego	 of Toknor	(greater)	technique
+ ** selected ego	 of Eyal	(greater)	nature
+ * adding power: generic resists pen acid(1 points), 8 remaining
+ * adding power: generic resist fire(1 points), 7 remaining
+ * adding power: generic manaburn melee(2 points), 6 remaining
+ * adding power: generic acid corrode melee(2 points), 4 remaining
+ * adding power: generic resists pen acid(1.5 points), 2 remaining
+ * adding bias power: generic manaburn melee(3 points), 8 remaining
+ * adding bias power: generic acid corrode melee(3 points), 5 remaining
+ * adding bias power: generic resists pen acid(2.25 points), 2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	29	egos =	3	gr egos =	2	rand themes = 	2	points = 	12	nb_powers = 	5
+ * using themes	blight,acid
+ * forbid power sources:	antimagic
+Creating randart Betussra(rune-covered dwarven-steel dagger) with no themename
+ ** selected ego	elemental 	(greater)	arcane
+ ** selected ego	 of daylight	(normal)	arcane
+ ** selected ego	acidic 	(normal)	arcane
+ * adding power: generic inc damage acid(1 points), 6 remaining
+ * adding power: blight burst (crit)(1 points), 5 remaining
+ * adding power: generic blight retribution(1 points), 4 remaining
+ * adding power: corrupted blood melee(2 points), 3 remaining
+ * adding power: acid burst(1 points), 1 remaining
+ * adding bias power: generic blight retribution(1.5 points), 6 remaining
+ * adding bias power: corrupted blood melee(3 points), 4.5 remaining
+ * adding bias power: generic blight retribution(1.8 points), 1.5 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	18	egos =	3	gr egos =	2	rand themes = 	2	points = 	13	nb_powers = 	4
+ * using themes	antimagic,light
+ * forbid power sources:	arcane
+Creating randart Salomina the Sunrupture(flawless steel mail armour) with light
+ ** selected ego	 of fire resistance	(normal)	technique
+ ** selected ego	 of fire resistance	(normal)	technique
+ ** selected ego	 of Eyal	(greater)	nature
+ * adding power: generic resist fire(1 points), 7 remaining
+ * adding power: generic inc damage light(1 points), 6 remaining
+ * adding power: generic resist light(2 points), 5 remaining
+ * adding power: generic manaburn melee(2 points), 3 remaining
+ * adding power: generic resist fire(1.5 points), 1 remaining
+ * adding bias power: generic manaburn melee(3 points), 7 remaining
+ * adding bias power: generic manaburn melee(3.6 points), 4 remaining
+Removing power from bias list , 	generic manaburn melee
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	21	egos =	3	gr egos =	2	rand themes = 	2	points = 	9	nb_powers = 	5
+ * using themes	mental,temporal
+ * forbid power sources:	antimagic
+Creating randart %s 'Zubobrenne'(humming gold amulet) with no themename
+ ** selected ego	grounding 	(normal)	nature
+ ** selected ego	mindweaver's 	(greater)	psionic
+ ** selected ego	 of strength (#STATBONUS#)	(normal)	nature
+ * adding power: generic stat wil(1 points), 5 remaining
+ * adding power: generic stat wil(1 points), 4 remaining
+ * adding power: generic psi on hit(1 points), 3 remaining
+ * adding power: generic psi on hit(1 points), 2 remaining
+ * adding power: generic temporal retribution(2 points), 1 remaining
+ * adding bias power: generic stat wil(1.5 points), 5 remaining
+ * adding bias power: generic psi on hit(1.5 points), 3.5 remaining
+ * adding bias power: generic stat wil(1.5 points), 2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	15	egos =	3	gr egos =	2	rand themes = 	2	points = 	7	nb_powers = 	4
+ * using themes	cold,defense
+Creating randart Ulonarigontir the %s(flawless dwarven-steel helm) with no themename
+ ** selected ego	 of trickery	(greater)	technique
+ ** selected ego	 of knowledge	(greater)	psionic
+ ** selected ego	bladed 	(greater)	technique
+ * adding power: generic resist temporal(2 points), 4 remaining
+ * adding power: generic resist temporal(2 points), 2 remaining
+ * adding bias power: generic resist temporal(3 points), 4 remaining
+ * adding bias power: generic def(1 points), 1 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	43	egos =	3	gr egos =	2	rand themes = 	2	points = 	21	nb_powers = 	5
+ * using themes	defense,nature
+Creating randart Xerynor the Growgrind(faceted voratun mace) with nature
+ ** selected ego	 of vileness	(normal)	arcane
+ ** selected ego	chilling 	(normal)	arcane
+ ** selected ego	arcing 	(normal)	arcane
+ * adding power: generic inc damage nature(1 points), 11 remaining
+ * adding power: generic resists pen nature(1 points), 10 remaining
+ * adding power: generic life regeneration(1 points), 9 remaining
+ * adding power: generic resist mind(2 points), 8 remaining
+ * adding power: generic immune confusion(2 points), 6 remaining
+ * adding power: generic inc damage nature(1.5 points), 4 remaining
+ * adding power: generic resists pen nature(1.5 points), 2.5 remaining
+ * adding power: generic life regeneration(1.5 points), 1 remaining
+ * adding bias power: generic immune confusion(3 points), 11 remaining
+ * adding bias power: generic inc damage nature(2.25 points), 8 remaining
+ * adding bias power: generic resist mind(3 points), 5.75 remaining
+ * adding bias power: generic resist mind(3.6 points), 2.75 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	29	egos =	3	gr egos =	2	rand themes = 	2	points = 	14	nb_powers = 	5
+ * using themes	mental,temporal
+ * forbid power sources:	antimagic
+Creating randart %s 'Lisidawe'(laminated dwarven-steel dagger) with no themename
+ ** selected ego	 of corruption	(greater)	arcane
+ ** selected ego	balanced 	(normal)	technique
+ ** selected ego	hateful 	(normal)	psionic
+ * adding power: temporal burst (crit)(1 points), 7 remaining
+ * adding power: generic stat wil(1 points), 6 remaining
+ * adding power: generic inc damage temporal(1 points), 5 remaining
+ * adding power: generic stat cun(1 points), 4 remaining
+ * adding power: mind burst (crit)(1 points), 3 remaining
+ * adding power: temporal burst (crit)(1.5 points), 2 remaining
+ * adding bias power: generic stat cun(1.5 points), 7 remaining
+ * adding bias power: generic stat wil(1.5 points), 5.5 remaining
+ * adding bias power: generic stat wil(1.8 points), 4 remaining
+ * adding bias power: generic stat cun(1.8 points), 2.2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/staves.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	20	egos =	3	gr egos =	2	rand themes = 	2	points = 	9	nb_powers = 	4
+ * using themes	fire,temporal
+ * forbid power sources:	antimagic
+Creating randart Mayethra(immaculate yew staff) with no themename
+ ** selected ego	lifebinding 	(greater)	nature
+ ** selected ego	magelord's 	(greater)	arcane
+ ** selected ego	 of fate	(normal)	arcane
+ * adding power: generic inc damage temporal(1 points), 5 remaining
+ * adding power: generic void(1 points), 4 remaining
+ * adding power: generic resist temporal(2 points), 3 remaining
+ * adding power: stave paradox reduce anomalies(1 points), 1 remaining
+ * adding bias power: stave paradox reduce anomalies(1.5 points), 5 remaining
+ * adding bias power: generic resist temporal(3 points), 3.5 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	26	egos =	3	gr egos =	2	rand themes = 	2	points = 	13	nb_powers = 	4
+ * using themes	physical,spell
+ * forbid power sources:	antimagic
+Creating randart Galydin(flawless hardened leather belt) with no themename
+ ** selected ego	 of transcendence	(normal)	psionic
+ ** selected ego	 of magery	(greater)	arcane
+ ** selected ego	 of the mystic	(normal)	arcane
+ * adding power: generic stat dex(1 points), 7 remaining
+ * adding power: generic inc damage physical(1 points), 6 remaining
+ * adding power: generic increased stamina(1 points), 5 remaining
+ * adding power: generic stat dex(1 points), 4 remaining
+ * adding power: generic stat dex(1.5 points), 3 remaining
+ * adding power: generic inc damage physical(1.5 points), 1.5 remaining
+ * adding bias power: generic increased stamina(1.5 points), 7 remaining
+ * adding bias power: generic stat dex(1.5 points), 5.5 remaining
+ * adding bias power: generic inc damage physical(2.25 points), 4 remaining
+ * adding bias power: generic increased stamina(1.8 points), 1.75 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/ammo.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	39	egos =	3	gr egos =	2	rand themes = 	2	points = 	19	nb_powers = 	6
+ * using themes	defense,nature
+Creating randart Borakaltholen the Rotstreak(jewel-encrusted quiver of elven-wood arrows) with nature
+ ** selected ego	acidic 	(normal)	arcane
+ ** selected ego	self-loading 	(normal)	arcane
+ ** selected ego	barbed 	(greater)	technique
+ * adding power: slime melee(2 points), 10 remaining
+ * adding power: nature melee(1 points), 8 remaining
+ * adding power: nature melee(1 points), 7 remaining
+ * adding power: slime melee(2 points), 6 remaining
+ * adding power: nature melee(1 points), 4 remaining
+ * adding power: nature burst (crit)(1 points), 3 remaining
+ * adding power: slime melee(3 points), 2 remaining
+Removing power from the list, 	slime melee	==	table: 0x435c25c8	remaining:
+ * adding bias power: nature melee(1.5 points), 10 remaining
+ * adding bias power: nature burst (crit)(1.5 points), 8.5 remaining
+ * adding bias power: nature melee(1.8 points), 7 remaining
+ * adding bias power: nature burst (crit)(1.8 points), 5.2 remaining
+ * adding bias power: nature melee(2.16 points), 3.4 remaining
+Removing power from bias list , 	nature melee
+ * adding bias power: nature burst (crit)(2.16 points), 1.24 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/staves.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	37	egos =	3	gr egos =	2	rand themes = 	2	points = 	17	nb_powers = 	5
+ * using themes	cold,dark
+Creating randart Frigidtickler(rune-covered elven-wood staff) with cold
+ ** selected ego	 of illumination	(normal)	nature
+ ** selected ego	 of channeling	(greater)	arcane
+ ** selected ego	infernal 	(greater)	arcane
+ * adding power: generic resist cold(1 points), 9 remaining
+ * adding power: stave inc damage cold(1 points), 8 remaining
+ * adding power: stave inc damage cold(1 points), 7 remaining
+ * adding power: generic inc damage cold(1 points), 6 remaining
+ * adding power: generic inc damage cold(1 points), 5 remaining
+ * adding power: generic resist cold(1.5 points), 4 remaining
+ * adding power: stave inc damage cold(1.5 points), 2.5 remaining
+ * adding power: stave inc damage cold(1.5 points), 1 remaining
+ * adding bias power: stave inc damage cold(2.25 points), 9 remaining
+ * adding bias power: stave inc damage cold(2.7 points), 6.75 remaining
+Removing power from bias list , 	stave inc damage cold
+ * adding bias power: generic inc damage cold(1.5 points), 4.05 remaining
+ * adding bias power: generic inc damage cold(1.8 points), 2.55 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	19	egos =	3	gr egos =	2	rand themes = 	2	points = 	12	nb_powers = 	4
+ * using themes	fire,mental
+Creating randart Getidunarig the Sunblood(crackling pair of hardened leather boots) with fire
+ ** selected ego	 of tirelessness	(normal)	technique
+ ** selected ego	 of tirelessness	(normal)	technique
+ ** selected ego	 of tirelessness	(normal)	technique
+ * adding power: generic max psi(1 points), 6 remaining
+ * adding power: generic mindpower(1 points), 5 remaining
+ * adding power: generic stat wil(1 points), 4 remaining
+ * adding power: generic resist fire(1 points), 3 remaining
+ * adding power: generic max psi(1.5 points), 2 remaining
+ * adding bias power: generic resist fire(1.5 points), 6 remaining
+ * adding bias power: generic stat wil(1.5 points), 4.5 remaining
+ * adding bias power: generic mindpower(1.5 points), 3 remaining
+ * adding bias power: generic stat wil(1.8 points), 1.5 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	29	egos =	3	gr egos =	2	rand themes = 	2	points = 	13	nb_powers = 	4
+ * using themes	fire,mind
+Creating randart Kilnstrike the %s(glistening hardened leather armour) with fire
+ ** selected ego	enlightening 	(greater)	psionic
+ ** selected ego	 of delving	(greater)	technique
+ ** selected ego	 of acid resistance	(normal)	technique
+ * adding power: generic resist mind(2 points), 7 remaining
+ * adding power: generic inc damage fire(1 points), 5 remaining
+ * adding power: generic resist fire(1 points), 4 remaining
+ * adding power: generic inc damage mind(1 points), 3 remaining
+ * adding power: generic resist mind(3 points), 2 remaining
+ * adding bias power: generic resist fire(1.5 points), 7 remaining
+ * adding bias power: generic inc damage fire(1.5 points), 5.5 remaining
+ * adding bias power: generic inc damage fire(1.8 points), 4 remaining
+ * adding bias power: generic inc damage fire(2.16 points), 2.2 remaining
+Loading entities file from memory	/data/general/objects/random-artifacts/melee.lua
+Loading entities file from memory	/data/general/objects/random-artifacts/generic.lua
+Begin randart generation:	level = 	36	egos =	3	gr egos =	2	rand themes = 	3	points = 	15	nb_powers = 	6
+ * using themes	blight,lightning,temporal
+ * forbid power sources:	antimagic
+Creating randart Sparksmash(flawless thorny mindstar) with lightning
+ ** selected ego	wyrm's 	(greater)	nature
+ ** selected ego	 of life	(normal)	nature
+ ** selected ego	blooming 	(normal)	nature
+ * adding power: generic lightning retribution(1 points), 8 remaining
+ * adding power: generic lightning retribution(1 points), 7 remaining
+ * adding power: generic resist temporal(2 points), 6 remaining
+ * adding power: generic temporal retribution(2 points), 4 remaining
+ * adding power: temporal burst(1 points), 2 remaining
+ * adding power: temporal energize melee(2 points), 1 remaining
+ * adding bias power: generic temporal retribution(3 points), 8 remaining
+ * adding bias power: temporal energize melee(3 points), 5 remaining
+ * adding bias power: generic resist temporal(3 points), 2 remaining
+[SORTING HOTKEYS] actor = "ShaderCoordTest"
+============= Possible Bonus Zones (always)
+============= Possible Bonus Zones (normal)
+[1] = {
+  [zone] = wilderness
+  [event] = noxious-caldera
+}
+[2] = {
+  [zone] = wilderness
+  [event] = sludgenest
+}
+[3] = {
+  [level_range] = {
+    [1] = 3
+    [2] = 3
+  }
+  [zone] = halfling-ruins
+  [event] = conclave-vault
+}
+[GameState] Selected bonus zone for normal condition	wilderness	noxious-caldera	
+[LOG]	Showing small healthbars and tactical borders.
+[OH TEST] begin
+[OH TEST] damage interval, multihit, guaranteed crit, absorption and lethality
+[OH TEST] formulas
+[OH BALANCE]	1	24.82511310934,3,63.102153098834,12.436269429082,100,55	24.825772929336,3,65.308092015585,10.888367133405,100,59	42.316873910823
+[OH BALANCE]	5	35.810576066979,4,69.218609279201,13.593613294139,100,53	36.542836017685,4,78.629472358448,13.167649423125,100,56	72.944900486359
+[OH BALANCE]	10	53.104436238068,4,78.666292912065,15.661371730236,100,50	52.276864786212,4,85.488968692505,16.802449478139,100,54	106.666884743
+[OH BALANCE]	25	93.614299477125,4,117.81401750144,24.029930239722,100,45	93.371837576017,4,132.53791297964,26.76326842092,100,47	137.75422563064
+[OH BALANCE]	50	139.86821024313,6,168.19765397189,42.05386689099,100,40	139.76032630305,6,191.60579567539,47.722906720027,96,42	170.67022952721
+[OH TEST] UI	1280	800	Minimalist	en_US
+[OH TEST] character	Berserker	132	28.883013533788	46.21282165406
+table: 0x41e40e58	normal
+Using cached font	/data/font/Salsa-Mono.ttf	14
+table: 0x403ef3a8	normal
+Using cached font	/data/font/Salsa-Regular.ttf	12
+table: 0x403dde68	normal
+Using cached font	/data/font/Salsa-Regular.ttf	12
+[OH TEST] tab	general
+[OH TEST] tab	attack
+[OH TEST] tab	defence
+[OH TEST] tab	talents
+[OH TEST] tab	equipment
+Loading tile from tileset	/data/gfx/shockbolt/object/2hsword_iron.png
+[OH TEST] tab	general
+Loading tile from tileset	/data/gfx/shockbolt/npc/humanoid_human_bandit.png
+[Actor:move]	14238	OverhaulDummy	(forced) move from	nil	nil	to	1	35
+table: 0x41e40e58	normal
+Using cached font	/data/font/Salsa-Mono.ttf	14
+table: 0x403ef3a8	normal
+Using cached font	/data/font/Salsa-Regular.ttf	12
+table: 0x403dde68	normal
+Using cached font	/data/font/Salsa-Regular.ttf	12
+[OH TEST] tab	general
+[OH TEST] tab	attack
+[OH TEST] tab	defence
+[OH TEST] tab	talents
+[OH TEST] tab	equipment
+[OH TEST] tab	general
+[OH TEST] key Shift+C
+table: 0x41e40e58	normal
+Using cached font	/data/font/Salsa-Mono.ttf	14
+table: 0x403ef3a8	normal
+Using cached font	/data/font/Salsa-Regular.ttf	12
+table: 0x403dde68	normal
+Using cached font	/data/font/Salsa-Regular.ttf	12
+[OH TEST] cursor sheet
+[OH TEST] active meters, cap and reset
+[LOG]	OverhaulDummy is on fire!
+[OH TEST] hit burn	50	20
+[LOG]	OverhaulDummy stops burning.
+[ATTACK] to 	OverhaulDummy	dam/apr/atk/mult ::	28.883013533788	1	21	1	vs. armor/def	5	3
+[ATTACK] after melee attack bonus hooks & callbacks::	28.883013533788	1	21	1	vs. armor/def	5	3
+[PHYS CRIT %]	2.5
+[ATTACK] after mult	44.139241696902
+[OH TEST] melee	39.810029539156
+[OH TEST] class hit	Berserker	stat-invariance
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy starts to bleed.
+[OH TEST] control and stacks
+[LOG]	OverhaulDummy stops bleeding.
+[LOG]	OverhaulDummy gains Bleeding buildup of 25% (25% total).
+[LOG]	OverhaulDummy evades #UID:2395:0##fbd578#ShaderCoordTest#LAST#.
+[LOG]	OverhaulDummy evades #UID:2395:0##fbd578#ShaderCoordTest#LAST#.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy gains Stunned buildup of 40% (40% total).
+[LOG]	OverhaulDummy gains Stunned buildup of 40% (80% total).
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy gains Stunned buildup of 25% (25% total).
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[OH TEST] ailment chance, guarantee, immunity and overflow boundaries
+[LOG]	OverhaulDummy gains Stunned buildup of 50% (50% total).
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[OH TEST] vault wake-up damage, preview and ailments
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	OverhaulDummy gains Stunned buildup of 25% (25% total).
+[LOG]	OverhaulDummy gains Stunned buildup of 50% (50% total).
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	A shield forms around OverhaulDummy.
+[SHADER] Loading from /data/gfx/shaders/shield.lua
+[SHADER] Loaded shader with totalname	shield[color=vec3(0.4,0.7,1),shieldIntensity=0.2]
+New GL Shader program 39
+New GL Shader 40 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/shield.frag
+*p 39: Uniform: 0: 8B5E tex
+*p 39: Uniform: 1: 1406 tick
+*p 39: Uniform: 2: 1406 tick_start
+*p 39: Uniform: 3: 1406 aadjust
+*p 39: Uniform: 4: 8B51 color
+*p 39: Uniform: 5: 1406 time_factor
+*p 39: Uniform: 6: 8B51 impact_color
+*p 39: Uniform: 7: 8B50 impact
+*p 39: Uniform: 8: 1406 impact_tick
+*p 39: Uniform: 9: 1406 impact_time
+*p 39: Uniform: 10: 1406 ellipsoidalFactor
+*p 39: Uniform: 11: 1406 oscillationSpeed
+*p 39: Uniform: 12: 1406 antialiasingRadius
+*p 39: Uniform: 13: 1406 shieldIntensity
+*p 39: Uniform: 14: 1406 wobblingPower
+*p 39: Uniform: 15: 1406 wobblingSpeed
+*p 39: Uniform: 16: 1406 horizontalScrollingSpeed
+*p 39: Uniform: 17: 1406 verticalScrollingSpeed
+[SHADER] setting reset param	tick_start	5937
+[LOG]	OverhaulDummy gains Stunned buildup of 75% (75% total).
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[LOG]	The shield around OverhaulDummy crumbles.
+[LOG]	OverhaulDummy is on fire!
+[LOG]	OverhaulDummy stops burning.
+[LOG]	OverhaulDummy gains Burning buildup of 50% (50% total).
+[LOG]	OverhaulDummy is on fire!
+[LOG]	OverhaulDummy stops burning.
+[LOG]	OverhaulDummy is on fire!
+[LOG]	OverhaulDummy stops burning.
+[LOG]	OverhaulDummy gains Confused buildup of 50% (50% total).
+[LOG]	OverhaulDummy wanders around!
+[LOG]	OverhaulDummy seems more focused.
+[LOG]	OverhaulDummy is poisoned!
+[LOG]	OverhaulDummy stops being poisoned.
+[LOG]	OverhaulDummy starts to bleed.
+[LOG]	OverhaulDummy stops bleeding.
+[ATTACK] to 	OverhaulDummy	dam/apr/atk/mult ::	28.883013533788	1	21	0.5	vs. armor/def	5	3
+[ATTACK] after melee attack bonus hooks & callbacks::	28.883013533788	1	21	0.5	vs. armor/def	5	3
+[PHYS CRIT %]	2.5
+[ATTACK] after mult	21.027637855946
+[LOG]	OverhaulDummy gains Stunned buildup of 50% (50% total).
+[ATTACK] to 	OverhaulDummy	dam/apr/atk/mult ::	28.883013533788	1	21	0.5	vs. armor/def	5	3
+[ATTACK] after melee attack bonus hooks & callbacks::	28.883013533788	1	21	0.5	vs. armor/def	5	3
+[PHYS CRIT %]	2.5
+[ATTACK] after mult	16.706734234457
+[LOG]	OverhaulDummy is stunned!
+[LOG]	OverhaulDummy is not stunned anymore.
+[OH TEST] v2 marked hits, shield, ground, DoTs, powers, saves and cross-tier
+[OH TEST] PASS
+[LOG]	#UID:2395:0##fbd578#ShaderCoordTest#LAST# hits OverhaulDummy for #LIGHT_RED#50 fire#LAST#, #WHITE#39 physical#LAST#, #LIGHT_RED#200 fire#LAST#, #WHITE#394 physical#LAST#, #1133F3#400 cold#LAST#, #LIGHT_GREEN#400 nature#LAST#, #ROYAL_BLUE#400 lightning#LAST#, #ORANGE#400 mind#LAST#, #WHITE#94 physical#LAST#, #WHITE#94 physical#LAST#, #WHITE#1 physical#LAST#, #WHITE#0 physical#LAST#, #ROYAL_BLUE#0 lightning#LAST#, #ROYAL_BLUE#133 lightning#LAST#, #WHITE#6 physical#LAST#, #WHITE#2 physical#LAST#, #WHITE#2 physical#LAST#, #WHITE#2 physical#LAST#, #SLATE#(94 absorbed)#LAST#, #WHITE#0 physical#LAST#, #SLATE#(6 absorbed)#LAST#, #WHITE#0 physical#LAST#, #WHITE#6 physical#LAST#, #LIGHT_RED#50 fire#LAST#, #LIGHT_RED#2 fire#LAST#, #LIGHT_RED#50 fire#LAST#, #LIGHT_RED#50 fire#LAST#, #WHITE#20 physical#LAST#, #WHITE#15 physical#LAST#, #LIGHT_GREEN#61 nature#LAST#, #WHITE#114 physical#LAST#, #WHITE#17 physical#LAST#, #WHITE#12 physical#LAST# (#RED##{bold}#3020#LAST##{normal}# total damage).
+[LOG]	Burning from ShaderCoordTest hits OverhaulDummy for #LIGHT_RED#10 fire#LAST# damage.
+[LOG]	Burning from ShaderCoordTest hits OverhaulDummy for #LIGHT_RED#10 fire#LAST# damage.
+[LOG]	Bleeding from ShaderCoordTest hits OverhaulDummy for #WHITE#20 physical#LAST#, #WHITE#20 physical#LAST# (#RED##{bold}#40#LAST##{normal}# total damage).
+[LOG]	Unknown hits OverhaulDummy for #WHITE#0 physical#LAST#, #WHITE#94 physical#LAST# (#RED##{bold}#95#LAST##{normal}# total damage).
+Loading tile	side_tactical_self.png
+Loading tile	side_tactical_powerful.png
+Loading tile	side_tactical_danger.png
+Loading tile	side_tactical_enemy_strong.png
+Loading tile	side_tactical_friend.png
+Loading tile	side_tactical_enemy.png
+Loading tile	side_tactical_neutral.png
+Updating zone name	Trollmire (1)
+C Map minimap texture: 592 (50x50; 64x64)
+Shader delayed load running for	resources
+[SHADER] Loading from /data/gfx/shaders/resources.lua
+[SHADER] Loaded shader with totalname	resources[color=vec3(0.75294117647059,0,0),distort=vec2(1.5,1.5),require_shader=4,speed=1000]
+New GL Shader program 41
+New GL Shader 42 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/resources.frag
+*p 41: Uniform: 0: 8B5E tex
+*p 41: Uniform: 1: 8B51 color
+*p 41: Uniform: 2: 1406 tick
+*p 41: Uniform: 3: 1406 speed
+*p 41: Uniform: 4: 8B50 p2
+*p 41: Uniform: 5: 1406 a
+*p 41: Uniform: 6: 1406 amp
+Shader delayed load running for	resources
+[SHADER] Loading from /data/gfx/shaders/resources.lua
+[SHADER] Loaded shader with totalname	resources[color=vec3(1,0.8,0.50196078431373),distort=vec2(1,1.4),require_shader=4,speed=700]
+New GL Shader program 43
+*p 43: Uniform: 0: 8B5E tex
+*p 43: Uniform: 1: 8B51 color
+*p 43: Uniform: 2: 1406 tick
+*p 43: Uniform: 3: 1406 speed
+*p 43: Uniform: 4: 8B50 p2
+*p 43: Uniform: 5: 1406 a
+*p 43: Uniform: 6: 1406 amp
+Loading tile from tileset	/data/gfx/effects/offbalance.png
+Loading tileset	/data/gfx/ts-gfx-talents-effects1.png
+Loading tile from tileset	/data/gfx/talents/warshout.png
+Loading tile from tileset	/data/gfx/talents/stunning_blow.png
+Loading tile from tileset	/data/gfx/talents/infusion__regeneration.png
+Loading tile from tileset	/data/gfx/talents/infusion__wild.png
+Loading tile from tileset	/data/gfx/talents/infusion__healing.png
+[SAVEFILE PIPE] new save running in the pipe:	ShaderCoordTest	entity	::	character.teac	::	table: 0x4041b0e0	=>	table: 0x42f82c48	(39)
+Loading savefile 	/save/shadercoordtest/
+Shader delayed load running for	resources
+[SHADER] Loading from /data/gfx/shaders/resources.lua
+[SHADER] Loaded shader with totalname	resources[color=vec3(1,0.84313725490196,0),distort=vec2(1.6,0.2),require_shader=4,speed=1000]
+New GL Shader program 44
+*p 44: Uniform: 0: 8B5E tex
+*p 44: Uniform: 1: 8B51 color
+*p 44: Uniform: 2: 1406 tick
+*p 44: Uniform: 3: 1406 speed
+*p 44: Uniform: 4: 8B50 p2
+*p 44: Uniform: 5: 1406 a
+*p 44: Uniform: 6: 1406 amp
+[SHADER] Loading from /data/gfx/shaders/healing.lua
+[SHADER] Loaded shader with totalname	healing[beamColor1=vec4(1,0.08,0.12,1),beamColor2=vec4(0.9,0.61,0.11,0.8),beamsCount=16,circleColor=vec4(1,0.8,0.3,0.75),circleDescendSpeed=2.4,noup=0,time_factor=2000]
+New GL Shader program 45
+New GL Shader 46 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/healing.frag
+*p 45: Uniform: 0: 8B5E tex
+*p 45: Uniform: 1: 1406 tick
+*p 45: Uniform: 2: 1406 tick_start
+*p 45: Uniform: 3: 1406 time_factor
+*p 45: Uniform: 4: 1406 noup
+*p 45: Uniform: 5: 1406 circleRotationSpeed
+*p 45: Uniform: 6: 1406 circleDescendSpeed
+*p 45: Uniform: 7: 1406 beamsCount
+*p 45: Uniform: 8: 8B52 beamColor1
+*p 45: Uniform: 9: 8B52 beamColor2
+*p 45: Uniform: 10: 8B52 circleColor
+[SHADER] setting reset param	tick_start	10001
+New GL Shader program 47
+*p 47: Uniform: 0: 8B5E tex
+*p 47: Uniform: 1: 1406 tick
+*p 47: Uniform: 2: 1406 tick_start
+*p 47: Uniform: 3: 1406 time_factor
+*p 47: Uniform: 4: 1406 noup
+*p 47: Uniform: 5: 1406 circleRotationSpeed
+*p 47: Uniform: 6: 1406 circleDescendSpeed
+*p 47: Uniform: 7: 1406 beamsCount
+*p 47: Uniform: 8: 8B52 beamColor1
+*p 47: Uniform: 9: 8B52 beamColor2
+*p 47: Uniform: 10: 8B52 circleColor
+Cloned shader 47
+Cloned shader 47
+[SHADER] setting reset param	tick_start	10001
+[SHADER] Loading from /data/gfx/shaders/healing.lua
+[SHADER] Loaded shader with totalname	healing[beamColor1=vec4(0.2,0.8,1,0.7),beamColor2=vec4(0.31,1,0.64,0.5),beamsCount=9,circleColor=vec4(0.3,0.4,1,0.4),circleDescendSpeed=3.1,noup=1,time_factor=1700]
+New GL Shader program 48
+*p 48: Uniform: 0: 8B5E tex
+*p 48: Uniform: 1: 1406 tick
+*p 48: Uniform: 2: 1406 tick_start
+*p 48: Uniform: 3: 1406 time_factor
+*p 48: Uniform: 4: 1406 noup
+*p 48: Uniform: 5: 1406 circleRotationSpeed
+*p 48: Uniform: 6: 1406 circleDescendSpeed
+*p 48: Uniform: 7: 1406 beamsCount
+*p 48: Uniform: 8: 8B52 beamColor1
+*p 48: Uniform: 9: 8B52 beamColor2
+*p 48: Uniform: 10: 8B52 circleColor
+[SHADER] setting reset param	tick_start	9731
+Cloned shader 47
+Cloned shader 47
+[SHADER] setting reset param	tick_start	9731
+Cloned shader 45
+[SHADER] setting reset param	tick_start	9711
+Cloned shader 47
+[SHADER] setting reset param	tick_start	9711
+Cloned shader 48
+[SHADER] setting reset param	tick_start	9951
+Cloned shader 47
+[SHADER] setting reset param	tick_start	9951
+@@MATERIAL	CASE	healing	rgba_identical	independent_phase	65536
+[SHADER] Loading from /data/gfx/shaders/tentacles.lua
+[SHADER] Loaded shader with totalname	tentacles[appearTime=0.8,backgroundLayersCount=1,noup=0,time_factor=1400]
+New GL Shader program 49
+*p 49: Uniform: 0: 8B5E tex
+*p 49: Uniform: 1: 1406 tick
+*p 49: Uniform: 2: 1406 tick_start
+*p 49: Uniform: 3: 1406 time_factor
+*p 49: Uniform: 4: 1406 noup
+*p 49: Uniform: 5: 1406 wobblingType
+*p 49: Uniform: 6: 1406 appearTime
+*p 49: Uniform: 7: 1406 backgroundLayersCount
+[SHADER] setting reset param	tick_start	10001
+New GL Shader program 50
+*p 50: Uniform: 0: 8B5E tex
+*p 50: Uniform: 1: 1406 tick
+*p 50: Uniform: 2: 1406 tick_start
+*p 50: Uniform: 3: 1406 time_factor
+*p 50: Uniform: 4: 1406 noup
+*p 50: Uniform: 5: 1406 wobblingType
+*p 50: Uniform: 6: 1406 appearTime
+*p 50: Uniform: 7: 1406 backgroundLayersCount
+Cloned shader 50
+Cloned shader 50
+[SHADER] setting reset param	tick_start	10001
+[SHADER] Loading from /data/gfx/shaders/tentacles.lua
+[SHADER] Loaded shader with totalname	tentacles[appearTime=0.35,backgroundLayersCount=2,noup=1,time_factor=800,wobblingType=0]
+New GL Shader program 51
+*p 51: Uniform: 0: 8B5E tex
+*p 51: Uniform: 1: 1406 tick
+*p 51: Uniform: 2: 1406 tick_start
+*p 51: Uniform: 3: 1406 time_factor
+*p 51: Uniform: 4: 1406 noup
+*p 51: Uniform: 5: 1406 wobblingType
+*p 51: Uniform: 6: 1406 appearTime
+*p 51: Uniform: 7: 1406 backgroundLayersCount
+[SHADER] setting reset param	tick_start	9731
+Cloned shader 50
+Cloned shader 50
+[SHADER] setting reset param	tick_start	9731
+Cloned shader 49
+[SHADER] setting reset param	tick_start	9711
+Cloned shader 50
+[SHADER] setting reset param	tick_start	9711
+Cloned shader 51
+[SHADER] setting reset param	tick_start	9951
+Cloned shader 50
+[SHADER] setting reset param	tick_start	9951
+@@MATERIAL	CASE	tentacles	rgba_identical	independent_phase	65536
+[SHADER] Loading from /data/gfx/shaders/rotatingshield.lua
+[SHADER] Loaded shader with totalname	rotatingshield[appearTime=0.25,cylinderRadius=0.43,noup=1,time_factor=1200]
+New GL Shader program 52
+New GL Shader 53 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/rotatingshield.frag
+*p 52: Uniform: 0: 8B5E tex
+*p 52: Uniform: 1: 1406 tick
+*p 52: Uniform: 2: 1406 tick_start
+*p 52: Uniform: 3: 1406 time_factor
+*p 52: Uniform: 4: 1406 noup
+*p 52: Uniform: 5: 1406 cylinderRotationSpeed
+*p 52: Uniform: 6: 1406 cylinderRadius
+*p 52: Uniform: 7: 1406 cylinderVerticalPos
+*p 52: Uniform: 8: 1406 cylinderHeight
+*p 52: Uniform: 9: 1406 appearTime
+*p 52: Uniform: 10: 1406 repeatTimes
+*p 52: Uniform: 11: 1406 unbalancedSize
+[SHADER] setting reset param	tick_start	9381
+New GL Shader program 54
+*p 54: Uniform: 0: 8B5E tex
+*p 54: Uniform: 1: 1406 tick
+*p 54: Uniform: 2: 1406 tick_start
+*p 54: Uniform: 3: 1406 time_factor
+*p 54: Uniform: 4: 1406 noup
+*p 54: Uniform: 5: 1406 cylinderRotationSpeed
+*p 54: Uniform: 6: 1406 cylinderRadius
+*p 54: Uniform: 7: 1406 cylinderVerticalPos
+*p 54: Uniform: 8: 1406 cylinderHeight
+*p 54: Uniform: 9: 1406 appearTime
+*p 54: Uniform: 10: 1406 repeatTimes
+*p 54: Uniform: 11: 1406 unbalancedSize
+Cloned shader 54
+Cloned shader 54
+[SHADER] setting reset param	tick_start	9381
+[SHADER] Loading from /data/gfx/shaders/rotatingshield.lua
+[SHADER] Loaded shader with totalname	rotatingshield[appearTime=0.25,cylinderRadius=0.38,cylinderRotationSpeed=1.7,noup=2,time_factor=700]
+New GL Shader program 55
+*p 55: Uniform: 0: 8B5E tex
+*p 55: Uniform: 1: 1406 tick
+*p 55: Uniform: 2: 1406 tick_start
+*p 55: Uniform: 3: 1406 time_factor
+*p 55: Uniform: 4: 1406 noup
+*p 55: Uniform: 5: 1406 cylinderRotationSpeed
+*p 55: Uniform: 6: 1406 cylinderRadius
+*p 55: Uniform: 7: 1406 cylinderVerticalPos
+*p 55: Uniform: 8: 1406 cylinderHeight
+*p 55: Uniform: 9: 1406 appearTime
+*p 55: Uniform: 10: 1406 repeatTimes
+*p 55: Uniform: 11: 1406 unbalancedSize
+[SHADER] setting reset param	tick_start	9231
+Cloned shader 54
+Cloned shader 54
+[SHADER] setting reset param	tick_start	9231
+Cloned shader 52
+[SHADER] setting reset param	tick_start	8581
+Cloned shader 54
+[SHADER] setting reset param	tick_start	8581
+Cloned shader 55
+[SHADER] setting reset param	tick_start	8881
+Cloned shader 54
+[SHADER] setting reset param	tick_start	8881
+@@MATERIAL	CASE	rotatingshield	rgba_identical	independent_phase	65536
+@@MATERIAL	PASS	30	3	6	15	15	rng_unchanged
+New GL Shader program 56
+New GL Shader 57 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/shockwave2.frag
+*p 56: Uniform: 0: 8B5E tex
+*p 56: Uniform: 1: 8B5E te4_particle_coord_cache
+*p 56: Uniform: 2: 1406 te4_shockwave_cache_mode
+*p 56: Uniform: 3: 8B52 te4_particle_cache_rect
+*p 56: Uniform: 4: 1406 tick
+*p 56: Uniform: 5: 1406 tick_start
+*p 56: Uniform: 6: 1406 time_factor
+*p 56: Uniform: 7: 1406 shockwaveSpeed
+*p 56: Uniform: 8: 1406 innerShockwaveWidth
+*p 56: Uniform: 9: 1406 outerShockwaveWidth
+*p 56: Uniform: 10: 1406 flameIntensity
+*p 56: Uniform: 11: 8B50 ellipsoidalFactor
+Cloned shader 56
+Cloned shader 56
+[SHADER] setting reset param	tick_start	9881
+@@COORD	shockwave2	250	true	10	10	6	1	8	3	4	0
+Cloned shader 56
+[SHADER] setting reset param	tick_start	9691
+@@COORD	shockwave2	440	true	10	10	2	1	5	3	4	0
+Cloned shader 56
+[SHADER] setting reset param	tick_start	9481
+@@COORD	shockwave2	650	true	10	10	7	1	10	3	4	0
+New GL Shader program 58
+New GL Shader 59 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/fireball.frag
+*p 58: Uniform: 0: 8B5E tex
+*p 58: Uniform: 1: 8B5E te4_particle_coord_cache
+*p 58: Uniform: 2: 1406 te4_fireball_cache_mode
+*p 58: Uniform: 3: 8B52 te4_particle_cache_rect
+*p 58: Uniform: 4: 1406 tick
+*p 58: Uniform: 5: 1406 tick_start
+*p 58: Uniform: 6: 1406 projectile_time_factor
+*p 58: Uniform: 7: 1406 explosion_time_factor
+*p 58: Uniform: 8: 1406 is_exploding
+*p 58: Uniform: 9: 1406 trail_length
+Cloned shader 58
+Cloned shader 58
+[SHADER] setting reset param	tick_start	10011
+@@COORD	fireflash	120	true	10	10	10	1	13	3	4	0
+Cloned shader 58
+[SHADER] setting reset param	tick_start	9631
+@@COORD	fireflash	500	true	10	10	0	0	0	3	4	0
+Cloned shader 58
+[SHADER] setting reset param	tick_start	9231
+@@COORD	fireflash	900	true	10	10	0	0	0	3	4	0
+Cloned shader 58
+Cloned shader 58
+[SHADER] setting reset param	tick_start	0
+@@COORD	fireball	0	true	10	10	0	0	0	3	4	0
+@@COORD	PASS	70	70	25	1	36	21	28	2	3	rng_unchanged
+[SHADER] Loading from /data/gfx/shaders/spinningwinds.lua
+[SHADER] Loaded shader with totalname	spinningwinds[color1=vec4(0.23,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=1470]
+New GL Shader program 60
+New GL Shader 61 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/spinningwinds.frag
+*p 60: Uniform: 0: 8B5E tex
+*p 60: Uniform: 1: 1406 tick
+*p 60: Uniform: 2: 1406 time_factor
+*p 60: Uniform: 3: 1406 noup
+*p 60: Uniform: 4: 8B50 ellipsoidalFactor
+New GL Shader program 62
+*p 62: Uniform: 0: 8B5E tex
+*p 62: Uniform: 1: 1406 tick
+*p 62: Uniform: 2: 1406 time_factor
+*p 62: Uniform: 3: 1406 noup
+*p 62: Uniform: 4: 8B50 ellipsoidalFactor
+Cloned shader 62
+Cloned shader 62
+[SHADER] setting reset param	tick_start	0
+[SHADER] Loading from /data/gfx/shaders/spinningwinds2.lua
+[SHADER] Loaded shader with totalname	spinningwinds2[color1=vec4(0.26,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=1640]
+New GL Shader program 63
+*p 63: Uniform: 0: 8B5E tex
+*p 63: Uniform: 1: 1406 tick
+*p 63: Uniform: 2: 1406 time_factor
+*p 63: Uniform: 3: 1406 noup
+*p 63: Uniform: 4: 8B50 ellipsoidalFactor
+Cloned shader 62
+Cloned shader 62
+[SHADER] setting reset param	tick_start	0
+@@ALIAS	2	spinningwinds_black	rgba_identical
+[SHADER] Loading from /data/gfx/shaders/flames.lua
+[SHADER] Loaded shader with totalname	flames[color1=vec4(0.23,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=1470]
+New GL Shader program 64
+*p 64: Uniform: 0: 8B5E tex
+*p 64: Uniform: 1: 1406 tick
+*p 64: Uniform: 2: 8B52 color1
+*p 64: Uniform: 3: 8B52 color2
+*p 64: Uniform: 4: 1406 npow
+*p 64: Uniform: 5: 1406 zoom
+*p 64: Uniform: 6: 1406 time_factor
+*p 64: Uniform: 7: 1406 hide_center
+*p 64: Uniform: 8: 1406 aam
+*p 64: Uniform: 9: 8B50 xy
+New GL Shader program 65
+*p 65: Uniform: 0: 8B5E tex
+*p 65: Uniform: 1: 1406 tick
+*p 65: Uniform: 2: 8B52 color1
+*p 65: Uniform: 3: 8B52 color2
+*p 65: Uniform: 4: 1406 npow
+*p 65: Uniform: 5: 1406 zoom
+*p 65: Uniform: 6: 1406 time_factor
+*p 65: Uniform: 7: 1406 hide_center
+*p 65: Uniform: 8: 1406 aam
+*p 65: Uniform: 9: 8B50 xy
+Cloned shader 65
+Cloned shader 65
+[SHADER] setting reset param	tick_start	0
+[SHADER] Loading from /data/gfx/shaders/sparks.lua
+[SHADER] Loaded shader with totalname	sparks[color1=vec4(0.26,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=1640]
+New GL Shader program 66
+*p 66: Uniform: 0: 8B5E tex
+*p 66: Uniform: 1: 1406 tick
+*p 66: Uniform: 2: 8B52 color1
+*p 66: Uniform: 3: 8B52 color2
+*p 66: Uniform: 4: 1406 npow
+*p 66: Uniform: 5: 1406 zoom
+*p 66: Uniform: 6: 1406 time_factor
+*p 66: Uniform: 7: 1406 hide_center
+*p 66: Uniform: 8: 1406 aam
+*p 66: Uniform: 9: 8B50 xy
+Cloned shader 65
+Cloned shader 65
+[SHADER] setting reset param	tick_start	0
+@@ALIAS	2	flamesgeneric	rgba_identical
+[SHADER] Loading from /data/gfx/shaders/volumetric/bright_cylinder.lua
+[SHADER] Loaded shader with totalname	volumetric/bright_cylinder[color1=vec4(0.23,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=1470]
+New GL Shader program 67
+New GL Shader 68 of type 35632
+[SHADER] created fragment shader from /data/gfx/shaders/volumetric/volumetric.frag
+*p 67: Uniform: 0: 8B5E tex
+*p 67: Uniform: 1: 1406 tick
+*p 67: Uniform: 2: 1406 tick_start
+*p 67: Uniform: 3: 1406 side
+*p 67: Uniform: 4: 1406 coneAngle
+*p 67: Uniform: 5: 1406 topTransperency
+*p 67: Uniform: 6: 1406 twist
+*p 67: Uniform: 7: 1406 isSphere
+*p 67: Uniform: 8: 1406 growSpeed
+*p 67: Uniform: 9: 1406 cylinderRadius
+*p 67: Uniform: 10: 1406 cylinderHeight
+*p 67: Uniform: 11: 1406 scrollingSpeed
+*p 67: Uniform: 12: 1406 shininess
+*p 67: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9801
+New GL Shader program 69
+*p 69: Uniform: 0: 8B5E tex
+*p 69: Uniform: 1: 1406 tick
+*p 69: Uniform: 2: 1406 tick_start
+*p 69: Uniform: 3: 1406 side
+*p 69: Uniform: 4: 1406 coneAngle
+*p 69: Uniform: 5: 1406 topTransperency
+*p 69: Uniform: 6: 1406 twist
+*p 69: Uniform: 7: 1406 isSphere
+*p 69: Uniform: 8: 1406 growSpeed
+*p 69: Uniform: 9: 1406 cylinderRadius
+*p 69: Uniform: 10: 1406 cylinderHeight
+*p 69: Uniform: 11: 1406 scrollingSpeed
+*p 69: Uniform: 12: 1406 shininess
+*p 69: Uniform: 13: 1406 density
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9801
+[SHADER] Loading from /data/gfx/shaders/volumetric/conic_cylinder.lua
+[SHADER] Loaded shader with totalname	volumetric/conic_cylinder[color1=vec4(0.26,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=1640]
+New GL Shader program 70
+*p 70: Uniform: 0: 8B5E tex
+*p 70: Uniform: 1: 1406 tick
+*p 70: Uniform: 2: 1406 tick_start
+*p 70: Uniform: 3: 1406 side
+*p 70: Uniform: 4: 1406 coneAngle
+*p 70: Uniform: 5: 1406 topTransperency
+*p 70: Uniform: 6: 1406 twist
+*p 70: Uniform: 7: 1406 isSphere
+*p 70: Uniform: 8: 1406 growSpeed
+*p 70: Uniform: 9: 1406 cylinderRadius
+*p 70: Uniform: 10: 1406 cylinderHeight
+*p 70: Uniform: 11: 1406 scrollingSpeed
+*p 70: Uniform: 12: 1406 shininess
+*p 70: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9721
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9721
+[SHADER] Loading from /data/gfx/shaders/volumetric/dense_cylinder.lua
+[SHADER] Loaded shader with totalname	volumetric/dense_cylinder[color1=vec4(0.29,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=1810]
+New GL Shader program 71
+*p 71: Uniform: 0: 8B5E tex
+*p 71: Uniform: 1: 1406 tick
+*p 71: Uniform: 2: 1406 tick_start
+*p 71: Uniform: 3: 1406 side
+*p 71: Uniform: 4: 1406 coneAngle
+*p 71: Uniform: 5: 1406 topTransperency
+*p 71: Uniform: 6: 1406 twist
+*p 71: Uniform: 7: 1406 isSphere
+*p 71: Uniform: 8: 1406 growSpeed
+*p 71: Uniform: 9: 1406 cylinderRadius
+*p 71: Uniform: 10: 1406 cylinderHeight
+*p 71: Uniform: 11: 1406 scrollingSpeed
+*p 71: Uniform: 12: 1406 shininess
+*p 71: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9641
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9641
+[SHADER] Loading from /data/gfx/shaders/volumetric/fast_sphere.lua
+[SHADER] Loaded shader with totalname	volumetric/fast_sphere[color1=vec4(0.32,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=1980]
+New GL Shader program 72
+*p 72: Uniform: 0: 8B5E tex
+*p 72: Uniform: 1: 1406 tick
+*p 72: Uniform: 2: 1406 tick_start
+*p 72: Uniform: 3: 1406 side
+*p 72: Uniform: 4: 1406 coneAngle
+*p 72: Uniform: 5: 1406 topTransperency
+*p 72: Uniform: 6: 1406 twist
+*p 72: Uniform: 7: 1406 isSphere
+*p 72: Uniform: 8: 1406 growSpeed
+*p 72: Uniform: 9: 1406 cylinderRadius
+*p 72: Uniform: 10: 1406 cylinderHeight
+*p 72: Uniform: 11: 1406 scrollingSpeed
+*p 72: Uniform: 12: 1406 shininess
+*p 72: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9561
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9561
+[SHADER] Loading from /data/gfx/shaders/volumetric/ground_aura.lua
+[SHADER] Loaded shader with totalname	volumetric/ground_aura[color1=vec4(0.35,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=2150]
+New GL Shader program 73
+*p 73: Uniform: 0: 8B5E tex
+*p 73: Uniform: 1: 1406 tick
+*p 73: Uniform: 2: 1406 tick_start
+*p 73: Uniform: 3: 1406 side
+*p 73: Uniform: 4: 1406 coneAngle
+*p 73: Uniform: 5: 1406 topTransperency
+*p 73: Uniform: 6: 1406 twist
+*p 73: Uniform: 7: 1406 isSphere
+*p 73: Uniform: 8: 1406 growSpeed
+*p 73: Uniform: 9: 1406 cylinderRadius
+*p 73: Uniform: 10: 1406 cylinderHeight
+*p 73: Uniform: 11: 1406 scrollingSpeed
+*p 73: Uniform: 12: 1406 shininess
+*p 73: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9481
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9481
+[SHADER] Loading from /data/gfx/shaders/volumetric/horizontal_ellipsoid.lua
+[SHADER] Loaded shader with totalname	volumetric/horizontal_ellipsoid[color1=vec4(0.38,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=2320]
+New GL Shader program 74
+*p 74: Uniform: 0: 8B5E tex
+*p 74: Uniform: 1: 1406 tick
+*p 74: Uniform: 2: 1406 tick_start
+*p 74: Uniform: 3: 1406 side
+*p 74: Uniform: 4: 1406 coneAngle
+*p 74: Uniform: 5: 1406 topTransperency
+*p 74: Uniform: 6: 1406 twist
+*p 74: Uniform: 7: 1406 isSphere
+*p 74: Uniform: 8: 1406 growSpeed
+*p 74: Uniform: 9: 1406 cylinderRadius
+*p 74: Uniform: 10: 1406 cylinderHeight
+*p 74: Uniform: 11: 1406 scrollingSpeed
+*p 74: Uniform: 12: 1406 shininess
+*p 74: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9401
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9401
+[SHADER] Loading from /data/gfx/shaders/volumetric/no_idea_but_looks_cool.lua
+[SHADER] Loaded shader with totalname	volumetric/no_idea_but_looks_cool[color1=vec4(0.41,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=2490]
+New GL Shader program 75
+*p 75: Uniform: 0: 8B5E tex
+*p 75: Uniform: 1: 1406 tick
+*p 75: Uniform: 2: 1406 tick_start
+*p 75: Uniform: 3: 1406 side
+*p 75: Uniform: 4: 1406 coneAngle
+*p 75: Uniform: 5: 1406 topTransperency
+*p 75: Uniform: 6: 1406 twist
+*p 75: Uniform: 7: 1406 isSphere
+*p 75: Uniform: 8: 1406 growSpeed
+*p 75: Uniform: 9: 1406 cylinderRadius
+*p 75: Uniform: 10: 1406 cylinderHeight
+*p 75: Uniform: 11: 1406 scrollingSpeed
+*p 75: Uniform: 12: 1406 shininess
+*p 75: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9321
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9321
+[SHADER] Loading from /data/gfx/shaders/volumetric/regular_cylinder.lua
+[SHADER] Loaded shader with totalname	volumetric/regular_cylinder[color1=vec4(0.44,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=2660]
+New GL Shader program 76
+*p 76: Uniform: 0: 8B5E tex
+*p 76: Uniform: 1: 1406 tick
+*p 76: Uniform: 2: 1406 tick_start
+*p 76: Uniform: 3: 1406 side
+*p 76: Uniform: 4: 1406 coneAngle
+*p 76: Uniform: 5: 1406 topTransperency
+*p 76: Uniform: 6: 1406 twist
+*p 76: Uniform: 7: 1406 isSphere
+*p 76: Uniform: 8: 1406 growSpeed
+*p 76: Uniform: 9: 1406 cylinderRadius
+*p 76: Uniform: 10: 1406 cylinderHeight
+*p 76: Uniform: 11: 1406 scrollingSpeed
+*p 76: Uniform: 12: 1406 shininess
+*p 76: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9241
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9241
+[SHADER] Loading from /data/gfx/shaders/volumetric/sphere.lua
+[SHADER] Loaded shader with totalname	volumetric/sphere[color1=vec4(0.47,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=2830]
+New GL Shader program 77
+*p 77: Uniform: 0: 8B5E tex
+*p 77: Uniform: 1: 1406 tick
+*p 77: Uniform: 2: 1406 tick_start
+*p 77: Uniform: 3: 1406 side
+*p 77: Uniform: 4: 1406 coneAngle
+*p 77: Uniform: 5: 1406 topTransperency
+*p 77: Uniform: 6: 1406 twist
+*p 77: Uniform: 7: 1406 isSphere
+*p 77: Uniform: 8: 1406 growSpeed
+*p 77: Uniform: 9: 1406 cylinderRadius
+*p 77: Uniform: 10: 1406 cylinderHeight
+*p 77: Uniform: 11: 1406 scrollingSpeed
+*p 77: Uniform: 12: 1406 shininess
+*p 77: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9161
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9161
+[SHADER] Loading from /data/gfx/shaders/volumetric/thin_ground_aura.lua
+[SHADER] Loaded shader with totalname	volumetric/thin_ground_aura[color1=vec4(0.5,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=3000]
+New GL Shader program 78
+*p 78: Uniform: 0: 8B5E tex
+*p 78: Uniform: 1: 1406 tick
+*p 78: Uniform: 2: 1406 tick_start
+*p 78: Uniform: 3: 1406 side
+*p 78: Uniform: 4: 1406 coneAngle
+*p 78: Uniform: 5: 1406 topTransperency
+*p 78: Uniform: 6: 1406 twist
+*p 78: Uniform: 7: 1406 isSphere
+*p 78: Uniform: 8: 1406 growSpeed
+*p 78: Uniform: 9: 1406 cylinderRadius
+*p 78: Uniform: 10: 1406 cylinderHeight
+*p 78: Uniform: 11: 1406 scrollingSpeed
+*p 78: Uniform: 12: 1406 shininess
+*p 78: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9081
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9081
+[SHADER] Loading from /data/gfx/shaders/volumetric/transparent_cylinder.lua
+[SHADER] Loaded shader with totalname	volumetric/transparent_cylinder[color1=vec4(0.53,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=3170]
+New GL Shader program 79
+*p 79: Uniform: 0: 8B5E tex
+*p 79: Uniform: 1: 1406 tick
+*p 79: Uniform: 2: 1406 tick_start
+*p 79: Uniform: 3: 1406 side
+*p 79: Uniform: 4: 1406 coneAngle
+*p 79: Uniform: 5: 1406 topTransperency
+*p 79: Uniform: 6: 1406 twist
+*p 79: Uniform: 7: 1406 isSphere
+*p 79: Uniform: 8: 1406 growSpeed
+*p 79: Uniform: 9: 1406 cylinderRadius
+*p 79: Uniform: 10: 1406 cylinderHeight
+*p 79: Uniform: 11: 1406 scrollingSpeed
+*p 79: Uniform: 12: 1406 shininess
+*p 79: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	9001
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	9001
+[SHADER] Loading from /data/gfx/shaders/volumetric/vertical_and_awesome.lua
+[SHADER] Loaded shader with totalname	volumetric/vertical_and_awesome[color1=vec4(0.56,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=1,time_factor=3340]
+New GL Shader program 80
+*p 80: Uniform: 0: 8B5E tex
+*p 80: Uniform: 1: 1406 tick
+*p 80: Uniform: 2: 1406 tick_start
+*p 80: Uniform: 3: 1406 side
+*p 80: Uniform: 4: 1406 coneAngle
+*p 80: Uniform: 5: 1406 topTransperency
+*p 80: Uniform: 6: 1406 twist
+*p 80: Uniform: 7: 1406 isSphere
+*p 80: Uniform: 8: 1406 growSpeed
+*p 80: Uniform: 9: 1406 cylinderRadius
+*p 80: Uniform: 10: 1406 cylinderHeight
+*p 80: Uniform: 11: 1406 scrollingSpeed
+*p 80: Uniform: 12: 1406 shininess
+*p 80: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	8921
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	8921
+[SHADER] Loading from /data/gfx/shaders/volumetric/volumetric.lua
+[SHADER] Loaded shader with totalname	volumetric/volumetric[color1=vec4(0.59,0.8,0.4,0.7),color2=vec4(0.8,0.4,0.6,0.9),noup=2,time_factor=3510]
+New GL Shader program 81
+*p 81: Uniform: 0: 8B5E tex
+*p 81: Uniform: 1: 1406 tick
+*p 81: Uniform: 2: 1406 tick_start
+*p 81: Uniform: 3: 1406 side
+*p 81: Uniform: 4: 1406 coneAngle
+*p 81: Uniform: 5: 1406 topTransperency
+*p 81: Uniform: 6: 1406 twist
+*p 81: Uniform: 7: 1406 isSphere
+*p 81: Uniform: 8: 1406 growSpeed
+*p 81: Uniform: 9: 1406 cylinderRadius
+*p 81: Uniform: 10: 1406 cylinderHeight
+*p 81: Uniform: 11: 1406 scrollingSpeed
+*p 81: Uniform: 12: 1406 shininess
+*p 81: Uniform: 13: 1406 density
+[SHADER] setting reset param	tick_start	8841
+Cloned shader 69
+Cloned shader 69
+[SHADER] setting reset param	tick_start	8841
+@@ALIAS	13	volumetric/continuum_01	rgba_identical
+@@ALIAS	PASS	34	3	17	rng_unchanged
+Cleaning up!
+Terminating!
+Webcore shutdown complete
+SDL shutdown complete
+OpenAL shutdown complete
+Thanks for having fun!

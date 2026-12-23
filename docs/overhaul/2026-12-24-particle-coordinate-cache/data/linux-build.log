@@ -1,0 +1,50 @@
+patch/overhaul/src/shaders.c: In function ‘luaopen_shaders’:
+patch/overhaul/src/shaders.c:920:44: warning: passing argument 3 of ‘auxiliar_newclass’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  920 |         auxiliar_newclass(L, "gl{shader}", shader_reg);
+      |                                            ^~~~~~~~~~
+In file included from patch/overhaul/src/shaders.c:25:
+v13/overhaul/src/luasocket/auxiliar.h:38:71: note: expected ‘luaL_Reg *’ but argument is of type ‘const struct luaL_Reg *’
+   38 | void auxiliar_newclass(lua_State *L, const char *classname, luaL_Reg *func);
+      |                                                             ~~~~~~~~~~^~~~
+patch/overhaul/src/shaders.c:921:45: warning: passing argument 3 of ‘auxiliar_newclass’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+  921 |         auxiliar_newclass(L, "gl{program}", program_reg);
+      |                                             ^~~~~~~~~~~
+v13/overhaul/src/luasocket/auxiliar.h:38:71: note: expected ‘luaL_Reg *’ but argument is of type ‘const struct luaL_Reg *’
+   38 | void auxiliar_newclass(lua_State *L, const char *classname, luaL_Reg *func);
+      |                                                             ~~~~~~~~~~^~~~
+In file included from patch/overhaul/src/particles.h:24,
+                 from patch/overhaul/src/particles.c:33:
+patch/overhaul/src/particles.c: In function ‘draw_legacy_geometry’:
+v13/overhaul/src/tgl.h:86:17: warning: comparison of distinct pointer types lacks a cast [-Wcompare-distinct-pointer-types]
+   86 |         if ((p) != gl_c_texcoords_ptr || (nb) != gl_c_colors_nb) { glTexCoordPointer((nb), (t), (v), (p)); gl_c_texcoords_ptr=(p); gl_c_texcoords_nb = (nb); } \
+      |                 ^~
+patch/overhaul/src/particles.c:344:5: note: in expansion of macro ‘glTexCoordPointer’
+  344 |     glTexCoordPointer(2, GL_SHORT, 0, ps->texcoords);
+      |     ^~~~~~~~~~~~~~~~~
+v13/overhaul/src/tgl.h:86:126: warning: assignment to ‘GLfloat *’ {aka ‘float *’} from incompatible pointer type ‘GLshort *’ {aka ‘short int *’} [-Wincompatible-pointer-types]
+   86 |         if ((p) != gl_c_texcoords_ptr || (nb) != gl_c_colors_nb) { glTexCoordPointer((nb), (t), (v), (p)); gl_c_texcoords_ptr=(p); gl_c_texcoords_nb = (nb); } \
+      |                                                                                                                              ^
+patch/overhaul/src/particles.c:344:5: note: in expansion of macro ‘glTexCoordPointer’
+  344 |     glTexCoordPointer(2, GL_SHORT, 0, ps->texcoords);
+      |     ^~~~~~~~~~~~~~~~~
+patch/overhaul/src/particles.c: In function ‘luaopen_particles’:
+patch/overhaul/src/particles.c:1470:49: warning: passing argument 3 of ‘auxiliar_newclass’ discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1470 |         auxiliar_newclass(L, "core{particles}", particles_reg);
+      |                                                 ^~~~~~~~~~~~~
+In file included from patch/overhaul/src/particles.c:26:
+v13/overhaul/src/luasocket/auxiliar.h:38:71: note: expected ‘luaL_Reg *’ but argument is of type ‘const struct luaL_Reg *’
+   38 | void auxiliar_newclass(lua_State *L, const char *classname, luaL_Reg *func);
+      |                                                             ~~~~~~~~~~^~~~
+patch/overhaul/src/particles.c: In function ‘thread_particle_init’:
+patch/overhaul/src/particles.c:1582:82: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1582 |                                 printf("Particle args init error %x (%s): %s\n", (int)l, ps->args, lua_tostring(L, -1));
+      |                                                                                  ^
+patch/overhaul/src/particles.c:1630:68: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1630 |                         printf("Particle run error %x (%s): %s\n", (int)l, ps->args, lua_tostring(L, -1));
+      |                                                                    ^
+patch/overhaul/src/particles.c: In function ‘free_particles_thread’:
+patch/overhaul/src/particles.c:2026:86: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 2026 |                 printf("Destroying particle thread %d (waiting for thread %x)\n", i, (int)pt->thread);
+      |                                                                                      ^
+/usr/bin/ld: libte4-runtime.a(core_profiler.c.o): in function `lprofP_init_core_profiler':
+core_profiler.c:(.text+0x263): warning: the use of `tmpnam' is dangerous, better use `mkstemp'

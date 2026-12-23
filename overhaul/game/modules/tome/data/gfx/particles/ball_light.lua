@@ -21,32 +21,22 @@ local nb = 12
 local dir
 local radius = radius or 6
 
-return { generator = function()
-	local sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2
-	local ad = rng.float(0, 360)
-	local a = math.rad(ad)
-	local r = 0
-	local x = r * math.cos(a)
-	local y = r * math.sin(a)
+local radial = require "data.gfx.particles.oh_radial_packed"
+local speeds
+local function sample()
+	if not speeds then
+		local sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2
+		speeds = radial.originVelocityCurve(sradius, 12)
+	end
+	local x, y, a = radial.originFloat(0, 360)
 	local static = rng.percent(40)
-	local vel = sradius * ((24 - nb * 1.4) / 24) / 12
+	local vel = speeds[nb]
 
-	return {
-		trail = 1,
-		life = 12,
-		size = 12 - (12 - nb) * 0.7, sizev = 0, sizea = 0,
-
-		x = x, xv = 0, xa = 0,
-		y = y, yv = 0, ya = 0,
-		dir = a, dirv = 0, dira = 0,
-		vel = rng.float(vel * 0.6, vel * 1.2), velv = 0, vela = 0,
-
-		r = rng.range(220, 255)/255,  rv = 0, ra = 0,
-		g = rng.range(200, 230)/255,  gv = 0, ga = 0,
-		b = 0,                        bv = 0, ba = 0,
-		a = rng.range(25, 220)/255,   av = 0, aa = 0,
-	}
-end, },
+	return 1, 12, radial.originSizes[nb], 0, 0,
+		x, 0, 0, y, 0, 0, a, 0, 0, rng.float(vel * 0.6, vel * 1.2), 0, 0,
+		rng.range(220, 255)/255, 0, 0, rng.range(200, 230)/255, 0, 0, 0, 0, 0, rng.range(25, 220)/255, 0, 0
+end
+return radial.definition(sample),
 function(self)
 	if nb > 0 then
 		local i = math.min(nb, 6)

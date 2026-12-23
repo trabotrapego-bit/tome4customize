@@ -22,14 +22,12 @@ local density = density or 266
 bx = x or 0
 by = y or 0
 local nb = 0
-return { generator = function()
+local radial = require "data.gfx.particles.oh_radial_packed"
+local sradius
+local function sample()
 	local radius = radius
-	local sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2
-	local ad = rng.float(0, 360)
-	local a = math.rad(ad)
-	local r = rng.float(0, sradius / 2)
-	local x = r * math.cos(a)
-	local y = r * math.sin(a)
+	if not sradius then sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2 end
+	local x, y, a = radial.radiusFloat(0, sradius / 2)
 	local bx = math.floor(x / engine.Map.tile_w)
 	local by = math.floor(y / engine.Map.tile_h)
 	local static = rng.percent(40)
@@ -38,22 +36,11 @@ return { generator = function()
 		s = rng.range(size[1], size[2])
 	end
 
-	return {
-		trail = 1,
-		life = life,
-		size = s, sizev = 0, sizea = 0,
-
-		x = bx + x, xv = 0, xa = 0,
-		y = by + y, yv = 0, ya = 0,
-		dir = a, dirv = 0, dira = 0,
-		vel = sradius / 2 / life, velv = 0, vela = 0,
-		
-		r = rng.range(rm or 255, rM or 255)/255,    rv = 0, ra = 0,
-		g = rng.range(gm or 255, gM or 255)/255,	  gv = 0, ga = 0,
-		b = rng.range(bm or 255, bM or 255)/255,	  bv = 0, ba = 0,
-		a = rng.range(am or 255, aM or 255)/255,    av = 0.01, aa = 0,
-	}
-end, },
+	return 1, life, s, 0, 0,
+		bx + x, 0, 0, by + y, 0, 0, a, 0, 0, sradius / 2 / life, 0, 0,
+		rng.range(rm or 255, rM or 255)/255, 0, 0, rng.range(gm or 255, gM or 255)/255, 0, 0, rng.range(bm or 255, bM or 255)/255, 0, 0, rng.range(am or 255, aM or 255)/255, 0.01, 0
+end
+return radial.definition(sample),
 function(self)
 	if nb < 5 then
 		self.ps:emit(radius*density)

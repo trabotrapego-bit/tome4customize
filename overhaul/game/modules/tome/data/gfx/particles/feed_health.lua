@@ -27,27 +27,32 @@ local direction = math.atan2(ty, tx)
 local offsetLength = engine.Map.tile_w * 0.3
 
 -- Populate the beam based on the forks
-return { generator = function()
+local cos_dir, sin_dir = math.cos(direction), math.sin(direction)
+local right = direction + math.rad(90)
+local cos_right, sin_right = math.cos(right), math.sin(right)
+local reverse_dir = direction + math.rad(180)
+-- Packed ABI and named fallback share identical sampling and field order.
+local function sample()
 	local angle = direction
 	local rightAngle = direction + math.rad(90)
 	local offset = rng.range(-offsetLength, offsetLength)
 	local r = rng.range(2, length)
+	local p_size_1 = rng.range(3, 5)
+	local p_x_4 = r * cos_dir + cos_right * offset
+	local p_y_7 = r * sin_dir + sin_right * offset
+	local p_dir_10 = reverse_dir
+	local p_vel_13 = rng.range(0.3, 0.6)
+	local p_r_16 = 196 / 255
+	local p_g_19 = 64 / 255
+	local p_b_22 = 64 / 255
+	local p_a_25 = rng.range(60, 120) / 255
+	return 0, 5, p_size_1, -0.4, 0, p_x_4, 0, 0, p_y_7, 0, 0, p_dir_10, 0, 0, p_vel_13, 0, 0, p_r_16, 0, 0, p_g_19, 0, 0, p_b_22, 0, 0, p_a_25, 0, 0
+end
 
-	return {
-		life = 5,
-		size = rng.range(3, 5), sizev = -0.4, sizea = 0,
-
-		x = r * math.cos(angle) + math.cos(rightAngle) * offset, xv = 0, xa = 0,
-		y = r * math.sin(angle) + math.sin(rightAngle) * offset, yv = 0, ya = 0,
-		dir = angle + math.rad(180), dirv = 0, dira = 0,
-		vel = rng.range(0.3, 0.6), velv = 0, vela = 0,
-
-		r = 196 / 255, rv = 0, ra = 0,
-		g = 64 / 255, gv = 0, ga = 0,
-		b = 64 / 255, bv = 0, ba = 0,
-		a = rng.range(60, 120) / 255, av = 0, aa = 0,
-	}
-end, },
+return { generator = function()
+	local p_trail, p_life, p_size, p_sizev, p_sizea, p_x, p_xv, p_xa, p_y, p_yv, p_ya, p_dir, p_dirv, p_dira, p_vel, p_velv, p_vela, p_r, p_rv, p_ra, p_g, p_gv, p_ga, p_b, p_bv, p_ba, p_a, p_av, p_aa = sample()
+	return { life = p_life, size = p_size, sizev = p_sizev, sizea = p_sizea, x = p_x, xv = p_xv, xa = p_xa, y = p_y, yv = p_yv, ya = p_ya, dir = p_dir, dirv = p_dirv, dira = p_dira, vel = p_vel, velv = p_velv, vela = p_vela, r = p_r, rv = p_rv, ra = p_ra, g = p_g, gv = p_gv, ga = p_ga, b = p_b, bv = p_bv, ba = p_ba, a = p_a, av = p_av, aa = p_aa }
+end, generator_packed_v1 = sample, },
 function(self)
 	self.ps:emit(5*tiles)
 end,

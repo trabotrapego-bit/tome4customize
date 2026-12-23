@@ -25,27 +25,30 @@ for i = 1, 4 do
 end
 
 -- Populate the beam based on the forks
-return { generator = function()
+for _, s in ipairs(starts) do
+	s.x = 2 * math.cos(s.a)
+	s.y = 2 * math.sin(s.a)
+end
+-- Packed ABI and named fallback share identical sampling and field order.
+local function sample()
 	local rad = rng.range(-3,3)
 	local s = rng.table(starts)
 	local ra = s.a
 	local r = s.r
+	local p_size_1 = rng.range(4, 6)
+	local p_x_4 = s.x
+	local p_y_7 = s.y
+	local p_r_16 = 0xD7/255
+	local p_g_19 = 0x8E/255
+	local p_b_22 = 0x45/255
+	local p_a_25 = rng.range(100, 220)/255
+	return 0, 4, p_size_1, -0.1, 0, p_x_4, 0, 0, p_y_7, 0, 0, 0, 0, 0, 0, 0, 0, p_r_16, 0, 0, p_g_19, 0, 0, p_b_22, 0, 0, p_a_25, 0.05, 0
+end
 
-	return {
-		life = 4,
-		size = rng.range(4, 6), sizev = -0.1, sizea = 0,
-
-		x = 2 * math.cos(ra), xv = 0, xa = 0,
-		y = 2 * math.sin(ra), yv = 0, ya = 0,
-		dir = 0, dirv = 0, dira = 0,
-		vel = 0, velv = 0, vela = 0,
-
-		r = 0xD7/255, rv = 0, ra = 0,
-		g = 0x8E/255, gv = 0, ga = 0,
-		b = 0x45/255, bv = 0, ba = 0,
-		a = rng.range(100, 220)/255,	av = 0.05, aa = 0,
-	}
-end, },
+return { generator = function()
+	local p_trail, p_life, p_size, p_sizev, p_sizea, p_x, p_xv, p_xa, p_y, p_yv, p_ya, p_dir, p_dirv, p_dira, p_vel, p_velv, p_vela, p_r, p_rv, p_ra, p_g, p_gv, p_ga, p_b, p_bv, p_ba, p_a, p_av, p_aa = sample()
+	return { life = p_life, size = p_size, sizev = p_sizev, sizea = p_sizea, x = p_x, xv = p_xv, xa = p_xa, y = p_y, yv = p_yv, ya = p_ya, dir = p_dir, dirv = p_dirv, dira = p_dira, vel = p_vel, velv = p_velv, vela = p_vela, r = p_r, rv = p_rv, ra = p_ra, g = p_g, gv = p_gv, ga = p_ga, b = p_b, bv = p_bv, ba = p_ba, a = p_a, av = p_av, aa = p_aa }
+end, generator_packed_v1 = sample, },
 function(self)
 	self.ps:emit(30 * 4)
 end,

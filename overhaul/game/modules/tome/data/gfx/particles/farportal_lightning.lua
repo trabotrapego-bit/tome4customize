@@ -53,6 +53,8 @@ local function make_forks(tx, ty)
 	m2.thick = 5
 	m2.dir = math.atan2(ty, tx) - breakdir
 	m2.size = math.sqrt(tx*tx+ty*ty) / 2
+	m1.cos_dir, m1.sin_dir = math.cos(m1.dir), math.sin(m1.dir)
+	m2.cos_dir, m2.sin_dir = math.cos(m2.dir), math.sin(m2.dir)
 
 	-- Add more forks
 	for i = 1, math.min(math.max(3, m1.size / 5), 20) do
@@ -61,16 +63,22 @@ local function make_forks(tx, ty)
 		local f = {}
 		f.thick = 2
 		f.dir = m.dir + math.rad(rng.range(-30,30))
+		f.cos_dir, f.sin_dir = math.cos(f.dir), math.sin(f.dir)
 		f.size = rng.range(6, 25)
 		local br = rng.range(1, m.size)
-		f.bx = br * math.cos(m.dir) + m.bx
-		f.by = br * math.sin(m.dir) + m.by
+		f.bx = br * m.cos_dir + m.bx
+		f.by = br * m.sin_dir + m.by
 		forks[#forks+1] = f
 	end
 end
 
 make_forks(1,1)
 
+local cos_rad, sin_rad = {}, {}
+for i = -3, 3 do
+	local a = math.rad(i)
+	cos_rad[i], sin_rad[i] = math.cos(a), math.sin(a)
+end
 -- Populate the lightning based on the forks
 return { generator = function()
 	if pause then
@@ -92,15 +100,15 @@ return { generator = function()
 		local f = rng.table(forks)
 		local a = f.dir
 		local rad = rng.range(-3,3)
-		local ra = math.rad(rad)
+
 		local r = rng.range(1, f.size)
 
 		return {
 			life = 4,
 			size = f.thick, sizev = 0, sizea = 0,
 
-			x = r * math.cos(a) + 3 * math.cos(ra) + f.bx, xv = 0, xa = 0,
-			y = r * math.sin(a) + 3 * math.sin(ra) + f.by, yv = 0, ya = 0,
+			x = r * f.cos_dir + 3 * cos_rad[rad] + f.bx, xv = 0, xa = 0,
+			y = r * f.sin_dir + 3 * sin_rad[rad] + f.by, yv = 0, ya = 0,
 			dir = 0, dirv = 0, dira = 0,
 			vel = 0, velv = 0, vela = 0,
 

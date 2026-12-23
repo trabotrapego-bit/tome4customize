@@ -17,34 +17,21 @@
 -- Nicolas Casalini "DarkGod"
 -- darkgod@te4.org
 
-return { generator = function()
-	local radius = 0
-	local sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2
-	local ad = rng.float(0, 360)
-	local a = math.rad(ad + 180)
-	local r = rng.float(0, sradius / 4)
-	local x = r * math.cos(a)
-	local y = r * math.sin(a)
-	local bx = math.floor(x / engine.Map.tile_w)
-	local by = math.floor(y / engine.Map.tile_h)
-	local static = rng.percent(40)
+-- A single cached factory handles the common trajectory; palette stays per effect.
+local key = "tome.particles.v13_bolt_trail_geometry"
+local family = package.loaded[key]
+if not family then
+    family = assert(loadfile("/data/gfx/particles/_v13_bolt_trail_geometry.lua"))()
+    package.loaded[key] = family
+end
+local function palette(static)
+	local p_r_0 = rng.range(255, 255)/255
+	local p_g_3 = rng.range(180, 230)/255
+	local p_a_9 = rng.range(25, 220)/255
+	return p_r_0, 0, 0, p_g_3, 0, 0, 0, 0, 0, p_a_9, 0, 0
+end
 
-	return {
-		trail = 1,
-		life = 2,
-		size = 12, sizev = 0, sizea = 0,
-
-		x = x, xv = 0, xa = 0,
-		y = y, yv = 0, ya = 0,
-		dir = a, dirv = 0, dira = 0,
-		vel = sradius / 2 / 24, velv = 0, vela = 0,
-
-		r = rng.range(255, 255)/255,  rv = 0, ra = 0,
-		g = rng.range(180, 230)/255,  gv = 0, ga = 0,
-		b = 0,                        bv = 0, ba = 0,
-		a = rng.range(25, 220)/255,   av = 0, aa = 0,
-	}
-end, },
+return family.make(engine.Map.tile_w, engine.Map.tile_h, "charge", palette, false),
 function(self)
 	self.ps:emit(5)
 end,

@@ -21,29 +21,18 @@ local radius = radius or 5
 base_size = 32
 can_shift = true
 
-return { generator = function()
+local radial = require "data.gfx.particles.oh_radial_packed"
+local function sample()
 	local ad = rng.range(0, 360)
-	local a = math.rad(ad)
-	local dir = math.rad(ad + 90)
+	local a, dir, ac, asi = radial.intAngle(ad)
 	local r = rng.avg(1, 16 + 32 * radius)
 	local dirv = math.rad(5)
 
-	return {
-		trail = 1,
-		life = 50,
-		size = rng.range(3, 6), sizev = -0.1, sizea = 0,
-
-		x = r * math.cos(a), xv = 0, xa = 0,
-		y = r * math.sin(a), yv = 0, ya = 0,
-		dir = dir, dirv = dirv, dira = 0,
-		vel = 5, velv = 0, vela = 0,
-
-		r = rng.range(180, 220)/255,  rv = 0, ra = 0,
-		g = rng.range(0, 0)/255,      gv = 0, ga = 0,
-		b = rng.range(200, 255)/255,      bv = 0, ba = 0,
-		a = rng.range(80, 220)/255,   av = 0, aa = 0,
-	}
-end, },
+	return 1, 50, rng.range(3, 6), -0.1, 0,
+		r * ac, 0, 0, r * asi, 0, 0, dir, dirv, 0, 5, 0, 0,
+		rng.range(180, 220)/255, 0, 0, rng.range(0, 0)/255, 0, 0, rng.range(200, 255)/255, 0, 0, rng.range(80, 220)/255, 0, 0
+end
+return radial.definition(sample),
 function(self)
 	self.ps:emit(radius * radius / 2)
 end,

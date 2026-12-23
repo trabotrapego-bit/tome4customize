@@ -63,6 +63,11 @@ static bool async_submit = TRUE;
 /* In queue mode the worker owns its active list. A Lua GC waiting on
  * an emitter's lifetime mutex can safely be served between emitters. */
 static bool gc_yield = TRUE;
+/* Immutable for the lifetime of the worker pool.  The named callback
+ * remains available for every packed script and for controlled A/B tests. */
+static bool particle_packed_enabled = TRUE;
+static bool generator_stats_enabled = FALSE;
+static SDL_atomic_t generated_packed, generated_named, generated_native;
 static SDL_atomic_t gc_waiters;
 static lua_fbo *main_fbo = NULL;
 static particle_draw_last *pdls_head = NULL;
@@ -139,10 +144,13 @@ static void inst_destroy(void)
     inst_program = inst_vao = inst_corners = inst_buffer = 0;
 }
 
+static void particle_coord_reset_gl(void);
+
 /* Called before the current SDL GL context is destroyed, not by workers. */
 void particles_reset_instance_gl(void)
 {
     inst_destroy();
+    particle_coord_reset_gl();
     inst_attempted = FALSE;
 }
 
@@ -348,6 +356,8 @@ static void draw_legacy_geometry(particles_type *ps)
     }
     if (remaining) glDrawArrays(GL_QUADS, 0, remaining);
 }
+
+#include "particle_coord_cache.h"
 
 static bool inst_draw_geometry(particles_type *ps)
 {
@@ -874,7 +884,7 @@ static void particles_draw(particles_type *ps, float x, float y, float zoom)
 
 	if (ps->shader) useShader(ps->shader, 1, 1, main_fbo ? main_fbo->w : 1, main_fbo ? main_fbo->h : 1, 0, 0, 1, 1, 1, 1, 1, 1);
 
-    if (!inst_draw_geometry(ps)) {
+    if (!particle_coord_draw(ps) && !inst_draw_geometry(ps)) {
         if (ps->compact_batch) inst_expand_legacy(ps, ps->batch_nb / 4);
         draw_legacy_geometry(ps);
         if (inst_measure && ps->batch_nb) {
@@ -1107,6 +1117,149 @@ done:
     return 9;
 }
 
+/* Real production particle path: shader phase and geometry held fixed;
+ * draw independent palette textures and colors at distinct screen offsets. */
+static int particles_fixture_coord_pixel_check(lua_State *L)
+{
+    /* Program clones carry their own metatable, as the production native
+     * useShader interface already expects raw full userdata. */
+    shader_type *shader=lua_type(L,1)==LUA_TUSERDATA && lua_objlen(L,1)>=sizeof(shader_type)
+        ? (shader_type*)lua_touserdata(L,1) : NULL;
+    if (!shader || !shader->coord_family || !GLEW_VERSION_3_0 || !GLEW_ARB_texture_float) {
+        lua_pushboolean(L,FALSE); lua_pushstring(L,"coord shader/float FBO unavailable"); return 2;
+    }
+    luaL_checktype(L,2,LUA_TTABLE);
+    enum {W=256,H=192,BYTES=W*H*4};
+    GLuint textures[16]; int ntex=lua_objlen(L,2);
+    if (ntex<2 || ntex>16) return luaL_error(L,"expected 2..16 palette textures");
+    for (int i=0;i<ntex;++i) {
+        lua_rawgeti(L,2,i+1);
+        textures[i]=*(GLuint*)auxiliar_checkclass(L,"gl{texture}",-1);
+        lua_pop(L,1);
+    }
+    GLfloat vertices[]={0,0,96,0,96,96,0,96};
+    GLshort uvs[]={0,0,1,0,1,1,0,1};
+    GLfloat colors[16];
+    particles_type ps;
+    memset(&ps,0,sizeof(ps)); ps.lock=SDL_CreateMutex();
+    ps.init=ps.alive=TRUE; ps.engine=ENGINE_POINTS; ps.nb=1; ps.batch_nb=4;
+    ps.zoom=1; ps.vertices=vertices; ps.texcoords=uvs; ps.colors=colors; ps.shader=shader;
+    unsigned char *a=malloc(BYTES), *b=malloc(BYTES);
+    GLint old_program, old_draw, old_read, old_vao, old_array, old_pack, old_unpack,
+          old_mode, old_active, old_client_active, old_clamp;
+    GLuint target=0, fbo=0;
+    int tested=0, diffpix=0, max_delta=0, visible=0;
+    uint64_t sum_delta=0, before_fills=coord_fills, before_hits=coord_hits;
+    bool enabled=particle_coord_enabled(), render_ok=FALSE;
+    GLenum err=GL_NO_ERROR;
+    if (!a || !b || !ps.lock) goto done;
+    glGetIntegerv(GL_CURRENT_PROGRAM,&old_program);
+    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING,&old_draw);
+    glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING,&old_read);
+    glGetIntegerv(GL_VERTEX_ARRAY_BINDING,&old_vao);
+    glGetIntegerv(GL_ARRAY_BUFFER_BINDING,&old_array);
+    glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING,&old_pack);
+    glGetIntegerv(GL_PIXEL_UNPACK_BUFFER_BINDING,&old_unpack);
+    glGetIntegerv(GL_MATRIX_MODE,&old_mode);
+    glGetIntegerv(GL_ACTIVE_TEXTURE,&old_active);
+    glGetIntegerv(GL_CLIENT_ACTIVE_TEXTURE,&old_client_active);
+    glGetIntegerv(GL_CLAMP_FRAGMENT_COLOR,&old_clamp);
+    if (old_vao) goto done;
+    GLuint cached_shader=gl_c_shader, cached_texture=gl_c_texture;
+    GLenum cached_unit=gl_c_texture_unit;
+    GLfloat *cached_v=gl_c_vertices_ptr,*cached_c=gl_c_colors_ptr,*cached_t=gl_c_texcoords_ptr;
+    int cached_vn=gl_c_vertices_nb,cached_cn=gl_c_colors_nb,cached_tn=gl_c_texcoords_nb;
+    lua_fbo *cached_fbo=main_fbo;
+    glPushAttrib(GL_ALL_ATTRIB_BITS); glPushClientAttrib(GL_CLIENT_ALL_ATTRIB_BITS);
+    glBindBuffer(GL_ARRAY_BUFFER,0); glBindBuffer(GL_PIXEL_PACK_BUFFER,0);
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0); glPixelStorei(GL_PACK_ALIGNMENT,1);
+    glUseProgram(0); gl_c_shader=0;
+    glActiveTexture(GL_TEXTURE0); glClientActiveTexture(GL_TEXTURE0);
+    gl_c_texture_unit=GL_TEXTURE0; gl_c_texture=0; main_fbo=NULL;
+    glGenTextures(1,&target); glBindTexture(GL_TEXTURE_2D,target);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,W,H,0,GL_RGBA,GL_UNSIGNED_BYTE,NULL);
+    glGenFramebuffers(1,&fbo); glBindFramebuffer(GL_FRAMEBUFFER,fbo);
+    glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,target,0);
+    if (glCheckFramebufferStatus(GL_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE) goto restore;
+    glDrawBuffer(GL_COLOR_ATTACHMENT0); glReadBuffer(GL_COLOR_ATTACHMENT0);
+    glEnable(GL_TEXTURE_2D); glTexEnvi(GL_TEXTURE_ENV,GL_TEXTURE_ENV_MODE,GL_MODULATE);
+    glDisable(GL_DEPTH_TEST); glDisable(GL_SCISSOR_TEST); glDisable(GL_ALPHA_TEST);
+    glDisable(GL_FOG); glDisable(GL_LIGHTING); glDisable(GL_CULL_FACE);
+    glColorMask(GL_TRUE,GL_TRUE,GL_TRUE,GL_TRUE); glEnable(GL_BLEND);
+    glEnableClientState(GL_VERTEX_ARRAY); glEnableClientState(GL_TEXTURE_COORD_ARRAY); glEnableClientState(GL_COLOR_ARRAY);
+    glViewport(0,0,W,H);
+    glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity(); glOrtho(0,W,H,0,-1001,1001);
+    glMatrixMode(GL_MODELVIEW); glPushMatrix(); glLoadIdentity();
+    glMatrixMode(GL_TEXTURE); glPushMatrix(); glLoadIdentity(); glMatrixMode(GL_MODELVIEW);
+    gl_c_vertices_ptr=gl_c_colors_ptr=gl_c_texcoords_ptr=NULL;
+    gl_c_vertices_nb=gl_c_colors_nb=gl_c_texcoords_nb=0;
+    while(glGetError()!=GL_NO_ERROR) {} /* scope prior errors out of this visual test */
+    /* Force actual independent palette reuse: same phase/grid, varied source
+     * texture, tint, blend mode, and integer translation. */
+    particle_coord_reset_gl();
+    for (int i=0;i<(ntex*2<10?10:ntex*2);++i) {
+        ps.texture=textures[i%ntex]; ps.blend_mode=i%4;
+        for (int k=0;k<4;++k) {
+            colors[k*4]=.8f; colors[k*4+1]=.5f; colors[k*4+2]=.9f;
+            colors[k*4+3]=.9f-(i%5)*.13f;
+        }
+        const float x=8.f+(i%4)*28.f, y=12.f+(i%3)*23.f;
+        for (int mode=0;mode<2;++mode) {
+            glMatrixMode(GL_MODELVIEW); glLoadIdentity();
+            glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+            glClearColor(.12f,.23f,.34f,.7f); glClear(GL_COLOR_BUFFER_BIT);
+            coord_enabled=mode;
+            particles_draw(&ps,x,y,1.f);
+            glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,mode?b:a);
+        }
+        ++tested;
+        bool changed=FALSE;
+        for (int px=0;px<W*H;++px) {
+            bool diff=FALSE;
+            for (int k=0;k<4;++k) {
+                int delta=abs((int)a[4*px+k]-(int)b[4*px+k]);
+                if (a[4*px+k]!=a[k]) changed=TRUE;
+                if (delta) diff=TRUE;
+                if (delta>max_delta) max_delta=delta;
+                sum_delta+=delta;
+            }
+            if (diff) ++diffpix;
+        }
+        if (changed) ++visible;
+    }
+    err=glGetError();
+    render_ok=err==GL_NO_ERROR && coord_fills>before_fills && coord_hits>before_hits && visible>0 && max_delta<=1;
+    glMatrixMode(GL_TEXTURE); glPopMatrix();
+    glMatrixMode(GL_MODELVIEW); glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix();
+restore:
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER,(GLuint)old_draw);
+    glBindFramebuffer(GL_READ_FRAMEBUFFER,(GLuint)old_read);
+    if (fbo) glDeleteFramebuffers(1,&fbo);
+    if (target) glDeleteTextures(1,&target);
+    glPopClientAttrib(); glPopAttrib();
+    glBindVertexArray((GLuint)old_vao); glBindBuffer(GL_ARRAY_BUFFER,(GLuint)old_array);
+    glBindBuffer(GL_PIXEL_PACK_BUFFER,(GLuint)old_pack); glBindBuffer(GL_PIXEL_UNPACK_BUFFER,(GLuint)old_unpack);
+    glUseProgram((GLuint)old_program); glActiveTexture((GLenum)old_active);
+    glClientActiveTexture((GLenum)old_client_active); glMatrixMode((GLenum)old_mode);
+    glClampColor(GL_CLAMP_FRAGMENT_COLOR,(GLenum)old_clamp);
+    gl_c_shader=cached_shader; gl_c_texture=cached_texture; gl_c_texture_unit=cached_unit;
+    gl_c_vertices_ptr=cached_v; gl_c_colors_ptr=cached_c; gl_c_texcoords_ptr=cached_t;
+    gl_c_vertices_nb=cached_vn; gl_c_colors_nb=cached_cn; gl_c_texcoords_nb=cached_tn;
+    main_fbo=cached_fbo;
+done:
+    coord_enabled=enabled;
+    free(a); free(b); if (ps.lock) SDL_DestroyMutex(ps.lock);
+    lua_pushboolean(L,render_ok); lua_pushinteger(L,tested);
+    lua_pushinteger(L,visible); lua_pushinteger(L,diffpix); lua_pushinteger(L,max_delta);
+    lua_pushnumber(L,(lua_Number)sum_delta);
+    lua_pushnumber(L,(lua_Number)(coord_fills-before_fills));
+    lua_pushnumber(L,(lua_Number)(coord_hits-before_hits));
+    lua_pushinteger(L,err);
+    return 9;
+}
+
 // Runs into main thread
 static int particles_to_screen(lua_State *L)
 {
@@ -1237,8 +1390,30 @@ static int particles_emit(lua_State *L)
 			if (!nb) break;
 		}
 	}
+    /* One atomic addition per emit batch, never per particle.  Disabled in
+     * ordinary play.  Counts attempted generation including nil returns. */
+    if (generator_stats_enabled && emited) {
+        SDL_atomic_t *counter = l->generator_ref == LUA_NOREF ? &generated_native :
+            (l->generator_packed ? &generated_packed : &generated_named);
+        SDL_AtomicAdd(counter,emited);
+    }
 	lua_pushnumber(L, emited);
 	return 1;
+}
+
+static int particles_fixture_generator_stats(lua_State *L)
+{
+    if (lua_toboolean(L,1)) {
+        SDL_AtomicSet(&generated_packed,0);
+        SDL_AtomicSet(&generated_named,0);
+        SDL_AtomicSet(&generated_native,0);
+    }
+    lua_pushboolean(L,particle_packed_enabled);
+    lua_pushboolean(L,generator_stats_enabled);
+    lua_pushnumber(L,(lua_Number)(Uint32)SDL_AtomicGet(&generated_packed));
+    lua_pushnumber(L,(lua_Number)(Uint32)SDL_AtomicGet(&generated_named));
+    lua_pushnumber(L,(lua_Number)(Uint32)SDL_AtomicGet(&generated_native));
+    return 5;
 }
 
 /* The definition is also executed on the main thread to obtain texture
@@ -1294,6 +1469,10 @@ static const struct luaL_Reg particleslib[] =
 	{"fixtureVisual", particles_fixture_visual},
 	{"fixtureVisualFrame", particles_fixture_visual_frame},
     {"fixtureInstanceStats", particles_fixture_instance_stats},
+    {"fixtureGeneratorStats", particles_fixture_generator_stats},
+    {"fixtureCoordCacheEnabled", particles_fixture_coord_enabled},
+    {"fixtureCoordCacheStats", particles_fixture_coord_stats},
+    {"fixtureCoordCachePixelCheck", particles_fixture_coord_pixel_check},
     {"fixtureInstancePixelCheck", particles_fixture_instance_pixel_check},
 	{"visualCall", particles_visual_call},
 	{"defineFramebuffer", particles_main_fbo},
@@ -1545,7 +1724,7 @@ void thread_particle_init(particle_thread *pt, plist *l)
 	// Prefer a versioned, allocation-free positional callback when provided.
 	// Old scripts and older engines still use the named-table callback.
 	lua_getfield(L, -1, "generator_packed_v1");
-	l->generator_packed = lua_isfunction(L, -1);
+	l->generator_packed = particle_packed_enabled && lua_isfunction(L, -1);
 	if (!l->generator_packed) {
 		lua_pop(L, 1);
 		lua_getfield(L, -1, "generator");
@@ -1892,6 +2071,15 @@ void create_particles_thread()
 		free_particles_thread();
 	}
 
+	const char *generator_mode = SDL_getenv("TE4_PARTICLE_GENERATOR");
+    particle_packed_enabled = !(generator_mode && !strcmp(generator_mode,"legacy"));
+    const char *generator_stats_mode = SDL_getenv("TE4_PARTICLE_GENERATOR_STATS");
+    generator_stats_enabled = generator_stats_mode && !strcmp(generator_stats_mode,"1");
+    SDL_AtomicSet(&generated_packed,0);
+    SDL_AtomicSet(&generated_named,0);
+    SDL_AtomicSet(&generated_native,0);
+    printf("Particle generator: %s; generation counters: %s\n",
+           particle_packed_enabled ? "auto packed" : "legacy named", generator_stats_enabled ? "enabled" : "disabled");
 	const char *queue_mode = SDL_getenv("TE4_PARTICLE_QUEUE");
 	async_submit = !(queue_mode && !strcmp(queue_mode,"legacy"));
 	const char *gc_yield_mode = SDL_getenv("TE4_PARTICLE_GC_YIELD");

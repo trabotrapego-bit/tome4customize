@@ -1953,62 +1953,60 @@ newTalent{
 		t.terrains = terrains -- cache
 
 		local meteor = function(src, x, y, dam, radius)
-			game.level.map:particleEmitter(x, y, 10, "meteor", {x=x, y=y, dam=dam, radius=radius}).on_remove = function(self)
-				local x, y = self.args.x, self.args.y
-				local dam = self.args.dam
-				local radius = self.args.radius
-				game.level.map:particleEmitter(x, y, 10, "fireflash", {radius=radius})
-				game:playSoundNear(game.player, "talents/fireflash")
+			-- Other meteor talents resolve gameplay during their action. The
+			-- purely visual emitter must never own damage, terrain, stun or RNG.
+			game.level.map:particleEmitter(x, y, 10, "meteor", {x=x, y=y})
+			game.level.map:particleEmitter(x, y, 10, "fireflash", {radius=radius})
+			game:playSoundNear(game.player, "talents/fireflash")
 
-				local grids = {}
-				for i = x-radius, x+radius do for j = y-radius, y+radius do
-					local oe = game.level.map(i, j, engine.Map.TERRAIN)
-					if oe and not oe:attr("temporary") and
-					(core.fov.distance(x, y, i, j) < 1 or rng.percent(40)) and (game.level.map:checkEntity(i, j, engine.Map.TERRAIN, "dig") or game.level.map:checkEntity(i, j, engine.Map.TERRAIN, "grow")) then
-						local g = terrains.LAVA_FLOOR:clone()
-						g:resolve() g:resolve(nil, true)
-						game.zone:addEntity(game.level, g, "terrain", i, j)
-						grids[#grids+1] = {x=i,y=j,oe=oe}
-					end
-				end end
-				for i = x-radius, x+radius do for j = y-radius, y+radius do
-					game.nicer_tiles:updateAround(game.level, i, j)
-				end end
-				for _, spot in ipairs(grids) do
-					local i, j = spot.x, spot.y
-					local g = game.level.map(i, j, engine.Map.TERRAIN)
-					g.temporary = 8
-					g.x = i g.y = j
-					g.canAct = false
-					g.energy = { value = 0, mod = 1 }
-					g.old_feat = spot.oe
-					g.useEnergy = mod.class.Trap.useEnergy
-					g.act = function(self)
-						self:useEnergy()
-						self.temporary = self.temporary - 1
-						if self.temporary <= 0 then
-							game.level.map(self.x, self.y, engine.Map.TERRAIN, self.old_feat)
-							game.level:removeEntity(self)
-							game.nicer_tiles:updateAround(game.level, self.x, self.y)
-						end
-					end
-					game.level:addEntity(g)
+			local grids = {}
+			for i = x-radius, x+radius do for j = y-radius, y+radius do
+				local oe = game.level.map(i, j, engine.Map.TERRAIN)
+				if oe and not oe:attr("temporary") and
+				(core.fov.distance(x, y, i, j) < 1 or rng.percent(40)) and (game.level.map:checkEntity(i, j, engine.Map.TERRAIN, "dig") or game.level.map:checkEntity(i, j, engine.Map.TERRAIN, "grow")) then
+					local g = terrains.LAVA_FLOOR:clone()
+					g:resolve() g:resolve(nil, true)
+					game.zone:addEntity(game.level, g, "terrain", i, j)
+					grids[#grids+1] = {x=i,y=j,oe=oe}
 				end
-
-				src:project({type="ball", radius=radius}, x, y, engine.DamageType.METEOR, dam)
-				src:project({type="ball", radius=radius}, x, y, function(px, py)
-					local target = game.level.map(px, py, engine.Map.ACTOR)
-					if target then
-						if target:canBe("stun") then
-							target:setEffect(target.EFF_STUNNED, 3, {oh_source=self, oh_fallback="magical", apply_power=getParadoxSpellpower(src, t)})
-						else
-							game.logSeen(target, "%s resists the stun!", target:getName():capitalize())
-						end
+			end end
+			for i = x-radius, x+radius do for j = y-radius, y+radius do
+				game.nicer_tiles:updateAround(game.level, i, j)
+			end end
+			for _, spot in ipairs(grids) do
+				local i, j = spot.x, spot.y
+				local g = game.level.map(i, j, engine.Map.TERRAIN)
+				g.temporary = 8
+				g.x = i g.y = j
+				g.canAct = false
+				g.energy = { value = 0, mod = 1 }
+				g.old_feat = spot.oe
+				g.useEnergy = mod.class.Trap.useEnergy
+				g.act = function(self)
+					self:useEnergy()
+					self.temporary = self.temporary - 1
+					if self.temporary <= 0 then
+						game.level.map(self.x, self.y, engine.Map.TERRAIN, self.old_feat)
+						game.level:removeEntity(self)
+						game.nicer_tiles:updateAround(game.level, self.x, self.y)
 					end
-				end)
-				if core.shader.allow("distort") then game.level.map:particleEmitter(x, y, radius, "shockwave", {radius=radius}) end
-				game:getPlayer(true):attr("meteoric_crash", 1)
+				end
+				game.level:addEntity(g)
 			end
+
+			src:project({type="ball", radius=radius}, x, y, engine.DamageType.METEOR, dam)
+			src:project({type="ball", radius=radius}, x, y, function(px, py)
+				local target = game.level.map(px, py, engine.Map.ACTOR)
+				if target then
+					if target:canBe("stun") then
+						target:setEffect(target.EFF_STUNNED, 3, {oh_source=src, oh_fallback="magical", apply_power=getParadoxSpellpower(src, t)})
+					else
+						game.logSeen(target, "%s resists the stun!", target:getName():capitalize())
+					end
+				end
+			end)
+			if core.shader.allow("distort") then game.level.map:particleEmitter(x, y, radius, "shockwave", {radius=radius}) end
+			game:getPlayer(true):attr("meteoric_crash", 1)
 		end
 
 		local dam = self:spellCrit(getAnomalyDamage(self, t))

@@ -174,6 +174,9 @@ static int program_new(lua_State *L)
 	p->clone = FALSE;
     p->material_root = p->material = p->last_material = NULL;
     p->material_override = FALSE;
+    p->coord_family = p->coord_count = 0;
+    p->coord_mode = p->coord_sampler = p->coord_rect = -1;
+    memset(p->coord_params,0,sizeof(p->coord_params));
 
 	printf("New GL Shader program %d\n", p->shader);
 
@@ -253,6 +256,9 @@ static int program_clone(lua_State *L)
     np->material = p->material;
     np->last_material = NULL;
     np->material_override = FALSE;
+    np->coord_family=p->coord_family; np->coord_count=p->coord_count;
+    np->coord_mode=p->coord_mode; np->coord_sampler=p->coord_sampler; np->coord_rect=p->coord_rect;
+    memcpy(np->coord_params,p->coord_params,sizeof(np->coord_params));
 
 	lua_getmetatable(L, 1); // 3
 	lua_newtable(L); // 4
@@ -799,6 +805,29 @@ static int program_compile(lua_State *L)
 	p->p_mapcoord = glGetUniformLocationARB(p->shader, "mapCoord");
 	p->p_texsize = glGetUniformLocationARB(p->shader, "texSize");
 	p->p_texcoord = glGetUniformLocationARB(p->shader, "texCoord");
+    p->coord_family=p->coord_count=0;
+    p->coord_mode=glGetUniformLocationARB(p->shader,"te4_shockwave_cache_mode");
+    if (p->coord_mode>=0) {
+        const char *names[]={"tick","tick_start","time_factor","shockwaveSpeed",
+            "innerShockwaveWidth","outerShockwaveWidth","flameIntensity","ellipsoidalFactor"};
+        p->coord_family=1; p->coord_count=8;
+        for (int j=0;j<p->coord_count;++j) p->coord_params[j]=glGetUniformLocationARB(p->shader,names[j]);
+    } else {
+        p->coord_mode=glGetUniformLocationARB(p->shader,"te4_fireball_cache_mode");
+        if (p->coord_mode>=0) {
+            const char *names[]={"tick","tick_start","projectile_time_factor","explosion_time_factor",
+                "is_exploding","trail_length"};
+            p->coord_family=2; p->coord_count=6;
+            for (int j=0;j<p->coord_count;++j) p->coord_params[j]=glGetUniformLocationARB(p->shader,names[j]);
+        }
+    }
+    if (p->coord_family) {
+        p->coord_sampler=glGetUniformLocationARB(p->shader,"te4_particle_coord_cache");
+        p->coord_rect=glGetUniformLocationARB(p->shader,"te4_particle_cache_rect");
+        if (p->coord_sampler<0 || p->coord_rect<0) p->coord_family=0;
+        for (int j=0;j<p->coord_count;++j) if (p->coord_params[j]<0) p->coord_family=0;
+    }
+
 
 	lua_pushboolean(L, TRUE);
 	return 1;

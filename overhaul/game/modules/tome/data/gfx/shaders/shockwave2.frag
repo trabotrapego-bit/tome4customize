@@ -1,4 +1,9 @@
 uniform sampler2D tex;
+#ifdef TE4_PARTICLE_COORD_CACHE
+uniform sampler2D te4_particle_coord_cache;
+uniform float te4_shockwave_cache_mode;
+uniform vec4 te4_particle_cache_rect; // x,y,width,height
+#endif
 uniform float tick;
 uniform float tick_start;
 uniform vec3 color;
@@ -158,11 +163,27 @@ vec4 GetFireRingColor(float currTime, vec2 pos, float freqMult, float stretchMul
 	verticalPos = min(0.99, verticalPos);
 	verticalPos = max(0.01, verticalPos);
 	
+#ifdef TE4_PARTICLE_COORD_CACHE
+	if (te4_shockwave_cache_mode == 1.0)
+        return vec4(paletteCoord, verticalPos, 0.0, 1.0);
+#endif
 	return texture2D(tex, vec2(paletteCoord, verticalPos));
 }
 
 void main(void)
 {
+#ifdef TE4_PARTICLE_COORD_CACHE
+    if (te4_shockwave_cache_mode == 2.0) {
+        vec4 m = texture2D(te4_particle_coord_cache,
+            (gl_FragCoord.xy - te4_particle_cache_rect.xy) / te4_particle_cache_rect.zw);
+        vec4 c = vec4(0.0);
+        if (m.w > 0.5) c = texture2D(tex, m.xy);
+        c.a *= m.z;
+        c.a *= gl_Color.a;
+        gl_FragColor = c;
+        return;
+    }
+#endif
 	vec2 radius = gl_TexCoord[0].xy - vec2(0.5, 0.5);
 
 	radius *= ellipsoidalFactor;
@@ -192,6 +213,13 @@ void main(void)
 		c = vec4(0.0, 0.0, 0.0, 0.0);
 	}
 	//c.a *= min(1.0, max(0.0, 20.0 * (1.0 - (radiusLen - (ringRadius - ringWidth)) / ringWidth)));
+#ifdef TE4_PARTICLE_COORD_CACHE
+    if (te4_shockwave_cache_mode == 1.0) {
+        c.z = 1.0 - pow(phase, 3.0);
+        gl_FragColor = c;
+        return;
+    }
+#endif
 	c.a *= 1.0 - pow(phase, 3.0);
 	c.a *= gl_Color.a;
 	

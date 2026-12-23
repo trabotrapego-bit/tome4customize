@@ -1,0 +1,30 @@
+In file included from v13/overhaul/src/particles.h:24,
+                 from v13/overhaul/src/particles.c:33:
+v13/overhaul/src/particles.c: In function ‘draw_legacy_geometry’:
+v13/overhaul/src/tgl.h:86:17: warning: comparison of distinct pointer types lacks a cast [-Wcompare-distinct-pointer-types]
+   86 |         if ((p) != gl_c_texcoords_ptr || (nb) != gl_c_colors_nb) { glTexCoordPointer((nb), (t), (v), (p)); gl_c_texcoords_ptr=(p); gl_c_texcoords_nb = (nb); } \
+      |                 ^~
+v13/overhaul/src/particles.c:349:5: note: in expansion of macro ‘glTexCoordPointer’
+  349 |     glTexCoordPointer(2, GL_SHORT, 0, ps->texcoords);
+      |     ^~~~~~~~~~~~~~~~~
+v13/overhaul/src/tgl.h:86:126: warning: assignment to ‘GLfloat *’ {aka ‘float *’} from incompatible pointer type ‘GLshort *’ {aka ‘short int *’} [-Wincompatible-pointer-types]
+   86 |         if ((p) != gl_c_texcoords_ptr || (nb) != gl_c_colors_nb) { glTexCoordPointer((nb), (t), (v), (p)); gl_c_texcoords_ptr=(p); gl_c_texcoords_nb = (nb); } \
+      |                                                                                                                              ^
+v13/overhaul/src/particles.c:349:5: note: in expansion of macro ‘glTexCoordPointer’
+  349 |     glTexCoordPointer(2, GL_SHORT, 0, ps->texcoords);
+      |     ^~~~~~~~~~~~~~~~~
+v13/overhaul/src/particles.c: In function ‘thread_particle_init’:
+v13/overhaul/src/particles.c:1610:82: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1610 |                                 printf("Particle args init error %x (%s): %s\n", (int)l, ps->args, lua_tostring(L, -1));
+      |                                                                                  ^
+v13/overhaul/src/particles.c:1658:68: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 1658 |                         printf("Particle run error %x (%s): %s\n", (int)l, ps->args, lua_tostring(L, -1));
+      |                                                                    ^
+v13/overhaul/src/particles.c: In function ‘free_particles_thread’:
+v13/overhaul/src/particles.c:2054:86: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+ 2054 |                 printf("Destroying particle thread %d (waiting for thread %x)\n", i, (int)pt->thread);
+      |                                                                                      ^
+obj/shaders.o:   x86-64 COFF object file, no line number info, not stripped, 29 sections, symbol offset=0x576a, 190 symbols, 1st section name ".text", 2nd section name ".data"
+obj/particles.o: x86-64 COFF object file, no line number info, not stripped, 62 sections, symbol offset=0x102e8, 471 symbols, 1st section name ".text", 2nd section name ".data"
+obj/glew.o:      x86-64 COFF object file, no line number info, not stripped, 7 sections, symbol offset=0x5054e, 2805 symbols, 1st section name ".text", 2nd section name ".data"
+PASS: final integrated v13 particles/shaders/glew objects compiled for Windows PE/COFF; all GLEW/WGLEW symbols resolved

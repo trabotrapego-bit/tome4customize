@@ -20,30 +20,19 @@
 base_size = 32
 can_shift = true
 
-return { blend_mode=core.particles.BLEND_SHINY, generator = function()
+local radial = require "data.gfx.particles.oh_radial_packed"
+local function sample()
 	local ad = rng.range(20+90, 160+90)
-	local a = math.rad(ad)
-	local dir = math.rad(ad + 90)
+	local a, dir, ac, asi = radial.intAngle(ad)
 	local r = rng.range(1, 20)
 	local dirv = math.rad(rng.float(-1,1))
 	local life = rng.range(10,30)
 
-	return {
-		trail = 1,
-		life = life,
-		size = rng.range(4, 12), sizev = -0.2, sizea = 0,
-
-		x = r * math.cos(a), xv = -0.1, xa = 0,
-		y = r * math.sin(a), yv = -0.1, ya = 0,
-		dir = dir, dirv = dirv, dira = -dirv/life,
-		vel = rng.float(0.3, 1), velv = 0, vela = 0,
-
-		r = rng.float(0.8, 1),   rv = 0, ra = 0,
-		g = rng.float(0.4, 0.7),   gv = 0, ga = 0,
-		b = rng.float(0, 1),      bv = 0, ba = 0,
-		a = rng.float(0.1, 0.3),    av = 0, aa = 0,
-	}
-end, },
+	return 1, life, rng.range(4, 12), -0.2, 0,
+		r * ac, -0.1, 0, r * asi, -0.1, 0, dir, dirv, -dirv/life, rng.float(0.3, 1), 0, 0,
+		rng.float(0.8, 1), 0, 0, rng.float(0.4, 0.7), 0, 0, rng.float(0, 1), 0, 0, rng.float(0.1, 0.3), 0, 0
+end
+return radial.definition(sample, core.particles.BLEND_SHINY),
 function(self)
 	self.ps:emit(4)
 end,

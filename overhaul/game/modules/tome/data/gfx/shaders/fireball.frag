@@ -1,4 +1,9 @@
 uniform sampler2D tex;
+#ifdef TE4_PARTICLE_COORD_CACHE
+uniform sampler2D te4_particle_coord_cache;
+uniform float te4_fireball_cache_mode;
+uniform vec4 te4_particle_cache_rect;
+#endif
 uniform float tick;
 uniform float tick_start;
 uniform float projectile_time_factor;
@@ -91,6 +96,9 @@ vec4 GetFireBallColor(float currTime, vec2 pos, float trailLength, float freqMul
 		verticalPos = min(0.99, verticalPos);
 		verticalPos = max(0.01, verticalPos);
 		
+#ifdef TE4_PARTICLE_COORD_CACHE
+        if (te4_fireball_cache_mode == 1.0) return vec4(0.5 * vec2(0.75, verticalPos) + vec2(0.5, 0.5), 2.0, 0.0);
+#endif
 		fireballColor = texture2D(tex, 0.5 * vec2(0.75, verticalPos) + vec2(0.5, 0.5));
 		fireballColor.a = 1.0;
 	}else
@@ -130,6 +138,9 @@ vec4 GetFireBallColor(float currTime, vec2 pos, float trailLength, float freqMul
 			verticalPos = min(0.99, verticalPos);
 			verticalPos = max(0.01, verticalPos);
 			
+#ifdef TE4_PARTICLE_COORD_CACHE
+            if (te4_fireball_cache_mode == 1.0) return vec4(0.5 * vec2(0.25, verticalPos) + vec2(0.5, 0.5), 1.0, 0.0);
+#endif
 			fireballColor = texture2D(tex, 0.5 * vec2(0.25, verticalPos) + vec2(0.5, 0.5));
 		}
 	}
@@ -175,7 +186,23 @@ void main(void)
 
 	float radiusScale = (1.0 - pow(1.0 - innerSpherePhase, 5.0));
 	float innerSphereRadius = 0.3 * radiusScale + projectileRadius * (1.0 - radiusScale);
+#ifdef TE4_PARTICLE_COORD_CACHE
+    vec4 projectileColor = vec4(0.0);
+    if (te4_fireball_cache_mode == 2.0) {
+        vec4 m = texture2D(te4_particle_coord_cache,
+            (gl_FragCoord.xy - te4_particle_cache_rect.xy) / te4_particle_cache_rect.zw);
+        if (m.z > 0.5) projectileColor = texture2D(tex, m.xy);
+        if (m.z > 1.5) projectileColor.a = 1.0;
+    } else {
+        projectileColor = GetFireBallColor(tick / projectile_time_factor +  0.0 , radius, trail_length, 6.0, 15.0, 1.0, 2.9, innerSphereRadius, innerSphereRadius + coronaWidth * (1.0 - radiusScale), vec2(1.0, 0.0), 0.75);
+        if (te4_fireball_cache_mode == 1.0) {
+            gl_FragColor = projectileColor;
+            return;
+        }
+    }
+#else
 	vec4 projectileColor = GetFireBallColor(tick / projectile_time_factor +  0.0 , radius, trail_length, 6.0, 15.0, 1.0, 2.9, innerSphereRadius, innerSphereRadius + coronaWidth * (1.0 - radiusScale), vec2(1.0, 0.0), 0.75);
+#endif
 
 	vec4 resultColor;
 	if(phase > 0.0)

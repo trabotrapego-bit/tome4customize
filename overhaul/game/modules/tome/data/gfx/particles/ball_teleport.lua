@@ -18,34 +18,19 @@
 -- darkgod@te4.org
 
 local nb = 0
-return { generator = function()
+local radial = require "data.gfx.particles.oh_radial_packed"
+local sradius
+local function sample()
 	local radius = radius
-	local sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2
-	local ad = rng.float(0, 360)
-	local a = math.rad(ad)
-	local r = rng.float(sradius - 5, sradius)
-	local x = r * math.cos(a)
-	local y = r * math.sin(a)
-	local bx = math.floor(x / engine.Map.tile_w)
-	local by = math.floor(y / engine.Map.tile_h)
+	if not sradius then sradius = (radius + 0.5) * (engine.Map.tile_w + engine.Map.tile_h) / 2 end
+	local x, y, a = radial.radiusFloat(sradius - 5, sradius)
 	local static = rng.percent(40)
 
-	return {
-		trail = 1,
-		life = 20,
-		size = 1, sizev = static and 0.05 or 0.15, sizea = 0,
-
-		x = x, xv = 0, xa = 0,
-		y = y, yv = 0, ya = 0,
-		dir = static and a + math.rad(90 - rng.range(10, 20)) or a, dirv = 0, dira = 0,
-		vel = static and -2 or 0.5 * (-1-nb) * radius / 2.7, velv = 0, vela = static and -0.01 or rng.float(-0.3, -0.2) * 0.3,
-
-		r = rng.range(10, 220)/255,		rv = 0, ra = 0,
-		g = rng.range(10, 100)/255, 	gv = 0.005, ga = 0.0005,
-		b = rng.range(20, 255)/255, 	bv = 0, ba = 0,
-		a = rng.range(25, 255)/255, 	av = static and -0.034 or 0, aa = 0.005,
-	}
-end, },
+	return 1, 20, 1, static and 0.05 or 0.15, 0,
+		x, 0, 0, y, 0, 0, static and a + math.rad(90 - rng.range(10, 20)) or a, 0, 0, static and -2 or 0.5 * (-1-nb) * radius / 2.7, 0, static and -0.01 or rng.float(-0.3, -0.2) * 0.3,
+		rng.range(10, 220)/255, 0, 0, rng.range(10, 100)/255, 0.005, 0.0005, rng.range(20, 255)/255, 0, 0, rng.range(25, 255)/255, static and -0.034 or 0, 0.005
+end
+return radial.definition(sample),
 function(self)
 	if nb < 5 then
 		self.ps:emit(radius*266)

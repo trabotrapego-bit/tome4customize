@@ -1,0 +1,4 @@
+STRESS_CHECK	resume	400	true	1000000	4.0279701352119446e-08
+VIEW_BEFORE	0	360	12	1	40	22
+VIEW_READY	540	540	12	9	40	22
+METEOR_LOGIC_CHECK	2	impact_in_action	remove_rng_and_state_unchanged

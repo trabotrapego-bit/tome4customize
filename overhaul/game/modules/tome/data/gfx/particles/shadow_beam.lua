@@ -22,6 +22,8 @@ local tx = tx * engine.Map.tile_w
 local ty = ty * engine.Map.tile_h
 local basesize = math.sqrt((ty*ty)+(tx*tx))
 local basedir = math.atan2(ty, tx)
+local cos_base, sin_base = math.cos(basedir), math.sin(basedir)
+local cos_side, sin_side = math.cos(basedir+math.pi/2), math.sin(basedir+math.pi/2)
 local widebeam = widebeam and true or false
 
 local nbp = 0
@@ -33,19 +35,20 @@ local function make_beam(fork_i)
 	local size = fork_i == 1 and 1 or 1
 	local starta = basedir+math.pi/2
 	local starts = rng.range(-0, 0)
-	points[#points+1] = {c=c, a=a, size=size * (widebeam and 2 or 1), x=math.cos(starta) * starts, y=math.sin(starta) * starts, prev=-1}
+	points[#points+1] = {c=c, a=a, size=size * (widebeam and 2 or 1), x=cos_side * starts, y=sin_side * starts, prev=-1}
 
 	local nb = widebeam and 6 or 3
+	local segment = basesize / nb
 	for i = 0, nb - 1 do
 		-- Split point in the segment
-		local split = rng.range(0, basesize / nb) + i * (basesize / nb)
+		local split = rng.range(0, segment) + i * segment
 		local dev = (rng.range(-4, 4) * (9 + fork_i) / 10) * (widebeam and 3 or 1)
 		points[#points+1] = {
 			c=c, a=a, 
 			movea=basedir+dev+math.pi/2, 
 			size=(size + rng.range(-2, 2)) * (widebeam and 2 or 1), 
-			x=math.cos(basedir) * split + math.cos(basedir+math.pi/2) * dev,
-			y=math.sin(basedir) * split + math.sin(basedir+math.pi/2) * dev,
+			x=cos_base * split + cos_side * dev,
+			y=sin_base * split + sin_side * dev,
 			prev=#points-1
 		}
 	end
@@ -58,27 +61,42 @@ for fork_i = 1, widebeam and 60 or 20 do make_beam(fork_i) end
 
 local last_id = -1
 
+-- Consume each point in O(1), keeping the original trail identifiers.
+local next_point = 1
 -- Populate the lightning based on the forks
-return { engine=core.particles.ENGINE_LINES, generator = function(id)
-	local p = table.remove(points, 1)
+-- ABI v1: the same independent sample feeds both the packed and named callbacks.
+local function sample(id)
+	local p = points[next_point]
+	points[next_point] = nil
+	next_point = next_point + 1
 
-	local ret = {
-		life = 6, trail=(p.prev == -1) and -1 or last_id,
-		size = p.size, sizev = 0, sizea = 0,
-
-		x = p.x, xv = 0, xa = 0,
-		y = p.y, yv = 0, ya = 0,
-		dir = p.movea, dirv = 0, dira = 0,
-		vel = rng.float(-1, 1), velv = 0, vela = 0,
-
-		r = p.c, rv = 0, ra = 0,
-		g = p.c, gv = 0, ga = 0,
-		b = p.c, bv = 0, ba = 0,
-		a = 0.8, av = 0, aa = 0.001,
-	}
+	local trail = (p.prev == -1) and -1 or last_id
+	local vel = rng.float(-1, 1)
 	last_id = id
-	return ret
-end, },
+	return
+		trail, 6, p.size, 0, 0,
+		p.x, 0, 0, p.y, 0,
+		0, p.movea, 0, 0, vel,
+		0, 0, p.c, 0, 0,
+		p.c, 0, 0, p.c, 0,
+		0, 0.8, 0, 0.001
+end
+
+return { engine=core.particles.ENGINE_LINES, generator = function(id)
+		local p_trail, p_life, p_size, p_sizev, p_sizea, p_x, p_xv, p_xa, p_y, p_yv,
+			p_ya, p_dir, p_dirv, p_dira, p_vel, p_velv, p_vela, p_r, p_rv, p_ra,
+			p_g, p_gv, p_ga, p_b, p_bv, p_ba, p_a, p_av, p_aa = sample(id)
+		return {
+			trail = p_trail, life = p_life, size = p_size, sizev = p_sizev, sizea = p_sizea,
+			x = p_x, xv = p_xv, xa = p_xa, y = p_y, yv = p_yv,
+			ya = p_ya, dir = p_dir, dirv = p_dirv, dira = p_dira, vel = p_vel,
+			velv = p_velv, vela = p_vela, r = p_r, rv = p_rv, ra = p_ra,
+			g = p_g, gv = p_gv, ga = p_ga, b = p_b, bv = p_bv,
+			ba = p_ba, a = p_a, av = p_av, aa = p_aa,
+		}
+	end,
+	generator_packed_v1 = sample,
+},
 function(self)
 	if nbp > 0 then
 		self.ps:emit(widebeam and 60 or 10)

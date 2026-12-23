@@ -1,0 +1,16 @@
+@@MATERIAL	CASE	healing	rgba_identical	independent_phase	65536
+@@MATERIAL	CASE	tentacles	rgba_identical	independent_phase	65536
+@@MATERIAL	CASE	rotatingshield	rgba_identical	independent_phase	65536
+@@MATERIAL	PASS	30	3	6	15	15	rng_unchanged
+@@COORD	shockwave2	250	true	10	10	6	1	8	3	4	0
+@@COORD	shockwave2	440	true	10	10	2	1	5	3	4	0
+@@COORD	shockwave2	650	true	10	10	7	1	10	3	4	0
+@@COORD	fireflash	120	true	10	10	10	1	13	3	4	0
+@@COORD	fireflash	500	true	10	10	0	0	0	3	4	0
+@@COORD	fireflash	900	true	10	10	0	0	0	3	4	0
+@@COORD	fireball	0	true	10	10	0	0	0	3	4	0
+@@COORD	PASS	70	70	25	1	36	21	28	2	3	rng_unchanged
+@@ALIAS	2	spinningwinds_black	rgba_identical
+@@ALIAS	2	flamesgeneric	rgba_identical
+@@ALIAS	13	volumetric/continuum_01	rgba_identical
+@@ALIAS	PASS	34	3	17	rng_unchanged

@@ -20,7 +20,8 @@
 base_size = 32
 can_shift = true
 
-return { generator = function()
+-- Packed ABI and named fallback share identical sampling and field order.
+local function sample()
 	local ad = rng.range(0, 360)
 	local a = math.rad(ad)
 	local dir = math.rad(90)
@@ -28,23 +29,22 @@ return { generator = function()
 	local dirchance = rng.chance(2)
 	local x = rng.range(-16, 16)
 	local y = 16 - math.abs(math.sin(x / 16) * 8)
+	local p_life_1 = rng.range(10, 18)
+	local p_size_2 = rng.range(2, 3)
+	local p_x_5 = x
+	local p_y_8 = y
+	local p_r_17 = rng.range(10, 110)/255
+	local p_g_20 = rng.range(10, 50)/255
+	local p_b_23 = rng.range(20, 125)/255
+	local p_a_26 = rng.range(25, 255)/255
+	local p_av_27 = static and -0.034 or 0
+	return 1, p_life_1, p_size_2, 0, 0.005, p_x_5, 0, 0, p_y_8, 0, -0.2, 0, 0, 0, 0, 0, 0, p_r_17, 0, 0, p_g_20, 0.005, 0.0005, p_b_23, 0, 0, p_a_26, p_av_27, 0.005
+end
 
-	return {
-		trail = 1,
-		life = rng.range(10, 18),
-		size = rng.range(2, 3), sizev = 0, sizea = 0.005,
-
-		x = x, xv = 0, xa = 0,
-		y = y, yv = 0, ya = -0.2,
-		dir = 0, dirv = 0, dira = 0,
-		vel = 0, velv = 0, vela = 0,
-
-		r = rng.range(10, 110)/255,  	rv = 0, ra = 0,
-		g = rng.range(10, 50)/255,   	gv = 0.005, ga = 0.0005,
-		b = rng.range(20, 125)/255,     bv = 0, ba = 0,
-		a = rng.range(25, 255)/255,    	av = static and -0.034 or 0, aa = 0.005,
-	}
-end, },
+return { generator = function()
+	local p_trail, p_life, p_size, p_sizev, p_sizea, p_x, p_xv, p_xa, p_y, p_yv, p_ya, p_dir, p_dirv, p_dira, p_vel, p_velv, p_vela, p_r, p_rv, p_ra, p_g, p_gv, p_ga, p_b, p_bv, p_ba, p_a, p_av, p_aa = sample()
+	return { trail = p_trail, life = p_life, size = p_size, sizev = p_sizev, sizea = p_sizea, x = p_x, xv = p_xv, xa = p_xa, y = p_y, yv = p_yv, ya = p_ya, dir = p_dir, dirv = p_dirv, dira = p_dira, vel = p_vel, velv = p_velv, vela = p_vela, r = p_r, rv = p_rv, ra = p_ra, g = p_g, gv = p_gv, ga = p_ga, b = p_b, bv = p_bv, ba = p_ba, a = p_a, av = p_av, aa = p_aa }
+end, generator_packed_v1 = sample, },
 function(self)
 	self.ps:emit(4)
 end,
