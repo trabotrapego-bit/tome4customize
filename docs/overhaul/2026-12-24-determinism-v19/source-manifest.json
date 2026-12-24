@@ -1,0 +1,18 @@
+{
+  "overhaul/benchmarks/randboss/fixture.lua": {
+    "base_sha256": "37dc6edead632eb42576e01f0930c2f18ed0ae4d9599415ee262f3632078e617",
+    "candidate_sha256": "30f448a8e159e44041791c1e6087196de3c10c9467d81fba7bfd558aa96d0eba"
+  },
+  "overhaul/benchmarks/randboss/run_fixture.py": {
+    "base_sha256": "ce75db6edf5d4acd1999db93a3c5a67c764aa7e83577e0fca4dce8b103e0abf0",
+    "candidate_sha256": "4faa49c31d5a8b8bda5b3a179708489d71f6a2d8e7d6413e3d3dcf8c60a7a8f7"
+  },
+  "overhaul/game/engines/default/engine/Map.lua": {
+    "base_sha256": "4728d0def99444074d73c8a8fce38e01cfd9bc78371e3cfdcbd614d87eca68cd",
+    "candidate_sha256": "c822443904c0bcd844d643f41e9fc29ae1af6ecb098d862136deba40331bd50e"
+  },
+  "overhaul/game/engines/default/engine/MapEffectInstance.lua": {
+    "base_sha256": null,
+    "candidate_sha256": "397c477bf1253e78a6a4b7e346b44f35167917f65625d00968ddb66b575c50a9"
+  }
+}

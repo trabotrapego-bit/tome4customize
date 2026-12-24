@@ -56,7 +56,7 @@ local use_base_tactics = false
 function poisonTactics(self, t, aitarget)
 	if not (aitarget and self.vile_poisons and self:isTalentActive(self.T_APPLY_POISON)) then return end
 	local log_detail = config.settings.log_detail_ai or 0
-	local _, poison_chance = aitarget:canBe("poison")
+	local poison_chance = aitarget:canBeChance("poison")
 	if poison_chance > 0 then
 		if use_base_tactics then
 			local tacs = type(t.poison_tactics) == "function" and t.poison_tactics(self, t, aitarget) or t.poison_tactics
@@ -596,11 +596,11 @@ newTalent{
 	ai_level = function(self, t) return self:getTalentLevelRaw(self.T_VILE_POISONS) end, -- talent level for ai
 	poison_tactics = function(self, t, aitarget) -- resisted by immunity to stun, stone, and instakill
 		local wt = 1
-		local _, chance = aitarget:canBe("instakill")
+		local chance = aitarget:canBeChance("instakill")
 		wt = wt*chance/100
-		_, chance = aitarget:canBe("stun") wt = wt*chance/100
-		_, chance = aitarget:canBe("stone") wt = wt*chance/100
-		_, chance = aitarget:canBe("poison") wt = wt*chance/100
+		chance = aitarget:canBeChance("stun") wt = wt*chance/100
+		chance = aitarget:canBeChance("stone") wt = wt*chance/100
+		chance = aitarget:canBeChance("poison") wt = wt*chance/100
 		return {escape = wt, disable = wt, attack = {NATURE = {poison = 1}}}
 	end,
 	tactical_imp = poisonTactics,

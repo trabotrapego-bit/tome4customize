@@ -3451,13 +3451,14 @@ newDamageType{
 
 			if dam.nb > 0 then
 				dam.done = dam.done or {}
-				dam.done[target.uid] = true
+				-- Keep identity through save/load; runtime UIDs are reassigned on load.
+				dam.done[target] = true
 				dam.nb = dam.nb - 1
 				dam.dam = dam.dam*(dam.bounce_factor or 0.5) -- lose 50% damage by default
 				local list = {}
 				src:project({type="ball", selffire=false, x=x, y=y, radius=6, range=0}, x, y, function(bx, by)
 					local actor = game.level.map(bx, by, Map.ACTOR)
-					if actor and not dam.done[actor.uid] and src:reactionToward(actor) < 0 then
+					if actor and not dam.done[actor] and src:reactionToward(actor) < 0 then
 						print("[BounceSlime] found possible actor", actor.name, bx, by, "distance", core.fov.distance(x, y, bx, by))
 						list[#list+1] = actor
 					end

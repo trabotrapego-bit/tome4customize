@@ -1,0 +1,77 @@
+{
+  "full120_exact_v17": true,
+  "full120_survivors": 400,
+  "exact_reload_prefix": [
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+  ],
+  "first_divergent_tick": 78,
+  "all_60_reload_rng_hashes_equal": true,
+  "rng_calls_tick70_equal": 8401,
+  "reload_finished_ticks": 60,
+  "reload_final_survivors": 400,
+  "different_state_ticks": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    118,
+    119,
+    120
+  ],
+  "timings": {
+    "100": {
+      "ticks": 120,
+      "wall_ms": 177754.989672,
+      "logic_ms": 101654.902568,
+      "display_ms": 77183.616155,
+      "frames": 122,
+      "trace_overhead_ms": 5010.789215,
+      "fps": 0.6863379769260984
+    },
+    "25": {
+      "ticks": 120,
+      "wall_ms": 141695.102334,
+      "logic_ms": 83524.604798,
+      "display_ms": 57803.215962,
+      "frames": 120,
+      "trace_overhead_ms": 4694.402314,
+      "fps": 0.8468888340059851
+    },
+    "reload": {
+      "ticks": 60,
+      "wall_ms": 69592.78633,
+      "logic_ms": 33998.472337,
+      "display_ms": 35435.472614,
+      "frames": 60,
+      "trace_overhead_ms": 3045.387779,
+      "fps": 0.8621583236441741
+    }
+  }
+}

@@ -1,0 +1,9 @@
+@@FIXTURE	VIEW_READY	540	540	12	9	40	22
+@@FIXTURE	CHECKER_ORDER_PERMUTATIONS	5040	PASS
+@@FIXTURE	CHECKER_CHECK	1024	PASS
+@@FIXTURE	V16_BOUNDARIES	1860	interpreted_and_warm	512_unique_metadata_UUIDs	RNG_unchanged
+@@FIXTURE	V17_FOV	save	472	35754	0	-
+@@FIXTURE	V16_REAL_SAVE	60	ce2515854c3a96edca249be58651dd1f	aac1467a2fa4e00acff713ba34ffb4e2	RNG_state_unchanged	after_previous_tick_end_callbacks
+@@FIXTURE	V17_FOV	after_audited_step	475	29421	0	-
+@@FIXTURE	V17_FOV	after_audited_step	475	29032	0	-
+@@FIXTURE	DISPLAY_RNG_CHECKED	122	unchanged

@@ -19,6 +19,8 @@
 
 require "engine.class"
 local Map = require "engine.Map"
+local stockAdjacentCoords = util.adjacentCoords
+local stockIsHex = util.isHex
 
 --- Pathfinding using A*
 -- @classmod engine.Astar
@@ -118,8 +120,9 @@ function _M:calc(sx, sy, tx, ty, use_has_seen, heuristic, add_check, forbid_diag
 	local open = {[start]=true}
 	local closed = {}
 	local g_score = {[start] = 0}
-	local h_score = {[start] = heur(self, sx, sy, sx, sy, tx, ty)}
-	local f_score = {[start] = heur(self, sx, sy, sx, sy, tx, ty)}
+	-- Keep both initial heuristic invocations for custom heuristics.
+	heur(self, sx, sy, sx, sy, tx, ty)
+	open[start] = heur(self, sx, sy, sx, sy, tx, ty)
 	local came_from = {}
 
 	local cache = self.map._fovcache.path_caches[self.actor:getPathString()]
@@ -141,8 +144,8 @@ function _M:calc(sx, sy, tx, ty, use_has_seen, heuristic, add_check, forbid_diag
 				if tent_is_better then
 					came_from[nnode] = node
 					g_score[nnode] = tent_g_score
-					h_score[nnode] = heur(self, sx, sy, tx, ty, nx, ny)
-					f_score[nnode] = g_score[nnode] + h_score[nnode]
+					local hs = heur(self, sx, sy, tx, ty, nx, ny)
+					open[nnode] = g_score[nnode] + hs
 				end
 			end
 		end
@@ -163,20 +166,31 @@ function _M:calc(sx, sy, tx, ty, use_has_seen, heuristic, add_check, forbid_diag
 				if tent_is_better then
 					came_from[nnode] = node
 					g_score[nnode] = tent_g_score
-					h_score[nnode] = heur(self, sx, sy, tx, ty, nx, ny)
-					f_score[nnode] = g_score[nnode] + h_score[nnode]
+					local hs = heur(self, sx, sy, tx, ty, nx, ny)
+					open[nnode] = g_score[nnode] + hs
 				end
 			end
 		end
 	end
 
+	-- Reuse the original iteration order of the stock coordinate map,
+	-- avoiding eight short-lived coordinate tables per expanded node.
+	-- Hex/custom coordinate helpers retain the legacy path.
+	local offsets
+	if util.adjacentCoords == stockAdjacentCoords and util.isHex == stockIsHex and not stockIsHex() then
+		offsets = {}
+		for _, coord in pairs(stockAdjacentCoords(0, 0, forbid_diagonals)) do
+			offsets[#offsets+1] = coord
+		end
+	end
 	while next(open) do
-		-- Find lowest of f_score
+		-- Open values are the f-scores. Same keys, insertion/removal and
+		-- strict comparison, so equal-priority paths keep the old tie order.
 		local node, lowest = nil, 999999999999999
-		local n, _ = next(open)
+		local n, score = next(open)
 		while n do
-			if f_score[n] < lowest then node = n; lowest = f_score[n] end
-			n, _ = next(open, n)
+			if score < lowest then node = n; lowest = score end
+			n, score = next(open, n)
 		end
 
 		if node == stop then return self:createPath(came_from, stop) end
@@ -186,8 +200,14 @@ function _M:calc(sx, sy, tx, ty, use_has_seen, heuristic, add_check, forbid_diag
 		local x, y = self:toDouble(node)
 
 		-- Check sides
-		for _, coord in pairs(util.adjacentCoords(x, y, forbid_diagonals)) do
-			checkPos(node, coord[1], coord[2])
+		if offsets and util.adjacentCoords == stockAdjacentCoords and util.isHex == stockIsHex and not stockIsHex() then
+			for _, coord in ipairs(offsets) do
+				checkPos(node, x+coord[1], y+coord[2])
+			end
+		else
+			for _, coord in pairs(util.adjacentCoords(x, y, forbid_diagonals)) do
+				checkPos(node, coord[1], coord[2])
+			end
 		end
 	end
 end

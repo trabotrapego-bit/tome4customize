@@ -1422,6 +1422,9 @@ end
 -- 		(1-(e)^(-x)) ranges from 0 to 1 and can effectively be thought of as giving a percent of limit based on talent level (note that a*(x)^0.75+b will be < 0 for all x)
 -- 		note that the progression low->high->limit must be monotone, consistently increasing or decreasing
 function _M:combatLimit(x, limit, y_low, x_low, y_high, x_high)
+	-- The fractional-power curve has a nonnegative input domain. Values
+	-- below zero use its x=0 boundary instead of generating NaN.
+	if x < 0 then x = 0 end
 	x_low = x_low^0.75
 	x_high = x_high^0.75
 	if y_high >= y_low then -- find a and b such that (1-exp{a*sqrt(x)+b}) * limit returns y_low at x_low and y_high at x_high

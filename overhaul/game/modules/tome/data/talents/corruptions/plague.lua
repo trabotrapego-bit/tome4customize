@@ -200,7 +200,7 @@ newTalent{
 		ATTACKAREA = function(self, t, target)
 			local diseases = t.getTargetDiseases(self, target)
 			if diseases and diseases.num > 0 then -- low weight since the damage is unchanged (just accelerated)
-				return {BLIGHT=self:combatLimit(diseases.dur/diseases.num - 1, 3, 0, 0, 1, 5)}
+				return {BLIGHT=self:combatLimit(math.max(0, diseases.dur/diseases.num - 1), 3, 0, 0, 1, 5)}
 			end
 		end,
 		__wt_cache_turns = 1 },

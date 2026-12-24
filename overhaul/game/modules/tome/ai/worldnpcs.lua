@@ -95,7 +95,7 @@ newAI("move_world_hostile", function(self)
 	if not tx or not ty then
 		local grids = core.fov.circle_grids(self.x, self.y, 4, true)
 		local gs = {}
-		for x, yy in pairs(grids) do for y, _ in pairs(yy) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(yy) do
 			if not game.level.map:checkEntity(x, y, game.level.map.TERRAIN, "block_move") then
 				gs[#gs+1] = {x, y}
 			end

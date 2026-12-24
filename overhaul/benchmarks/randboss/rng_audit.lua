@@ -14,7 +14,11 @@ return function(initial, first, printrow)
         for i=1,select("#",...) do out[i]=value(select(i,...)) end
         return table.concat(out,",")
     end
-    local function active() return game.turn-initial+1>=first end
+    local through=tonumber(__module_extra_info.randboss_fixture_rng_audit_through) or 0
+    local function active()
+        local step=game.turn-initial+1
+        return step>=first and (through==0 or step<=through)
+    end
     local function install(tbl,key,label)
         local orig=tbl[key]
         if type(orig)~="function" then return end

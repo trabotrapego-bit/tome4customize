@@ -51,7 +51,7 @@ newAI("maintenance", function(self, t_filter, t_list)
 	end
 	
 	-- check if any sustained talents need to be deactivated
-	for tid, is_active in pairs(self.sustain_talents) do
+	for tid, is_active in table.stableScalarPairs(self.sustain_talents) do
 		local t = self:getTalentFromId(tid)
 
 		if (not t_filter or self:filterTalent(t, t_filter)) and self:preUseTalent(t, true, true) and self:aiPreUseTalent(t, true, true) then -- aiPreUseTalent calls aiCheckSustainedTalent

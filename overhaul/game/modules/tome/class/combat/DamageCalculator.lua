@@ -2,11 +2,13 @@
 -- All numbers are unrounded until the UI. Percentages are in points.
 local S = require "mod.class.combat.CombatScaling"
 local D = {}
+local EMPTY = {} -- read-only fallback for absent modifier collections
 local function plus(t,k,v)
 	if v and v ~= 0 then t[k] = (t[k] or 0)+v end
 end
 local function add(t, values, scale)
-	for k,v in pairs(values or {}) do
+	if not values then return end
+	for k,v in pairs(values) do
 		if type(v) == "number" then plus(t,k,v*(scale or 1)) end
 	end
 end
@@ -33,25 +35,33 @@ end
 local function stage(input, rules, gain, steps, phase)
 	local out = {}
 	for k,value in pairs(input) do
-		local row = rules[k] or {}
-		local sum = 0
-		for _,pct in pairs(row) do sum = sum + math.max(0,pct) end
-		local denom = math.max(100,sum)
-		plus(out,k,value*math.max(0,1-sum/denom))
-		for dest,pct in pairs(row) do
-			local ratio=math.max(0,pct)/denom
-			plus(out,dest,value*ratio)
-			if steps and ratio>0 then steps[#steps+1]={phase=phase,from=k,to=dest,percent=100*ratio,amount=value*ratio} end
+		local row = rules[k]
+		if row and next(row) then
+			local sum = 0
+			for _,pct in pairs(row) do sum = sum + math.max(0,pct) end
+			local denom = math.max(100,sum)
+			plus(out,k,value*math.max(0,1-sum/denom))
+			for dest,pct in pairs(row) do
+				local ratio=math.max(0,pct)/denom
+				plus(out,dest,value*ratio)
+				if steps and ratio>0 then steps[#steps+1]={phase=phase,from=k,to=dest,percent=100*ratio,amount=value*ratio} end
+			end
+		else
+			-- 100% retained, exactly the same input and addition order.
+			plus(out,k,value)
 		end
-		for dest,pct in pairs(gain and gain[k] or {}) do
-			plus(out,dest,value*pct/100)
-			if steps then steps[#steps+1]={phase=phase,from=k,to=dest,percent=pct,amount=value*pct/100,gain=true} end
+		local gain_row = gain and gain[k]
+		if gain_row then
+			for dest,pct in pairs(gain_row) do
+				plus(out,dest,value*pct/100)
+				if steps then steps[#steps+1]={phase=phase,from=k,to=dest,percent=pct,amount=value*pct/100,gain=true} end
+			end
 		end
 	end
 	return out
 end
 local function secondary(c,base,steps)
-	local s,w,b = c.source or {},c.weapon or {},c.ammo or {}
+	local s,w,b = c.source or EMPTY,c.weapon or EMPTY,c.ammo or EMPTY
 	local r,gains = {},{}
 	for k in pairs(base) do
 		local row = {}
@@ -83,8 +93,8 @@ end
 function D.flats(s,w,b,ranged)
 	local flat={}
 	local name = ranged and "ranged_project" or "melee_project"
-	for _,item in ipairs({s,w or {},b or {}}) do
-		for k,v in pairs(item[name] or {}) do
+	for _,item in ipairs({s,w or EMPTY,b or EMPTY}) do
+		for k,v in pairs(item[name] or EMPTY) do
 			-- Composite on-hit projectors still own their utility effects.
 			if S.simple[k] and type(v)=="number" and v>0 then plus(flat,k,v) end
 		end
@@ -112,9 +122,9 @@ end
 function D.increase(c,k)
 	local s,t = c.source or {},c.target
 	local inc = s.combatGetDamageIncrease and s.inc_damage and s:combatGetDamageIncrease(k) or stat(s.inc_damage,k)
-	for _,v in ipairs(c.increased or {}) do inc=inc+v end
-	for _,v in ipairs(c.reduced or {}) do inc=inc-v end
-	for _,item in ipairs({c.weapon or {},c.ammo or {},c.talent or {}}) do inc=inc+stat(item.damage_increased,k) end
+	for _,v in ipairs(c.increased or EMPTY) do inc=inc+v end
+	for _,v in ipairs(c.reduced or EMPTY) do inc=inc-v end
+	for _,item in ipairs({c.weapon or EMPTY,c.ammo or EMPTY,c.talent or EMPTY}) do inc=inc+stat(item.damage_increased,k) end
 	inc=inc+stat(s.damage_increased,k)+stat(c.inc,k)+classification(s.inc_damage_actor_type,t)
 	if c.weapon then inc=inc+classification(c.weapon.inc_damage_type,t) end
 	if c.ammo then inc=inc+classification(c.ammo.inc_damage_type,t) end
@@ -165,10 +175,10 @@ function D.more(c,k)
 	local s=c.source or {}
 	local inherited=D.inheritedMore(s,k)
 	local v=product(c.more)*actorMore(s,k)*inherited
-	for _,item in ipairs({c.weapon or {},c.ammo or {},c.talent or {}}) do
+	for _,item in ipairs({c.weapon or EMPTY,c.ammo or EMPTY,c.talent or EMPTY}) do
 		v=v*product(item.damage_more)*product(item.more_by_type and item.more_by_type[k])
 	end
-	for _,less in ipairs(c.less or {}) do v=v*math.max(0,1-less/100) end
+	for _,less in ipairs(c.less or EMPTY) do v=v*math.max(0,1-less/100) end
 	if S.active(s.dazed) then v=v*.5 end
 	if S.active(s.stunned) then v=v*.5 end
 	if s.invisible_damage_penalty then v=v*math.max(0,1-s.invisible_damage_penalty/(s.invisible_damage_penalty_divisor or 1)) end
@@ -182,8 +192,8 @@ function D.offence(c)
 	for k,v in pairs(raw) do raw[k]=v*(c.effectiveness or 1) end
 	local converted,steps=raw,{}
 	if not c.dot and not c.fixed then
-		local talent=c.talent or {}
-		converted=stage(raw,c.skillConvert or talent.damage_conversion or {},c.skillGain or talent.damage_gain,steps,"skill")
+		local talent=c.talent or EMPTY
+		converted=stage(raw,c.skillConvert or talent.damage_conversion or EMPTY,c.skillGain or talent.damage_gain,steps,"skill")
 		converted=secondary(c,converted,steps)
 	end
 	local result,detail={},{}

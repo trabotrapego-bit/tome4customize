@@ -122,6 +122,7 @@ function _M:push(savename, type, object, class, on_end)
 
 	if #self.pipe == 0 then savefile_pipe.start_time = os.time() savefile_pipe.current_nb = 0 self:steamCleanup() end
 
+	local saveversion = game:saveVersion("new")
 	local clone, nb = object:cloneForSave()
 	-- Keep the complete battle stream in disk game saves. Do not attach a
 	-- stale snapshot to live game objects or in-memory Chronomancy clones.
@@ -129,7 +130,7 @@ function _M:push(savename, type, object, class, on_end)
 	self.pipe_types[type] = self.pipe_types[type] or {}
 	self.pipe_types[type][savename] = true
 
-	self.pipe[#self.pipe+1] = {id=id, savename = savename, type=type, object=clone, nb_objects=nb, baseobject=object, class=class, saveversion=game:saveVersion("new"), screenshot=screenshot, on_end=on_end}
+	self.pipe[#self.pipe+1] = {id=id, savename = savename, type=type, object=clone, nb_objects=nb, baseobject=object, class=class, saveversion=saveversion, screenshot=screenshot, on_end=on_end}
 	local total_nb = 0
 	for i, p in ipairs(self.pipe) do total_nb = total_nb + p.nb_objects end
 	self.total_nb = total_nb

@@ -55,7 +55,7 @@ newTalent{
 				not game.level.map:checkAllEntities(px, py, "block_move", self) and
 				self:hasLOS(px, py)
 			end, nil, true)
-			table.sort(grids, "dist")
+			table.sortGridDistance(grids)
 			if #grids == 0 then return end
 			self:forceMoveAnim(grids[1].x, grids[1].y)
 		end
@@ -155,7 +155,7 @@ newTalent{
 				not game.level.map:checkAllEntities(px, py, "block_move", self) and
 				self:hasLOS(px, py)
 			end, nil, true)
-			table.sort(grids, "dist")
+			table.sortGridDistance(grids)
 			if #grids == 0 then return end
 			self:forceMoveAnim(grids[1].x, grids[1].y)
 		end
@@ -220,7 +220,7 @@ newTalent{
 				not game.level.map:checkAllEntities(px, py, "block_move", self) and
 				self:hasLOS(px, py)
 			end, nil, true)
-			table.sort(grids, "dist")
+			table.sortGridDistance(grids)
 			if #grids == 0 then return end
 			self:forceMoveAnim(grids[1].x, grids[1].y)
 		end

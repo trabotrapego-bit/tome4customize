@@ -1283,7 +1283,7 @@ static int lua_fov_line_export(lua_State *L)
 	lua_pushnumber(L, line->source_x);
 	lua_pushnumber(L, line->source_y);
 	lua_pushnumber(L, line->t);
-	lua_pushnumber(L, line->block_t);
+	lua_pushnumber(L, line->is_blocked ? line->block_t : 0);
 	lua_pushnumber(L, line->dest_t);
 	lua_pushnumber(L, line->start_x);
 	lua_pushnumber(L, line->start_y);
@@ -1321,7 +1321,7 @@ static int lua_fov_line_import(lua_State *L)
 	line->source_x = source_x;
 	line->source_y = source_y;
 	line->t = t;
-	line->block_t = block_t;
+	line->block_t = is_blocked ? block_t : 0;
 	line->dest_t = dest_t;
 	line->start_x = start_x;
 	line->start_y = start_y;
@@ -1614,7 +1614,7 @@ static int lua_hex_fov_line_export(lua_State *L)
 	lua_pushnumber(L, line->source_x);
 	lua_pushnumber(L, line->source_y);
 	lua_pushnumber(L, line->t);
-	lua_pushnumber(L, line->block_t);
+	lua_pushnumber(L, line->is_blocked ? line->block_t : 0);
 	lua_pushnumber(L, line->dest_t);
 	lua_pushnumber(L, line->step_x);
 	lua_pushnumber(L, line->step_y);
@@ -1648,7 +1648,7 @@ static int lua_hex_fov_line_import(lua_State *L)
 	line->source_x = source_x;
 	line->source_y = source_y;
 	line->t = t;
-	line->block_t = block_t;
+	line->block_t = is_blocked ? block_t : 0;
 	line->dest_t = dest_t;
 	line->step_x = step_x;
 	line->step_y = step_y;

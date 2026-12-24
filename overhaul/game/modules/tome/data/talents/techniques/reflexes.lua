@@ -38,7 +38,7 @@ newTalent{
 			local tgt = game.level.map(px, py, Map.PROJECTILE)
 			if tgt and (not tgt.src or self:reactionToward(tgt.src) < 0) then tgts[#tgts+1] = {x=px, y=py, tgt=tgt, dist=core.fov.distance(self.x, self.y, px, py)} end
 		end)
-		table.sort(tgts, function(a, b) return a.dist < b.dist end)
+		table.sortGridDistance(tgts)
 		if #tgts > 0 then return tgts[1].x, tgts[1].y, tgts[1].tgt end
 	end,
 	on_pre_use_ai = function(self, t, silent) return t.onAIGetTarget(self, t) and true or false end,

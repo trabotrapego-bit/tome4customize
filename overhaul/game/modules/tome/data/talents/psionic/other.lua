@@ -166,7 +166,7 @@ newTalent{
 					local a = game.level.map(px, py, Map.ACTOR)
 					if a and self:reactionToward(a) < 0 then
 						local dist = core.fov.distance(self.x, self.y, px, py)
-						list[#list+1] = {dist=dist, a=a}
+						list[#list+1] = {dist=dist, a=a, x=px, y=py}
 					end
 				end)
 				if #list <= 0 then return end
@@ -174,7 +174,7 @@ newTalent{
 				local color = gem.color_attributes or {}
 				local bolt = {color.damage_type or 'MIND', color.particle or 'light'}
 
-				table.sort(list, "dist")
+				table.sortGridDistance(list)
 				local a = list[1].a
 				self:project({type="ball", range=6, radius=0, selffire=false, talent=t}, a.x, a.y, bolt[1], self:mindCrit(self:hasEffect(self.EFF_PSIFRENZY).damage), {type=bolt[2]})
 
@@ -190,12 +190,12 @@ newTalent{
 			local a = game.level.map(px, py, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
 				local dist = core.fov.distance(self.x, self.y, px, py)
-				if dist > 1 then list[#list+1] = {dist=dist, a=a} end
+				if dist > 1 then list[#list+1] = {dist=dist, a=a, x=px, y=py} end
 			end
 		end)
 		if #list <= 0 then return end
 
-		table.sort(list, "dist")
+		table.sortGridDistance(list)
 		local a = list[#list].a
 		local tx, ty = util.findFreeGrid(self.x, self.y, 5, true, {[Map.ACTOR]=true})
 		if tx and ty and a:canBe("knockback") then

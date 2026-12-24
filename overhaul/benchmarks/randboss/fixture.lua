@@ -78,7 +78,102 @@ local function state(r,full)
         elseif a.__is_actor then order[#order+1]=actorLine(a,false) end
     end
     local digest=md5.sumhexa(table.concat(lines,"\n").."\nORDER:"..table.concat(order,"|"))
-    return digest,alive,actors,projectiles,#game.level.map.effects
+    return digest,alive,actors,projectiles,#game.level.map.effects,lines,order
+end
+local function liveDetails(r)
+    local _,_,_,_,_,actors,order=state(r,false)
+    local function aid(a)
+        if type(a)~="table" then return "" end
+        return table.concat({scalar(a.arena_slot),scalar(a.name),scalar(a.x),scalar(a.y)},":")
+    end
+    local extras,projectiles,effects={},{},{}
+    for i,a in ipairs(r) do
+        extras[i]=table.concat({aid(a.ai_target and a.ai_target.actor),scalar(a.energyBase),scalar(a.global_speed),
+            record(a.tmp,2),record(a.turn_procs,2),record(a.ai_state and a.ai_state.target_last_seen,2),record(a.ai_state and a.ai_state._talent_stats,3)}, "|")
+    end
+    for _,e in ipairs(game.level.e_array) do
+        local d=type(e.project)=="table" and e.project.def
+        if d then
+            local line=d.typ and d.typ.line_function
+            local ln={}
+            if line and line.export then
+                local vals={line:export()}
+                for i,v in ipairs(vals) do ln[i]=type(v)=="table" and record(v,2) or scalar(v) end
+            end
+            projectiles[#projectiles+1]=table.concat({aid(e.src),scalar(e.name),scalar(e.x),scalar(e.y),record(e.energy,1),
+                scalar(d.x),scalar(d.y),scalar(d.start_x),scalar(d.start_y),type(d.damtype)=="function" and "function" or scalar(d.damtype),
+                record(d.dam,2),table.concat(ln,",")}, "|")
+        end
+    end
+    for _,e in ipairs(game.level.map.effects) do
+        local callback={}
+        if type(e.update_fct)=="function" then
+            local info=debug.getinfo(e.update_fct,"S")
+            callback[1]=scalar(info.source)..":"..scalar(info.linedefined)
+            for i=1,40 do
+                local name,v=debug.getupvalue(e.update_fct,i)
+                if not name then break end
+                callback[#callback+1]=name..":"..type(v)..":"..(type(v)=="table" and aid(v) or scalar(v))
+            end
+        end
+        effects[#effects+1]=table.concat({aid(e.src),scalar(e.x),scalar(e.y),scalar(e.radius),scalar(e.duration),
+            scalar(e.damtype),scalar(e.oh_talent),scalar(e.selffire),scalar(e.friendlyfire),record(e.dam,2),record(e.grids,2),
+            table.concat(callback,",")}, "|")
+    end
+    return {actors=actors,order=order,extras=extras,projectiles=projectiles,effects=effects}
+end
+local function fovDetails()
+    local out, invalid, n={},0,0
+    local function actorId(a)
+        if type(a)~="table" then return type(a) end
+        return table.concat({scalar(a.__CLASSNAME),scalar(a.arena_slot),scalar(a.name),scalar(a.x),scalar(a.y),type(a.reactionToward)},":")
+    end
+    for _,a in ipairs(game.level.e_array) do
+        if a.__is_actor then
+            local row={actorId(a)}
+            local fov=a.fov or {}
+            for _,b in ipairs(fov.actors_dist or {}) do
+                n=n+1
+                if type(b.reactionToward)~="function" then invalid=invalid+1 end
+                row[#row+1]=actorId(b)..(b==a and ":self" or "")
+            end
+            local sight={}
+            for b,value in pairs(a.can_see_cache or {}) do
+                sight[#sight+1]=actorId(b)..":"..record(value,2)..":"..(b==a and "self" or "")
+            end
+            table.sort(sight)
+            row[#row+1]="sight="..table.concat(sight,",")
+            out[#out+1]=table.concat(row,"|")
+        end
+    end
+    return out, invalid, n
+end
+local function checkFov(label,before)
+    local rows,invalid,n=fovDetails()
+    local diff=0
+    if before then
+        for i=1,math.max(#rows,#before) do
+            if rows[i]~=before[i] then
+                diff=diff+1
+                if diff<=3 then log("V17_FOV_DIFF",i,scalar(before[i]):sub(1,350),scalar(rows[i]):sub(1,350)) end
+            end
+        end
+    end
+    log("V17_FOV",label,#rows,n,invalid,before and diff or "-")
+    return rows
+end
+local function compareDetails(before,after)
+    for _,key in ipairs({"actors","order","extras","projectiles","effects"}) do
+        local a,b=before[key],after[key]
+        local diff,n=0,math.max(#a,#b)
+        for i=1,n do
+            if a[i]~=b[i] then
+                diff=diff+1
+                if diff<=3 then log("V16_RELOAD_FIELD_DIFF",key,i,tostring(a[i]):sub(1,2000),tostring(b[i]):sub(1,2000)) end
+            end
+        end
+        log("V16_RELOAD_FIELD_COUNTS",key,#a,#b,diff)
+    end
 end
 local function checkStress(stress,r,label)
     local counts={}
@@ -145,19 +240,92 @@ local function resume(ticks)
         log("DISK_RNG_RESTORED",md5.sumhexa(rng.getState()))
     end
     game.paused=true
-    assert(game.player:enoughEnergy(),"observer would auto-unpause")
+    if not f.checkpoint then assert(game.player:enoughEnergy(),"observer would auto-unpause") end
     arena.registerFactions(f.n)
-    local r=roster(f.n)
-    if f.stress then checkStress(f.stress,r,"resume") end
+    -- Summoned clones can inherit arena_slot. The live benchmark already
+    -- tracks original Boss references; save those exact references at a
+    -- midbattle checkpoint rather than searching the mixed active roster.
+    local r=f.checkpoint and assert(f.roster_refs,"checkpoint lacks original boss references") or roster(f.n)
+    if f.checkpoint then
+        assert(#r==f.n,"checkpoint roster length mismatch")
+        local seen={}
+        for i,a in ipairs(r) do
+            assert(a.arena_slot==i and not seen[a] and not a.dead and game.level:hasEntity(a),"invalid original checkpoint slot "..i)
+            seen[a]=true
+        end
+    elseif f.stress then checkStress(f.stress,r,"resume") end
+    local probe=__module_extra_info.randboss_fixture_map_identity_save and "save" or __module_extra_info.randboss_fixture_map_identity_reload and "reload"
+    if probe=="save" or probe=="reload" then
+        local actor=r[1]
+        local map=game.level.map
+        if probe=="save" then
+            local x,y
+            for xx=1,map.w-2 do
+                for yy=1,map.h-2 do
+                    if not map(xx,yy,Map.ACTOR) and not map:checkEntity(xx,yy,Map.TERRAIN,"block_move") then x,y=xx,yy break end
+                end
+                if x then break end
+            end
+            assert(x and y)
+            local D=require "engine.DamageType"
+            local n=#map.effects
+            local a=map:addEffect(actor,x,y,2,D.PHYSICAL,0,0,5,nil,nil,nil,false,false)
+            local b=map:addEffect(actor,x,y,2,D.PHYSICAL,0,0,5,nil,nil,nil,false,false)
+            assert(a~=b and map.effects[n+1]==a and map.effects[n+2]==b)
+            actor.__map_identity_probe={map_index=n+1,handle=a,keys={[a]=true}}
+            -- Cross-member self reference and owner backlink. Distinct identical
+            -- map effects must not be merged merely by comparing field values.
+            a.probe_backlink=actor
+            a.probe_self=a
+            f.rng=rng.getState()
+            game:saveGame()
+            savefile_pipe:forceWait()
+            assert(rng.getState()==f.rng)
+            log("MAP_IDENTITY_PROBE_SAVE",n+1,a.__CLASSNAME,b.__CLASSNAME)
+        else
+            local p=assert(actor.__map_identity_probe)
+            local a,b=map.effects[p.map_index],map.effects[p.map_index+1]
+            assert(a and b and a~=b and p.handle==a and p.keys[a] and not p.keys[b])
+            assert(a.probe_backlink==actor and a.probe_self==a)
+            assert(a.duration==2 and b.duration==2 and a.x==b.x and a.y==b.y and a.dam==b.dam)
+            local n=#map.effects
+            map:removeEffect(p.handle)
+            assert(#map.effects==n-1 and map.effects[p.map_index]==b)
+            map:processEffects(false)
+            assert(b.duration==1 and map.effects[p.map_index]==b)
+            log("MAP_IDENTITY_PROBE_RELOAD","distinct_identity","key_backlink_self","remove_first_only","remaining_ticks")
+        end
+        core.game.exit_engine()
+        return
+    end
     local pairs_checked=0
     for _,a in ipairs(r) do for _,b in ipairs(r) do
-        if a~=b then assert(a:reactionToward(b)<0,"lost hostile faction"); pairs_checked=pairs_checked+1 end
+        if a~=b then
+            if not f.checkpoint then assert(a:reactionToward(b)<0,"lost hostile faction") end
+            pairs_checked=pairs_checked+1
+        end
     end end
-    arena.installSpectator(game,game.player)
+    arena.installSpectator(game,game.player,f.checkpoint)
+    if f.checkpoint then
+        local n,broken=0,0
+        local canonical=require("mod.class.interface.Archery").archery_projectile
+        for _,e in ipairs(game.level.e_array) do
+            local d=type(e.project)=="table" and e.project.def
+            if d and d.tg and d.tg.archery and type(d.damtype)=="function" then
+                n=n+1
+                if d.damtype~=canonical then
+                    local info=debug.getinfo(d.damtype,"S")
+                    if info and info.source:match("mod/class/interface/Archery%.lua$") then broken=broken+1 end
+                end
+            end
+        end
+        assert(broken==0,"old Archery projectile callback still present")
+        log("V16_RELOADED_ARCHERY",n,broken)
+    end
     local full_view=__module_extra_info.randboss_fixture_fullview
     if arena.arenaView then log("VIEW_BEFORE",arena.arenaView(game)) end
     if full_view then
-        arena.lockArenaView(game)
+        arena.lockArenaView(game,f.checkpoint)
         local seen, inside=arena.arenaView(game)
         assert(seen==540 and inside==540,"full arena visibility or viewport not restored")
     end
@@ -196,7 +364,50 @@ local function resume(ticks)
         assert(rng.getState()==f.rng,"RNG restore mismatch")
         return md5.sumhexa(rng.getState())
     end
-    if __module_extra_info.randboss_fixture_presentation_checks then
+    if __module_extra_info.randboss_fixture_determinism_checks then
+        local before = rng.getState()
+        local seen = {}
+        for i=1,512 do
+            local token=util.metadataUUID()
+            assert(#token==36 and token:sub(15,15)=="4" and not seen[token])
+            seen[token]=true
+        end
+        local a=r[1]
+        local count=0
+        local values={-100,-1,-0.01,0,0.01,0.1,0.5,0.99,1,2,100,0/0}
+        local speeds={0.1,0.5,1,2,10}
+        local function run()
+            for _,v in ipairs(values) do for _,speed in ipairs(speeds) do
+                local d=a:aiBoundDepletion(v,speed)
+                assert(d==d and d>=0 and d<math.huge)
+                if v>=0 and v<=1 then assert(d==v/math.max(0.001,1-v)*speed) end
+                if not (v>0) then assert(d==0) end
+                local want=math.max(0,a:combatLimit(d,10,0.1,0.1/0.9,2,0.685/0.315))
+                assert(want==want and want>=0 and want<=10)
+                count=count+1
+            end end
+        end
+        -- Exercise interpreter and warmed trace separately, on the actual VM.
+        if jit then jit.off(run,true) end
+        run()
+        if jit then jit.on(run,true) end
+        for i=1,30 do run() end
+        assert(a:aiBoundFraction(100,100)==1 and a:aiBoundFraction(120,100)==1
+            and a:aiBoundFraction(-20,100)==0 and a:aiBoundFraction(0,0)==1)
+        assert(a:combatLimit(-0.5,3,0,0,1,5)==a:combatLimit(0,3,0,0,1,5),
+            "negative Catalepsy duration curve must clamp to zero")
+        local probe=setmetatable({dispel_sustains_immune=0.45,dispel_immune=0,all_bad_immune=0,
+            negative_status_effect_immune=false},{__index=a})
+        for i=1,128 do assert(probe:canBeChance("dispel_sustains")==55) end
+        assert(rng.getState()==before,"AI probability prediction consumed battle RNG")
+        local _,chance=probe:canBe("dispel_sustains")
+        assert(chance==55 and rng.getState()~=before,"real partial immunity must still roll")
+        rng.setState(before)
+        log("V16_STATUS_CHANCE",128,"55pct_preview_unchanged","real_roll_consumes_rng")
+        assert(rng.getState()==before,"metadata or finite score checks consumed combat RNG")
+        log("V16_BOUNDARIES",count,"interpreted_and_warm","512_unique_metadata_UUIDs","RNG_unchanged")
+    end
+    if __module_extra_info.randboss_fixture_presentation_checks and not f.checkpoint then
         local start_rng=rng.getState()
         local function sequence(t,fn)
             local out={}
@@ -432,6 +643,12 @@ local function resume(ticks)
     end
     log("READY",f.n,f.turn,pre_digest,digest,rng_hash,pairs_checked,config.settings.particles_density)
     log("TRACE",0,digest,rng_hash,alive,actors,projectiles,effects)
+    if f.checkpoint then
+        local dh,na,nb,nc,nd=state(r,false)
+        log("V16_RELOAD_INITIAL",f.turn,dh,rng_hash,na,nb,nc,nd)
+        if f.detail_snapshot then compareDetails(f.detail_snapshot,liveDetails(r)) end
+        checkFov("reload",f.fov_snapshot)
+    end
     local initial=f.turn
     local state_from=tonumber(__module_extra_info.randboss_fixture_state_audit) or 0
     local state_audit
@@ -598,9 +815,55 @@ local function resume(ticks)
             -- prevents reading the legacy shared SFMT state during a write.
             local rh=locked(function() return md5.sumhexa(rng.getState()) end)
             log("TRACE",step,dh,rh,a,b,c,e)
+            if audit_from>0 and (step==audit_from or step==audit_from-1) then
+                local details=liveDetails(r)
+                for i,v in ipairs(details.actors) do log("V17_STEP_ACTOR",step,i,v) end
+                for i,v in ipairs(details.extras) do log("V17_STEP_EXTRA",step,i,v) end
+                for i,v in ipairs(details.order) do log("V19_STEP_ORDER",step,i,v) end
+                for i,v in ipairs(details.effects) do log("V19_STEP_EFFECT",step,i,v) end
+                for i,v in ipairs(details.projectiles) do log("V19_STEP_PROJECTILE",step,i,v) end
+                checkFov("after_audited_step")
+            end
             diagnostic_ms=diagnostic_ms+clock()-trace_start
         end
         last=step
+        local save_at=tonumber(__module_extra_info.randboss_fixture_save_at) or 0
+        if step==save_at and step>0 and not f.test_saved then
+            local function pending(label)
+                local pending_set=self.on_tick_end_custom or self.on_tick_end
+                local n=pending_set and #pending_set.fcts or 0
+                log("V16_PENDING_TICK_END",label,n)
+                for i=1,n do
+                    local info=debug.getinfo(pending_set.fcts[i],"S")
+                    log("V16_PENDING_CALLBACK",label,i,info.source,info.linedefined)
+                end
+            end
+            local function checkpoint(phase)
+                pending(phase)
+            local before=rng.getState()
+            local before_state=state(r,false)
+            local old_turn,old_digest,old_rng,old_checkpoint,old_refs,old_details,old_phase=f.turn,f.pre_digest,f.rng,f.checkpoint,f.roster_refs,f.detail_snapshot,f.boundary_phase
+            local old_paused=self.paused
+            local old_fov=f.fov_snapshot
+            f.fov_snapshot=checkFov("save")
+            f.turn=self.turn; f.pre_digest=state(r,true); f.rng=before; f.checkpoint=true; f.test_saved=true; f.roster_refs=r; f.detail_snapshot=liveDetails(r); f.boundary_phase=phase
+            self.paused=true
+            self:saveGame()
+            savefile_pipe:forceWait()
+            self.paused=old_paused
+            f.turn=old_turn; f.pre_digest=old_digest; f.rng=old_rng; f.checkpoint=old_checkpoint; f.roster_refs=old_refs; f.detail_snapshot=old_details; f.boundary_phase=old_phase; f.fov_snapshot=old_fov
+            assert(self.turn==initial+step,"turn advanced while saving")
+            assert(before==rng.getState(),"real save consumed gameplay RNG")
+            assert(before_state==state(r,false),"real save changed battle state")
+            log("V16_REAL_SAVE",step,before_state,md5.sumhexa(before),"RNG_state_unchanged",phase)
+            end
+            if __module_extra_info.randboss_fixture_save_boundary then
+                pending("before_boundary")
+                self:onTickEnd(function() checkpoint("after_previous_tick_end_callbacks") end)
+            else
+                checkpoint("before_tick_end_callbacks")
+            end
+        end
         if step>=ticks then
             local wall=clock()-start-diagnostic_ms
             self.paused=true
@@ -648,4 +911,10 @@ local function resume(ticks)
     game.paused=false
     core.game.requestNextTick()
 end
-return {save=save,resume=resume}
+return {save=save,resume=function(...)
+    local ok, err=pcall(resume,...)
+    if not ok then
+        log("V16_FIXTURE_ERROR",err)
+        core.game.exit_engine()
+    end
+end}

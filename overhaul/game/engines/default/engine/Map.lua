@@ -23,6 +23,7 @@ local Tiles = require "engine.Tiles"
 local Particles = require "engine.Particles"
 local Faction = require "engine.Faction"
 local DamageType = require "engine.DamageType"
+local MapEffectInstance = require "engine.MapEffectInstance"
 
 --- Represents a level map, handles display and various low level map work
 -- @classmod engine.Map
@@ -52,6 +53,10 @@ TRIGGER = 10000
 --- The order of checks for checkAllEntities
 searchOrder = { ACTOR, TERRAIN, PROJECTILE, TRAP, OBJECT }
 searchOrderSort = function(a, b)
+    -- table.sort compares the pivot with itself even for unique keys. A
+    -- reflexive comparator can swap trap/projectile layers based on the
+    -- insertion order left by saving/loading, reversing combat callbacks.
+    if a == b then return false end
 	if a == ACTOR then return true
 	elseif b == ACTOR then return false
 	elseif a == TERRAIN then return true
@@ -392,7 +397,12 @@ function _M:loaded()
 	self.z_effects = {}
 	self.z_particles = {}
 	for z = 0, self.zdepth - 1 do self.z_effects[z] = {} self.z_particles[z] = {} end
-	for i, e in ipairs(self.effects) do if e.overlay then self.z_effects[e.overlay.zdepth][e] = true end end
+	for i, e in ipairs(self.effects) do
+        -- Legacy saves embedded effect tables by value. Keep the visible
+        -- instance, promote it for subsequent saves, and preserve order.
+        if not e.__CLASSNAME then MapEffectInstance.castAs(e) end
+        if e.overlay then self.z_effects[e.overlay.zdepth][e] = true end
+    end
 	for i, e in ipairs(self.particles) do if e.zdepth then self.z_particles[e.zdepth][e] = true end end
 
 	self:redisplay()
@@ -742,8 +752,9 @@ end
 -- @param what property to check
 function _M:checkAllEntities(x, y, what, ...)
 	if not x or not y or x < 0 or x >= self.w or y < 0 or y >= self.h then return end
-	if self.map[x + y * self.w] then
-		return self._check_entities[x + y * self.w](self, x, y, what, ...)
+	local idx = x + y * self.w
+	if self.map[idx] then
+		return self._check_entities[idx](self, x, y, what, ...)
 	end
 end
 
@@ -760,10 +771,7 @@ function _M:checkAllEntitiesNoStop(x, y, what, ...)
 	local tile = self.map[x + y * self.w]
 	if tile then
 		-- Collect the keys so we can modify the table while iterating
-		local keys = {}
-		for k, _ in table.stableScalarPairs(tile) do
-			table.insert(keys, k)
-		end
+		local keys = table.stableScalarKeys(tile)
 		-- Now iterate over the stored keys, checking if the entry exists
 		for i = 1, #keys do
 			local e = tile[keys[i]]
@@ -788,10 +796,7 @@ function _M:checkAllEntitiesLayersNoStop(x, y, what, ...)
 	local tile = self.map[x + y * self.w]
 	if tile then
 		-- Collect the keys so we can modify the table while iterating
-		local keys = {}
-		for k, _ in table.stableScalarPairs(tile) do
-			table.insert(keys, k)
-		end
+		local keys = table.stableScalarKeys(tile)
 		-- Now iterate over the stored keys, checking if the entry exists
 		for i = 1, #keys do
 			local e = tile[keys[i]]
@@ -812,7 +817,6 @@ end
 -- @return the number of times the property returned a non false value
 function _M:checkAllEntitiesCount(x, y, what, ...)
 	if not x or not y or x < 0 or x >= self.w or y < 0 or y >= self.h then return 0 end
-	local ret = {}
 	local tile = self.map[x + y * self.w]
 	local nb = 0
 	if tile then
@@ -1177,7 +1181,7 @@ function _M:addEffect(src, x, y, duration, damtype, dam, radius, dir, angle, ove
 		grids = core.fov.beam_grids(x, y, radius, dir, angle, true)
 	end
 
-	local e = {
+	local e = MapEffectInstance.castAs{
 		__ATOMIC = true,
 		oh_talent=src and src.__talent_running and src.__talent_running.id,
 		src=src, x=x, y=y, duration=duration, damtype=damtype, dam=dam, radius=radius, dir=dir, angle=angle,

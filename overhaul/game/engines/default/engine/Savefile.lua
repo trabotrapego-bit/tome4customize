@@ -449,19 +449,27 @@ end
 -- @param o object
 -- @param base base object
 -- @param allow_object allow the object to save (called recursively)
-local function resolveSelf(o, base, allow_object)
-	-- we check both to ensure compatibility with old saves; including world.teaw which is vital to not make everything explode
-	if (o.__ATOMIC or o.__CLASSNAME) and not allow_object then return end
+local function resolveSelf(o, base, allow_object, seen)
+	-- A reference to the object currently deserializing uses LOAD_SELF.
+	-- Restore both keys and values, including nested plain table keys.
+	-- Never descend into another object's fields: its own load resolves them.
+	if o == class.LOAD_SELF or ((o.__ATOMIC or o.__CLASSNAME) and not allow_object) then return end
+	seen = seen or {}
+	if seen[o] then return end
+	seen[o] = true
 
 	local change = {}
 	for k, e in pairs(o) do
-		if type(e) == "table" then
-			if e == class.LOAD_SELF then change[#change+1] = k
-			else resolveSelf(e, base, false)
-			end
-		end
+		local nk, ne = k, e
+		if k == class.LOAD_SELF then nk = base
+		elseif type(k) == "table" then resolveSelf(k, base, false, seen) end
+		if e == class.LOAD_SELF then ne = base
+		elseif type(e) == "table" then resolveSelf(e, base, false, seen) end
+		if nk ~= k or ne ~= e then change[#change+1] = {k, nk, ne} end
 	end
-	for i, k in ipairs(change) do o[k] = base end
+	-- Don't insert or remove keys while enumerating the table.
+	for _, c in ipairs(change) do if c[1] ~= c[2] then o[c[1]] = nil end end
+	for _, c in ipairs(change) do o[c[2]] = c[3] end
 end
 
 --- Actually load an object

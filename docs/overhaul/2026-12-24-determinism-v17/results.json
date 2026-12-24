@@ -1,0 +1,61 @@
+{
+  "full120_exact": true,
+  "full120_survivors": 400,
+  "save_and_reload_initial_exact": true,
+  "fov_actors": 472,
+  "fov_entries": 35754,
+  "fov_invalid_methods": 0,
+  "fov_snapshot_differences": 0,
+  "first_reloaded_tick_rng_calls_exact": 4064,
+  "first_reloaded_tick_trace_exact": true,
+  "first_divergent_tick": 62,
+  "reload_finished_ticks": 60,
+  "reload_final_survivors": 399,
+  "reference_tick62": [
+    "62",
+    "80d81bbd9644443c0e0786e858a16ff3",
+    "7ec1a841fd899a1cc7a4c3fd937c3a8c",
+    "400",
+    "475",
+    "755",
+    "134"
+  ],
+  "reload_tick62": [
+    "2",
+    "85d98d0cb49a84d4abe80c6e1c2afced",
+    "3af802c55620cadf51bb378cb490ac5e",
+    "400",
+    "476",
+    "754",
+    "136"
+  ],
+  "timings": {
+    "100": {
+      "ticks": 120,
+      "wall_ms": 175255.754783,
+      "logic_ms": 100672.034218,
+      "display_ms": 75581.777261,
+      "frames": 122,
+      "trace_overhead_ms": 4575.916827,
+      "fps": 0.6961255004211373
+    },
+    "25": {
+      "ticks": 120,
+      "wall_ms": 142457.757898,
+      "logic_ms": 85221.41567,
+      "display_ms": 56880.5315,
+      "frames": 120,
+      "trace_overhead_ms": 4203.967668,
+      "fps": 0.8423549673294746
+    },
+    "reload": {
+      "ticks": 60,
+      "wall_ms": 64654.207064,
+      "logic_ms": 30425.314087,
+      "display_ms": 34059.378747,
+      "frames": 60,
+      "trace_overhead_ms": 1310.763791,
+      "fps": 0.9280138559368165
+    }
+  }
+}

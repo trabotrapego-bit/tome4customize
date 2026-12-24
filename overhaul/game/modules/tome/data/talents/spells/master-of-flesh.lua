@@ -172,7 +172,7 @@ newTalent{
 				end
 			end)
 			if #possible_spots >= 1 then
-				table.sort(possible_spots, "dist")
+				table.sortGridDistance(possible_spots)
 				t:_summonGhoul(self, possible_spots, t.minions_list.ghoul)
 			end
 			self.__call_mausoleum_turns = 0
@@ -191,7 +191,7 @@ newTalent{
 				end
 			end)
 			if #possible_spots >= 1 then
-				table.sort(possible_spots, "dist")
+				table.sortGridDistance(possible_spots)
 				t:_summonGhoul(self, possible_spots, t.minions_list.ghoul)
 			end
 			self.__call_mausoleum_turns = 0
@@ -212,7 +212,7 @@ newTalent{
 			end
 		end)
 		if #possible_spots == 0 then return end
-		table.sort(possible_spots, "dist")
+		table.sortGridDistance(possible_spots)
 
 		local use_ressource = not self:attr("zero_resource_cost") and not self:attr("force_talent_ignore_ressources")
 		for i = 1, nb do

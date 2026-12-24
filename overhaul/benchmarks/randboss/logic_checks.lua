@@ -111,6 +111,40 @@ local function checker(log)
             assert(expected==actual and sequence==table.concat(order,","),"checker order mismatch")
         end
     end
+    -- Compare against the specified order, not solely the legacy path
+    -- (which used the same invalid comparator as the accelerated path).
+    local ranks={Map.ACTOR, Map.TERRAIN, Map.PROJECTILE, Map.TRAP, Map.OBJECT, 9000, Map.TRIGGER}
+    for _,k in ipairs(ranks) do assert(not Map.searchOrderSort(k,k),"layer comparator is reflexive") end
+    local canonical=table.concat(ranks,",")
+    local permutations=0
+    local function permute(a, i)
+        if i>#a then
+            local v={unpack(a)}
+            table.sort(v,Map.searchOrderSort)
+            assert(table.concat(v,",")==canonical,"layer sort depends on insertion order")
+            map.map[0]={}
+            for _,k in ipairs(a) do map.map[0][k]=items[k] end
+            for _,enabled in ipairs({false,true}) do
+                Map.__fast_entity_checkers=enabled
+                map:refreshEntityChecker(0,0)
+                order={}
+                assert(map:checkAllEntities(0,0,"test",0)==nil and table.concat(order,",")==canonical,
+                    "layer callback order depends on insertion order")
+                order={}
+                assert(map:checkAllEntities(0,0,"test",Map.TRAP)==Map.TRAP and
+                    table.concat(order,",")==table.concat({Map.ACTOR,Map.TERRAIN,Map.PROJECTILE,Map.TRAP},","),
+                    "layer callback short-circuit order incorrect")
+            end
+            permutations=permutations+1
+        else
+            for j=i,#a do
+                a[i],a[j]=a[j],a[i]; permute(a,i+1); a[i],a[j]=a[j],a[i]
+            end
+        end
+    end
+    permute({unpack(ranks)},1)
+    assert(permutations==5040)
+    log("CHECKER_ORDER_PERMUTATIONS",permutations,"PASS")
     log("CHECKER_CHECK",128*8,"PASS")
     fill(2) -- terrain only; remove the unknown-layer fallback case above
     for _,enabled in ipairs({false,true,false,true,false,true}) do

@@ -839,8 +839,9 @@ end
 -- @param prop the property name to check
 -- @param[opt] ... the functions arguments
 function _M:check(prop, ...)
-	if type(self[prop]) == "function" then return self[prop](self, ...)
-	else return self[prop]
+	local value = self[prop]
+	if type(value) == "function" then return value(self, ...)
+	else return value
 	end
 end
 
@@ -1163,8 +1164,9 @@ function _M:attr(prop, v, fix)
 		else self[prop] = (self[prop] or 0) + v
 		end
 	else
-		if self[prop] and self[prop] ~= 0 then
-			return self[prop]
+		local value = self[prop]
+		if value and value ~= 0 then
+			return value
 		else
 			return nil
 		end

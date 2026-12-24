@@ -443,7 +443,20 @@ end
 -- Maintain independent durations. Expiring strong instances uncover weaker ones.
 local function update(e)
 	local instances=e.oh_instances
-	table.sort(instances,function(x,y) return x.power>y.power end)
+	-- A strongest-instance tie can change the stack limit (the source supplies
+	-- extra_ailment_stacks) and damage ownership. Persist the insertion order.
+	local sequence=e.oh_instance_sequence or 0
+	for _,p in ipairs(instances) do
+		if p.order then sequence=math.max(sequence,p.order) end
+	end
+	for _,p in ipairs(instances) do
+		if not p.order then sequence=sequence+1; p.order=sequence end
+	end
+	e.oh_instance_sequence=sequence
+	table.sort(instances,function(x,y)
+		if x.power~=y.power then return x.power>y.power end
+		return x.order<y.order
+	end)
 	e.power,e.dur=0,0
 	local best=instances[1]
 	local limit=1+(best and best.src and best.src.extra_ailment_stacks or 0)

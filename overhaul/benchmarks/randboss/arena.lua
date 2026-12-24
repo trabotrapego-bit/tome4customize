@@ -11,11 +11,11 @@ end
 local function flush(...) emit(...) stats() end
 
 -- Runtime test closures are deliberately installed AFTER a fixture is loaded.
-local function installSpectator(g,p)
+local function installSpectator(g,p,checkpoint)
     -- Rank > 3 deaths award the player XP even when somebody else makes the kill.
     p.gainExp=function() end
     -- An artifact dropped by a dying boss can grant lore to the spectator.
-    local learn=g.party.learnLore
+    local learn=checkpoint and require("mod.class.interface.PartyLore").learnLore or g.party.learnLore
     g.party.learnLore=function(self,id,nopopup,silent,nostop,...)
         return learn(self,id,true,silent,true,...)
     end
@@ -47,9 +47,9 @@ local function revealArena(g)
     m:redisplay()
     m.changed=true
 end
-local function lockArenaView(g)
+local function lockArenaView(g,checkpoint)
     local m=g.level.map
-    local center=m.centerViewAround
+    local center=checkpoint and require("engine.Map").centerViewAround or m.centerViewAround
     local cx,cy=math.floor(m.w/2),math.floor(m.h/2)
     -- Loading schedules player-centric UI camera adjustments. A spectator
     -- benchmark must keep the arena camera fixed, not follow the booth.

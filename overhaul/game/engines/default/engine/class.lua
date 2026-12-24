@@ -488,8 +488,12 @@ local function deserialize(string, src)
 		end,
 		loadstring = loadstring,
 		loadObject = function(n)
+			-- The native serializer registers the destination before assigning any
+			-- fields. Use that exact identity, including self-references and
+			-- references from other objects being loaded recursively.
+			-- Retain the marker only for older serialized code without setLoaded.
 			if n == src then
-				return _M.LOAD_SELF
+				return engine.Savefile.current_save.loaded[n] or _M.LOAD_SELF
 			else
 				return engine.Savefile.current_save:loadReal(n)
 			end

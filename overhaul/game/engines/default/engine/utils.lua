@@ -115,7 +115,15 @@ end
 
 --- Same as ipairs but first shallow clone the table so that the base table can be altered safely
 function ipairsclone(t)
-	return ipairs(table.clone(t, false))
+	-- Only the contiguous raw array prefix can be observed through ipairs.
+	-- Snapshot it before callbacks; named fields and entries after a hole
+	-- cannot affect iteration of the old metatable-free clone.
+	local copy, i = {}, 1
+	while rawget(t, i) ~= nil do
+		copy[i] = rawget(t, i)
+		i = i + 1
+	end
+	return ipairs(copy)
 end
 
 --- Same as pairs but first shallow clone the table so that the base table can be altered safely
@@ -283,9 +291,8 @@ end
 function table.clone(tbl, deep, k_skip, clone_meta)
 	if not tbl then return nil end
 	local n = {}
-	k_skip = k_skip or {}
 	for k, e in pairs(tbl) do
-		if not k_skip[k] then
+		if not k_skip or not k_skip[k] then
 			-- Deep copy subtables, but not objects!
 			if deep and type(e) == "table" and not e.__ATOMIC and not e.__CLASSNAME then
 				n[k] = table.clone(e, true, k_skip, clone_meta)
@@ -312,10 +319,8 @@ table.NIL_MERGE = {}
 -- assign the special value table.NIL_MERGE in src to set the corresponding dst field to nil.
 -- subtables containing .__ATOMIC or .__CLASSNAME will be copied by reference.
 function table.merge(dst, src, deep, k_skip, k_skip_deep, addnumbers)
-	k_skip = k_skip or {}
-	k_skip_deep = k_skip_deep or {}
 	for k, e in pairs(src) do
-		if not k_skip[k] and not k_skip_deep[k] then
+		if (not k_skip or not k_skip[k]) and (not k_skip_deep or not k_skip_deep[k]) then
 			-- Recursively merge tables
 			if e == table.NIL_MERGE then -- remove corresponding field
 				dst[k] = nil
@@ -416,8 +421,7 @@ end
 -- projectCollect(Map.ACTOR) records each actor's unique captured grid and
 -- distance. Keep the requested distance direction, and break ties by
 -- coordinates before actors move instead of relying on object-key hash order.
-function table.actorGridValuesByDistance(t, descending)
-	local list = table.values(t)
+function table.sortGridDistance(list, descending)
 	table.sort(list, function(a, b)
 		if a.dist ~= b.dist then
 			if descending then return a.dist > b.dist else return a.dist < b.dist end
@@ -426,6 +430,10 @@ function table.actorGridValuesByDistance(t, descending)
 		return a.y < b.y
 	end)
 	return list
+end
+
+function table.actorGridValuesByDistance(t, descending)
+	return table.sortGridDistance(table.values(t), descending)
 end
 
 -- Stable lottery order for a set of active actors with unique map grids.
@@ -812,7 +820,20 @@ end
 
 -- Ordered traversal of integer grid coordinates. Dense/small spans need no
 -- key array or per-cell sorting; sparse/custom tables fall back to sorting.
+local function emptyGridIterator() end
 function table.gridOrderedPairs(t)
+	local first = next(t)
+	if first == nil then return emptyGridIterator end
+	if type(first) == "number" and first % 1 == 0 and next(t, first) == nil then
+		local key = first
+		return function()
+			if key == nil then return end
+			local k = key
+			key = nil
+			local v = t[k]
+			if v ~= nil then return k, v end
+		end
+	end
 	local lo, hi, count = math.huge, -math.huge, 0
 	for k in pairs(t) do
 		if type(k) ~= "number" or k % 1 ~= 0 then return table.orderedPairs(t) end
@@ -834,7 +855,21 @@ end
 
 -- Stable iteration over scalar action/effect IDs. Read the value at iteration
 -- time and skip keys removed by earlier callbacks; newly added keys wait.
+local function emptyIterator() end
 function table.stableScalarPairs(t)
+	-- Empty cooldown/effect/proc tables are very common.
+	local first = next(t)
+	if first == nil then return emptyIterator end
+	if next(t, first) == nil then
+		local key = first
+		return function()
+			if key == nil then return end
+			local k = key
+			key = nil
+			local v = t[k]
+			if v ~= nil then return k, v end
+		end
+	end
 	local keys = table.stableScalarKeys(t)
 	local i = 0
 	return function()
@@ -3210,6 +3245,18 @@ function util.uuid()
 	local tpl = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx"
 	local uuid = tpl:gsub("[xy]", function(c) if c=='y' then return rng.table(y) else return rng.table(x) end end)
 	return uuid
+end
+
+-- Metadata identifiers must not consume either combat or presentation RNG.
+-- The session salt includes process-local identity and clocks; UUIDs here
+-- are save/profile identity tokens, not cryptographic authentication secrets.
+local metadata_uuid_counter = 0
+local metadata_uuid_salt = table.concat({tostring(os.time()), tostring(core.game.getTime()), tostring({})}, ":")
+function util.metadataUUID()
+	metadata_uuid_counter = metadata_uuid_counter + 1
+	local h = require("md5").sumhexa(metadata_uuid_salt..":"..metadata_uuid_counter)
+	local variant = (tonumber(h:sub(17,17),16)%4)+8
+	return h:sub(1,8).."-"..h:sub(9,12).."-4"..h:sub(14,16).."-"..("%x"):format(variant)..h:sub(18,20).."-"..h:sub(21,32)
 end
 
 function util.browserOpenUrl(url, forbid_methods)

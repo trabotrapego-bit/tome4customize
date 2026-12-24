@@ -89,7 +89,7 @@ function _M:init(t, no_default)
 	self.descriptor = self.descriptor or {}
 	self.died_times = self.died_times or {}
 	self.last_learnt_talents = self.last_learnt_talents or { class={}, generic={} }
-	self.puuid = self.puuid or util.uuid()
+	self.puuid = self.puuid or util.metadataUUID()
 
 	self.damage_log = self.damage_log or {weapon={}}
 	self.damage_intake_log = self.damage_intake_log or {weapon={}}

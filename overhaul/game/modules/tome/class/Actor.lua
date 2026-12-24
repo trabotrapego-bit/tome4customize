@@ -66,8 +66,8 @@ module(..., package.seeall, class.inherit(
 	mod.class.interface.Archery
 ))
 
--- Dont save the can_see_cache
-_M._no_save_fields.can_see_cache = true
+-- Gameplay sight entries contain stochastic outcomes that last until explicit
+-- invalidation. Preserve them in a saved actor; presentation remains transient.
 _M._no_save_fields.can_see_presentation_cache = true
 
 -- Activate fast regen computing
@@ -335,6 +335,7 @@ end
 
 function _M:loaded()
 	engine.Actor.loaded(self)
+	if self.can_see_cache then setmetatable(self.can_see_cache, {__mode="k"}) end
 	-- Worn items already own live temporary values in a saved actor.
 	local refresh
 	for _,inv in pairs(self.inven or {}) do
@@ -1803,7 +1804,30 @@ local native_base_reaction = engine.Actor.reactionToward
 local native_faction_reaction = Faction.factionReaction
 local native_reaction_bound = util.bound
 _M.__fast_saturated_reaction = not (__module_extra_info and __module_extra_info.randboss_fixture_legacy_logic)
+local function nonzero(v) return v and v ~= 0 end
+local function stockDirectionalReaction(src, dst)
+	-- Only reachable when neither is a summon and both use stock attr.
+	if src ~= dst and (nonzero(dst.hated_by_everybody) or nonzero(src.hates_everybody)) then return -100 end
+	if nonzero(src.hates_arcane) and nonzero(dst.has_arcane_knowledge) and not nonzero(dst.forbid_arcane) then return -100 end
+	if nonzero(src.hates_antimagic) and nonzero(dst.forbid_arcane) then return -100 end
+	local v = native_faction_reaction(Faction, src.faction, dst.faction)
+	local r = src.reaction_actor
+	if r and r[dst.unique or dst.name] then v = v + r[dst.unique or dst.name] end
+	return v
+end
 function _M:reactionToward(target, no_reflection)
+	if _M.__fast_saturated_reaction and not self.summoner and not target.summoner
+		and self.attr == native_reaction_attr and target.attr == native_reaction_attr
+		and target.reactionToward == _M.reactionToward
+		and engine.Actor.reactionToward == native_base_reaction
+		and Faction.factionReaction == native_faction_reaction and util.bound == native_reaction_bound then
+		local v = stockDirectionalReaction(self, target)
+		if v <= -100 then return -100 end
+		if not no_reflection then
+			v = math.min(v, native_reaction_bound(stockDirectionalReaction(target, self), -100, 100))
+		end
+		return native_reaction_bound(v, -100, 100)
+	end
 	local rsrc, rtarget = self, target
 	while rsrc.summoner do rsrc = rsrc.summoner end
 	while rtarget.summoner do rtarget = rtarget.summoner end
@@ -4410,10 +4434,21 @@ function _M:onWear(o, inven_id, bypass_set, silent)
 		-- o.wielder.wielded = true
 	end
 
+	-- Persist a per-actor monotonic key for new equipment registrations.
+	-- Legacy UUID keys remain valid until the respective item is removed.
+	local function registrationId(registry)
+		local id
+		repeat
+			self.__equipment_proc_sequence = (self.__equipment_proc_sequence or 0) + 1
+			id = ("equip:%016d"):format(self.__equipment_proc_sequence)
+		until not registry[id]
+		return id
+	end
+
 	if o.talents_add_levels_filters then
 		self.talents_add_levels_custom = self.talents_add_levels_custom or {}
 		for i = 1, #o.talents_add_levels_filters do
-			local id = util.uuid()
+			local id = registrationId(self.talents_add_levels_custom)
 			self.talents_add_levels_custom[id] = o.talents_add_levels_filters[i].filter
 			o.talents_add_levels_filters[i]._id = id
 		end
@@ -4422,7 +4457,7 @@ function _M:onWear(o, inven_id, bypass_set, silent)
 	if o.talent_on_spell then
 		self.talent_on_spell = self.talent_on_spell or {}
 		for i = 1, #o.talent_on_spell do
-			local id = util.uuid()
+			local id = registrationId(self.talent_on_spell)
 			self.talent_on_spell[id] = o.talent_on_spell[i]
 			o.talent_on_spell[i]._id = id
 		end
@@ -4431,7 +4466,7 @@ function _M:onWear(o, inven_id, bypass_set, silent)
 	if o.talent_on_wild_gift then
 		self.talent_on_wild_gift = self.talent_on_wild_gift or {}
 		for i = 1, #o.talent_on_wild_gift do
-			local id = util.uuid()
+			local id = registrationId(self.talent_on_wild_gift)
 			self.talent_on_wild_gift[id] = o.talent_on_wild_gift[i]
 			o.talent_on_wild_gift[i]._id = id
 		end
@@ -4440,7 +4475,7 @@ function _M:onWear(o, inven_id, bypass_set, silent)
 	if o.talent_on_mind then
 		self.talent_on_mind = self.talent_on_mind or {}
 		for i = 1, #o.talent_on_mind do
-			local id = util.uuid()
+			local id = registrationId(self.talent_on_mind)
 			self.talent_on_mind[id] = o.talent_on_mind[i]
 			o.talent_on_mind[i]._id = id
 		end
@@ -6758,7 +6793,7 @@ function _M:alterTalentLevelRaw(t, lvl)
 	if self:attr("all_talents_bonus_level") then lvl = lvl + self:attr("all_talents_bonus_level") end
 	if self:attr("spells_bonus_level") and t.is_spell then lvl = lvl + self:attr("spells_bonus_level") end
 	if self.talents_add_levels_custom and next(self.talents_add_levels_custom) then
-		for id, filter in pairs(self.talents_add_levels_custom) do if type(filter) == "function" then
+		for id, filter in table.stableScalarPairs(self.talents_add_levels_custom) do if type(filter) == "function" then
 			lvl = filter(self, t, lvl) or lvl
 		end end
 	end
@@ -7308,12 +7343,13 @@ function _M:canSee(actor, def, def_pct)
 	if not actor then return false, 0 end
 
 	self.can_see_cache = self.can_see_cache or setmetatable({}, {__mode="k"})
-	local s = tostring(def).."/"..tostring(def_pct)
-
-	if self.can_see_cache[actor] and self.can_see_cache[actor][s] then return self.can_see_cache[actor][s][1], self.can_see_cache[actor][s][2] end
-	self.can_see_cache[actor] = self.can_see_cache[actor] or {}
-	self.can_see_cache[actor][s] = self.can_see_cache[actor][s] or {}
-
+	local s = def == nil and def_pct == nil and "nil/nil" or tostring(def).."/"..tostring(def_pct)
+	local entries = self.can_see_cache[actor]
+	local cached = entries and entries[s]
+	if cached then return cached[1], cached[2] end
+	-- Retain the temporary entry for callbacks that inspect the cache.
+	if not entries then entries = {}; self.can_see_cache[actor] = entries end
+	entries[s] = {}
 	local res, chance = self:canSeeNoCache(actor, def, def_pct)
 	self.can_see_cache[actor][s] = {res,chance}
 
@@ -7329,7 +7365,7 @@ end
 -- The caller owns any graphical model update; logging has no such side effect.
 function _M:canSeeForPresentation(actor, def, def_pct)
 	if not actor then return false, 0 end
-	local key = tostring(def) .. "/" .. tostring(def_pct)
+	local key = def == nil and def_pct == nil and "nil/nil" or tostring(def) .. "/" .. tostring(def_pct)
 	local gameplay = self.can_see_cache and self.can_see_cache[actor]
 	local known = gameplay and gameplay[key]
 	if known then return known[1], known[2] end
@@ -7434,7 +7470,7 @@ end
 -- By default, status effects not defined in self.StatusTypes may always be applied outside of general status immunities
 -- @return true or false
 -- @return percent chance to be affected
-function _M:canBe(what, eid)
+function _M:canBe(what, eid, chance_only)
 	-- Legacy prechecks may reject full immunity, never roll partial immunity.
 	-- The application itself scales the meter once, including general immunity.
 	if Ailments.names[what] or what=="instakill" or what=="teleport" or what=="knockback" or what=="cut" or what=="disease" or what=="burn" then
@@ -7455,8 +7491,8 @@ function _M:canBe(what, eid)
 		--Note e.subtype usually contains some status flags (but is not consistent)
 		if not what then -- determine immunity solely from effect definition
 			local chance = 100
-			for typ, _ in pairs(e.subtype) do
-				local _, t_chance = self:canBe(typ)
+			for typ, _ in table.stableScalarPairs(e.subtype) do
+				local _, t_chance = self:canBe(typ, nil, true)
 				chance = chance*t_chance/100
 			end
 			return chance>0, chance
@@ -7470,7 +7506,15 @@ function _M:canBe(what, eid)
 	if not self.StatusTypesIsBad[what] and self:attr("all_bad_immune") then	
 		resist = util.bound(resist + self:attr("all_bad_immune") * 100, 0, 100)
 	end
+	if chance_only then return resist < 100, 100-resist end
 	return resist == 0 and true or rng.percent(100-resist), 100-resist
+end
+
+--- Query probability for AI forecasts without spending a combat random draw.
+-- Real applications continue to call canBe normally.
+function _M:canBeChance(what, eid)
+	local _, chance = self:canBe(what, eid, true)
+	return chance
 end
 
 -- Tells on_set_temporary_effect() what save to use for a given effect type

@@ -329,16 +329,25 @@ function _M:loadChatFormat(filepath)
 	local data = json.decode(fdata)
 
 	-- Fix chatids to ensure uniqueness
-	local chatids = {}
-	for nodeid, node in pairs(data) do
+	local chatids, reserved = {}, {}
+	for _, node in table.stableScalarPairs(data) do
+		if node.name == "chat" then reserved[node.data.chatid] = true end
+	end
+	for nodeid, node in table.stableScalarPairs(data) do
 		if node.name == "chat" then
 			local chatid = node.data.chatid
-			while chatids[node.data.chatid] do node.data.chatid = chatid..rng.range(1, 99999) end
+			if chatids[chatid] then
+				local suffix = 0
+				repeat
+					suffix = suffix + 1
+					node.data.chatid = chatid.."_duplicate_"..suffix
+				until not chatids[node.data.chatid] and not reserved[node.data.chatid]
+			end
 			chatids[node.data.chatid] = node
 		end
 	end
 
-	for nodeid, node in pairs(data) do
+	for nodeid, node in table.stableScalarPairs(data) do
 		if node.name == "chat" then
 			local answers = {}
 			local i = 1

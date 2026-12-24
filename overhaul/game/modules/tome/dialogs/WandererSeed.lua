@@ -162,15 +162,19 @@ function _M:makeWanderer()
 			if check ~= addons_md5 then error() end
 		end
 	end
-	rng.seed(seed)
-	table.sort(actor.randventurer_class_trees)
-	table.sort(actor.randventurer_generic_trees)
-	table.shuffle(actor.randventurer_class_trees)
-	table.shuffle(actor.randventurer_generic_trees)
-
+	-- Shuffle the shareable build with its own seed, then restore the exact
+	-- gameplay stream (including cached normal sample), even on an error.
+	local before = rng.getState()
+	local ok, err = pcall(function()
+		rng.seed(seed)
+		table.sort(actor.randventurer_class_trees)
+		table.sort(actor.randventurer_generic_trees)
+		table.shuffle(actor.randventurer_class_trees)
+		table.shuffle(actor.randventurer_generic_trees)
+	end)
+	rng.setState(before)
+	if not ok then error(err) end
 	actor.randventurer_seed = seed.."-"..addons_md5
-
-	rng.seed(os.time())
 
 	-- Give the starting trees
 	actor:randventurerLearn("class", true)

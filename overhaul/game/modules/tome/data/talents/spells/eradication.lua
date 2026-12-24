@@ -99,10 +99,10 @@ newTalent{
 		local tg = self:getTalentTarget(t)
 		local list = {}
 		self:projectApply(tg, self.x, self.y, Map.ACTOR, function(target, x, y)
-			list[#list+1] = {target=target, dist=core.fov.distance(target.x, target.y, boneyard.x, boneyard.y)}
+			list[#list+1] = {target=target, x=x, y=y, dist=core.fov.distance(target.x, target.y, boneyard.x, boneyard.y)}
 		end, "hostile")
 		if #list == 0 then return end
-		table.sort(list, "dist")
+		table.sortGridDistance(list)
 
 		local _, _, gs = util.findFreeGrid(boneyard.x, boneyard.y, boneyard.radius, true, {[Map.ACTOR]=true})
 		if #gs == 0 then return true end

@@ -1,0 +1,10 @@
+{
+  "overhaul/benchmarks/randboss/fixture.lua": {
+    "base_sha256": "83fbd8bf14377283e3f4cdf97d4c67af0041b7d7f5ef7033e238d6d8bfd9a59b",
+    "candidate_sha256": "37dc6edead632eb42576e01f0930c2f18ed0ae4d9599415ee262f3632078e617"
+  },
+  "overhaul/game/modules/tome/ai/improved_tactical.lua": {
+    "base_sha256": "1a435304773c2078cdcc502887027c492183512c544c2fb969f9f861a8c63e1e",
+    "candidate_sha256": "cbe37e33831e3b7f748470fbcba91804b7ac3aaead886e6d943d90387466623f"
+  }
+}

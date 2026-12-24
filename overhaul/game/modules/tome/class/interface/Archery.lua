@@ -18,9 +18,6 @@
 -- darkgod@te4.org
 
 require "engine.class"
-local Scaling = require "mod.class.combat.CombatScaling"
-local Hit = require "mod.class.combat.HitCalculator"
-local Calc = require "mod.class.combat.DamageCalculator"
 local DamageType = require "engine.DamageType"
 local Map = require "engine.Map"
 local Chat = require "engine.Chat"
@@ -298,6 +295,11 @@ end
 
 --- Archery projectile code used when the projectile projects against targets
 local function archery_projectile(tx, ty, tg, self, tmp)
+	-- Projectile callbacks are bytecode-serialized; module upvalues are
+	-- unavailable after loading an in-flight projectile.
+	local Hit = require "mod.class.combat.HitCalculator"
+	local Calc = require "mod.class.combat.DamageCalculator"
+	local Scaling = require "mod.class.combat.CombatScaling"
 	local DamageType = require "engine.DamageType"
 	local weapon, ammo = tg.archery.weapon, tg.archery.ammo
 	local talent = self:getTalentFromId(tg.talent_id)

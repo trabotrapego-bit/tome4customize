@@ -1,0 +1,22 @@
+{
+  "overhaul/src/fov/fov.c": {
+    "base_sha256": "6eda0f5a089e9da397e8128e22337daf4a75517983934733b0ed7db34f6caa0c",
+    "candidate_sha256": "b3556a15787a850f35e638a1e0a5b8fcaa79c9f9a42f65b06da143b871deaace"
+  },
+  "overhaul/src/fov.c": {
+    "base_sha256": "b9387ec711369f5d7fd71ba099b428808c10dafc838be7724543b13975a8d446",
+    "candidate_sha256": "a60a4965a33107847f68b8437f5b8c7ae293dcba6b23a1c3e3cb53b01bf4c29b"
+  },
+  "overhaul/game/modules/tome/data/damage_types.lua": {
+    "base_sha256": "54064dcddb0664e64c40f8bfe46aa75cd3dde1c5b08543c0adb6fe6dd1acdbc2",
+    "candidate_sha256": "0a9b5c638ab361e15dafea2d689a1bd129536acfe694e3ef8388d571ddf3f753"
+  },
+  "overhaul/game/engines/default/engine/Map.lua": {
+    "base_sha256": "c822443904c0bcd844d643f41e9fc29ae1af6ecb098d862136deba40331bd50e",
+    "candidate_sha256": "54f3f9e554208415d9de1e204b2be4aa5baad6caa8a0aed5e806dfbc035316f5"
+  },
+  "overhaul/benchmarks/randboss/logic_checks.lua": {
+    "base_sha256": "d6fa751dd17389628e22375b6407b5121f9b612117e503944aa527909ecb07b8",
+    "candidate_sha256": "fb33c50ca2cd67213f35985210ee5c8915a128dfc5664a12576b0e836f9167d8"
+  }
+}

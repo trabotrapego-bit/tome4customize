@@ -117,10 +117,15 @@ def main():
     p.add_argument("--ticks",type=int,default=30)
     p.add_argument("--checker-check",action="store_true",help="checker-only validation before fixture timing")
     p.add_argument("--talent-query-audit",action="store_true",help="count tactical preavailability getter queries")
+    p.add_argument("--map-identity-probe", choices=("save","reload"), help="isolated actual disk save and reload of equal-looking distinct map effects")
     p.add_argument("--meteor-check", action="store_true", help="isolated Anomaly Meteor action/removal regression on a disposable fixture clone")
+    p.add_argument("--determinism-checks",action="store_true",help="resource boundary and metadata checks")
+    p.add_argument("--save-at",type=int,default=0,help="write real checkpoint at this simulation tick")
+    p.add_argument("--save-boundary",action="store_true",help="defer checkpoint until the existing tick-end queue has finished")
     p.add_argument("--presentation-checks",action="store_true",help="verify sound/visual RNG isolation and grid target order before restoring fixture")
     p.add_argument("--state-audit-from",type=int,default=0,help="canonical combat state and targeted sanctity/ailment diagnostics")
     p.add_argument("--rng-audit-from",type=int,default=0,help="trace Lua-visible RNG from given logic tick (diagnostic only)")
+    p.add_argument("--rng-audit-through",type=int,default=0,help="stop RNG journal after this logic tick (0=no limit)")
     p.add_argument("--trace-every-step",action="store_true",help="fingerprint every tick outside the timed loop")
     p.add_argument("--logic-checks",action="store_true",help="run isolated geometry and reaction checks before fixture timing")
     p.add_argument("--legacy-logic",action="store_true",help="disable candidate Lua logic fast paths")
@@ -239,10 +244,15 @@ def main():
         platform_clone(clone)
         settings(clone,density)
         assert hashes(clone)==expected,"fixture clone changed"
-        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_ticks={a.ticks};randboss_fixture_meteor_check={str(a.meteor_check).lower()};randboss_fixture_rng_audit={a.rng_audit_from};randboss_fixture_state_audit={a.state_audit_from};randboss_fixture_presentation_checks={str(a.presentation_checks).lower()};randboss_fixture_talent_query_audit={str(a.talent_query_audit).lower()};randboss_fixture_profile={str(a.profile or a.deep or a.projection_audit).lower()};randboss_fixture_render_profile={str(a.render_profile).lower()};randboss_fixture_render_checks={str(a.render_checks).lower()};randboss_fixture_render_cpu={str(a.render_cpu).lower()};randboss_fixture_deep={str(a.deep).lower()};randboss_fixture_projection_audit={str(a.projection_audit).lower()};randboss_fixture_legacy_projection={str(a.legacy_projection).lower()};randboss_fixture_projection_checks={str(a.projection_checks).lower()};randboss_fixture_logic_checks={str(a.logic_checks).lower()};randboss_fixture_checker_check={str(a.checker_check).lower()};randboss_fixture_trace_every_step={str(a.trace_every_step).lower()};randboss_fixture_legacy_logic={str(a.legacy_logic).lower()};randboss_fixture_quiet={str(a.quiet_debug).lower()};randboss_fixture_visual={str(a.visual_check).lower()};randboss_fixture_fullview={str(not a.saved_view).lower()}"]
+        flags=[f"-Erandboss_fixture_resume=true;randboss_fixture_map_identity_save={str(a.map_identity_probe=='save').lower()};randboss_fixture_map_identity_reload={str(a.map_identity_probe=='reload').lower()};randboss_fixture_ticks={a.ticks};randboss_fixture_meteor_check={str(a.meteor_check).lower()};randboss_fixture_rng_audit={a.rng_audit_from};randboss_fixture_rng_audit_through={a.rng_audit_through};randboss_fixture_state_audit={a.state_audit_from};randboss_fixture_determinism_checks={str(a.determinism_checks).lower()};randboss_fixture_save_at={a.save_at};randboss_fixture_save_boundary={str(a.save_boundary).lower()};randboss_fixture_presentation_checks={str(a.presentation_checks).lower()};randboss_fixture_talent_query_audit={str(a.talent_query_audit).lower()};randboss_fixture_profile={str(a.profile or a.deep or a.projection_audit).lower()};randboss_fixture_render_profile={str(a.render_profile).lower()};randboss_fixture_render_checks={str(a.render_checks).lower()};randboss_fixture_render_cpu={str(a.render_cpu).lower()};randboss_fixture_deep={str(a.deep).lower()};randboss_fixture_projection_audit={str(a.projection_audit).lower()};randboss_fixture_legacy_projection={str(a.legacy_projection).lower()};randboss_fixture_projection_checks={str(a.projection_checks).lower()};randboss_fixture_logic_checks={str(a.logic_checks).lower()};randboss_fixture_checker_check={str(a.checker_check).lower()};randboss_fixture_trace_every_step={str(a.trace_every_step).lower()};randboss_fixture_legacy_logic={str(a.legacy_logic).lower()};randboss_fixture_quiet={str(a.quiet_debug).lower()};randboss_fixture_visual={str(a.visual_check).lower()};randboss_fixture_fullview={str(not a.saved_view).lower()}"]
         render_mode=a.render_modes[i] if a.render_modes else None
         range_mode=a.range_modes[i] if a.range_modes else None
         rows=game(target,folder,flags,a.timeout,render_mode,range_mode)
+        if a.map_identity_probe:
+            kind="MAP_IDENTITY_PROBE_"+a.map_identity_probe.upper()
+            assert any(row[0]==kind for row in rows),kind+" missing"
+            assert hashes(home)==expected,"source fixture modified"
+            return
         if a.meteor_check:
             assert any(row[0]=="METEOR_LOGIC_CHECK" for row in rows), "meteor action/removal check missing"
             assert hashes(home)==expected, "source fixture modified"

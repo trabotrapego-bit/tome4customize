@@ -1,0 +1,67 @@
+{
+  "full120_exact_v17": true,
+  "full120_survivors": 400,
+  "exact_reload_prefix": [
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69
+  ],
+  "first_divergent_tick": 70,
+  "first_divergence_rng_equal": true,
+  "rng_calls_tick62_equal": 5535,
+  "reload_finished_ticks": 60,
+  "reload_final_survivors": 400,
+  "reference_tick70": [
+    "70",
+    "a922059d61af39758d4166d5433fa6a9",
+    "44bfdcf7f0474e5490c4bc5b7d622da3",
+    "400",
+    "476",
+    "722",
+    "132"
+  ],
+  "reload_tick70": [
+    "10",
+    "c51737b45e08af9ba5da78bf0885a079",
+    "44bfdcf7f0474e5490c4bc5b7d622da3",
+    "400",
+    "476",
+    "722",
+    "133"
+  ],
+  "timings": {
+    "100": {
+      "ticks": 120,
+      "wall_ms": 180579.821834,
+      "logic_ms": 104839.180426,
+      "display_ms": 76724.230031,
+      "frames": 122,
+      "trace_overhead_ms": 4503.522028,
+      "fps": 0.6756015083022391
+    },
+    "25": {
+      "ticks": 120,
+      "wall_ms": 141692.011327,
+      "logic_ms": 84606.34716,
+      "display_ms": 56755.116137,
+      "frames": 120,
+      "trace_overhead_ms": 6169.129562,
+      "fps": 0.8469073088606338
+    },
+    "reload": {
+      "ticks": 60,
+      "wall_ms": 68287.539351,
+      "logic_ms": 32599.691455,
+      "display_ms": 35500.8479,
+      "frames": 60,
+      "trace_overhead_ms": 2122.611967,
+      "fps": 0.8786376046089199
+    }
+  }
+}

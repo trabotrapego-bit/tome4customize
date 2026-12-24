@@ -1,0 +1,30 @@
+{
+  "overhaul/benchmarks/randboss/fixture.lua": {
+    "base_sha256": "0d18e2d19f5c40cf045e67111e29335979afa8a56ec9c854df465ac6d8f22a16",
+    "candidate_sha256": "83fbd8bf14377283e3f4cdf97d4c67af0041b7d7f5ef7033e238d6d8bfd9a59b"
+  },
+  "overhaul/benchmarks/randboss/rng_audit.lua": {
+    "base_sha256": "805062044e96a8168807cc719827e8dbd54151bcf80965fcb645775e178cd87c",
+    "candidate_sha256": "3c70062b23be9911b075b351f107fffb72feb0a2658e80fd0f0833e1d276c37d"
+  },
+  "overhaul/benchmarks/randboss/run_fixture.py": {
+    "base_sha256": "36fad0ad9900afc82ce2bdc3b8106499dda56e480c9561d72a96b1465accccd5",
+    "candidate_sha256": "ce75db6edf5d4acd1999db93a3c5a67c764aa7e83577e0fca4dce8b103e0abf0"
+  },
+  "overhaul/game/engines/default/engine/Savefile.lua": {
+    "base_sha256": "fd2069add2e8c22b26f334797e648f9a7f9b4f91c89921aed78e741cf018e830",
+    "candidate_sha256": "ff0c9ab172ae8576fef7cd3b2bba336525b32a82c1c2ef3b1fd3c80d94725acf"
+  },
+  "overhaul/game/engines/default/engine/class.lua": {
+    "base_sha256": "e65f81d273090e02c29855d1d5b0b0452878399f7d6a8bd024ef3ec6fc498928",
+    "candidate_sha256": "dd69518b12e9307ec59648236cdc987c4deeb8d81326067ebcf4384e1170d976"
+  },
+  "overhaul/game/engines/default/engine/interface/ActorAI.lua": {
+    "base_sha256": "8e6b03cbb62f7f262c67ee3b2443c9f5b4ee99bf71fdb8b57c282778c9fd240c",
+    "candidate_sha256": "ff9f45115538e22392acffa04aa6c26e850a8fb62f25bd8403317af22297f64e"
+  },
+  "overhaul/game/modules/tome/class/Actor.lua": {
+    "base_sha256": "f7004718ec78a7aff753660c30c45e53373a6c744eec9b8094efcf6379bac289",
+    "candidate_sha256": "f4cbca20b7e1004e12cda8973c7d1a53a73c2d0c7ec02c6f02780f5b102f22c8"
+  }
+}

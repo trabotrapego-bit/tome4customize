@@ -115,21 +115,26 @@ end
 -- Canonical scalar-key order for random draws over dictionaries. Do not
 -- use tostring(table) or a runtime entity UID to assign random draws.
 function table.stableScalarKeys(t, ignore)
-	local keys, scalar = {}, true
+	local keys, scalar, keytype, homogeneous = {}, true, nil, true
 	for k in pairs(t) do
 		if not ignore or not ignore[k] then
 			keys[#keys+1] = k
 			local ty = type(k)
+			if keytype == nil then keytype = ty elseif keytype ~= ty then homogeneous = false end
 			if ty ~= "string" and ty ~= "number" and ty ~= "boolean" then scalar = false end
 		end
 	end
 	if scalar and #keys > 1 then
+		if homogeneous and (keytype == "number" or keytype == "string") then
+			table.sort(keys)
+		else
 		table.sort(keys, function(a, b)
 			local ta, tb = type(a), type(b)
 			if ta ~= tb then return ta < tb end
 			if ta == "boolean" then return a == false and b == true end
 			return a < b
 		end)
+		end
 	end
 	-- Legacy addon compatibility: object-key lotteries need an explicit
 	-- domain order (grid/party/level). Callers can inspect the second result.

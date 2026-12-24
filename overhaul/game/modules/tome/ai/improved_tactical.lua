@@ -178,7 +178,7 @@ During its processing, the AI gathers some statistics about SELF's talents and t
 		actions: total number of actions taken in the current fight
 		attacks: total number of attacks performed in the current fight
 
-	talent_stats (SELF.ai_state_volatile._talent_stats, updated every 100 game turns -- every 10 actions, usually):
+	talent_stats (SELF.ai_state._talent_stats, updated every 100 game turns -- every 10 actions, usually):
 		talent_count: number of non-passive talents known
 		is_attack: list of talents fulfilling the ATTACK, ATTACKAREA, or ATTACKALL TACTICs
 		attack_count: number of talents considered to be attacks
@@ -383,11 +383,14 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 	local self_compassion = (self.ai_state.self_compassion == false and 0) or self.ai_state.self_compassion or 5
 	local ally_compassion = (self.ai_state.ally_compassion == false and 0) or self.ai_state.ally_compassion or 1
 
-	-- update talent stats every 100 game turns (accounts for actors (i.e. party members) learning new talents)
-	local update_stats = not self.ai_state_volatile._talent_stats or (self.ai_state_volatile._talent_stats.last_update or 0) + 100 < game.turn and next(t_list)
+	-- These sampled, numeric/boolean talent statistics directly affect choices
+	-- between recalculations. Preserve their age and contents across a save/load;
+	-- do not persist the transient actions, wants or arbitrary tactic functions.
+	local talent_stats = self.ai_state._talent_stats or self.ai_state_volatile._talent_stats
+	local update_stats = not talent_stats or (talent_stats.last_update or 0) + 100 < game.turn and next(t_list)
 
 	if update_stats then
-		self.ai_state_volatile._talent_stats = {last_update=game.turn, combat_only={},
+		talent_stats = {last_update=game.turn, combat_only={},
 			talent_count=0,
 			attack_ranges={},
 			attack_desired_range = self.ai_tactic.safe_range or 1, -- default
@@ -396,7 +399,8 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 		update_stats = next(t_list)
 		--print("[tactical AI] updating talent stats for", self.name, self.uid)
 	end
-	local talent_stats = self.ai_state_volatile._talent_stats
+	self.ai_state._talent_stats = talent_stats
+	self.ai_state_volatile._talent_stats = talent_stats -- backwards compatibility for readers
 	
 	-- keep track of the current fight (reset if no hostile target)
 	self.ai_state._fight_data = self.ai_state._fight_data or {actions=0, attacks=0}
@@ -424,15 +428,20 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 				local depleted = 0
 				local val, regen = self[res_def.getFunction](self)
 				local min, max = (self[res_def.getMinFunction](self) or 0), (self[res_def.getMaxFunction](self) or 100)
-				if res_def.invert_values and max then
+				if max <= min then
+					-- A disabled/empty pool cannot be replenished.
+					depleted = 0
+				elseif res_def.invert_values and max then
 					regen = math.min(0, self[res_def.regen_prop])/self.global_speed
 					depleted = 1-(max+regen-val)/(max-min)
 				elseif not res_def.invert_values and min then
 					regen = math.max(0, self[res_def.regen_prop])/self.global_speed
 					depleted = 1-(val+regen-min)/(max-min)
 				end
-				-- adjust depletion rate, de-emphasizing lower depletion levels, modified by global speed
-				depleted = depleted/math.max(0.001, 1-depleted)*self.global_speed
+				-- Predicted regeneration can overshoot the resource cap. Clamp before
+				-- combatLimit raises the depletion to a fractional power: a negative
+				-- input becomes NaN, whose comparison/min/max is JIT-dependent.
+				depleted = self:aiBoundDepletion(depleted, self.global_speed)
 				-- want vs % of self.AI_RESOURCE_LEVEL_TRIGGER (global_speed 1): 0.1@100%, 2.0@35%, 5.4@10%, 9.9@0%
 				want[res_def.short_name] = math.max(0, self:combatLimit(depleted, 10, 0.1,  dep_low, 2, dep_high))
 				if log_detail > 2 then print("\t--- checking resource", res_def.name, self[res_def.short_name], self[res_def.minname], self[res_def.maxname], "std. want:", want[res_def.short_name]) end
@@ -445,9 +454,9 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 	if ammo then
 		-- want depends on how much ammo has been used and maximum ammo capacity
 		-- reloading is more aggressive with a smaller quiver
-		local used = (ammo.combat.capacity - ammo.combat.shots_left)/ammo.combat.capacity
+		local used = ammo.combat.capacity > 0 and util.bound((ammo.combat.capacity - ammo.combat.shots_left)/ammo.combat.capacity, 0, 1) or 0
 		used = used/math.max(0.001, 1-used) -- modified depletion
-		want.ammo = 10*(used/(used + ammo.combat.capacity/10))^2
+		want.ammo = ammo.combat.capacity > 0 and 10*(used/(used + ammo.combat.capacity/10))^2 or 0
 		-- for a 20 shot quiver, want vs shots left: 0@20, 0.20@15, 1.11@10, 3.60@5, 10.0@0
 	end
 	
@@ -463,9 +472,9 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 		life_range = math.min(life_range/(1 - ratio), life_range + self:getMaxPsi())
 		effect_life = math.min(effect_life/(1 - ratio), effect_life + self:getPsi())
 		-- psi deficit is exaggerated to promote pre-emptive healing (for clarity/solipsism)
-		life = (((self:getPsi() + psi_regen)/self:getMaxPsi())^2 * ratio + (self.life + life_regen- self.die_at)/(self.max_life-self.die_at)*(1-ratio))
+		life = (self:aiBoundFraction(self:getPsi() + psi_regen, self:getMaxPsi())^2 * ratio + self:aiBoundFraction(self.life + life_regen- self.die_at, self.max_life-self.die_at)*(1-ratio))
 	else
-		life = (effect_life + life_regen)/life_range
+		life = self:aiBoundFraction(effect_life + life_regen, life_range)
 	end
 	
 	life = (1 - life)/(math.max(.001, life)) --convert to modified life loss
@@ -482,7 +491,7 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 	--== PROTECT ==--
 	-- like LIFE but for SELF's summoner
 	if self.summoner then
-		local life = math.max(0, self.summoner.life)/(self.summoner.max_life - self.summoner.die_at/2)
+		local life = self:aiBoundFraction(self.summoner.life, self.summoner.max_life - self.summoner.die_at/2)
 		life = (1 - life)/(math.max(.001, life)) -- modified life loss
 		want.protect = 10*(life*ally_compassion/(life*ally_compassion + 2.5))^2
 	end
@@ -806,7 +815,7 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 			-- don't waste time disabling a foe that is about to be killed (based on target life vs self life range)
 			-- factor in attack rate (a rough measure of engagement with the target and how hard it is to kill)
 			-- if the fight has been going for a while (with significant attack rate), disabling the opponent is more useful since bad status effects are more likely to run their course
-			local duration_factor = (aitarget_life/life_range)^.5*(fight_data.attacks + fight_data.actions + 1.5)/(1.5*fight_data.actions + 1) -- for equal life, = 1.5 initially and (long term) ~1.0 for a 50% attack rate, ~0.67 to ~1.33 for 0% to 100% attack rate
+			local duration_factor = (life_range > 0 and math.max(0, aitarget_life)/life_range or 0)^.5*(fight_data.attacks + fight_data.actions + 1.5)/(1.5*fight_data.actions + 1) -- for equal life, = 1.5 initially and (long term) ~1.0 for a 50% attack rate, ~0.67 to ~1.33 for 0% to 100% attack rate
 			-- treat disabling the target as a useful way of self preservation or to buy time to recover from detrimental status effects
 			local disable_factor = 0.3*want.life + 0.2*(want.cure or 0) + 1.5*duration_factor
 			want.disable = 10*disable_factor/(disable_factor + 6)
@@ -925,7 +934,7 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 		return
 	else  -- at least one useful action available, evaluate tactical "wants" corresponding to available actions
 		--==ADDITIONAL TACTICS ==--
-		for swant, sw_value in pairs(self.AI_TACTICS_WANTS) do
+		for swant, sw_value in table.stableScalarPairs(self.AI_TACTICS_WANTS) do
 			if self.AI_TACTICS[swant] then
 				if log_detail > 0 then print("[use_tactical AI] Evaluating want for additional TACTIC:", swant, sw_value) end
 				want[swant] = util.getval(sw_value, self, want, actions, avail) or 0
@@ -1043,6 +1052,14 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 					
 				end
 				if log_detail > 0 then print(("%3d: %-40s =%+6.2f[x%-5.2fx%5.2f x%0.2f] (%s)"):format(k, action.tid and " tid:"..action.tid or action.ai and "  ai:"..action.ai or "no action", action.score, action.lvl_adjust, 1/speed, action.mult, action.desc)) end
+				if __module_extra_info and __module_extra_info.randboss_fixture_determinism_checks and
+					not (action.score==action.score and action.score<math.huge and action.score>-math.huge) then
+					local parts={}
+					for key,value in table.stableScalarPairs(action.tacts) do parts[#parts+1]=key..":"..tostring(value).."/"..tostring(want[key]) end
+					print("V16_NONFINITE_SCORE",game.turn,self.name,action.tid or action.ai,action.score,table.concat(parts,";"))
+					core.game.exit_engine()
+					return
+				end
 				-- update the best action
 				if action.score > best_score then sel, best_score = k, action.score end
 			end

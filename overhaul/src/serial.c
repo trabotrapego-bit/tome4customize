@@ -18,6 +18,8 @@
     Nicolas Casalini "DarkGod"
     darkgod@te4.org
 */
+#include <math.h>
+#include <stdio.h>
 #include "display.h"
 #include "lua.h"
 #include "lauxlib.h"
@@ -376,11 +378,22 @@ static void tbl_basic_serialize(lua_State *L, serial_type *s, int type, int idx)
 		if (lua_toboolean(L, idx)) { writeTblFixed(s, "true", 4); }
 		else { writeTblFixed(s, "false", 5); }
 	} else if (type == LUA_TNUMBER) {
-		lua_pushvalue(L, idx);
-		size_t len;
-		const char *n = lua_tolstring(L, -1, &len);
-		writeTblFixed(s, n, len);
-		lua_pop(L, 1);
+		/* LuaJIT tostring formats numbers with only 14 significant digits.
+		 * Saving a running battle must round-trip the actual IEEE double,
+		 * including fractional life, energy and numeric keys. */
+		double value = (double)lua_tonumber(L, idx);
+		if (isnan(value)) { writeTblFixed(s, "(0/0)", 5); }
+		else if (isinf(value)) {
+			if (value < 0) writeTblFixed(s, "(-1/0)", 6);
+			else writeTblFixed(s, "(1/0)", 5);
+		} else if (value == 0.0 && signbit(value)) {
+			writeTblFixed(s, "-0.0", 4);
+		} else {
+			char n[64];
+			int len = snprintf(n, sizeof(n), "%.17g", value);
+			if (len > 0 && (size_t)len < sizeof(n)) writeTblFixed(s, n, (size_t)len);
+			else luaL_error(L, "unable to serialize Lua number");
+		}
 	} else if (type == LUA_TSTRING) {
 		size_t len;
 		const char *str = lua_tolstring(L, idx, &len);

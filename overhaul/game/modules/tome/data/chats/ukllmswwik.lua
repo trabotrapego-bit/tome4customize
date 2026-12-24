@@ -75,12 +75,17 @@ newChat{ id="welcome",
 	}
 }
 
+local plea_result
 newChat{ id="slasul_friend",
 	text = _t[[#LIGHT_GREEN#*@npcname@ roars!*#WHITE# You listen to the lies of this mad naga!
 You are corrupted! TAINTED!]],
 	answers = {
 		{_t"[attack]", action=attack(_t"DO NOT MEDDLE IN THE AFFAIRS OF DRAGONS!")},
-		{_t"#LIGHT_GREEN#*Shake your head.*#LAST#He swayed my mind! Please, I am not your enemy.", jump="last_chance", cond=function(npc, player) return rng.percent(30 + player:getLck()) end},
+		{_t"#LIGHT_GREEN#*Shake your head.*#LAST#He swayed my mind! Please, I am not your enemy.", jump="last_chance", cond=function(npc, player)
+			-- Chat UI checks conditions more than once per displayed node.
+			if plea_result == nil then plea_result = rng.percent(30 + player:getLck()) end
+			return plea_result
+		end},
 	}
 }
 

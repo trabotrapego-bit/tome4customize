@@ -2843,7 +2843,7 @@ end
 
 function _M:saveVersion(token)
 	if token == "new" then
-		token = util.uuid()
+		repeat token = util.metadataUUID() until not self.__savefile_version_tokens[token]
 		self.__savefile_version_tokens[token] = true
 		return token
 	end

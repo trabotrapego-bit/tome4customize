@@ -41,6 +41,21 @@ function _M:init(...)
 	ActorAI.init(self, ...)
 end
 
+--- Clamp only the domain of the AI prediction, not actor resources or damage.
+-- Comparisons use explicit finite-domain branches before fractional powers.
+function _M:aiBoundFraction(value, capacity)
+	if not (capacity > 0) then return 1 end
+	if not (value > 0) then return 0 end
+	if value >= capacity then return 1 end
+	return value / capacity
+end
+
+function _M:aiBoundDepletion(depleted, speed)
+	if not (depleted > 0) or not (speed > 0) then return 0 end
+	if depleted > 1 then depleted = 1 end
+	return depleted/math.max(0.001, 1-depleted)*speed
+end
+
 --- Overloaded to force certain NPC's to use the new AI's
 --- Run an AI for an actor
 -- @param ai the name of the ai to run
@@ -1222,7 +1237,7 @@ function _M:aiTacticEffectValues(targets, effect_type, effect_wt, t, selffire, f
 					res = util.bound(res > 0 and res * (100 - pen) / 100 or res, -100, 100) + act:combatGetAffinity(effect_type)
 					if log_detail > 2 then print("\t\t_DamageType Modifiers:", effect_type, "pen, res, aff=", pen, res, act:combatGetAffinity(effect_type)) end
 				else
-					_, status_chance = act:canBe(effect_type) --Status immunity
+					status_chance = act:canBeChance(effect_type) --Status immunity
 					if log_detail > 2 then print("\t\t--- status_chance", effect_type, status_chance) end
 					res = 100 - status_chance
 				end
@@ -1230,7 +1245,7 @@ function _M:aiTacticEffectValues(targets, effect_type, effect_wt, t, selffire, f
 				if type(effect_wt) == "table" then -- sum the list of statuses and weights that can affect the actor
 					local weight = 0
 					for status, wt in table.stableScalarPairs(effect_wt) do
-						_, status_chance = act:canBe(status) --Status immunity
+						status_chance = act:canBeChance(status) --Status immunity
 						if log_detail > 2 then print("\t\t--- status_chance", effect_type, status, status_chance) end
 						weight = weight + wt*status_chance/100
 					end
@@ -1626,14 +1641,14 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 										if log_detail > 2 then print("\t\t_DamageType Modifiers:", effect_type, "inc, pen, res, aff=", inc, pen, res, act:combatGetAffinity(effect_type)) end
 										res = util.bound(res > 0 and res * (100 - pen) / 100 or res, -100, 100) + act:combatGetAffinity(effect_type)
 									else -- calculate status immunity
-										_, status_chance = act:canBe(effect_type) --Status immunity
+										status_chance = act:canBeChance(effect_type) --Status immunity
 										if log_detail > 2 then print("\t\t--- status_chance", effect_type, status_chance) end
 										res = 100 - status_chance or 0
 									end
 									if type(effect_wt) == "table" then -- sum the list of statuses and weights that can affect the actor
 										local e_wt = 0
 										for status, wt in table.stableScalarPairs(effect_wt) do
-											_, status_chance = act:canBe(status) --Status immunity
+											status_chance = act:canBeChance(status) --Status immunity
 											e_wt = e_wt + wt*(status_chance or 0)/100
 											if log_detail > 3 then print("\t\t__status_chance", effect_type, status, status_chance) end
 										end

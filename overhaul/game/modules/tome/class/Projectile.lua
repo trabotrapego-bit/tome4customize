@@ -29,6 +29,20 @@ function _M:init(t, no_default)
 	engine.Projectile.init(self, t, no_default)
 end
 
+-- Repair already-saved vanilla archery callbacks whose local module
+-- upvalues were lost when the legacy serializer dumped the function.
+-- Only rebind the canonical archery callback; leave custom addon projectors.
+function _M:loaded()
+	engine.Projectile.loaded(self)
+	local def = self.project and self.project.def
+	if def and def.tg and def.tg.archery and type(def.damtype) == "function" then
+		local info = debug.getinfo(def.damtype, "S")
+		if info and info.source and info.source:match("mod/class/interface/Archery%.lua$") then
+			def.damtype = require("mod.class.interface.Archery").archery_projectile
+		end
+	end
+end
+
 --- Moves a projectile on the map
 -- We override it to allow for movement animations
 function _M:move(x, y, force)

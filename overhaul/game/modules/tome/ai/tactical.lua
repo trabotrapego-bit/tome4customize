@@ -132,13 +132,13 @@ newAI("use_tactical", function(self)
 					end)
 				end
 				-- Evaluate the tactical weights and weight functions
-				for tact, val in pairs(tactical) do
+				for tact, val in table.stableScalarPairs(tactical) do
 					if type(val) == "function" then val = val(self, t, aitarget, tact) or 0 end
 					-- Handle damage_types and resistances
 					local nb_foes_hit, nb_allies_hit, nb_self_hit = 0, 0, 0
 					if log_detail > 1 then print("---evaluating tactic:", tact, val) table.print(val, "---\t") end
 					if type(val) == "table" then
-						for damtype, damweight in pairs(val) do
+						for damtype, damweight in table.stableScalarPairs(val) do
 							local nb_f, nb_s, nb_a = 0, 0, 0
 							-- check for special damtypes
 							local special = type(damtype) == "function" and damtype or ActorAI.aiSubstDamtypes[damtype]
@@ -195,7 +195,7 @@ newAI("use_tactical", function(self)
 				end -- end main tactic loop
 				if self_tactics then -- limited support for self_tactics (functions and numerical values only)
 					if log_detail > 1 then print("[use_tactical AI] processing self_tactics for", tid, self_tactics) table.print(self_tactics, "---\t") end
-					for tact, val in pairs(self_tactics) do
+					for tact, val in table.stableScalarPairs(self_tactics) do
 						if type(val) == "function" then	val = val(self, t, self) end
 						if log_detail > 2 then print("---(self)tactic", tact, "effective (self)affect:", val) end
 						if type(val) == "number" and val > 0 then
@@ -362,14 +362,14 @@ newAI("use_tactical", function(self)
 
 		-- Need defence
 		if avail.defend and need_heal and nb_foes_seen > 0 then
-			table.sort(avail.defend, function(a,b) return a.val > b.val end)
+			table.sort(avail.defend, function(a,b) return a.val == b.val and a.tid < b.tid or a.val > b.val end)
 			want.defend = 1 + need_heal / 2 + nb_foes_seen * 0.5
 		end
 
 		-- Need cure (remove detrimental effects)
 		if avail.cure then
 			local nb_detrimental_effs = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				if (p.dur or 0) > 1 then
 					local e = self.tempeffect_def[eff_id]
 					if e.status == "detrimental" then
@@ -378,24 +378,24 @@ newAI("use_tactical", function(self)
 				end
 			end
 			if nb_detrimental_effs > 0 then
-				table.sort(avail.cure, function(a,b) return a.val > b.val end)
+				table.sort(avail.cure, function(a,b) return a.val == b.val and a.tid < b.tid or a.val > b.val end)
 				want.cure = nb_detrimental_effs + avail.cure[1].val
 			end
 		end
 		-- Attacks
 		if avail.attack and aitarget then
 			-- Use the foe/ally ratio from the best attack talent
-			table.sort(avail.attack, function(a,b) return a.val > b.val end)
+			table.sort(avail.attack, function(a,b) return a.val == b.val and a.tid < b.tid or a.val > b.val end)
 			want.attack = avail.attack[1].val
 		end
 		if avail.disable and aitarget then
 			-- Use the foe/ally ratio from the best disable talent
-			table.sort(avail.disable, function(a,b) return a.val > b.val end)
+			table.sort(avail.disable, function(a,b) return a.val == b.val and a.tid < b.tid or a.val > b.val end)
 			want.disable = (want.attack or 0) + avail.disable[1].val
 		end
 		if avail.attackarea and aitarget then
 			-- Use the foe/ally ratio from the best attackarea talent
-			table.sort(avail.attackarea, function(a,b) return a.val > b.val end)
+			table.sort(avail.attackarea, function(a,b) return a.val == b.val and a.tid < b.tid or a.val > b.val end)
 			want.attackarea = avail.attackarea[1].val
 		end
 
@@ -417,7 +417,7 @@ newAI("use_tactical", function(self)
 			print("========== Final Tactical AI report for", self.uid, self.name, "==========") 
 		end
 		local res = {}
-		for k, v in pairs(want) do
+		for k, v in table.stableScalarPairs(want) do
 			if v > 0 then
 				-- Randomize and multiply by the ai_tactic weights (if any)
 				v = (v + v + rng.float(0, 0.9)) * (self.ai_tactic[k] or 1)
@@ -428,12 +428,12 @@ newAI("use_tactical", function(self)
 			end
 		end
 		if #res == 0 then return end
-		table.sort(res, function(a,b) return a[2] > b[2] end)
+		table.sort(res, function(a,b) return a[2] == b[2] and a[1] < b[1] or a[2] > b[2] end)
 		local selected_talents = avail[res[1][1]]
 --print("selected talent parameters:")
 --table.print(selected_talents, "--")
 		if selected_talents then
-			table.sort(selected_talents, function(a,b) return a.val > b.val end)
+			table.sort(selected_talents, function(a,b) return a.val == b.val and a.tid < b.tid or a.val > b.val end)
 			local tid = selected_talents[1].tid
 			print("[use_tactical AI] == Tactical choice ==", self.uid, self.name, res[1][1], tid)
 			self.ai_state.tactic = res[1][1]

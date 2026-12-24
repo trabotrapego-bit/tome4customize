@@ -1,0 +1,85 @@
+{
+  "validated": true,
+  "old_first_state_difference": 49,
+  "old_rng_states_identical": true,
+  "full_density_trace_equal": true,
+  "full_trace_rows": 121,
+  "physical_reload_ticks_equal": 60,
+  "checkpoint_boundary": [
+    "60",
+    "ce2515854c3a96edca249be58651dd1f",
+    "aac1467a2fa4e00acff713ba34ffb4e2"
+  ],
+  "checkpoint_field_counts": [
+    [
+      "actors",
+      "400",
+      "400",
+      "0"
+    ],
+    [
+      "order",
+      "472",
+      "472",
+      "0"
+    ],
+    [
+      "extras",
+      "400",
+      "400",
+      "0"
+    ],
+    [
+      "projectiles",
+      "45",
+      "45",
+      "0"
+    ],
+    [
+      "effects",
+      "133",
+      "133",
+      "0"
+    ]
+  ],
+  "exact_rng_calls_tick78": 2435,
+  "all_bosses_survived": 400,
+  "final": [
+    "120",
+    "8a2d20b68bb73860cc076727769ea481",
+    "6879c78ebeb328822e27495f3dae3f40",
+    "400",
+    "455",
+    "160",
+    "79"
+  ],
+  "timings": {
+    "100": {
+      "ticks": 120,
+      "wall_ms": 173456.770818,
+      "logic_ms": 97786.626885,
+      "display_ms": 76717.717562,
+      "frames": 122,
+      "trace_overhead_ms": 5276.622494,
+      "fps": 0.703345274010715
+    },
+    "25": {
+      "ticks": 120,
+      "wall_ms": 143232.835424,
+      "logic_ms": 86360.129474,
+      "display_ms": 56497.76675,
+      "frames": 120,
+      "trace_overhead_ms": 5030.75361,
+      "fps": 0.8377967219930695
+    },
+    "reload60": {
+      "ticks": 60,
+      "wall_ms": 67280.036019,
+      "logic_ms": 32165.506472,
+      "display_ms": 34940.592963,
+      "frames": 60,
+      "trace_overhead_ms": 2747.592236,
+      "fps": 0.8917950041384622
+    }
+  }
+}

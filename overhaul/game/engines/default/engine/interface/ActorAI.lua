@@ -343,7 +343,10 @@ function _M:aiTalentTargets(t, aitarget, tg, all_targets, ax, ay)
 			end
 			selffire = typ.selffire and (type(typ.selffire) == "number" and typ.selffire or 100) or 0
 			friendlyfire = typ.friendlyfire and (type(typ.friendlyfire) == "number" and typ.friendlyfire or 100) or 0
-			if all_targets then	typ.selffire, typ.friendlyfire = 100, 100 end
+			-- Prediction enumerates every possible target; the original probabilities
+			-- are returned separately for weighting. A numeric 100 would roll RNG
+			-- in ActorProject even though inclusion is guaranteed.
+			if all_targets then typ.selffire, typ.friendlyfire = true, true end
 			targets = {}
 			if ax and ay then
 				self:project(typ, ax, ay, function(px, py)

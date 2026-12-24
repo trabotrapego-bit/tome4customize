@@ -2384,6 +2384,7 @@ void hex_fov_create_los_line(fov_settings_type *settings, void *map, void *sourc
 
     line->t = 0;
     line->is_blocked = false;
+    line->block_t = 0; /* initialized even for wholly open and zero-length lines */
     line->start_at_end = start_at_end;
     line->source_x = SQRT_3_2 * (float)source_x + SQRT_3_4;
     line->source_y = 0.5f + (float)source_y + 0.5f*(float)(source_x & 1);
@@ -2485,6 +2486,7 @@ void fov_create_los_line(fov_settings_type *settings, void *map, void *source, f
     line->source_y = source_y;
     line->t = 0;
     line->is_blocked = false;
+    line->block_t = 0; /* initialized even for wholly open and zero-length lines */
     line->start_at_end = start_at_end;
 
     if (source_x == dest_x)

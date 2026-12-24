@@ -99,13 +99,13 @@ function _M:cleanActor(actor)
 	game:chronoCancel()
 
 	-- Go through all spell effects
-	for eff_id, p in pairs(actor.tmp) do
+	for eff_id, p in table.stableScalarPairs(actor.tmp) do
 		local e = actor.tempeffect_def[eff_id]
 		effs[#effs+1] = {"effect", eff_id}
 	end
 
 	-- Go through all sustained spells
-	for tid, act in pairs(actor.sustain_talents) do
+	for tid, act in table.stableScalarPairs(actor.sustain_talents) do
 		if act then
 			effs[#effs+1] = {"talent", tid}
 		end

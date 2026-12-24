@@ -158,10 +158,10 @@ newTalent{
 		self:project(tg, self.x, self.y, function(px, py)
 			local target = game.level.map(px, py, engine.Map.ACTOR)
 			if not target then return end
-			tgts[#tgts+1] = {tgt=target, distance=core.fov.distance(self.x, self.y, target.x, target.y)}
+			tgts[#tgts+1] = {tgt=target, dist=core.fov.distance(self.x, self.y, target.x, target.y), x=px, y=py}
 		end)
 
-		if #tgts > 0 then table.sort(tgts, "distance") else return end
+		if #tgts > 0 then table.sortGridDistance(tgts) else return end
 
 		local tgt, x, y = tgts[#tgts].tgt, tgts[#tgts].tgt.x, tgts[#tgts].tgt.y
 		local dam = self:spellCrit(t.getDamage(self, t))
