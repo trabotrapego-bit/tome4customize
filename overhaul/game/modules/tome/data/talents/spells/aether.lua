@@ -232,7 +232,7 @@ newTalent{
 			end
 		end
 
-		for tid, _ in pairs(self.talents) do check(tid) end
+		for tid, _ in table.stableScalarPairs(self.talents) do check(tid) end
 		for tree, _ in pairs(self.talents_types) do
 			for _, checkt in ipairs(self.talents_types_def[tree] and self.talents_types_def[tree].talents or {}) do check(checkt.id) end
 		end

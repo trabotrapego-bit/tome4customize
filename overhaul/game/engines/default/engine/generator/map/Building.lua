@@ -52,10 +52,10 @@ function _M:doorOnWall(wall)
 	print("=WALLLDOOR")
 	table.print(wall)
 	if wall.vert then
-		local j = rng.table(table.keys(wall.ps))
+		local j = rng.table(table.stableScalarKeys(wall.ps))
 		self.map(wall.base, j, Map.TERRAIN, self:resolve("door"))
 	else
-		local i = rng.table(table.keys(wall.ps))
+		local i = rng.table(table.stableScalarKeys(wall.ps))
 		self.map(i, wall.base, Map.TERRAIN, self:resolve("door"))
 	end
 	wall.doored = true

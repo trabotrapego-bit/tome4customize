@@ -75,7 +75,7 @@ newTalent{
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 30, 260) end,
 	callbackOnAct = checkLifeThreshold(1, function(self, t)
 		local list = {}
-		for tid, c in pairs(self.talents_cd) do
+		for tid, c in table.stableScalarPairs(self.talents_cd) do
 			local t = self:getTalentFromId(tid)
 			if t and not t.fixed_cooldown then list[#list+1] = tid end
 		end
@@ -112,7 +112,7 @@ newTalent{
 	getCrit = function(self, t) return self:combatTalentScale(t, 1, 1.8) end,
 	countRunes = function(self, t)
 		local nb = 0
-		for tid, lvl in pairs(self.talents) do
+		for tid, lvl in table.stableScalarPairs(self.talents) do
 			local tt = self:getTalentFromId(tid)
 			if tt and tt.is_inscription then
 				if tt.is_nature then nb = -1 break end -- FILTHY NATURE USER! WE ARE DONE WITH YOU!

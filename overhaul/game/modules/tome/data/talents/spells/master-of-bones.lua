@@ -514,7 +514,7 @@ newTalent{
 	ai_outside_combat = true,
 	onAIGetTarget = function(self, t)
 		local targets = {}
-		for _, act in pairs(game.level.entities) do
+		for _, act in game.level:stableEntities() do
 			if act.summoner == self and act.necrotic_minion and (act.skeleton_minion or act.is_bone_giant) and self:hasLOS(act.x, act.y) and core.fov.distance(self.x, self.y, act.x, act.y) <= self:getTalentRange(t) then
 			targets[#targets+1] = act
 		end end

@@ -153,8 +153,8 @@ newTalent{
 
 			-- don't bother the player when there is an enemy near
 			local grids = core.fov.circle_grids(self.x, self.y, 10, true)
-			for x, yy in pairs(grids) do
-				for y, _ in pairs(grids[x]) do
+			for x, yy in table.gridOrderedPairs(grids) do
+				for y, _ in table.gridOrderedPairs(grids[x]) do
 					local actor = game.level.map(x, y, Map.ACTOR)
 					if actor and self:reactionToward(actor) < 0 and self:hasLOS(actor.x, actor.y) then
 						choose = false

@@ -372,7 +372,7 @@ local function applyPart(src,x,y,type,dam,state,c,dealt)
 					local old_ff = src.nullify_all_friendlyfire
 					src.nullify_all_friendlyfire = true
 					if src.talent_on_spell and next(src.talent_on_spell) and t.is_spell and not src.turn_procs.spell_talent then
-						for id, d in pairs(src.talent_on_spell) do
+						for id, d in table.stableScalarPairs(src.talent_on_spell) do
 							if rng.percent(d.chance) and t.id ~= d.talent then
 								src.turn_procs.spell_talent = true
 								local old = src.__projecting_for
@@ -383,7 +383,7 @@ local function applyPart(src,x,y,type,dam,state,c,dealt)
 					end
 
 					if src.talent_on_wild_gift and next(src.talent_on_wild_gift) and t.is_nature and not src.turn_procs.wild_gift_talent then
-						for id, d in pairs(src.talent_on_wild_gift) do
+						for id, d in table.stableScalarPairs(src.talent_on_wild_gift) do
 							if rng.percent(d.chance) and t.id ~= d.talent then
 								src.turn_procs.wild_gift_talent = true
 								local old = src.__projecting_for
@@ -394,7 +394,7 @@ local function applyPart(src,x,y,type,dam,state,c,dealt)
 					end
 
 					if src.talent_on_mind and next(src.talent_on_mind) and t.is_mind and not src.turn_procs.mind_talent then
-						for id, d in pairs(src.talent_on_mind) do
+						for id, d in table.stableScalarPairs(src.talent_on_mind) do
 							if rng.percent(d.chance) and t.id ~= d.talent then
 								src.turn_procs.mind_talent = true
 								local old = src.__projecting_for
@@ -1487,7 +1487,7 @@ newDamageType{
 		if target and src:attr("cleansing_flames") and rng.percent(src:attr("cleansing_flames")) then
 			local effs = {}
 			local status = (src:reactionToward(target) >= 0) and "detrimental" or "beneficial"
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.status == status and (e.type == "magical" or e.type == "physical") then
 					effs[#effs+1] = {"effect", eff_id}
@@ -2302,7 +2302,7 @@ newDamageType{
 				if rng.percent(src:callTalent(src.T_RETCH, "getPurgeChance")) then
 					local effs = {}
 					local status = "detrimental"
-					for eff_id, p in pairs(target.tmp) do
+					for eff_id, p in table.stableScalarPairs(target.tmp) do
 						local e = target.tempeffect_def[eff_id]
 						if e.status == status and e.type == "physical" then
 							effs[#effs+1] = {"effect", eff_id}
@@ -2321,7 +2321,7 @@ newDamageType{
 				if rng.percent(src:callTalent(src.T_RETCH, "getPurgeChance")) then
 					local effs = {}
 					local status = "beneficial"
-					for eff_id, p in pairs(target.tmp) do
+					for eff_id, p in table.stableScalarPairs(target.tmp) do
 						local e = target.tempeffect_def[eff_id]
 						if e.status == status and e.type == "physical" then
 							effs[#effs+1] = {"effect", eff_id}
@@ -2548,7 +2548,7 @@ newDamageType{
 		local reapplied = false
 		if target and not target:isTalentActive(target.T_GRAVITY_LOCUS) then
 			-- silence the apply message if the target already has the effect
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.desc == "Pinned to the ground" then
 					reapplied = true
@@ -2937,7 +2937,7 @@ newDamageType{
 		local reapplied = false
 		if target then
 			-- silence the apply message if the target already has the effect
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.desc == "Slow" then
 					reapplied = true
@@ -3021,7 +3021,7 @@ newDamageType{
 		useImplicitCrit(src, state)
 		local target = game.level.map(x, y, Map.ACTOR)
 		if target and (src:reactionToward(target) < 0 or dam.ff) then
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.subtype.bane then return end
 			end
@@ -3066,7 +3066,7 @@ newDamageType{
 		local reapplied = false
 		if target then
 			-- silence the apply message it if the target already has the effect
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.desc == "Abyssal Shroud" then
 					reapplied = true

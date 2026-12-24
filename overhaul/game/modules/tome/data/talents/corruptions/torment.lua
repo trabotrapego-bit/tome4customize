@@ -141,7 +141,7 @@ newTalent{
 		if cb.value >= max_life * l  / 100 then
 		
 		local alt = {}
-		for tid, cd in pairs(self.talents_cd) do
+		for tid, cd in table.stableScalarPairs(self.talents_cd) do
 			if rng.percent(c) and not self:getTalentFromId(tid).fixed_cooldown then alt[tid] = true end
 		end
 		for tid, cd in pairs(alt) do

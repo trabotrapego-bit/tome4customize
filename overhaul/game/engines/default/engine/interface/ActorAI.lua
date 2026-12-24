@@ -109,7 +109,7 @@ function _M:moveDirection(x, y, force)
 			local list = util.dirSides(dir, self.x, self.y)
 			local l = {}
 			-- Find possibilities
-			for _, dir in pairs(list) do
+			for _, dir in ipairs(list) do
 				local dx, dy = util.coordAddDir(self.x, self.y, dir)
 				if self:aiCanPass(dx, dy) then
 					l[#l+1] = {dx,dy, core.fov.distance(x,y,dx,dy)^2}
@@ -117,7 +117,7 @@ function _M:moveDirection(x, y, force)
 			end
 			-- Move to closest
 			if #l > 0 then
-				table.sort(l, function(a,b) return a[3]<b[3] end)
+				table.sort(l, function(a,b) if a[3]~=b[3] then return a[3]<b[3] end if a[1]~=b[1] then return a[1]<b[1] end return a[2]<b[2] end)
 				return self:move(l[1][1], l[1][2], force)
 			end
 		else
@@ -380,7 +380,7 @@ function _M:aiGetAvailableTalents(aitarget, t_filter, t_list)
 	local tx, ty = self:aiSeeTargetPos(aitarget)
 	local prune, allow_dumb_use, ignore_cd
 	if t_filter then allow_dumb_use, ignore_cd = t_filter.allow_dumb_use, t_filter.ignore_cd end
-	for tid, _ in pairs(t_list) do
+	for tid, _ in table.stableScalarPairs(t_list) do
 		local t = self:getTalentFromId(tid)
 		if t and t.mode ~= "passive" and not t.no_npc_use then
 			prune = false

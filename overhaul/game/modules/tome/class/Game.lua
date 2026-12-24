@@ -474,6 +474,17 @@ function _M:loaded()
 	self:onTickEnd(function() self:updateCurrentChar() end)
 
 	if self.zone and self.zone.on_loaded then self.zone.on_loaded(self.level.level) end
+	-- Restore once after hydration/UI initialization, before normal play.
+	-- Old saves have no snapshot and keep their previous startup behavior.
+	if self.__saved_combat_rng then
+		local snapshot=self.__saved_combat_rng
+		self.__saved_combat_rng=nil
+		self:onTickEnd(function()
+			local ok,err=pcall(rng.setState,snapshot)
+			if not ok then print("[RNG SAVE] incompatible snapshot:",err)
+			else self.__combat_rng_restored=true end
+		end)
+	end
 	-- Standalone benchmark only: the fixture save is paused before tick zero.
 	if __module_extra_info.randboss_fixture_resume and self.level and self.level.arena_fixture then
 		self.paused = true

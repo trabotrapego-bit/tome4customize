@@ -94,11 +94,11 @@ function checkMaxSummon(self, silent, div, check_attr)
 
 	-- Count party members
 	if game.party:hasMember(self) then
-		for act, def in pairs(game.party.members) do
+		for act, def in game.party:stableMembers() do
 			if act.summoner and act.summoner == self and act.wild_gift_summon and not act.wild_gift_summon_ignore_cap and (not check_attr or act:attr(check_attr)) then nb = nb + 1 end
 		end
 	elseif game.level then
-		for _, act in pairs(game.level.entities) do
+		for _, act in game.level:stableEntities() do
 			if act.summoner and act.summoner == self and act.wild_gift_summon and not act.wild_gift_summon_ignore_cap and (not check_attr or act:attr(check_attr)) then nb = nb + 1 end
 		end
 	end

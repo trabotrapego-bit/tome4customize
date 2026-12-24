@@ -69,7 +69,7 @@ newTalent{
 	callbackOnMeleeAttack = function(self, t, target, hitted, crit, weapon, damtype, mult, dam)
 		if target and hitted and dam > 0 then
 			local nb = 0
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if (e.subtype.stun or e.subtype.blind or e.subtype.pin or e.subtype.disarm or e.subtype.cripple or e.subtype.confusion or e.subtype.silence)then nb = nb + 1 end
 			end
@@ -175,7 +175,7 @@ newTalent{
 		local max_nb, dur = t.getDebuffs(self,t), t.getDuration(self, t)
 		local nb = 0
 
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.status == "detrimental" and e.type ~= "other" and e.decrease ~= 0 then
 				p.dur = p.dur + dur
@@ -187,7 +187,7 @@ newTalent{
 		
 		if nb > 0 then
 			local effs = {}
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.status == "beneficial" and e.type ~= "other" and e.decrease ~= 0 then
 					effs[#effs+1] = {eff_id, e}

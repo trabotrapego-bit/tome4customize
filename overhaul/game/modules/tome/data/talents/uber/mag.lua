@@ -179,7 +179,7 @@ uberTalent{
 	-- Give the bonus to all summons immediately
 	on_learn = function(self, t)
 		if game.party and game.party:hasMember(self) and game.party.members then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act ~= self and act.summoner == self and not act.escort_quest then
 					self:callTalent(self.T_BLIGHTED_SUMMONING, "doBlightedSummon", act)
 				end
@@ -361,7 +361,7 @@ uberTalent{
 	require = {
 		special={desc=_t"Is a living creature that knows necromancy", fct=function(self)
 			local nb = 0
-			for tid, lvl in pairs(self.talents) do local t = self:getTalentFromId(tid) if t.is_necromancy then nb = nb + lvl end end
+			for tid, lvl in table.stableScalarPairs(self.talents) do local t = self:getTalentFromId(tid) if t.is_necromancy then nb = nb + lvl end end
 			return not self:attr("true_undead") and nb > 0
 		end},
 		special2={desc=_t"Have completed the ritual", fct=function(self)
@@ -375,7 +375,7 @@ uberTalent{
 		if self:knowTalent(t.id) then return true end
 		if not t:_canGrantQuest(self) then return false end
 		local nb = 0
-		for tid, lvl in pairs(self.talents) do local t = self:getTalentFromId(tid) if t.is_necromancy then nb = nb + lvl end end
+		for tid, lvl in table.stableScalarPairs(self.talents) do local t = self:getTalentFromId(tid) if t.is_necromancy then nb = nb + lvl end end
 		return nb > 0
 	end,
 	canGrantQuest = function(self, t)

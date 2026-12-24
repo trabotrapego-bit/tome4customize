@@ -46,9 +46,17 @@ function _M:loaded()
 	-- Loading the game has defined new uids for entities, yet we hard referenced the old ones
 	-- So we fix it
 	local nes = {}
-	for uid, e in pairs(self.entities) do
+	local serial = self.__energy_order_next or 0
+	-- Old saves retain original UID dictionary keys even if runtime UIDs
+	-- were reassigned during hydration. Establish migration order from them.
+	for _, e in table.stableScalarPairs(self.entities) do
+		if e.__energy_order then serial=math.max(serial,e.__energy_order) end
+	end
+	for _, e in table.stableScalarPairs(self.entities) do
+		if not e.__energy_order then serial=serial+1 e.__energy_order=serial end
 		nes[e.uid] = e
 	end
+	self.__energy_order_next=serial
 	self.entities = nes
 
 	-- Setup the entities repository as a weak value table, when the entities are no more used anywhere else they disappear from there too
@@ -64,7 +72,7 @@ function _M:tick()
 		self:tickLevel(self.level)
 		local mainlev = self.level
 
-		for name, level in pairs(self.level.sublevels) do
+		for name, level in table.stableScalarPairs(self.level.sublevels) do
 			self.level = level
 			self:tickLevel(level)
 			if self.level ~= level then mainlev = self.level end
@@ -72,9 +80,11 @@ function _M:tick()
 		self.level = mainlev
 	end
 
-	local arr = table.clone(self.entities)
-	for i, e in pairs(arr) do
-		e = self.entities[i]
+	local arr = {}
+	for _,e in pairs(self.entities) do arr[#arr+1]=e end
+	if #arr>1 then table.sort(arr,function(a,b) return a.__energy_order<b.__energy_order end) end
+	for _, e in ipairs(arr) do
+		e = self.entities[e.uid]
 		if e and e.act and e.energy then
 			if e.energy.value < self.energy_to_act then
 				e.energy.value = (e.energy.value or 0) + self.energy_per_tick * (e.energy.mod or 1) * (e.global_speed or 1)
@@ -154,6 +164,10 @@ end
 function _M:addEntity(e)
 	if not e.canAct or not e:canAct() then return end
 	if self.entities[e.uid] and self.entities[e.uid] ~= e then error("Entity "..e.uid.." already present in the game and not the same") end
+	if self.entities[e.uid] ~= e then
+		self.__energy_order_next=(self.__energy_order_next or 0)+1
+		e.__energy_order=self.__energy_order_next
+	end
 	self.entities[e.uid] = e
 end
 

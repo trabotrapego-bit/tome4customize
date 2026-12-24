@@ -198,11 +198,11 @@ newTalent{
 
 		local list = {}
 		if game.party:hasMember(self) then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act.summoner and act.summoner == self and act.bloated_ooze then list[#list+1] = act end
 			end
 		else
-			for _, act in pairs(game.level.entities) do
+			for _, act in game.level:stableEntities() do
 				if act.summoner and act.summoner == self and act.is_mucus_ooze then list[#list+1] = act	end
 			end
 		end
@@ -210,7 +210,7 @@ newTalent{
 		local tg = {type="ball", radius=self.sight}
 		local grids = self:project(tg, self.x, self.y, function() end)
 		local tgts = {}
-		for x, ys in pairs(grids) do for y, _ in pairs(ys) do
+		for x, ys in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(ys) do
 			local target = game.level.map(x, y, Map.ACTOR)
 			if target and self:reactionToward(target) < 0 then tgts[#tgts+1] = target end
 		end end

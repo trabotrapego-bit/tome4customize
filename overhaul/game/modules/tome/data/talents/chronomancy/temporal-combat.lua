@@ -20,7 +20,7 @@
 -- some helpers
 
 local function cooldown_folds(self, t)
-	for tid, cd in pairs(self.talents_cd) do
+	for tid, cd in table.stableScalarPairs(self.talents_cd) do
 		local tt = self:getTalentFromId(tid)
 		if tt.type[1]:find("^chronomancy/manifold") and t ~= tt then
 			self:alterTalentCoolingdown(tt, -1)
@@ -29,7 +29,7 @@ local function cooldown_folds(self, t)
 end
 
 local function do_folds(self, target)
-	for tid, _ in pairs(self.talents) do
+	for tid, _ in table.stableScalarPairs(self.talents) do
 		local tt = self:getTalentFromId(tid)
 		if tt.type[1]:find("^chronomancy/manifold") and self:knowTalent(tid) then
 			self:callTalent(tid, "doFold", target)

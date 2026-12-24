@@ -1094,7 +1094,7 @@ end
 -- This should be called in your actors "act()" method
 -- @param turns the number of turns to cooldown the talents
 function _M:cooldownTalents(turns)
-	for tid, c in pairs(self.talents_cd) do
+	for tid, c in table.stableScalarPairs(self.talents_cd) do
 		self.changed = true
 		self.talents_cd[tid] = self.talents_cd[tid] - (turns or 1)
 		if self.talents_cd[tid] <= 0 then
@@ -1123,7 +1123,7 @@ end
 --- Try to auto use listed talents
 -- This should be called in your actors "act()" method
 function _M:automaticTalents()
-	for tid, c in pairs(self.talents_auto) do
+	for tid, c in table.stableScalarPairs(self.talents_auto) do
 		local t = self.talents_def[tid]
 		if not t.no_npc_use and (t.mode ~= "sustained" or not self.sustain_talents[tid]) and not self.talents_cd[tid] and self:preUseTalent(t, true, true) and (not t.auto_use_check or t.auto_use_check(self, t)) then
 			self:useTalent(tid)

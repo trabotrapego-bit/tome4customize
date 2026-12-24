@@ -114,7 +114,7 @@ newTalent{
 		game:onTickEnd(function()
 			if game.level then
 				self:resetCanSeeCache()
-				if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+				if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 			end
 		end)
 

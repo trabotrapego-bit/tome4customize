@@ -192,7 +192,7 @@ newTalent{
 		local nb = t.getTalentCount(self, t)
 		local maxlev = t.getMaxLevel(self, t)
 		local tids = {}
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if not tt.fixed_cooldown then
 				if tt.type[2] <= maxlev and tt.type[1]:find("^wild%-gift/") then

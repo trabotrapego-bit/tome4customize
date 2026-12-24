@@ -20,12 +20,12 @@
 --- get a list of diseases on a target
 local getTargetDiseases = function(self, target)
 	if not target then return end
-	local diseases = self.turn_procs.target_diseases and self.turn_procs.target_diseases[target.uid]
+	local diseases = self.turn_procs.target_diseases and self.turn_procs.target_diseases[target]
 	if diseases then return diseases end
 
 	local num, dur = 0, 0
 	diseases = {}
-	for eff_id, p in pairs(target.tmp) do
+	for eff_id, p in table.stableScalarPairs(target.tmp) do
 		local e = target.tempeffect_def[eff_id]
 		if e.subtype.disease then
 			num, dur = num + 1, dur + p.dur
@@ -34,7 +34,7 @@ local getTargetDiseases = function(self, target)
 	end
 	diseases.num, diseases.dur = num, dur
 	self.turn_procs.target_diseases = self.turn_procs.target_diseases or {}
-	self.turn_procs.target_diseases[target.uid] = diseases
+	self.turn_procs.target_diseases[target] = diseases
 	return diseases
 end
 

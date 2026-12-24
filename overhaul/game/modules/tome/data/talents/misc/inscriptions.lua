@@ -92,7 +92,7 @@ newInscription{
 	tactical = { HEAL = 1,
 		CURE = function(self, t, target)
 			local cut, poison, disease = 0, 0, 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.status == "detrimental" then
 					if e.subtype.wound then cut = 1 end
@@ -295,7 +295,7 @@ newInscription{
 -----------------------------------------------------------------------
 
 local function attack_rune(self, btid)
-	for tid, lev in pairs(self.talents) do
+	for tid, lev in table.stableScalarPairs(self.talents) do
 		if tid ~= btid and self.talents_def[tid].is_attack_rune and not self.talents_cd[tid] then
 			self.talents_cd[tid] = 1
 		end
@@ -840,7 +840,7 @@ newInscription{
 		local tg = {type="ball", radius=self.sight}
 		local grids = self:project(tg, self.x, self.y, function() end)
 		local tgts = {}
-		for x, ys in pairs(grids) do for y, _ in pairs(ys) do
+		for x, ys in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(ys) do
 			local target = game.level.map(x, y, Map.ACTOR)
 			if target and self:reactionToward(target) < 0 then tgts[#tgts+1] = target end
 		end end
@@ -992,7 +992,7 @@ newInscription{
 	tactical = {
 		DISABLE = function(self, t, aitarget)
 			local nb = 0
-			for tid, act in pairs(aitarget.sustain_talents) do
+			for tid, act in table.stableScalarPairs(aitarget.sustain_talents) do
 				if act then
 					local talent = aitarget:getTalentFromId(tid)
 					if talent.is_spell then nb = nb + 1 end
@@ -1060,7 +1060,7 @@ newInscription{
 		local effs, disable, data = {}, 0, self:getInscriptionData(t.short_name)
 
 		-- Go through all magical and physical effects
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.type == "magical" or e.type == "physical" then
 				effs[#effs+1] = {"effect", eff_id}
@@ -1069,7 +1069,7 @@ newInscription{
 		end
 
 		-- Go through all sustained spells
-		for tid, act in pairs(target.sustain_talents) do
+		for tid, act in table.stableScalarPairs(target.sustain_talents) do
 			if act then
 				effs[#effs+1] = {"talent", tid}
 				disable = disable + 1
@@ -1230,7 +1230,7 @@ newInscription{
 	tactical = { ATTACK = { COLD = 1 }, DISABLE = { stun = 1 }, CURE = function(self, t, target)
 			local nb = 0
 			local data = self:getInscriptionData(t.short_name)
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "mental" and e.status == "detrimental" then nb = nb + 1 end
 			end
@@ -1276,7 +1276,7 @@ newInscription{
 	tactical = { ATTACK = { FIRE = 1 }, CURE = function(self, t, target)
 			local nb = 0
 			local data = self:getInscriptionData(t.short_name)
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "physical" and e.status == "detrimental" then nb = nb + 1 end
 			end
@@ -1498,7 +1498,7 @@ newInscription{
 	tactical = { ATTACK = { NATURE = 1 }, DISABLE= {poison = 1}, CURE = function(self, t, target)
 			local nb = 0
 			local data = self:getInscriptionData(t.short_name)
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "detrimental" then nb = nb + 1 end
 			end

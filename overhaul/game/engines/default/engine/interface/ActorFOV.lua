@@ -46,9 +46,40 @@ end
 -- @param force set to true to force a regeneration even if we did not move
 -- @param no_store do not store FOV informations (such as actors in FOV)
 -- @param cache if true it will use the cache given by the map, for the map actor. It can be used for other actors is they have the same block settings
+-- Explicitly remove off-map/dead actors from cached FOV snapshots.
+-- Lua GC must never create holes that terminate ipairs/# in an AI query.
+local function pruneActors(fov, level)
+	local arr=fov.actors_dist
+	local n=0
+	for i=1,#arr do
+		local a=arr[i]
+		if a and not a.dead and a.x and a.y and level:hasEntity(a) then
+			n=n+1 arr[n]=a
+		else if a then fov.actors[a]=nil end end
+	end
+	for i=#arr,n+1,-1 do arr[i]=nil end
+	fov.__entity_revision=level.__entity_revision or 0
+	fov.__stable_snapshot=true
+end
+
+-- Distances and tie positions belong to this observer's captured FOV.
+local function sortActors(fov)
+	pruneActors(fov,game.level)
+	table.sort(fov.actors_dist, function(a,b)
+		local aa,bb=fov.actors[a],fov.actors[b]
+		if aa.sqdist ~= bb.sqdist then return aa.sqdist < bb.sqdist end
+		if aa.x ~= bb.x then return aa.x < bb.x end
+		return aa.y < bb.y
+	end)
+end
+
 function _M:computeFOV(radius, block, apply, force, no_store, cache)
 	-- If we did not move, do not update
-	if not self.x or not self.y or (not force and self.fov_last_x == self.x and self.fov_last_y == self.y and self.fov_computed) then return end
+	if not self.x or not self.y then return end
+	if not force and self.fov_last_x == self.x and self.fov_last_y == self.y and self.fov_computed and self.fov.__stable_snapshot then
+		if self.fov.__entity_revision~=(game.level.__entity_revision or 0) then pruneActors(self.fov,game.level) end
+		return
+	end
 	radius = radius or 20
 	block = block or "block_sight"
 
@@ -65,7 +96,7 @@ function _M:computeFOV(radius, block, apply, force, no_store, cache)
 	elseif not no_store and cache and game.level.map._fovcache[block] then
 		local fov = {actors={}, actors_dist={}}
 		setmetatable(fov.actors, {__mode='k'})
-		setmetatable(fov.actors_dist, {__mode='v'})
+		-- The ordered snapshot keeps its entries until explicit invalidation.
 
 		-- Use the fast C code
 		local map = game.level.map
@@ -83,7 +114,7 @@ function _M:computeFOV(radius, block, apply, force, no_store, cache)
 			apply
 		)
 
-		table.sort(fov.actors_dist, "__sqdist")
+		sortActors(fov)
 --		print("Computed FOV for", self.uid, self.name, ":: seen ", #fov.actors_dist, "actors closeby")
 
 		self.fov = fov
@@ -95,7 +126,7 @@ function _M:computeFOV(radius, block, apply, force, no_store, cache)
 	elseif not no_store then
 		local fov = {actors={}, actors_dist={}}
 		setmetatable(fov.actors, {__mode='k'})
-		setmetatable(fov.actors_dist, {__mode='v'})
+		-- The ordered snapshot keeps its entries until explicit invalidation.
 
 		local map = game.level.map
 		core.fov.calc_circle(self.x, self.y, map.w, map.h, radius, function(_, x, y)
@@ -118,7 +149,7 @@ function _M:computeFOV(radius, block, apply, force, no_store, cache)
 		end, cache and game.level.map._fovcache[block])
 
 		-- Sort actors by distance (squared but we do not care)
-		table.sort(fov.actors_dist, "__sqdist")
+		sortActors(fov)
 --		print("Computed FOV for", self.uid, self.name, ":: seen ", #fov.actors_dist, "actors closeby")
 
 		self.fov = fov
@@ -141,7 +172,10 @@ end
 -- @param cache if true it will use the cache given by the map, for the map actor. It can be used for other actors is they have the same block settings
 function _M:computeFOVBeam(radius, dir, angle, block, apply, force, no_store, cache)
 	-- If we did not move, do not update
-	if not force and self.fov_last_x == self.x and self.fov_last_y == self.y and self.fov_computed then return end
+	if not force and self.fov_last_x == self.x and self.fov_last_y == self.y and self.fov_computed and self.fov.__stable_snapshot then
+		if self.fov.__entity_revision~=(game.level.__entity_revision or 0) then pruneActors(self.fov,game.level) end
+		return
+	end
 	radius = radius or 20
 	dir = dir or 8
 	angle = angle or 45
@@ -159,7 +193,7 @@ function _M:computeFOVBeam(radius, dir, angle, block, apply, force, no_store, ca
 	elseif not no_store then
 		local fov = {actors={}, actors_dist={}}
 		setmetatable(fov.actors, {__mode='k'})
-		setmetatable(fov.actors_dist, {__mode='v'})
+		-- The ordered snapshot keeps its entries until explicit invalidation.
 
 		local map = game.level.map
 		core.fov.calc_beam(self.x, self.y, map.w, map.h, radius, dir, angle, function(_, x, y)
@@ -182,7 +216,7 @@ function _M:computeFOVBeam(radius, dir, angle, block, apply, force, no_store, ca
 		end, cache and game.level.map._fovcache[block])
 
 		-- Sort actors by distance (squared but we do not care)
-		table.sort(fov.actors_dist, "__sqdist")
+		sortActors(fov)
 --		print("Computed FOV for", self.uid, self.name, ":: seen ", #fov.actors_dist, "actors closeby")
 
 		self.fov = fov

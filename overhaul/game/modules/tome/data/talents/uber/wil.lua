@@ -310,7 +310,7 @@ uberTalent{
 	unlearnTalents = function(self, t, cats)
 		local tids = {}
 		local types = {}
-		for id, lvl in pairs(self.talents) do
+		for id, lvl in table.stableScalarPairs(self.talents) do
 			local t = self.talents_def[id]
 			if t.type[1] and cats[t.type[1]] ~= nil then
 				types[t.type[1]] = true
@@ -376,7 +376,7 @@ uberTalent{
 
 		-- Remove stamina bar if we dont need it anymore
 		local remove = true
-		for tid, lvl in pairs(self.talents) do
+		for tid, lvl in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t.stamina and util.getval(t.stamina, self, t) then remove = false break end
 			if t.sustain_stamina and util.getval(t.sustain_stamina, self, t) then remove = false break end

@@ -587,7 +587,7 @@ newTalent{
 		if game.turn == 0 and lvl_raw >= 1 then
 			if self:isClassName("mod.dialogs.LevelupDialog") then self = self.actor end
 			if self.player and game.turn == 0 and lvl_raw >= 1 then
-				for mem, ctrl in pairs(game.party.members) do
+				for mem, ctrl in game.party:stableMembers() do
 					mem.turn_procs.free_trap_mastery = true
 				end
 				self:forceUseTalent(t.id, {ignore_cd=true, ignore_energy=true})
@@ -1338,7 +1338,7 @@ newTalent{
 			realact = function(self)
                 local tgts = {}
                 local grids = core.fov.circle_grids(self.x, self.y, 5, true)
-                for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+                for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
                 local a = game.level.map(x, y, engine.Map.ACTOR)
                 if a and self:reactionToward(a) < 0 then
                    tgts[#tgts+1] = a
@@ -1885,7 +1885,7 @@ newTalent{
 						local effs = {}
 
 						-- Go through all spell effects
-						for eff_id, p in pairs(who.tmp) do
+						for eff_id, p in table.stableScalarPairs(who.tmp) do
 							local e = who.tempeffect_def[eff_id]
 							if e.type == "magical" and e.status == "beneficial" then
 								effs[#effs+1] = {"effect", eff_id}
@@ -1893,7 +1893,7 @@ newTalent{
 						end
 				
 						-- Go through all sustained spells
-						for tid, act in pairs(who.sustain_talents) do
+						for tid, act in table.stableScalarPairs(who.sustain_talents) do
 							if act then
 								local talent = who:getTalentFromId(tid)
 								if talent.is_spell then effs[#effs+1] = {"talent", tid} end

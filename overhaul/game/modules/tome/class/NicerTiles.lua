@@ -44,7 +44,7 @@ function _M:getTile(name, baseid)
 	if type(name) == "table" then
 		local n = name[1]
 		if type(n) == "table" then n = n[baseid] end
-		if rng.percent(name[2]) then n = n..rng.range(name[3], name[4]) end
+		if rng.visualPercent(name[2]) then n = n..rng.visualRange(name[3], name[4]) end
 		name = n
 	end
 

@@ -110,7 +110,7 @@ uberTalent{
 		local tgts = {}
 		-- Find everything nearby and pick one at random
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
 				tgts[#tgts+1] = a
@@ -275,7 +275,7 @@ uberTalent{
 		local tgts = {}
 		-- Find everything nearby and pick one at random
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
 				tgts[#tgts+1] = a
@@ -396,7 +396,7 @@ uberTalent{
 
 		local tids = {}
 
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local t = self:getTalentFromId(tid)
 			if not t.fixed_cooldown then
 				local ok = false

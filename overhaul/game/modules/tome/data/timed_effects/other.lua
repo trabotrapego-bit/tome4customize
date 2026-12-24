@@ -1161,7 +1161,7 @@ newEffect{
 			if dam > 0 and dam >= self.max_life * (def.getManiaDamagePercent(eff.level) / 100) and not self.turn_procs.CoMania then
 
 				local list = {}
-				for tid, cd in pairs(self.talents_cd) do
+				for tid, cd in table.stableScalarPairs(self.talents_cd) do
 					if cd and cd > 0 then
 						list[#list + 1] = tid
 					end
@@ -1203,7 +1203,7 @@ newEffect{
 				end
 				if target then
 					local list = {}
-					for eff_id, p in pairs(self.tmp) do
+					for eff_id, p in table.stableScalarPairs(self.tmp) do
 						local e = self.tempeffect_def[eff_id]
 						if e.type == "mental" and e.status == "detrimental" and not target:hasEffect(target.eff_id) then
 							list[#list+1] = eff_id
@@ -1234,7 +1234,7 @@ newEffect{
 		if math.min(eff.unlockLevel, eff.level) >= 3 then
 			if not src.turn_procs.CoConspirator and rng.percent(def.getConspiratorChance(level)) then
 				local list = {}
-				for eff_id, p in pairs(src.tmp) do
+				for eff_id, p in table.stableScalarPairs(src.tmp) do
 					local e = src.tempeffect_def[eff_id]
 					if e.type == "mental" and e.status == "detrimental" and not target:hasEffect(target.eff_id) then
 						list[#list+1] = eff_id
@@ -1264,7 +1264,7 @@ newEffect{
 		if math.min(eff.unlockLevel, eff.level) >= 3 then
 			--make list of confusion effects
 			local madlist = {}
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.subtype.confusion and e.status == "detrimental" then
 					madlist[#madlist+1] = eff_id
@@ -1866,7 +1866,7 @@ newEffect{
 		end
 		if (eff.statChange or 0)>0 and eff.neutralizeChance then -- Remove poisons/disease (w/Grim Resolve)
 			local efdef
-			for efid, ef in pairs(self.tmp) do
+			for efid, ef in table.stableScalarPairs(self.tmp) do
 				efdef = self.tempeffect_def[efid]
 				if efdef.subtype and (efdef.subtype.poison or efdef.subtype.disease) and rng.percent(eff.neutralizeChance) then
 					self:removeEffect(efid)
@@ -1889,7 +1889,7 @@ newEffect{
 		if not game.level then return desc..desc2 end
 
 		local preys = {}
-		for uid, e in pairs(game.level.entities) do if e.marked_prey then
+		for uid, e in game.level:stableEntities() do if e.marked_prey then
 			preys[#preys+1] = e
 		end end
 		table.sort(preys, "rank")
@@ -2048,7 +2048,7 @@ newEffect{
 
 			-- Remove some talents
 			local tids = {}
-			for tid, _ in pairs(m.talents) do
+			for tid, _ in table.stableScalarPairs(m.talents) do
 				local t = m:getTalentFromId(tid)
 				if (t.no_npc_use and not t.allow_temporal_clones) or t.remove_on_clone then tids[#tids+1] = t end
 			end

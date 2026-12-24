@@ -134,7 +134,7 @@ newTalent{
 			-- Get available targets
 			local tgts = {}
 			local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-			for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+			for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 				local target_type = Map.ACTOR
 				local a = game.level.map(x, y, Map.ACTOR)
 				if a and self:reactionToward(a) < 0 and self:hasLOS(a.x, a.y) then

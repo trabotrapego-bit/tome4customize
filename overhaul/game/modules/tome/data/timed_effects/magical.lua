@@ -527,14 +527,14 @@ newEffect{
 		eff.tmpid = self:addTemporaryValue("blind", 1)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 	deactivate = function(self, eff)
 		self:removeTemporaryValue("blind", eff.tmpid)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 	on_die = function(self, eff)
@@ -1376,7 +1376,7 @@ newEffect{
 	on_timeout = function(self, eff)
 		local effs = {}
 		-- Go through all spell effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" and e.type ~= "other" then
 				effs[#effs+1] = {"effect", eff_id}
@@ -1485,7 +1485,7 @@ newEffect{
 	callbackOnAct = function(self, eff)
 		DamageType:get(DamageType.DARKNESS).projector(eff.src, self.x, self.y, DamageType.DARKNESS, eff.dam)
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and self.talents_cd[tid] and not t.fixed_cooldown then tids[#tids+1] = t end
 			local t2 = rng.tableRemove(tids)
@@ -1705,7 +1705,7 @@ newEffect{
 	on_lose = function(self, err) return _t"#Target# is no longer invigorated.", _t"-Invigorate" end,
 	on_timeout = function(self, eff)
 		if not self:attr("no_talents_cooldown") then
-			for tid, _ in pairs(self.talents_cd) do
+			for tid, _ in table.stableScalarPairs(self.talents_cd) do
 				local t = self:getTalentFromId(tid)
 				if t and not t.fixed_cooldown then
 					self.talents_cd[tid] = self.talents_cd[tid] - 1
@@ -3976,7 +3976,7 @@ newEffect{
 	on_lose = function(self, err) return nil, _t"-Writ Large" end,
 	callbackOnActBase = function(self, eff)
 		if not self:attr("no_talents_cooldown") then
-			for tid, c in pairs(self.talents_cd) do
+			for tid, c in table.stableScalarPairs(self.talents_cd) do
 				local t = self:getTalentFromId(tid)
 				if t and t.is_inscription then
 					self.changed = true
@@ -5589,14 +5589,14 @@ newEffect{
 		eff.tmpid = self:addTemporaryValue("blind", 1)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 	deactivate = function(self, eff)
 		self:removeTemporaryValue("blind", eff.tmpid)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 }

@@ -48,7 +48,7 @@ newTalent{
 	getCooldownReduction = function(self, t) return math.floor(self:combatTalentScale(t, 3, 6, "log")) end,
 	action = function(self, t)
 		self:setEffect(self.EFF_TOTALITY, t.getDuration(self, t), {power=t.getResistancePenetration(self, t)})
-		for tid, cd in pairs(self.talents_cd) do
+		for tid, cd in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if tt.type[1]:find("^celestial/") then
 				self:alterTalentCoolingdown(tid, -t.getCooldownReduction(self, t))
@@ -88,7 +88,7 @@ newTalent{
 		end
 		local tgts = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
 				tgts[#tgts+1] = a

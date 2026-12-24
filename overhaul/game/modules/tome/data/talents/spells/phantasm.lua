@@ -155,7 +155,7 @@ newTalent{
 	on_pre_use = function(self, t) return self.in_combat and not self:hasEffect(self.EFF_MIRROR_IMAGE_REAL) end,
 	callbackOnDeath = function(self, t)
 		-- Remove mirror image on death
-		for uid, e in pairs(game.level.entities) do
+		for uid, e in game.level:stableEntities() do
 			if e.is_mirror_image and e.summoner and e.summoner == self then e:disappear() end
 		end
 	end,
@@ -166,7 +166,7 @@ newTalent{
 		local tg = {type="ball", radius=self.sight}
 		local grids = self:project(tg, self.x, self.y, function() end)
 		local tgts = {}
-		for x, ys in pairs(grids) do for y, _ in pairs(ys) do
+		for x, ys in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(ys) do
 			local target = game.level.map(x, y, Map.ACTOR)
 			if target and self:reactionToward(target) < 0 then tgts[#tgts+1] = target end
 		end end

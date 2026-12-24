@@ -659,12 +659,12 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 	end
 
 	-- Melee project
-	if hitted and not target.dead and weapon and weapon.melee_project then for typ, dam in pairs(weapon.melee_project) do
+	if hitted and not target.dead and weapon and weapon.melee_project then for typ, dam in table.stableScalarPairs(weapon.melee_project) do
 		if not Scaling.simple[typ] and dam>0 then
 			DamageType:get(typ).projector(self, target.x, target.y, typ, dam)
 		end
 	end end
-	if hitted and not target.dead then for typ, dam in pairs(self.melee_project) do
+	if hitted and not target.dead then for typ, dam in table.stableScalarPairs(self.melee_project) do
 		if not Scaling.simple[typ] and dam>0 then
 			DamageType:get(typ).projector(self, target.x, target.y, typ, dam)
 		end
@@ -699,7 +699,7 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 	local old_ff = self.nullify_all_friendlyfire
 	self.nullify_all_friendlyfire = true
 	if hitted and not target.dead and weapon and weapon.talent_on_hit and next(weapon.talent_on_hit) and not self.turn_procs.melee_talent then
-		for tid, data in pairs(weapon.talent_on_hit) do
+		for tid, data in table.stableScalarPairs(weapon.talent_on_hit) do
 			if rng.percent(data.chance) then
 				self.turn_procs.melee_talent = true
 				self:forceUseTalent(tid, {ignore_cd=true, ignore_energy=true, force_target=target, force_level=data.level, ignore_ressources=true})
@@ -708,7 +708,7 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 	end
 	-- On crit talent
 	if hitted and crit and not target.dead and weapon and weapon.talent_on_crit and next(weapon.talent_on_crit) and not self.turn_procs.melee_talent then
-		for tid, data in pairs(weapon.talent_on_crit) do
+		for tid, data in table.stableScalarPairs(weapon.talent_on_crit) do
 			if rng.percent(data.chance) then
 				self.turn_procs.melee_talent = true
 				self:forceUseTalent(tid, {ignore_cd=true, ignore_energy=true, force_target=target, force_level=data.level, ignore_ressources=true})
@@ -721,7 +721,7 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 	if hitted and self:attr("shattering_impact") and (not self.shattering_impact_last_turn or self.shattering_impact_last_turn < game.turn) then
 		local dam = dam * self.shattering_impact
 		game.logSeen(target, "The shattering blow creates a shockwave!")
-		self:project({type="ball", radius=1, selffire=false, act_exclude={[target.uid]=true}}, target.x, target.y, DamageType.PHYSICAL, dam)  -- don't hit target with the AOE
+		self:project({type="ball", radius=1, selffire=false, act_exclude={[target]=true}}, target.x, target.y, DamageType.PHYSICAL, dam)  -- don't hit target with the AOE
 		self:incStamina(-8)
 		self.shattering_impact_last_turn = game.turn
 	end
@@ -736,7 +736,7 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 
 	-- Burst on Hit
 	if hitted and weapon and weapon.burst_on_hit then
-		for typ, dam in pairs(weapon.burst_on_hit) do
+		for typ, dam in table.stableScalarPairs(weapon.burst_on_hit) do
 			if dam > 0 then
 				self:project({type="ball", radius=1, friendlyfire=false}, target.x, target.y, typ, dam)
 			end
@@ -745,7 +745,7 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 
 	-- Critical Burst (generally more damage then burst on hit and larger radius)
 	if hitted and crit and weapon and weapon.burst_on_crit then
-		for typ, dam in pairs(weapon.burst_on_crit) do
+		for typ, dam in table.stableScalarPairs(weapon.burst_on_crit) do
 			if dam > 0 then
 				self:project({type="ball", radius=2, friendlyfire=false}, target.x, target.y, typ, dam)
 			end
@@ -791,7 +791,7 @@ function _M:attackTargetHitProcs(target, weapon, dam, apr, armor, damtype, mult,
 		local old = target.__project_source
 		target.__project_source = target:getTalentFromId(target.T_MELEE_RETALIATION)
 
-		for typ, dam in pairs(target.on_melee_hit) do
+		for typ, dam in table.stableScalarPairs(target.on_melee_hit) do
 			if not fa then
 				if self:knowTalent(self.T_CLOSE_COMBAT_MANAGEMENT) then
 					fa, pct = self:callTalent(self.T_CLOSE_COMBAT_MANAGEMENT, "reflectArmour", weapon)

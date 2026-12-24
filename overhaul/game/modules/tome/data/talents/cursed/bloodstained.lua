@@ -145,7 +145,7 @@ newTalent{
 		local hit = self:attackTarget(target, nil, t.getDamage(self, t), true)
 		
 		if hit then
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.subtype.bleed and e.status == "detrimental" then
 					local eff = target.tmp[eff_id]

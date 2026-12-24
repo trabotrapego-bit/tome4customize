@@ -145,7 +145,7 @@ newTalent{
 		else
 			grids = core.fov.circle_grids(self.x, self.y, 10, true)
 		end
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and a.is_doomed_shadow and a.summoner == self then
 				shadows[#shadows+1] = a
@@ -221,7 +221,7 @@ newTalent{
 		else
 			grids = core.fov.circle_grids(self.x, self.y, 10, true)
 		end
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and a.is_doomed_shadow and a.summoner == self then
 				shadows[#shadows+1] = a

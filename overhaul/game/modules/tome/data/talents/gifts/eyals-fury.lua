@@ -102,7 +102,7 @@ newTalent{
 	removeEffect = function(self, target) -- remove one random beneficial magical effect or sustain
 	-- Go through all beneficial magical effects
 		local effs = {}
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.type == "magical" and e.status == "beneficial" then
 				effs[#effs+1] = {"effect", eff_id}
@@ -110,7 +110,7 @@ newTalent{
 		end
 
 		-- Go through all sustained spells
-		for tid, act in pairs(target.sustain_talents) do
+		for tid, act in table.stableScalarPairs(target.sustain_talents) do
 			if act then
 				local talent = target:getTalentFromId(tid)
 				if talent.is_spell then effs[#effs+1] = {"talent", tid} end

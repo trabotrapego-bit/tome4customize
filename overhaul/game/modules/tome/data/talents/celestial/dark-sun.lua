@@ -80,8 +80,8 @@ newTalent{
 					self:rebuild_particles()
 				end
 				local grids = core.fov.circle_grids(self.x, self.y, self.radius, true)
-				for x, yy in pairs(grids) do
-					for y, _ in pairs(grids[x]) do
+				for x, yy in table.gridOrderedPairs(grids) do
+					for y, _ in table.gridOrderedPairs(grids[x]) do
 						local Map = require "engine.Map"
 						local target = game.level.map(x, y, Map.ACTOR)
 						local friendlyfire = false

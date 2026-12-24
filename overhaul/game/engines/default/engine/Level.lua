@@ -34,6 +34,7 @@ function _M:init(level, map)
 	self.level = level
 	self.map = map
 	self.e_array = {}
+	self.__entity_revision = 0
 	self.entities = {}
 	self.entities_list = {}
 	self.perm_entities_list = {}
@@ -94,6 +95,8 @@ function _M:addEntity(e, after, no_error)
 		end
 	end
 	self.entities[e.uid] = e
+	self.__entity_revision=(self.__entity_revision or 0)+1
+	if self.tmpdata then self.tmpdata.__stable_entity_snapshot=nil end
 	if e.addEntityOrder then after = e:addEntityOrder(level) end
 	if not after or not self:hasEntity(after) then
 		table.insert(self.e_array, e)
@@ -130,6 +133,8 @@ function _M:removeEntity(e, force)
 
 	if not self.entities[e.uid] and not force then error("Entity "..e.uid.."("..(e.name or "???")..") not present on the level") end
 	self.entities[e.uid] = nil
+	self.__entity_revision=(self.__entity_revision or 0)+1
+	if self.tmpdata then self.tmpdata.__stable_entity_snapshot=nil end
 	local pos = nil
 	for i = 1, #self.e_array do
 		if self.e_array[i] == e then
@@ -154,6 +159,29 @@ function _M:hasEntity(e)
 	if not e then return nil end
 	if e._fake_level_entity then return e._fake_level_entity(self, "has") end
 	return self.entities[e.uid]
+end
+
+-- Snapshot ordered entities for side-effecting scans and lotteries. The
+-- level already owns e_array; cache only until membership changes. An active
+-- iterator skips entities removed by a preceding callback.
+function _M:stableEntities()
+	self.tmpdata=self.tmpdata or {}
+	local revision=self.__entity_revision or 0
+	local cache=self.tmpdata.__stable_entity_snapshot
+	if not cache or cache.revision~=revision then
+		local arr={}
+		for i,e in ipairs(self.e_array) do arr[i]=e end
+		cache={revision=revision,arr=arr}
+		self.tmpdata.__stable_entity_snapshot=cache
+	end
+	local i=0
+	return function()
+		while i<#cache.arr do
+			i=i+1
+			local e=cache.arr[i]
+			if self.entities[e.uid]==e then return e.uid,e end
+		end
+	end
 end
 
 --- Find an entity

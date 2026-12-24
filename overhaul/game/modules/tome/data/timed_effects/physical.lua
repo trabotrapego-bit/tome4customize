@@ -422,7 +422,7 @@ newEffect{
 		eff.lockid = self:addTemporaryValue("half_talents_cooldown", 1)
 
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and not self.talents_cd[tid] and t.mode == "activated" and not t.innate and util.getval(t.no_energy, self, t) ~= true then tids[#tids+1] = t end
 		end
@@ -457,7 +457,7 @@ newEffect{
 		eff.speedid = self:addTemporaryValue("movement_speed", -0.5)
 		eff.lockid = self:addTemporaryValue("half_talents_cooldown", 1)
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and not self.talents_cd[tid] and t.mode == "activated" and not t.innate and util.getval(t.no_energy, self, t) ~= true then tids[#tids+1] = t end
 		end
@@ -628,14 +628,14 @@ newEffect{
 		eff.tmpid = self:addTemporaryValue("blind", 1)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 	deactivate = function(self, eff)
 		self:removeTemporaryValue("blind", eff.tmpid)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 }
@@ -2508,7 +2508,7 @@ newEffect{
 		if eff.ravage then
 			-- Go through all physical effects
 			local effs = {}
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "physical" and e.status == "beneficial" then
 					effs[#effs+1] = {"effect", eff_id}
@@ -2516,7 +2516,7 @@ newEffect{
 			end
 
 			-- Go through all sustained techniques
-			for tid, act in pairs(self.sustain_talents) do
+			for tid, act in table.stableScalarPairs(self.sustain_talents) do
 				if act then
 					local talent = self:getTalentFromId(tid)
 					if not talent.is_spell and not talent.is_mind then effs[#effs+1] = {"talent", tid} end
@@ -3294,7 +3294,7 @@ newEffect{
 		elseif self.x and self.y then
 			local dam = DamageType:get(DamageType.NATURE).projector(eff.src, self.x, self.y, DamageType.NATURE, eff.power)
 			if eff.volatile > 0 then
-				local tg = {type="ball", radius=1, friendlyfire=false, x=self.x, y=self.y, act_exclude={[self.uid]=true}}
+				local tg = {type="ball", radius=1, friendlyfire=false, x=self.x, y=self.y, act_exclude={[self]=true}}
 				eff.src:project(tg, self.x, self.y, DamageType.NATURE, eff.power / 2)
 			end
 			if dam > 0 and eff.leeching > 0 then
@@ -4246,7 +4246,7 @@ newEffect{
 		eff.blind = self:addTemporaryValue("blind_immune", eff.power) --Lets the player control blinds for the duration--
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 	deactivate = function(self, eff)
@@ -4254,7 +4254,7 @@ newEffect{
 		self:removeTemporaryValue("blind_immune", eff.blind)
 		if game.level then
 			self:resetCanSeeCache()
-			if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+			if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 		end
 	end,
 	callbackOnTakeoff = function(self, eff, o)

@@ -91,7 +91,7 @@ newTalent{
 		end
 
 		local tids = {}
-		for tid, lev in pairs(target.talents) do
+		for tid, lev in table.stableScalarPairs(target.talents) do
 			local t = target:getTalentFromId(tid)
 			if t and not target.talents_cd[tid] and t.mode == "activated" and not t.innate then tids[#tids+1] = t end
 		end
@@ -109,7 +109,7 @@ newTalent{
 
 		if count >= 1 then
 			local tids = {}
-			for tid, _ in pairs(self.talents_cd) do
+			for tid, _ in table.stableScalarPairs(self.talents_cd) do
 				local tt = self:getTalentFromId(tid)
 				if not tt.fixed_cooldown then
 					tids[#tids+1] = tt

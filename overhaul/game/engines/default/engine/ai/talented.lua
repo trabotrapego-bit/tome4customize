@@ -33,7 +33,7 @@ newAI("dumb_talented", function(self, filter)
 
 	local tx, ty = self:aiSeeTargetPos(aitarget)
 	
-	for tid, _ in pairs(self.talents) do local t = self:getTalentFromId(tid) if t then
+	for tid, _ in table.stableScalarPairs(self.talents) do local t = self:getTalentFromId(tid) if t then
 		local tx, ty, aitarget = tx, ty, aitarget
 		if t.onAIGetTarget then -- handle special targeting (for heals and other friendly effects here)
 			tx, ty, aitarget = t.onAIGetTarget(self, t)

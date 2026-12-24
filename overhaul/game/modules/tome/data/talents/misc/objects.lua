@@ -52,7 +52,7 @@ newTalent{
 	tactical = {
 		BUFF = function(self, t, target)
 			local nb = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "detrimental" then
 					nb = nb + 1
@@ -62,7 +62,7 @@ newTalent{
 		end,
 		CURE = function(self, t, target)
 			local nb = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "detrimental" then
 					nb = nb + 1
@@ -77,7 +77,7 @@ newTalent{
 		local power = 5
 
 		-- Go through all spell effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.type == "magical" and e.status == "detrimental" then
 				effs[#effs+1] = {"effect", eff_id}
@@ -396,7 +396,7 @@ newTalent{
 			local effs = {}
 
 			-- Go through all spell effects
-				for eff_id, p in pairs(target.tmp) do
+				for eff_id, p in table.stableScalarPairs(target.tmp) do
 					local e = target.tempeffect_def[eff_id]
 					if e.type == "magical" then
 						effs[#effs+1] = {"effect", eff_id}
@@ -404,7 +404,7 @@ newTalent{
 				end
 			if self:getTalentLevel(t) > 3 then --only do sustains at level 3+
 				-- Go through all sustained spells
-				for tid, act in pairs(target.sustain_talents) do
+				for tid, act in table.stableScalarPairs(target.sustain_talents) do
 					if act then
 						local talent = target:getTalentFromId(tid)
 						if talent.is_spell then effs[#effs+1] = {"talent", tid} end
@@ -582,7 +582,7 @@ newTalent{
 	action = function(self, t)
 		local nb = 3
 		local tids = {}
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if not tt.fixed_cooldown then
 				if tt.type[1]:find("^wild%-gift/") or tt.type[1]:find("psionic/") or tt.type[1]:find("cursed/") then

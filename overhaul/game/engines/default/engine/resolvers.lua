@@ -126,7 +126,7 @@ end
 function resolvers.calc.rngtalent(t, e)
 	local lvls = false
 	local levelup_talents = e._levelup_talents or {}
-	local tid = rng.table(table.keys(t[1]))
+	local tid = rng.table(table.stableScalarKeys(t[1]))
 	local level = t[1][tid]
 
 	if type(level) == "table" then

@@ -45,7 +45,7 @@ newTalent{
 	--count shadows in party
 	getShadows = function(self, t)
 		local shadowsCount = 0
-		for _, actor in pairs(game.level.entities) do
+		for _, actor in game.level:stableEntities() do
 			if actor.summoner and actor.summoner == self and actor.subtype == "shadow" then shadowsCount = shadowsCount + 1 end
 		end
 		return shadowsCount
@@ -141,13 +141,13 @@ newTalent{
 	onDie = function(self, t, value, src)
 		local shadows = {}
 		if game.party and game.party:hasMember(self) then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act.summoner and act.summoner == self and act.is_doomed_shadow and not act.dead then
 					shadows[#shadows+1] = act
 				end
 			end
 		else
-			for uid, act in pairs(game.level.entities) do
+			for uid, act in game.level:stableEntities() do
 				if act.summoner and act.summoner == self and act.is_doomed_shadow and not act.dead then
 					shadows[#shadows+1] = act
 				end

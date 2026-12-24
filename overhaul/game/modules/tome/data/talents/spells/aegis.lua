@@ -134,7 +134,7 @@ newTalent{
 	getDisruption = function(self, t) return 20 + self:combatTalentSpellUtility(t, 1, 40) end,
 	getNumEffects = function(self, t) return math.max(1,math.floor(self:combatTalentScale(t, 3, 7, "log"))) end,
 	on_pre_use = function(self, t)
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.on_aegis then return true end
 		end
@@ -146,7 +146,7 @@ newTalent{
 		local effs = {}
 
 		-- Go through all spell effects
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.on_aegis then
 				effs[#effs+1] = {id=eff_id, e=e, p=p}

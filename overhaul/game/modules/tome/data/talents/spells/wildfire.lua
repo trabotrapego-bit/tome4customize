@@ -100,7 +100,7 @@ newTalent{
 	cooldown = 20,
 	tactical = { CURE = function(self, t, aitarget)
 			local nb = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if (e.type == "magical" or e.type == "physical") and e.status == "detrimental" then nb = nb + 1 end
 			end
@@ -108,7 +108,7 @@ newTalent{
 		end,
 		DISABLE = function(self, t, aitarget)
 			local nb = 0
-			for eff_id, p in pairs(aitarget.tmp) do
+			for eff_id, p in table.stableScalarPairs(aitarget.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if (e.type == "magical" or e.type == "physical") and e.status == "beneficial" then nb = nb + 1 end
 			end

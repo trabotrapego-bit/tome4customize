@@ -399,7 +399,7 @@ newTalent{
 	end,
 	deactivate = function(self, t, p)
 		-- unsummon the shadows
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.subtype == "lich shadow" then
 				e.summon_time = 0
 			end
@@ -410,14 +410,14 @@ newTalent{
 	nbShadowsUp = function(self, t)
 		if not game.level then return 0 end
 		local shadowCount = 0
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.subtype == "lich shadow" then shadowCount = shadowCount + 1 end
 		end
 		return shadowCount
 	end,
 	summonShadow = function(self, t)
 		local shadowCount = 0
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.subtype == "lich shadow" then shadowCount = shadowCount + 1 end
 		end
 

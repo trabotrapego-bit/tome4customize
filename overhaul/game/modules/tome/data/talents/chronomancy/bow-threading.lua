@@ -37,10 +37,10 @@ newTalent{
 		for clone, _ in pairs(clones) do
 			if not clone.dead then clone:die() end
 		end
-		for _, ent in pairs(game.level.entities) do
+		for _, ent in game.level:stableEntities() do
 			-- Replace clone references in timed effects so they don't prevent GC
 			if ent.tmp then
-				for _, eff in pairs(ent.tmp) do
+				for _, eff in table.stableScalarPairs(ent.tmp) do
 					if eff.src then
 						for clone, _ in pairs(clones) do
 							if eff.src == clone then

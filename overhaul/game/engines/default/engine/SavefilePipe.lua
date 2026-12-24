@@ -123,6 +123,9 @@ function _M:push(savename, type, object, class, on_end)
 	if #self.pipe == 0 then savefile_pipe.start_time = os.time() savefile_pipe.current_nb = 0 self:steamCleanup() end
 
 	local clone, nb = object:cloneForSave()
+	-- Keep the complete battle stream in disk game saves. Do not attach a
+	-- stale snapshot to live game objects or in-memory Chronomancy clones.
+	if type == "game" and rng.getState then clone.__saved_combat_rng=rng.getState() end
 	self.pipe_types[type] = self.pipe_types[type] or {}
 	self.pipe_types[type][savename] = true
 

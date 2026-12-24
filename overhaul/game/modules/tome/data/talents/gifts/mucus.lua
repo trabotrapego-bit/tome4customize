@@ -110,14 +110,14 @@ newTalent{
 		game.level.map:particleEmitter(px, py, tg.radius, "acidflash", {radius=tg.radius, tx=px, ty=py})
 
 		local tgts = {}
-		for x, ys in pairs(grids) do for y, _ in pairs(ys) do
+		for x, ys in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(ys) do
 			local target = game.level.map(x, y, Map.ACTOR)
 			if target and self:reactionToward(target) < 0 then tgts[#tgts+1] = target end
 		end end
 
 		if #tgts > 0 then
 			if game.party:hasMember(self) then
-				for act, def in pairs(game.party.members) do
+				for act, def in game.party:stableMembers() do
 					local target = rng.table(tgts)
 					if act.summoner and act.summoner == self and act.is_mucus_ooze then
 						act.inc_damage.all = (act.inc_damage.all or 0) - 50
@@ -126,7 +126,7 @@ newTalent{
 					end
 				end
 			else
-				for _, act in pairs(game.level.entities) do
+				for _, act in game.level:stableEntities() do
 					local target = rng.table(tgts)
 					if act.summoner and act.summoner == self and act.is_mucus_ooze then
 						act.inc_damage.all = (act.inc_damage.all or 0) - 50
@@ -193,7 +193,7 @@ newTalent{
 		local ps = {}
 		for i, e in ipairs(game.level.map.effects) do
 			if e.damtype == DamageType.MUCUS then
-				for x, ys in pairs(e.grids) do for y, _ in pairs(ys) do
+				for x, ys in table.gridOrderedPairs(e.grids) do for y, _ in table.gridOrderedPairs(ys) do
 					if self:canMove(x, y) then ps[#ps+1] = {x=x, y=y} end
 				end end
 			end
@@ -242,13 +242,13 @@ newTalent{
 	end,
 	on_crit = function(self, t)
 		if game.party:hasMember(self) then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act.summoner and act.summoner == self and act.is_mucus_ooze then
 					act.summon_time = util.bound(act.summon_time + 2, 1, act.max_summon_time)
 				end
 			end
 		else
-			for _, act in pairs(game.level.entities) do
+			for _, act in game.level:stableEntities() do
 				if act.summoner and act.summoner == self and act.is_mucus_ooze then
 					act.summon_time = util.bound(act.summon_time + 2, 1, act.max_summon_time)
 				end

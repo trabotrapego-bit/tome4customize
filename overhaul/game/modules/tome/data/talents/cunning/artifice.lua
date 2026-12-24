@@ -404,7 +404,7 @@ newTalent{
 	tactical = { HEAL = 1.5, STAMINA = 1.5,
 		CURE = function(self, t, target)
 			local num, max = 0, t.getCure(self, t)
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "physical" and e.status == "detrimental" then
 					num = num + 1
@@ -427,7 +427,7 @@ newTalent{
 		
 		local effs = {}
 		-- Go through all temporary effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.type == "physical" and e.status == "detrimental" then
 				effs[#effs+1] = {"effect", eff_id}

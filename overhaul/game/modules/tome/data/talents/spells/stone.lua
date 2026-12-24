@@ -91,7 +91,7 @@ newTalent{
 		game:playSoundNear(self, "talents/earth")
 
 		local cd_recution = {}
-		for cdtid, _ in pairs(self.talents) do
+		for cdtid, _ in table.stableScalarPairs(self.talents) do
 			local cdt = self:getTalentFromId(cdtid)
 			if cdt.is_body_of_stone_affected then
 				cd_recution[cdtid] = math.floor(cdr*(self:getTalentCooldown(cdt) or 0)/100)

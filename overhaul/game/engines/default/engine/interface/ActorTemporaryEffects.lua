@@ -82,7 +82,7 @@ function _M:timedEffects(filter)
 	for eff, p in pairs(self.tmp) do
 		effs[eff] = p
 	end
-	for eff, p in pairs(effs) do
+	for eff, p in table.stableScalarPairs(effs) do
 		def = _M.tempeffect_def[eff]
 		if not filter or filter(def, p) then
 			if p.dur <= 0 then
@@ -284,7 +284,7 @@ end
 --- Removes the effect
 function _M:removeAllEffects()
 	local todel = {}
-	for eff, p in pairs(self.tmp) do
+	for eff, p in table.stableScalarPairs(self.tmp) do
 		todel[#todel+1] = eff
 	end
 

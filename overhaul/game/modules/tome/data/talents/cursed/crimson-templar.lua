@@ -40,11 +40,11 @@ newTalent{
 			-- find available targets
 			local tgts = {}
 			local grids = core.fov.circle_grids(self.x, self.y, 5, true)
-			for x, yy in pairs(grids) do
-				for y, _ in pairs(grids[x]) do
+			for x, yy in table.gridOrderedPairs(grids) do
+				for y, _ in table.gridOrderedPairs(grids[x]) do
 					local a = game.level.map(x, y, Map.ACTOR)
 					if a and self:reactionToward(a) < 0 then
-						for eff_id, p in pairs(a.tmp) do
+						for eff_id, p in table.stableScalarPairs(a.tmp) do
 							local e = a.tempeffect_def[eff_id]
 							if e.subtype.bleed and e.status == "detrimental" then
 								tgts[#tgts+1] = a
@@ -228,7 +228,7 @@ newTalent{
 										 local bleeding = false
 										 local dur = 1
 										 local sleepPower = 0
-										 for eff_id, p in pairs(target.tmp) do
+										 for eff_id, p in table.stableScalarPairs(target.tmp) do
 											 local e = target.tempeffect_def[eff_id]
 											 if e.subtype.bleed and e.status == "detrimental" then
 												 bleeding = true

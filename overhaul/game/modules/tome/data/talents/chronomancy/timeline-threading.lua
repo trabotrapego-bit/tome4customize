@@ -240,7 +240,7 @@ newTalent{
 	do_instakill = function(self, t)
 		-- search for target because it's ID will change when the chrono restore takes place
 		local target
-		for _, act in pairs(game.level.entities) do
+		for _, act in game.level:stableEntities() do
 			if act.hasEffect and act:hasEffect(act.EFF_CEASE_TO_EXIST) then target = act end
 		end
 		
@@ -317,7 +317,7 @@ newTalent{
 	action = function(self, t)
 		-- If the spell is active cancel the effect	
 		if self.fugue_clones then
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self.summoner and e.fugue_clones and e ~= self then
 					e:die()
 				end
@@ -369,7 +369,7 @@ newTalent{
 					end
 				else
 					-- find fellow clones and update the clone count
-					for _, e in pairs(game.level.entities) do
+					for _, e in game.level:stableEntities() do
 						if e.summoner and e.summoner == self.summoner and e.fugue_clones then
 							e.fugue_clones = e.fugue_clones - 1
 							if e.fugue_clones <= 1 then
@@ -442,7 +442,7 @@ newTalent{
 		end
 		
 		-- Add the fugue counter
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self then
 				e.fugue_clones = fugue_count
 			end

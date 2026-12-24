@@ -224,7 +224,7 @@ end
 function _M:objectToTarget(obj)
 	local p = game.player
 	game:unregisterDialog(self)
-	local tg = {type="hit", range=100, nolock=true, no_restrict=true, nowarning=true, no_start_scan=true, act_exclude={[p.uid]=true}}
+	local tg = {type="hit", range=100, nolock=true, no_restrict=true, nowarning=true, no_start_scan=true, act_exclude={[p]=true}}
 	local x, y, act
 	local co = coroutine.create(function()
 		x, y, act = p:getTarget(tg)

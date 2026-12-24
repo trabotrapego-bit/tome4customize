@@ -29,7 +29,7 @@ newTalent{
 	-- no_energy = function(self, t) return self:getTalentLevel(t) >= 7 and true or false end,
 	tactical = { CURE = function(self, t, aitarget)
 			local nb = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "detrimental" then nb = nb + 1 end
 			end
@@ -37,11 +37,11 @@ newTalent{
 		end,
 		DISABLE = function(self, t, aitarget)
 			local nb = 0
-			for eff_id, p in pairs(aitarget.tmp) do
+			for eff_id, p in table.stableScalarPairs(aitarget.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "beneficial" then nb = nb + 1 end
 			end
-			for tid, act in pairs(aitarget.sustain_talents) do
+			for tid, act in table.stableScalarPairs(aitarget.sustain_talents) do
 				if act then
 					local talent = aitarget:getTalentFromId(tid)
 					if talent.is_spell then nb = nb + 1 end
@@ -74,7 +74,7 @@ newTalent{
 
 		-- Go through all spell effects
 		if self:reactionToward(target) < 0 then
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "beneficial" then
 					effs[#effs+1] = {"effect", eff_id}
@@ -82,14 +82,14 @@ newTalent{
 			end
 
 			-- Go through all sustained spells
-			for tid, act in pairs(target.sustain_talents) do
+			for tid, act in table.stableScalarPairs(target.sustain_talents) do
 				if act then
 					local talent = target:getTalentFromId(tid)
 					if talent.is_spell then effs[#effs+1] = {"talent", tid} end
 				end
 			end
 		else
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.type == "magical" and e.status == "detrimental" then
 					effs[#effs+1] = {"effect", eff_id}
@@ -200,7 +200,7 @@ newTalent{
 	tactical = { BUFF = function(self, t, aitarget)
 		local maxcount, maxlevel = t.getTalentCount(self, t), t.getMaxLevel(self, t)
 		local count, tt = 0, nil
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			tt = self:getTalentFromId(tid)
 			if tt.is_spell and not tt.fixed_cooldown and tt.type[2] <= maxlevel then
 				count = count + 1
@@ -214,7 +214,7 @@ newTalent{
 	getDur = function(self, t) return math.floor(self:combatTalentScale(t, 2, 7)) end,
 	action = function(self, t)
 		local tids = {}
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if not tt.fixed_cooldown then
 				if tt.type[2] <= t.getMaxLevel(self, t) and tt.is_spell then

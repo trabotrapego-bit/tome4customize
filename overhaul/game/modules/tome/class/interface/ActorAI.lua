@@ -136,13 +136,13 @@ function _M.AI_InitializeData()
 	for i, res_def in ipairs(ActorResource.resources_def) do
 		_M.AI_TACTICS[res_def.short_name] = _M.AI_TACTICS[res_def.short_name] or 1
 	end
-	for tid, t in pairs(Talents.talents_def) do -- parse each talent, setting some values
+	for tid, t in table.stableScalarPairs(Talents.talents_def) do -- parse each talent, setting some values
 		_M.aiParseTalent(t)
 	end
 	tactical_ai_init = true
 	print("[AI_InitializeData] DETECTED TALENT TACTICS:")
 	print("\tTACTIC\t\t\tBENEFIT\t\tWANT CALCULATION")
-	for tact, _ in pairs(Talents.ai_tactics_list) do
+	for tact, _ in table.stableScalarPairs(Talents.ai_tactics_list) do
 		local want = "AI auto"
 		local swant = _M.AI_TACTICS_WANTS[tact]
 		_M.AI_TACTICS[tact] = _M.AI_TACTICS[tact] == nil and -1 or _M.AI_TACTICS[tact]
@@ -227,11 +227,11 @@ function _M:staticInitActorAI()
 	-- Update as needed (for custom tactics in the tactical AI)
 	_M.aiDHashProps = {}
 	local DHashProps = {"aiDHashvalue", "fly", "levitation", "never_move", "encased_in_ice", "stoned", "invulnerable", "negative_status_effect_immune", "mental_negative_status_effect_immune", "physical_negative_status_effect_immune", "spell_negative_status_effect_immune", "lucid_dreamer"}
-	for typ, tag in pairs(Actor.StatusTypes) do
+	for typ, tag in table.stableScalarPairs(Actor.StatusTypes) do
 		table.insert(DHashProps, type(tag) == "string" and tag or typ .. "_immune")
 	end
-	for i, prop in ipairs(DHashProps) do -- use random values to keep these variables independent
-		_M.aiDHashProps[prop] = rng.float(0, 1)
+	for i, prop in ipairs(DHashProps) do -- membership only; revisions detect changes
+		_M.aiDHashProps[prop] = true
 	end
 
 	-- Special attributes contributing to an actor's offensive hash value for the tactical AI (self.aiOHash)
@@ -242,8 +242,8 @@ function _M:staticInitActorAI()
 	-- Update as needed (for custom tactics in the tactical AI)
 	_M.aiOHashProps = {}
 	local OHashProps = {"aiOHashvalue", "disarmed", "additional_melee_chance"}
-	for i, prop in ipairs(OHashProps) do -- use random values to keep these variables independent
-		_M.aiOHashProps[prop] = rng.float(0, 1)
+	for i, prop in ipairs(OHashProps) do -- membership only; revisions detect changes
+		_M.aiOHashProps[prop] = true
 	end
 end
 
@@ -358,7 +358,7 @@ function _M:moveDirection(x, y, force)
 		if target and self:reactionToward(target) > 0 and self.canBumpDisplace and self:canBumpDisplace(target) then l[#l+1] = {lx,ly, core.fov.distance(x,y,lx,ly)/2+rng.float(0, .1), target} end -- Add straight ahead if shoveable
 		local dir = util.getDir(lx, ly, self.x, self.y)
 		local sides = util.dirSides(dir, self.x, self.y)
-		for _, dir in pairs(sides) do -- sides
+		for _, dir in ipairs(sides) do -- sides
 			local dx, dy = util.coordAddDir(self.x, self.y, dir)
 			if log_detail > 3 then print("[moveDirection] checking grid", dx, dy) end
 			if self:aiCanPass(dx, dy) then
@@ -373,7 +373,7 @@ function _M:moveDirection(x, y, force)
 
 		-- Find the best (most direct) direction
 		if #l > 0 then
-			table.sort(l, function(a,b) return a[3]<b[3] end)
+			table.sort(l, function(a,b) if a[3]~=b[3] then return a[3]<b[3] end if a[1]~=b[1] then return a[1]<b[1] end return a[2]<b[2] end)
 			local target = l[1][4]
 			if target then -- Try to shove the blocker aside before trying to swap, this way we favor the NPCs "spreading out"
 				if log_detail > 3 then print("[moveDirection]", self.uid, self.name, "attempting to shove", target.name, l[1][1], l[1][2]) end
@@ -478,7 +478,7 @@ function _M:aiCheckSustainedTalent(t)
 		local recover_time -- how fast resource would recover std pool size if drain rate is reversed
 		local regen -- net regen rate of resource
 
-		for res, _ in pairs(t._may_drain_resources) do
+		for res, _ in table.stableScalarPairs(t._may_drain_resources) do
 			local res_def = self.resources_def[res]
 			t_drain = (util.getval(t[res_def.drain_prop], self, t) or 0)/self.global_speed
 			--print("Pre check", res_def.name, "OK set:", ok)
@@ -1229,7 +1229,7 @@ function _M:aiTacticEffectValues(targets, effect_type, effect_wt, t, selffire, f
 				if type(effect_wt) == "function" then effect_wt = effect_wt(self, t, act) or 0 end -- evaluate function
 				if type(effect_wt) == "table" then -- sum the list of statuses and weights that can affect the actor
 					local weight = 0
-					for status, wt in pairs(effect_wt) do
+					for status, wt in table.stableScalarPairs(effect_wt) do
 						_, status_chance = act:canBe(status) --Status immunity
 						if log_detail > 2 then print("\t\t--- status_chance", effect_type, status, status_chance) end
 						weight = weight + wt*status_chance/100
@@ -1366,7 +1366,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 				weight_mod = (wt_mod and wt_mod*(is_active and -1 or 1) or tpid_cache.calc_weight_mod or 1)
 				if log_detail > 3 then print("\tcached base_tacs:") table.print(tactics, "_*cbt_") end
 				if weight_mod ~= 1 then -- adjust cached base tactics (once) for wt_mod
-					for tact, val in pairs(tactics) do
+					for tact, val in table.stableScalarPairs(tactics) do
 						tactics[tact] = val*weight_mod
 					end
 				end
@@ -1374,7 +1374,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 				if implicit_tacs then -- add any implicit tactics
 					if log_detail > 3 then print("\tcached implicit_tacs:") table.print(implicit_tacs, "_*cit_") end
 					local iwt_mod = (wt_mod or 1)*(is_active and -1 or 1)
-					for tact, val in pairs(implicit_tacs) do
+					for tact, val in table.stableScalarPairs(implicit_tacs) do
 						tactics[tact] = (tactics[tact] or 0) + val*iwt_mod
 					end
 					implicit_tacs = nil -- ensures it's not added again at end
@@ -1632,7 +1632,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 									end
 									if type(effect_wt) == "table" then -- sum the list of statuses and weights that can affect the actor
 										local e_wt = 0
-										for status, wt in pairs(effect_wt) do
+										for status, wt in table.stableScalarPairs(effect_wt) do
 											_, status_chance = act:canBe(status) --Status immunity
 											e_wt = e_wt + wt*(status_chance or 0)/100
 											if log_detail > 3 then print("\t\t__status_chance", effect_type, status, status_chance) end
@@ -1696,7 +1696,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 				local drain, tact, res_def
 				local recover_rate -- fraction of std pool recovered/turn if drain rate is reversed
 				local std_pool -- pool size against which to weigh gains, losses, and regeneration
-				for res, i in pairs(t._may_drain_resources) do
+				for res, i in table.stableScalarPairs(t._may_drain_resources) do
 					res_def = ActorResource.resources_def[res]
 					drain = util.getval(t[res_def.drain_prop], self, t)
 					if drain and drain ~= 0 then -- drains/replenishes resource
@@ -1704,7 +1704,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 					end
 				end
 				--print("--- sustained talent drains resources:") table.print(drains, "====")
-				for res, drain in pairs(drains) do
+				for res, drain in table.stableScalarPairs(drains) do
 					if not tactics[res] then -- generate a tactic for the resource if it's not already present
 						res_def = ActorResource.resources_def[res]
 						local turns = 100 -- depletion time for resource
@@ -1748,7 +1748,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 				local slots = t.sustain_slots
 				if slots and self.sustain_slots then -- inlined from Actor:getReplacedSustains(talent) for speed
 					if 'string' == type(slots) then slots = {slots} end
-					for _, slot in pairs(slots) do
+					for _, slot in table.stableScalarPairs(slots) do
 						local talid = self.sustain_slots[slot]
 						if talid and self:isTalentActive(talid) then --calculate tactical table for talent that would be turned off
 							local tal = self:getTalentFromId(talid)
@@ -1781,7 +1781,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 	-- apply the weight modifier (weight_mod, will be negated for active sustains)
 	if log_detail >= 2 then print("\t\tis_active=", is_active, "wt_mod=", wt_mod, "weight_mod=", weight_mod) end
 	if weight_mod ~= 1 then
-		for tact, val in pairs(tactics) do
+		for tact, val in table.stableScalarPairs(tactics) do
 			tactics[tact] = val*weight_mod
 		end
 	end
@@ -1789,7 +1789,7 @@ function _M:aiTalentTactics(t, aitarget, target_list, tactic, tg, wt_mod)
 	if implicit_tacs then
 		--if log_detail >= 2 then print("  ***adding implicit tactics:") table.print(implicit_tacs, "\t_it_") end -- debugging
 		local iwt_mod = (wt_mod or 1)*(is_active and -1 or 1)
-		for tact, val in pairs(implicit_tacs) do
+		for tact, val in table.stableScalarPairs(implicit_tacs) do
 			tactics[tact] = (tactics[tact] or 0) + val*iwt_mod
 		end
 	end

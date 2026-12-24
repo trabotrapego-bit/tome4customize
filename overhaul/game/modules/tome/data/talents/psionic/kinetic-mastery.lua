@@ -94,7 +94,7 @@ newTalent{
 						target:setMoveAnim(ox, oy, 8, 5)
 					end
 				end
-				tg.act_exclude = {[target.uid]=true} -- Don't hit primary target with AOE
+				tg.act_exclude = {[target]=true} -- Don't hit primary target with AOE
 				self:project(tg, target.x, target.y, DamageType.MINDKNOCKBACK, dam/2) --AOE damage
 				if target:canBe("stun") then
 					target:setEffect(target.EFF_STUNNED, math.floor(self:getTalentRange(t) / 2), {oh_source=self, oh_fallback="mental", apply_power=self:combatMindpower()})
@@ -189,7 +189,7 @@ newTalent{
 		if not tx or not ty then return nil end
 		
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRadius(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local i = 0
 			local p = game.level.map(x, y, Map.PROJECTILE+i)
 			while p do

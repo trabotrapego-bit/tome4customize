@@ -181,7 +181,7 @@ newTalent{
 		if not dread then return end
 
 		dread:heal(t:_getHeal(self), dread)
-		for tid, _ in pairs(dread.talents) do dread:alterTalentCoolingdown(tid, -t:_getCD(self)) end
+		for tid, _ in table.stableScalarPairs(dread.talents) do dread:alterTalentCoolingdown(tid, -t:_getCD(self)) end
 
 		dread.__souleater_count = (dread.__souleater_count or 0) + 1
 		if dread.__souleater_count < 10 then return end
@@ -194,7 +194,7 @@ newTalent{
 
 		-- Find hexes
 		local hexes = {}
-		for tid, _ in pairs(dread.talents) do
+		for tid, _ in table.stableScalarPairs(dread.talents) do
 			local tt = dread:getTalentFromId(tid)
 			if tt.is_hex or tt.is_curse then hexes[#hexes+1] = tid end
 		end

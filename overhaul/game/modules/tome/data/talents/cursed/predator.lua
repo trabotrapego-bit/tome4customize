@@ -209,7 +209,7 @@ newTalent{
 			if t.canCreep(x, y) then t.createDark(self, x, y, damage, rng.range(7,8), 6, 100, 0) miasma_count=1 end
 			local locations = {}
 			local grids = core.fov.circle_grids(x, y, 4, true)
-			for darkX, yy in pairs(grids) do for darkY, _ in pairs(grids[darkX]) do
+			for darkX, yy in table.gridOrderedPairs(grids) do for darkY, _ in table.gridOrderedPairs(grids[darkX]) do
 				local l = line.new(x, y, darkX, darkY)
 				local lx, ly = l()
 				while lx and ly do
@@ -279,7 +279,7 @@ newTalent{
 	getCount = function(self, t) return math.floor(1 + self:getTalentLevel(t) / 2) end, --vision handled in player.lua
 	doMarkPrey = function(self, t)
 		local ok = false
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.marked_prey then ok = true break end
 		end
 		if ok then self:setEffect(self.EFF_PREDATOR, 1, {power=t.getPower(self, t)})
@@ -303,7 +303,7 @@ newTalent{
 		if self.mark_prey2[game.level.id] then t.doMarkPrey(self, t) return end
 
 		local marks = {}
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.rank and e.subtype and e.rank and self:reactionToward(e) < 0 then
 				marks[#marks+1] = {e=e, rank=e.rank or 0, max_life=e.max_life or 1, subtype=tostring(e.subtype)}
 			end

@@ -95,7 +95,7 @@ newTalent{
 		target:die(self)
 
 		local l = {}
-		for tid, cd in pairs(self.talents_cd) do
+		for tid, cd in table.stableScalarPairs(self.talents_cd) do
 			local t = self:getTalentFromId(tid)
 			if t.is_summon then l[#l+1] = tid end
 		end

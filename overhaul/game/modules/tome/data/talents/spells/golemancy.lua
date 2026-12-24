@@ -493,7 +493,7 @@ newTalent{
 		game.level.map:particleEmitter(px, py, 1, "teleport")
 		game.level.map:particleEmitter(gx, gy, 1, "teleport")
 
-		for uid, e in pairs(game.level.entities) do
+		for uid, e in game.level:stableEntities() do
 			if e.getTarget then
 				local _, _, tgt = e:getTarget()
 				if e:reactionToward(self) < 0 and tgt == self and rng.percent(chance) then

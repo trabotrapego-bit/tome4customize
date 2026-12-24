@@ -135,8 +135,8 @@ newTalent{
 		local grids = core.fov.circle_grids(self.x, self.y, radius, true)
 		local damage = t.getDamage(self, t)
 		local ill=self:knowTalent(self.T_ILLUMINATION) and self:getTalentFromId(self.T_ILLUMINATION)
-		for x,yy in pairs(grids) do
-			for y in pairs(yy) do
+		for x,yy in table.gridOrderedPairs(grids) do
+			for y in table.gridOrderedPairs(yy) do
 				local target=game.level.map(x,y,Map.ACTOR)
 				if target and self:reactionToward(target)<0 then
 					local params=ill and {power=ill.getPower(self,ill),def=ill.getDef(self,ill)}

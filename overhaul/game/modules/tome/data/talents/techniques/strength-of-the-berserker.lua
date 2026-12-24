@@ -176,7 +176,7 @@ newTalent{
 				local effs = {}
 
 				-- Go through all shield effects
-				for eff_id, p in pairs(target.tmp) do
+				for eff_id, p in table.stableScalarPairs(target.tmp) do
 					local e = target.tempeffect_def[eff_id]
 					if e.status == "beneficial" and e.subtype and e.subtype.shield then
 						effs[#effs+1] = {"effect", eff_id}

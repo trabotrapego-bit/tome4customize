@@ -28,7 +28,7 @@ newTalentType{ hide = true, type="uber/other", name = _t("other", "talent type")
 
 knowRessource = function(self, r, v)
 	local cnt = 0
-	for tid, l in pairs(self.talents) do
+	for tid, l in table.stableScalarPairs(self.talents) do
 		local t = self:getTalentFromId(tid)
 		if rawget(t, r) or rawget(t, "sustain_"..r) then cnt = cnt + l end
 	end

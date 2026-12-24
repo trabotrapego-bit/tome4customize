@@ -159,7 +159,7 @@ newTalent{
 	getMaxDamageLimit = function(self, t) return self:combatTalentLimit(t, 1200, 400, 1000) end,
 	getMaxDamage = function(self, t) -- Compute damage limit
 		local max_dam = self.max_mana
-		for i, k in pairs(self.sustain_talents) do -- Add up sustain costs to get total mana pool size
+		for i, k in table.stableScalarPairs(self.sustain_talents) do -- Add up sustain costs to get total mana pool size
 			max_dam = max_dam + (tonumber(self.talents_def[i].sustain_mana) or 0)
 		end
 		max_dam = math.min(max_dam, t.getMaxDamageLimit(self, t))

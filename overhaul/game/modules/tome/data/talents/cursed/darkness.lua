@@ -317,7 +317,7 @@ newTalent{
 		-- get locations in line of movement from center
 		local locations = {}
 		local grids = core.fov.circle_grids(x, y, radius, true)
-		for darkX, yy in pairs(grids) do for darkY, _ in pairs(grids[darkX]) do
+		for darkX, yy in table.gridOrderedPairs(grids) do for darkY, _ in table.gridOrderedPairs(grids[darkX]) do
 			local l = line.new(x, y, darkX, darkY)
 			local lx, ly = l()
 			while lx and ly do

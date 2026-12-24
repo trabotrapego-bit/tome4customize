@@ -786,7 +786,7 @@ local function cmp_multitype(op1, op2)
 	elseif type1 == "number" or type1 == "string" then
 		return op1 < op2 --comp by default
 	elseif type1 == "boolean" then
-		return op1 == true
+		return op1 == false and op2 == true
 	else
 		return tostring(op1) < tostring(op2) --cmp by address
 	end
@@ -806,6 +806,43 @@ function table.orderedPairs(t)
 		if i < n then
 			i = i + 1
 			return sorted_keys[i], t[sorted_keys[i]], i == n
+		end
+	end
+end
+
+-- Ordered traversal of integer grid coordinates. Dense/small spans need no
+-- key array or per-cell sorting; sparse/custom tables fall back to sorting.
+function table.gridOrderedPairs(t)
+	local lo, hi, count = math.huge, -math.huge, 0
+	for k in pairs(t) do
+		if type(k) ~= "number" or k % 1 ~= 0 then return table.orderedPairs(t) end
+		if k < lo then lo = k end
+		if k > hi then hi = k end
+		count = count + 1
+	end
+	if count == 0 then return function() end end
+	if hi-lo+1 > 4*count then return table.orderedPairs(t) end
+	local k = lo - 1
+	return function()
+		while k < hi do
+			k = k + 1
+			local v = t[k]
+			if v ~= nil then return k, v end
+		end
+	end
+end
+
+-- Stable iteration over scalar action/effect IDs. Read the value at iteration
+-- time and skip keys removed by earlier callbacks; newly added keys wait.
+function table.stableScalarPairs(t)
+	local keys = table.stableScalarKeys(t)
+	local i = 0
+	return function()
+		while i < #keys do
+			i = i+1
+			local k = keys[i]
+			local v = t[k]
+			if v ~= nil then return k,v end
 		end
 	end
 end
@@ -3003,10 +3040,10 @@ function util.findFreeGrid(sx, sy, radius, block, what, checker)
 	what = what or {}
 	local grids = core.fov.circle_grids(sx, sy, radius, block)
 	local gs = {}
-	for x, yy in pairs(grids) do for y, _ in pairs(yy) do
+	for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(yy) do
 		local ok = true
 		if not game.level.map:isBound(x, y) then ok = false end
-		for w, _ in pairs(what) do
+		for w, _ in table.stableScalarPairs(what) do
 --			print("findFreeGrid test", x, y, w, ":=>", game.level.map(x, y, w))
 			if game.level.map(x, y, w) then ok = false end
 		end
@@ -3022,7 +3059,9 @@ function util.findFreeGrid(sx, sy, radius, block, what, checker)
 
 	table.sort(gs, function(a, b)
 		if a[3] == b[3] then
-			return a[4] < b[4]
+			if a[4] ~= b[4] then return a[4] < b[4] end
+			if a[1] ~= b[1] then return a[1] < b[1] end
+			return a[2] < b[2]
 		else
 			return a[3] < b[3]
 		end

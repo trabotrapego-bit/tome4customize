@@ -66,7 +66,7 @@ end
 getAnomalyTargets = function(self, t, x, y, type, range, no_self)
 	local tgts = {}
 	local grids = core.fov.circle_grids(x, y, range, true)
-	for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+	for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 		local target_type = Map.ACTOR
 		if type == "PROJECTILE" then target_type = Map.PROJECTILE end
 		if type == "TERRAIN" then target_type = Map.TERRAIN end
@@ -1234,7 +1234,7 @@ newTalent{
 					if not target then return end
 
 					local tids = {}
-					for tid, lev in pairs(target.talents) do
+					for tid, lev in table.stableScalarPairs(target.talents) do
 						local t = target:getTalentFromId(tid)
 						if not target.talents_cd[tid] and t.mode == "activated" and not t.innate then tids[#tids+1] = t end
 					end

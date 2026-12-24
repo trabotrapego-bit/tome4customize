@@ -44,7 +44,7 @@ newTalent{
 			return true
 	end,
 	callbackOnActBase = function(self, t)
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.subtype.bleed and e.status == "detrimental" then
 				hateGain = t.getHate(self, t)
@@ -98,7 +98,7 @@ newTalent{
 	surge = function(self, t)
 		-- Clear status
 		local effs = {}
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" and e.type ~= "other" then
 				local e2 = self.tmp[eff_id]
@@ -108,7 +108,7 @@ newTalent{
 		end
 		
 		-- Reduce cooldowns
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local t = self:getTalentFromId(tid)
 			if t and (not t.fixed_cooldown or tid == T_BLOOD_RAGE) then
 				self.talents_cd[tid] = self.talents_cd[tid] - 1

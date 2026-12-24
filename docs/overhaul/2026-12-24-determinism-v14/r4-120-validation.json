@@ -1,0 +1,255 @@
+{
+  "fixture_game_sha256": "058606d82b8359755a5562c94b6b2861d151b07005a221473d7b765499e8f2f8",
+  "ticks_expected": 120,
+  "full_rounds": 12.0,
+  "validated": true,
+  "problems": [],
+  "runs": [
+    {
+      "label": "randboss-fixture-wu2jazbd/run-1",
+      "density": 100,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "3713526bd4b97d26f339c2d66e702e00",
+        "417fd81960640ff689e73946b7f1be00",
+        "400",
+        "467",
+        "240",
+        "68"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 158283.052595,
+        "logic_ms": 82301.586169,
+        "display_ms": 75645.42205,
+        "frames": 120,
+        "trace_overhead_ms": 2503.031278,
+        "fps": 0.7581354922882672
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "120",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "81967.971601",
+          "82951.609553001",
+          "24472.585327",
+          "542325.304052"
+        ],
+        "TERRAIN_RANGE_STATS": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "SHADER_MATERIAL_STATS": [
+          "0",
+          "0"
+        ],
+        "SHADER_MATERIAL_SWITCHES": [
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "4210",
+          "4210",
+          "0",
+          "8729856000",
+          "1494088752"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "166364",
+          "3515929",
+          "98446012",
+          "167705",
+          "227854",
+          "8147521"
+        ],
+        "PARTICLE_GENERATOR_STATS": [
+          "true",
+          "false",
+          "0",
+          "0",
+          "0"
+        ],
+        "PARTICLE_COORD_CACHE_STATS": [
+          "false",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "gl",
+          "0",
+          "units",
+          "0",
+          "empty",
+          "0",
+          "batch",
+          "0",
+          "special",
+          "0",
+          "uv_quad",
+          "0",
+          "texmat",
+          "0",
+          "transform",
+          "0",
+          "depth_view",
+          "0",
+          "nonfinite",
+          "0",
+          "outside_view",
+          "0",
+          "small",
+          "0",
+          "oversize",
+          "0",
+          "raster",
+          "0",
+          "clip",
+          "0",
+          "uniforms",
+          "0",
+          "prior_failed",
+          "0",
+          "attrib_stack",
+          "0",
+          "fbo",
+          "0"
+        ]
+      }
+    },
+    {
+      "label": "randboss-fixture-wu2jazbd/run-2",
+      "density": 25,
+      "render_mode": "both",
+      "last_trace": [
+        "120",
+        "3713526bd4b97d26f339c2d66e702e00",
+        "417fd81960640ff689e73946b7f1be00",
+        "400",
+        "467",
+        "240",
+        "68"
+      ],
+      "timing": {
+        "ticks": 120,
+        "wall_ms": 158314.038243,
+        "logic_ms": 99043.082584,
+        "display_ms": 58905.575745,
+        "frames": 120,
+        "trace_overhead_ms": 4155.025003,
+        "fps": 0.7579871079771785
+      },
+      "render_stats": {
+        "DISPLAY_RNG_CHECKED": [
+          "120",
+          "unchanged"
+        ],
+        "RENDER_CPU_SUMMARY": [
+          "98712.545992",
+          "99895.318857",
+          "21416.521916",
+          "399396.551463"
+        ],
+        "TERRAIN_RANGE_STATS": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "RANGE_CACHE_STATS": [
+          "0",
+          "0",
+          "0"
+        ],
+        "SHADER_MATERIAL_STATS": [
+          "0",
+          "0"
+        ],
+        "SHADER_MATERIAL_SWITCHES": [
+          "0",
+          "0"
+        ],
+        "GROUND_RENDER_STATS": [
+          "4210",
+          "4210",
+          "0",
+          "8729856000",
+          "1494088752"
+        ],
+        "PARTICLE_INSTANCE_STATS": [
+          "true",
+          "166344",
+          "772097",
+          "21618716",
+          "166344",
+          "227706",
+          "2071817"
+        ],
+        "PARTICLE_GENERATOR_STATS": [
+          "true",
+          "false",
+          "0",
+          "0",
+          "0"
+        ],
+        "PARTICLE_COORD_CACHE_STATS": [
+          "false",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "gl",
+          "0",
+          "units",
+          "0",
+          "empty",
+          "0",
+          "batch",
+          "0",
+          "special",
+          "0",
+          "uv_quad",
+          "0",
+          "texmat",
+          "0",
+          "transform",
+          "0",
+          "depth_view",
+          "0",
+          "nonfinite",
+          "0",
+          "outside_view",
+          "0",
+          "small",
+          "0",
+          "oversize",
+          "0",
+          "raster",
+          "0",
+          "clip",
+          "0",
+          "uniforms",
+          "0",
+          "prior_failed",
+          "0",
+          "attrib_stack",
+          "0",
+          "fbo",
+          "0"
+        ]
+      }
+    }
+  ]
+}

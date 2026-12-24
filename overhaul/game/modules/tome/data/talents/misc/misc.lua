@@ -352,7 +352,7 @@ newTalent{
 	cooldown = function(self, t) return self:combatTalentLimit(t, 20, 50, 30) end, -- Shouldn't really need more than one level
 	tactical = { CURE = function(self, t, target)
 		local nb = 0
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" then nb = nb + 1 end
 		end
@@ -367,7 +367,7 @@ newTalent{
 		local target = self
 		local todel = {}
 
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.status == "detrimental" and self.save_for_effects[e.type] then
 				local decrease = t.getReduction(self, t, e)

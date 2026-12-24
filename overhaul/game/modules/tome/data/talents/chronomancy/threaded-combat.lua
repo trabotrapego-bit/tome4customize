@@ -160,7 +160,7 @@ newTalent{
 			
 			-- Refresh talent
 			local tids = {}
-			for tid, _ in pairs(self.talents_cd) do
+			for tid, _ in table.stableScalarPairs(self.talents_cd) do
 				local tt = self:getTalentFromId(tid)
 				if tt.type[1]:find("^chronomancy/blade") and not tt.fixed_cooldown then
 					tids[#tids+1] = tt
@@ -181,7 +181,7 @@ newTalent{
 			
 			-- Refresh talent
 			local tids = {}
-			for tid, _ in pairs(self.talents_cd) do
+			for tid, _ in table.stableScalarPairs(self.talents_cd) do
 				local tt = self:getTalentFromId(tid)
 				if tt.type[1]:find("^chronomancy/bow") and not tt.fixed_cooldown then
 					tids[#tids+1] = tt
@@ -275,8 +275,8 @@ newTalent{
 	findTarget = function(self, t)
 		local tgts = {}
 		local grids = core.fov.circle_grids(self.x, self.y, 10, true)
-		for x, yy in pairs(grids) do
-			for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do
+			for y, _ in table.gridOrderedPairs(grids[x]) do
 				local target_type = Map.ACTOR
 				local a = game.level.map(x, y, Map.ACTOR)
 				if a and not a.dead and self:reactionToward(a) < 0 and self:hasLOS(a.x, a.y) then
@@ -289,10 +289,10 @@ newTalent{
 	cleanupClone = function(self, t, clone)
 		if not self or not clone then return false end
 		if not clone.dead then clone:die() end
-		for _, ent in pairs(game.level.entities) do
+		for _, ent in game.level:stableEntities() do
 			-- Replace clone references in timed effects so they don't prevent GC
 			if ent.tmp then
-				for _, eff in pairs(ent.tmp) do
+				for _, eff in table.stableScalarPairs(ent.tmp) do
 					if eff.src and eff.src == clone then eff.src = self end
 				end
 			end

@@ -144,7 +144,7 @@ newTalent{
 	deactivate = function(self, t, p)
 		local effs = {}
 		-- Go through all spell effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" and e.subtype.stun then
 				self:removeEffect(eff_id)

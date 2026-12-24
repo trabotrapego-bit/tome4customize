@@ -182,7 +182,7 @@ newTalent{
 
 			local nb = 0 
 			if game.level then
-				for _, act in pairs(game.level.entities) do
+				for _, act in game.level:stableEntities() do
 					if act.summoner and act.summoner == self and act.carrion_worm then nb = nb + 1 end
 				end
 			end
@@ -247,7 +247,7 @@ newTalent{
 		local tgts = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
 		
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, engine.Map.ACTOR)
 			if a and a.carrion_worm and self:reactionToward(a) > 0 then tgts[#tgts+1] = a end
 		end end
@@ -357,7 +357,7 @@ newTalent{
 	spawn_carrion_worm = function(self, t, target)
 		if not game.level then return end
 		local nb = 0 
-		for _, act in pairs(game.level.entities) do
+		for _, act in game.level:stableEntities() do
 			if act.summoner and act.summoner == self and act.carrion_worm then nb = nb + 1 end
 		end
 		if nb >= 5 then return nil end

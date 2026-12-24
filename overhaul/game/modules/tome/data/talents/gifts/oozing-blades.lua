@@ -139,14 +139,14 @@ newTalent{
 	getChance = function(self, t) return math.max(0,self:combatTalentLimit(t, 70, 25, 55)) end, -- Limit < 100%
 	freespit = function(self, t, target)
 		if game.party:hasMember(self) then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act.summoner and act.summoner == self and act.is_mucus_ooze then
 					act:forceUseTalent(act.T_MUCUS_OOZE_SPIT, {force_target=target, ignore_energy=true})
 					break
 				end
 			end
 		else
-			for _, act in pairs(game.level.entities) do
+			for _, act in game.level:stableEntities() do
 				if act.summoner and act.summoner == self and act.is_mucus_ooze then
 					act:forceUseTalent(act.T_MUCUS_OOZE_SPIT, {force_target=target, ignore_energy=true})
 					break

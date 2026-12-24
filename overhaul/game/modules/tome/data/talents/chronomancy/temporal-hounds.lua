@@ -152,7 +152,7 @@ end
 countHounds = function(self)
 	local hounds = 0
 	if not game.level then return 0 end
-	for _, e in pairs(game.level.entities) do
+	for _, e in game.level:stableEntities() do
 		if e and e.summoner and e.summoner == self and e.name == "temporal hound" then 
 			hounds = hounds + 1 
 		end
@@ -221,7 +221,7 @@ newTalent{
 				end
 			end
 		end
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e and e.summoner and e.summoner == self and e.name == "temporal hound" then
 				e.summon_time = 0
 			end
@@ -288,7 +288,7 @@ newTalent{
 	
 		-- Find our hounds
 		local hnds = {}
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.name == "temporal hound" then
 				hnds[#hnds+1] = e
 			end
@@ -408,7 +408,7 @@ newTalent{
 		local tg = {multiple=true}
 		local hounds = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and a.summoner == self and a.name == "temporal hound" then
 				hounds[#hounds+1] = a

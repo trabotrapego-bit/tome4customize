@@ -713,7 +713,7 @@ function _M:act()
 	-- Break some sustains if certain resources are too low
 	-- Note: force_talent_ignore_ressources has no effect here
 	-- consider replacing the minimum resource value of 1 with a number based on the talent and resource
-	for tid, p in pairs(self.sustain_talents) do
+	for tid, p in table.stableScalarPairs(self.sustain_talents) do
 		local deact, t = false, self.talents_def[tid]
 		-- check each possible resource the talent uses
 		for res, res_def in ipairs(_M.resources_def) do
@@ -741,7 +741,7 @@ function _M:act()
 
 	-- disable spell sustains
 	if self:attr("spell_failure") then
-		for tid, _ in pairs(self.sustain_talents) do
+		for tid, _ in table.stableScalarPairs(self.sustain_talents) do
 			local t = self:getTalentFromId(tid)
 			if t.is_spell and rng.percent(self:attr("spell_failure")/10)then
 				self:forceUseTalent(tid, {ignore_energy=true})
@@ -2260,11 +2260,11 @@ function _M:onTakeHit(value, src, death_note)
 
 		local acts = {}
 		if game.party:hasMember(self) then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act.summoner and act.summoner == self and act.wild_gift_summon and act.bloated_ooze then acts[#acts+1] = act end
 			end
 		else
-			for _, act in pairs(game.level.entities) do
+			for _, act in game.level:stableEntities() do
 				if act.summoner and act.summoner == self and act.wild_gift_summon and act.bloated_ooze then acts[#acts+1] = act end
 			end
 		end
@@ -2476,7 +2476,7 @@ function _M:onTakeHit(value, src, death_note)
 	-- Reduce sleep durations
 	if value > 0 and self:attr("sleep") then
 		local effs = {}
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.subtype.sleep then
 				effs[#effs+1] = {"effect", eff_id}
@@ -2691,7 +2691,7 @@ function _M:onTakeHit(value, src, death_note)
 	-- Invisible on hit
 	if value >= self.max_life * 0.10 and self:attr("invis_on_hit") and rng.percent(self:attr("invis_on_hit")) then
 		self:setEffect(self.EFF_INVISIBILITY, 5, {power=self:attr("invis_on_hit_power")})
-		for tid, _ in pairs(self.invis_on_hit_disable) do self:forceUseTalent(tid, {ignore_energy=true}) end
+		for tid, _ in table.stableScalarPairs(self.invis_on_hit_disable) do self:forceUseTalent(tid, {ignore_energy=true}) end
 	end
 
 	-- Bloodspring
@@ -2715,7 +2715,7 @@ function _M:onTakeHit(value, src, death_note)
 	-- Spell cooldowns on hit
 	if self:attr("reduce_spell_cooldown_on_hit") and value >= self.max_life * self:attr("reduce_spell_cooldown_on_hit") / 100 then
 		local alt = {}
-		for tid, cd in pairs(self.talents_cd) do
+		for tid, cd in table.stableScalarPairs(self.talents_cd) do
 			if rng.percent(self:attr("reduce_spell_cooldown_on_hit_chance")) then alt[tid] = true end
 		end
 		for tid, cd in pairs(alt) do
@@ -2824,13 +2824,13 @@ function _M:takeHit(value, src, death_note)
 	self:enterCombatStatus(src)
 	if src and src.enterCombatStatus then src:enterCombatStatus(self) end
 
-	for eid, p in pairs(self.tmp) do
+	for eid, p in table.stableScalarPairs(self.tmp) do
 		local e = self.tempeffect_def[eid]
 		if e.damage_feedback then
 			e.damage_feedback(self, p, src, value)
 		end
 	end
-	for tid, p in pairs(self.sustain_talents) do
+	for tid, p in table.stableScalarPairs(self.sustain_talents) do
 		local t = self:getTalentFromId(tid)
 		if t.damage_feedback then
 			t.damage_feedback(self, t, p, src, value)
@@ -2867,7 +2867,7 @@ end
 --- Remove certain effects when cloned
 function _M:removeTimedEffectsOnClone()
 	local todel = {}
-	for eff, p in pairs(self.tmp) do
+	for eff, p in table.stableScalarPairs(self.tmp) do
 		if _M.tempeffect_def[eff].remove_on_clone then
 			todel[#todel+1] = eff
 		end
@@ -2878,7 +2878,7 @@ end
 --- Unlearn certain talents when cloned
 function _M:unlearnTalentsOnClone()
 	local todel = {}
-	for tid, lev in pairs(self.talents) do
+	for tid, lev in table.stableScalarPairs(self.talents) do
 		if _M.talents_def[tid] and _M.talents_def[tid].unlearn_on_clone then
 			todel[#todel+1] = tid
 		end
@@ -2964,7 +2964,7 @@ function _M:die(src, death_note)
 	mod.class.interface.ActorLife.die(self, src, death_note)
 
 	-- Trigegr on_die effects if any
-	for eff_id, p in pairs(self.tmp) do
+	for eff_id, p in table.stableScalarPairs(self.tmp) do
 		local e = self.tempeffect_def[eff_id]
 		if e.on_die then e.on_die(self, p) end
 	end
@@ -3437,7 +3437,7 @@ function _M:levelupClass(c_data)
 		c_data.ttypes = ttypes
 
 		-- Assign class starting talents
-		for tid, v in pairs(c_def.talents or {}) do
+		for tid, v in table.stableScalarPairs(c_def.talents or {}) do
 			c_data.auto_talents = c_data.auto_talents or {}
 			local t = self:getTalentFromId(tid)
 			if not t.no_npc_use and (not t.random_boss_rarity or rng.chance(t.random_boss_rarity)) then
@@ -3906,14 +3906,14 @@ function _M:onTemporaryValueChange(prop, v, base)
 	if type(v) == "number" then -- use final value to update offensive/defensive hash values
 		if base == self then
 			if ActorAI.aiDHashProps[prop] then -- Defense attributes
-				self.aiDHash = (self.aiDHash or 0) + v * ActorAI.aiDHashProps[prop] -- random value set at AI initialization
+				self.aiDHash = (self.aiDHash or 0) + 1 -- monotonic cache revision
 			elseif ActorAI.aiOHashProps[prop] then -- Offense attributes
-				self.aiOHash = (self.aiOHash or 0) + v * ActorAI.aiOHashProps[prop] -- random value set at AI initialization
+				self.aiOHash = (self.aiOHash or 0) + 1 -- monotonic cache revision
 			end
 		elseif base == self.inc_damage or base == self.staff_attunement_more or base == self.resists_pen then -- Offensive properties
-			self.aiOHash = (self.aiOHash or 0) + v
+			self.aiOHash = (self.aiOHash or 0) + 1
 		elseif base == self.resists or base == self.resists_cap or base == self.damage_affinity then -- Defensive properties
-			self.aiDHash = (self.aiDHash or 0) + v
+			self.aiDHash = (self.aiDHash or 0) + 1
 		end
 	end
 end
@@ -4199,7 +4199,7 @@ end
 
 -- Go through all sustained talents and turn them off if pre_use fails
 function _M:actorCheckSustains(silent, fake)
-	for tid, _ in pairs(self.talents) do
+	for tid, _ in table.stableScalarPairs(self.talents) do
 		local t = self:getTalentFromId(tid)
 		if t and t.mode == "sustained" and self:isTalentActive(t.id) then
 			-- handles unarmed
@@ -4608,7 +4608,7 @@ function _M:onTakeoff(o, inven_id, bypass_set, silent)
 
 	-- If objected buffed us, remove
 	local todel = {}
-	for eff_id, p in pairs(self.tmp) do
+	for eff_id, p in table.stableScalarPairs(self.tmp) do
 		if p.__object_source == o and not self.no_source_remove and not o.no_source_remove then todel[#todel+1] = eff_id end
 	end
 	if #todel > 0 then for _, eff_id in ipairs(todel) do self:removeEffect(eff_id) end end
@@ -5094,7 +5094,7 @@ function _M:unlearnTalent(t_id, nb, no_unsustain, extra)
 
 	-- Remove buffs ?
 	local todel = {}
-	for eff_id, p in pairs(self.tmp) do
+	for eff_id, p in table.stableScalarPairs(self.tmp) do
 		if p.__talent_source == t_id and not self.no_source_remove and not t.no_source_remove then todel[#todel+1] = eff_id end
 	end
 	if #todel > 0 then for _, eff_id in ipairs(todel) do self:removeEffect(eff_id) end end
@@ -6316,7 +6316,7 @@ function _M:postUseTalent(ab, ret, silent)
 		if not ab.no_breakSpacetimeTuning then self:breakSpacetimeTuning() end
 		--if not (util.getval(ab.no_energy, self, ab) or ab.no_break_channel) and not (ab.mode == "sustained" and self:isTalentActive(ab.id)) then self:breakPsionicChannel(ab.id) end
 
-		for tid, _ in pairs(self.sustain_talents) do
+		for tid, _ in table.stableScalarPairs(self.sustain_talents) do
 			local t = self:getTalentFromId(tid)
 			if t and t.callbackBreakOnTalent then
 				-- Break things at the end, only if they are still on
@@ -6344,7 +6344,7 @@ function _M:postUseTalent(ab, ret, silent)
 
 	if not ab.innate and self:attr("random_talent_cooldown_on_use") and rng.percent(self:attr("random_talent_cooldown_on_use")) then
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if tid ~= ab.id and t and not self.talents_cd[tid] and t.mode == "activated" and not t.innate then tids[#tids+1] = t end
 		end
@@ -6950,7 +6950,7 @@ end
 function _M:effectsFilter(t, nb)
 	local effs = {}
 
-	for eff_id, p in pairs(self.tmp) do
+	for eff_id, p in table.stableScalarPairs(self.tmp) do
 		local e = self.tempeffect_def[eff_id]
 		if t == true then
 			effs[#effs+1] = eff_id
@@ -6991,7 +6991,7 @@ end
 -- Learned spells read spells_bonus_level through alterTalentLevelRaw. Rebuild
 -- cached effects as well, without changing invested points or unrelated skills.
 function _M:refreshStaffSpells()
-	for tid,level in pairs(self.talents) do
+	for tid,level in table.stableScalarPairs(self.talents) do
 		local t=self:getTalentFromId(tid)
 		if level>0 and t and t.is_spell and t.passives then self:updateTalentPassives(tid) end
 	end
@@ -7002,7 +7002,7 @@ end
 function _M:udpateSustains(spells_only)
 	local reset = {}
 	local remaining = {}
-	for tid, act in pairs(self.sustain_talents) do if act and self:knowTalent(tid) then
+	for tid, act in table.stableScalarPairs(self.sustain_talents) do if act and self:knowTalent(tid) then
 		local t = self:getTalentFromId(tid)
 		if not t.no_sustain_autoreset and (not spells_only or t.is_spell) then
 			reset[#reset+1] = tid
@@ -7028,7 +7028,7 @@ end
 
 function _M:sustainsFilter(t, nb)
 	local ids = {}
-	for tid, active in pairs(self.sustain_talents) do
+	for tid, active in table.stableScalarPairs(self.sustain_talents) do
 		if active then
 			local talent = self:getTalentFromId(tid)
 			local ttype = getSustainType(talent)
@@ -7178,7 +7178,7 @@ function _M:talentCooldownFilter(t, change, nb, duplicate)
 	local talents = {}
 
 	-- For each talent currently on cooldown find its definition (e) and add it to another table if the filter (t) applies
-	for tid, cd in pairs(self.talents_cd) do
+	for tid, cd in table.stableScalarPairs(self.talents_cd) do
 		local e = self:getTalentFromId(tid)
 		if not e.fixed_cooldown then
 			if type(t) == "function" then
@@ -8140,7 +8140,7 @@ function _M:checkStillInCombat()
 	-- Damage done needs no recheck, it's always updating
 
 	-- Status effects need rechecking
-	for eff_id, p in pairs(self.tmp) do
+	for eff_id, p in table.stableScalarPairs(self.tmp) do
 		local e = self:getEffectFromId(eff_id)
 		if e.status == "detrimental" and e.decrease > 0 and e.type ~= "other" and not (e.ignore_from_combat_compute or (p.src and p.src.ignore_from_combat_compute)) then self:enterCombatStatus() break end
 	end

@@ -589,7 +589,7 @@ newTalent{
 			local talentcount = 0
 			local tids = {}
 		
-			for tid, _ in pairs(self.talents_cd) do
+			for tid, _ in table.stableScalarPairs(self.talents_cd) do
 				local tt = self:getTalentFromId(tid)
 				if not tt.fixed_cooldown and tt.type[1]:find("^technique/") then
 					tids[#tids+1] = tid

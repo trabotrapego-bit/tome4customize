@@ -57,7 +57,7 @@ newTalent{
 	callbackOnActBase = function(self, t)
 		local effs = {}
 		-- Go through all spell effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" then
 				if e.subtype.stun then 

@@ -273,7 +273,7 @@ makeParadoxClone = function(self, target, duration, alt_nodes)
 
 	-- Remove some unallowed talents
 	local tids = {}
-	for tid, _ in pairs(m.talents) do
+	for tid, _ in table.stableScalarPairs(m.talents) do
 		local t = m:getTalentFromId(tid)
 		if (t.no_npc_use or t.unlearn_on_clone) and not t.allow_temporal_clones then tids[#tids+1] = t end
 	end
@@ -286,7 +286,7 @@ makeParadoxClone = function(self, target, duration, alt_nodes)
 	m:removeTimedEffectsOnClone()
 	
 	-- Reset folds for Temporal Warden clones
-	for tid, cd in pairs(m.talents_cd) do
+	for tid, cd in table.stableScalarPairs(m.talents_cd) do
 		local t = m:getTalentFromId(tid)
 		if t.type[1]:find("^chronomancy/manifold") and m:knowTalent(tid) then
 			m:alterTalentCoolingdown(t, -cd)

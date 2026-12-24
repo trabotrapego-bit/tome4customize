@@ -47,7 +47,7 @@ newTalent{
 		local used=self.turn_procs.scoundrel or {}
 		if used[target] then return end
 		local list={}
-		for tid in pairs(target.talents) do
+		for tid in table.stableScalarPairs(target.talents) do
 			local talent=target:getTalentFromId(tid)
 			if talent and not target.talents_cd[tid] and talent.mode=="activated" and not talent.innate then list[#list+1]=tid end
 		end

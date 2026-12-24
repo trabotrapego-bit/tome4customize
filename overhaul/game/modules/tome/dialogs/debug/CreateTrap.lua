@@ -73,7 +73,7 @@ end
 
 function _M:placeTrap(t)
 	local p = game.player
-	local tg = {type="hit", range=100, no_restrict=true, nowarning=true, act_exclude={[p.uid]=true}}
+	local tg = {type="hit", range=100, no_restrict=true, nowarning=true, act_exclude={[p]=true}}
 	local x, y, trap
 	local co = coroutine.create(function()
 			x, y = p:getTarget(tg)

@@ -248,7 +248,7 @@ newTalent{
 	tactical = {
 		BUFF = function(self, t, target)
 			local nb = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.status == "beneficial" then nb = nb + 1 end
 			end
@@ -256,7 +256,7 @@ newTalent{
 		end,
 		CURE = function(self, t, target)
 			local nb = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if e.type ~= "other" and e.status == "detrimental" then nb = nb + 1 end
 			end
@@ -266,7 +266,7 @@ newTalent{
 	action = function(self, t)
 		local target = self
 		local todel = {}
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.type ~= "other" then
 				if e.status == "beneficial" then
@@ -282,7 +282,7 @@ newTalent{
 		end
 
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and self.talents_cd[tid] and not t.fixed_cooldown then tids[#tids+1] = t end
 		end
@@ -641,7 +641,7 @@ newTalent{
 	cooldown = function(self, t) return math.ceil(self:combatTalentLimit(t, 10, 45, 25, false, 1.0)) end, -- limit >10
 	tactical = { DEFEND = function(self, t, aitarget)
 			local count, t = 0
-			for tid, _ in pairs(aitarget.talents) do
+			for tid, _ in table.stableScalarPairs(aitarget.talents) do
 				t = aitarget.talents_def[tid]
 				if t and type(t.tactical) == "table" and type(t.tactical.disable) == "table" and (t.tactical.disable.stun or t.tactical.disable.pin) then
 					count = count + 1
@@ -652,7 +652,7 @@ newTalent{
 		end,
 		CURE = function(self, t, aitarget)
 			local count, e = 0
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				e = self.tempeffect_def[eff_id]
 				if e.subtype.stun or e.subtype.pin then
 					count = count + 1
@@ -666,7 +666,7 @@ newTalent{
 		local effs = {}
 
 		-- Go through all effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.subtype.stun or e.subtype.pin then -- Daze is stun subtype
 				effs[#effs+1] = {"effect", eff_id}
@@ -804,7 +804,7 @@ newTalent{
 	heal = function(self, t) return 50+self:combatTalentStatDamage(t, "wil", 100, 500) end,
 	tactical = { HEAL = 1, CURE = function(self, t, target)
 		local nb = 0
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" and (e.type == "physical" or e.type == "magical" or e.type == "mental") then
 				nb = nb + 1
@@ -817,7 +817,7 @@ newTalent{
 		local effs = {}
 
 		-- Go through all temporary effects
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.status == "detrimental" and (e.type == "physical" or e.type == "magical" or e.type == "mental") then
 				effs[#effs+1] = {"effect", eff_id}
@@ -1140,7 +1140,7 @@ newTalent{
 		self:alterEffectDuration(self.EFF_INFUSION_COOLDOWN, -1)
 
 		local list = {}
-		for tid, c in pairs(self.talents_cd) do
+		for tid, c in table.stableScalarPairs(self.talents_cd) do
 			local t = self:getTalentFromId(tid)
 			if t and t.is_inscription then
 				list[#list+1] = tid

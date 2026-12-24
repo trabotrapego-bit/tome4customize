@@ -496,7 +496,7 @@ newEntity{ base = "BASE_GREATMAUL", define_as="ROTTING_MAUL",
 				if not o or not who:getInven(inven_id).worn then return end
 				local dam = rng.avg(1,3) * special.shockwavedam(self, who, special)
 				game.logSeen(who, "%s's %s shakes the ground with its impact!", who:getName():capitalize(), o:getName({no_add_name = true}))
-				local tg = {type="ball", range=10, selffire=false, force_target=target, radius=1, no_restrict=true, act_exclude = {[target.uid]=true}}
+				local tg = {type="ball", range=10, selffire=false, force_target=target, radius=1, no_restrict=true, act_exclude = {[target]=true}}
 				who:project(tg, target.x, target.y, engine.DamageType.PHYSICAL, dam)
 			end
 		},

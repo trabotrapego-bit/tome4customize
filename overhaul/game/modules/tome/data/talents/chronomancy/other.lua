@@ -396,7 +396,7 @@ newTalent{
 		
 		-- Remove some talents
 		local tids = {}
-		for tid, _ in pairs(m.talents) do
+		for tid, _ in table.stableScalarPairs(m.talents) do
 			local t = m:getTalentFromId(tid)
 			if t.no_npc_use then tids[#tids+1] = t end
 		end
@@ -445,7 +445,7 @@ newTalent{
 			-- find available targets
 			local tgts = {}
 			local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-			for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+			for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 				local a = game.level.map(x, y, Map.ACTOR)
 				if a and self:reactionToward(a) < 0 then
 					tgts[#tgts+1] = a

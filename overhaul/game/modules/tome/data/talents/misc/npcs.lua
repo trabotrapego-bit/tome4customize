@@ -754,7 +754,7 @@ newTalent{
 	cooldown = 15,
 	tactical = { CURE = function(self, t, target)
 		local nb = 0
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.subtype.poison or e.subtype.disease then nb = nb + 1 end
 		end
@@ -766,7 +766,7 @@ newTalent{
 		local effs = {}
 
 		-- Go through all spell effects
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.subtype.poison or e.subtype.disease then
 				effs[#effs+1] = {"effect", eff_id}
@@ -1572,7 +1572,7 @@ newTalent{
 			act = function(self)
 				local tgts = {}
 				local grids = core.fov.circle_grids(self.x, self.y, 5, true)
-				for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+				for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 					local a = game.level.map(x, y, engine.Map.ACTOR)
 					if a and self.summoner:reactionToward(a) < 0 then tgts[#tgts+1] = a end
 				end end
@@ -1681,7 +1681,7 @@ newTalent{
 				end
 				if actor_frenzy then
 					-- silence the apply message if the target already has the effect
-					for eff_id, p in pairs(target.tmp) do
+					for eff_id, p in table.stableScalarPairs(target.tmp) do
 						local e = target.tempeffect_def[eff_id]
 						if e.name == "Frenzy" then
 							reapplied = true
@@ -2658,7 +2658,7 @@ newTalent{
 					target:setMoveAnim(ox, oy, 8, 5)
 				end
 			end
-			tg.act_exclude = {[target.uid]=true} -- Don't hit primary target with AOE
+			tg.act_exclude = {[target]=true} -- Don't hit primary target with AOE
 			self:project(tg, target.x, target.y, DamageType.SPELLKNOCKBACK, dam/2) --AOE damage
 			if target:canBe("stun") then
 				target:setEffect(target.EFF_STUNNED, 4, {oh_source=self, oh_fallback="mental", apply_power=self:combatMindpower()})
@@ -2804,7 +2804,7 @@ newTalent{
 	on_pre_use_ai = function(self, t, silent, fake) -- don't use unless target is poisoned
 		local target = self.ai_target.actor
 		if not target then return end
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.subtype.poison then return true end
 		end
@@ -2815,7 +2815,7 @@ newTalent{
 		if not target or not self:canProject(tg, x, y) then return nil end
 
 		local mod = (100 + self:combatTalentStatDamage(t, "cun", 40, 250)) / 100
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if e.subtype.poison then
 				p.dur = math.ceil(p.dur / 2)
@@ -3113,7 +3113,7 @@ newTalent{
 		self:useTalent(self.T_STEALTH)
 		self.hide_chance = nil
 
-		for uid, e in pairs(game.level.entities) do
+		for uid, e in game.level:stableEntities() do
 			if e.ai_target and e.ai_target.actor == self then e:setTarget(nil) end
 		end
 		return true
@@ -3670,13 +3670,13 @@ newTalent{
 	getRandomShadow = function(self, t)
 		local shadows = {}
 		if game.party and game.party:hasMember(self) then
-			for act, def in pairs(game.party.members) do
+			for act, def in game.party:stableMembers() do
 				if act.summoner and act.summoner == self and act.is_doomed_shadow and not act.dead then
 					shadows[#shadows+1] = act
 				end
 			end
 		else
-			for uid, act in pairs(game.level.entities) do
+			for uid, act in game.level:stableEntities() do
 				if act.summoner and act.summoner == self and act.is_doomed_shadow and not act.dead then
 					shadows[#shadows+1] = act
 				end
@@ -3922,7 +3922,7 @@ newTalent{
 		-- get locations in line of movement from center
 		local locations = {}
 		local grids = core.fov.circle_grids(x, y, radius, true)
-		for darkX, yy in pairs(grids) do for darkY, _ in pairs(grids[darkX]) do
+		for darkX, yy in table.gridOrderedPairs(grids) do for darkY, _ in table.gridOrderedPairs(grids[darkX]) do
 			local l = line.new(x, y, darkX, darkY)
 			local lx, ly = l()
 			while lx and ly do

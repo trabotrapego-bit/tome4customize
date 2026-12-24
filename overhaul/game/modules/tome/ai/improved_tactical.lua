@@ -493,7 +493,7 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 	 talent_stats.attacks_in_range, talent_stats.attacks_out_range = 0, 0
 
 	 --=== EVALUATE TALENTS ===--
-	for tid, lvl in pairs(t_list) do 
+	for tid, lvl in table.stableScalarPairs(t_list) do
 		local t = self:getTalentFromId(tid) if t and (not t_filter or self:filterTalent(t, t_filter)) then --talent loop
 		local tactical = t.tactical_imp or t.tactical -- DEBUGGING transitional look for tactical_imp tactical table
 
@@ -676,7 +676,7 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 	--== CURE ==--
 	if avail.cure then
 		local detriment_dur = 0 -- calculate total duration of all detrimental effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			if p.dur and p.dur > 1 then
 				local e = self.tempeffect_def[eff_id]
 				if e.type ~= "other" and e.status == "detrimental" and e.decrease > 0 and not e.no_remove then
@@ -982,7 +982,7 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 
 					local desc = ""
 					-- compute the RAW TACTICAL SCORE from the resolved TACTIC WEIGHTs and WANT VALUEs
-					for tact, val in pairs(action.tacts) do
+					for tact, val in table.stableScalarPairs(action.tacts) do
 						local mult = mult
 						--== BUFF ==-- buffs are scaled (within the random range) to match the best attack
 						-- the multiplier (want.buff) is calculated from the buff parameters for the BUFF TACTIC for each action
@@ -1052,17 +1052,19 @@ newAI("use_improved_tactical", function(self, t_filter, t_list)
 			--don't do anything without a useful choice or if the best action doesn't address a significant want
 			--(eliminates choosing relatively useless actions due to scaling of TACTICAL SCOREs with level)
 			if best_score > 0.1 and (action_pick.mode == "sustained" or math.abs(want[action_pick.main_tactic]) >= 0.1) then
-				if log_detail > 1.5 then -- debugging sort and summarize available actions
+				if log_detail > 1.5 then -- debugging only; never reorder live actions
+					local debug_actions = {}
+					for k, action in ipairs(actions) do debug_actions[k] = action end
+					table.sort(debug_actions, function(a, b) return a.score > b.score end)
 					if action_attempt < 2 then
-						table.sort(actions, function(a, b) return a.score > b.score end)
 						print("[use_tactical AI] === Tactical Action Summary (SORTED) === attempt:", action_attempt, self.uid, self.name)
 						print("  #:type:tid/ai name                          score  [xmLVL xmSPD  xmRNG] (tact=want*value, ...)")
-						for k, action in ipairs(actions) do
+						for k, action in ipairs(debug_actions) do
 						print(("%3d: %-40s =%+6.2f[x%-5.2fx%5.2f x%0.2f] (%s)"):format(k, action.tid and " tid:"..action.tid or action.ai and "  ai:"..action.ai or "no action", action.score, action.lvl_adjust, 1/action.speed, action.mult, action.desc))
 						end
 					end
 					if config.settings.cheat then  -- debugging top 3 actions to combat log
-						for k, l_action in ipairs(actions) do
+						for k, l_action in ipairs(debug_actions) do
 							if k > 3 then break end
 							game.log("#GREY#%3d: %-40s score=%-+4.2f[Lx%-5.2f Sx%5.2f Mx%0.2f] (%s)", k, l_action.tid and " tid:"..l_action.tid or l_action.ai and "  ai:"..l_action.ai or "no l_action", l_action.score, l_action.lvl_adjust, 1/l_action.speed, l_action.mult, l_action.desc)
 						end

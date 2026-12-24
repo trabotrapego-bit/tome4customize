@@ -242,7 +242,7 @@ newTalent{
 		game:onTickEnd(function()
 			if game.level then
 				self:resetCanSeeCache()
-				if self.player then for uid, e in pairs(game.level.entities) do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
+				if self.player then for uid, e in game.level:stableEntities() do if e.x then game.level.map:updateMap(e.x, e.y) end end game.level.map.changed = true end
 			end
 		end)
 		
@@ -280,7 +280,7 @@ newTalent{
 		if rng.percent(t.getChance(self, t)) then
 			local effs = {}
 			-- Go through all spell effects
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.type == what and e.status == "beneficial" then
 					effs[#effs+1] = {"effect", eff_id}

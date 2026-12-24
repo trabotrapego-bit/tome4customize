@@ -115,7 +115,7 @@ newTalent{
 	end,
 	callbackOnMeleeAttack = function(self, t, target, hitted, crit, weapon, damtype, mult, dam)
 	
-		local tg = {type="ball", range=0, radius=1, friendlyfire=false, act_exclude={[target.uid]=true}}
+		local tg = {type="ball", range=0, radius=1, friendlyfire=false, act_exclude={[target]=true}}
 		local tgts = {}
 		
 		if hitted and not self.turn_procs.blade_flurry then	
@@ -154,7 +154,7 @@ newTalent{
 	speed = "combat",
 	action = function(self, t)
 		local tids = {}
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if not tt.fixed_cooldown then
 				if tt.type[2] <= t.getMaxLevel(self, t) and (tt.type[1]:find("^cunning/") or tt.type[1]:find("^technique/")) then

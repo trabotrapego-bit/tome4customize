@@ -56,7 +56,7 @@ newTalent{
 	getChance = function(self, t) return math.floor(self:combatTalentLimit(t, 100, 35, 75)) end,
 	getNb = function(self, t) return self:getTalentLevel(t) <= 6 and 1 or 2 end,
 	applyEffect = function(self, t, golem)
-		local tids = table.keys(golem.talents_cd)
+		local tids = table.stableScalarKeys(golem.talents_cd)
 		local did_something = false
 		local nb = t.getNb(self, t)
 		for _, tid in ipairs(tids) do
@@ -152,7 +152,7 @@ newTalent{
 	callbackOnActBase = function(self, t)
 		local tgts = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
 				tgts[#tgts+1] = a

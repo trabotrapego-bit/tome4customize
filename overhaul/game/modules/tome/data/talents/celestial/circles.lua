@@ -70,7 +70,7 @@ newTalent{
 	tactical = {
 		DEFEND = function(self, t, aitarget) -- can the target silence us?
 			local num, t = 0
-			for tid, lev in pairs(aitarget.talents) do
+			for tid, lev in table.stableScalarPairs(aitarget.talents) do
 				t = aitarget.talents_def[tid]
 				if t.tactical and type(t.tactical) == "table" and t.tactical.disable and type(t.tactical.disable) == "table" and t.tactical.disable.silence then
 					num = num + 1 break
@@ -86,7 +86,7 @@ newTalent{
 			local aitarget = self.ai_target.actor
 			if aitarget then
 				local num, t = 0
-				for tid, lev in pairs(aitarget.talents) do
+				for tid, lev in table.stableScalarPairs(aitarget.talents) do
 					t = aitarget.talents_def[tid]
 					if t.tactical and type(t.tactical) == "table" and t.tactical.disable and type(t.tactical.disable) == "table" and t.tactical.disable.silence then
 						num = num + 1 break

@@ -26,7 +26,7 @@ local Map = require "engine.Map"
 --- deactivate poison(s) as needed to allow another poison to be activated
 function cancelPoisons(self)
 	local todel = {}
-	for tid, p in pairs(self.sustain_talents) do
+	for tid, p in table.stableScalarPairs(self.sustain_talents) do
 		local t = self:getTalentFromId(tid)
 		if t.vile_poison or t.type[1] == "cunning/poisons-effects" then
 			todel[#todel+1] = tid
@@ -200,7 +200,7 @@ newTalent{
 	on_kill = function(self, t, target)
 		local poisons = {}
 		local to_spread  = 0
-		for k, v in pairs(target.tmp) do
+		for k, v in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[k]
 			if e.subtype.poison and v.src == self then
 				print("[Toxic Death] spreading poison", k, target.x, target.y)
@@ -329,7 +329,7 @@ newTalent{
 		if self:isTalentActive(self.T_NUMBING_POISON) then target:setEffect(target.EFF_SLOW, 5, {oh_source=self, oh_fallback="physical", power=power, no_ct_effect=true}) end
 		if self:isTalentActive(self.T_CRIPPLING_POISON) then 
 			local tids = {}
-			for tid, lev in pairs(target.talents) do
+			for tid, lev in table.stableScalarPairs(target.talents) do
 				local t = target:getTalentFromId(tid)
 				if t and not target.talents_cd[tid] and t.mode == "activated" and not t.innate then tids[#tids+1] = t end
 			end

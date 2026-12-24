@@ -212,7 +212,7 @@ _M.loadNoDelay = true
 -- flags entity as changed
 function _M:loaded()
 	local ouid = self.uid
-	if __uids[self.uid] and __uids[self.uid] == self.uid then __uids[self.uid] = nil end
+	if __uids[self.uid] and __uids[self.uid] == self then __uids[self.uid] = nil end
 	self.uid = next_uid
 	__uids[self.uid] = self
 	next_uid = next_uid + 1
@@ -229,7 +229,7 @@ end
 -- <strong>*WARNING*</strong>: ONLY DO THIS IF YOU KNOW WHAT YOU ARE DOING!. YOU DO NOT !
 -- @param newuid the new uid
 function _M:changeUid(newuid)
-	if __uids[self.uid] and __uids[self.uid] == self.uid then __uids[self.uid] = nil end
+	if __uids[self.uid] and __uids[self.uid] == self then __uids[self.uid] = nil end
 	self.uid = newuid
 	__uids[self.uid] = self
 end

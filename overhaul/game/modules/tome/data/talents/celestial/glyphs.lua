@@ -72,7 +72,7 @@ newTalent{
 		local valid_for_glyph = function(target)
 			local grids = core.fov.circle_grids(target.x, target.y, 1, true)
 			local valid = false
-			for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+			for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 				local t = game.level.map(x, y, Map.TRAP)
 				if t and t.is_glyph then return false end
 			end end
@@ -83,7 +83,7 @@ newTalent{
 
 		local tgts = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 and valid_for_glyph(a) then
 				tgts[#tgts+1] = a
@@ -406,7 +406,7 @@ newTalent{
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 0, 70) end,
 	on_pre_use = function(self, t, silent)
 		if not game.level then return end
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			local trap = e.is_glyph and e.summoner and e.summoner == self and e
 			if trap then
 				local a = e.x and e.y and game.level.map(e.x, e.y, engine.Map.ACTOR)
@@ -419,7 +419,7 @@ newTalent{
 		local dam = self:spellCrit(t.getDamage(self, t))
 		local dur = t.getDuration(self, t)
 		-- Search for applicable glyphs
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			local trap = e.is_glyph and e.summoner and e.summoner == self and e
 			if trap then
 				local a = e.x and e.y and game.level.map(e.x, e.y, engine.Map.ACTOR)

@@ -140,7 +140,7 @@ function necroArmyStats(self)
 	local stats = {nb=0, nb_skeleton=0, nb_ghoul=0, list={}}
 	if not game.level then return stats end
 	if not game.party or not game.party:hasMember(self) then
-		for _, act in pairs(game.level.entities) do if act.summoner == self and act.necrotic_minion then
+		for _, act in game.level:stableEntities() do if act.summoner == self and act.necrotic_minion then
 			stats.nb = stats.nb + 1
 			if act.skeleton_minion then
 				stats.nb_skeleton = stats.nb_skeleton + 1
@@ -154,7 +154,7 @@ function necroArmyStats(self)
 			stats.list[#stats.list+1] = act
 		end end
 	else
-		for act, _ in pairs(game.party.members) do if act.summoner == self and act.necrotic_minion then
+		for act, _ in game.party:stableMembers() do if act.summoner == self and act.necrotic_minion then
 			stats.nb = stats.nb + 1
 			if act.skeleton_minion then
 				stats.nb_skeleton = stats.nb_skeleton + 1

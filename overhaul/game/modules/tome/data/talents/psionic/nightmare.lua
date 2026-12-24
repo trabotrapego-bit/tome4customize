@@ -138,7 +138,7 @@ newTalent{
 
 		-- remove detrimental and disallowed timed effects
 		local effs = {}
-		for eff_id, p in pairs(m.tmp) do
+		for eff_id, p in table.stableScalarPairs(m.tmp) do
 			local e = m.tempeffect_def[eff_id]
 			if e.status == "detrimental" or e.remove_on_clone then
 				effs[#effs+1] = {"effect", eff_id}

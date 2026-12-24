@@ -358,7 +358,7 @@ newEffect{
 		eff.speedid = self:addTemporaryValue("movement_speed", -0.5)
 		eff.lockid = self:addTemporaryValue("half_talents_cooldown", 1)
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and not self.talents_cd[tid] and t.mode == "activated" and not t.innate and util.getval(t.no_energy, self, t) ~= true then tids[#tids+1] = t end
 		end
@@ -882,7 +882,7 @@ newEffect{
 		eff.lockid = self:addTemporaryValue("half_talents_cooldown", 1)
 
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and not self.talents_cd[tid] and t.mode == "activated" and not t.innate then tids[#tids+1] = t end
 		end
@@ -1194,7 +1194,7 @@ newEffect{
 	
 	on_timeout = function(self, eff)
 		local nb = 0
-		for e, p in pairs(self.tmp) do
+		for e, p in table.stableScalarPairs(self.tmp) do
 			local def = self.tempeffect_def[e]
 			if def.type == "mental" and def.status == "detrimental" then
 				nb = nb + 1
@@ -2026,7 +2026,7 @@ newEffect{
 	activate = function(self, eff)
 		eff.tcdid = self:addTemporaryValue("half_talents_cooldown", 1)
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local t = self:getTalentFromId(tid)
 			if t and not self.talents_cd[tid] and t.mode == "activated" and not t.innate and not t.no_energy then tids[#tids+1] = t end
 		end
@@ -2057,7 +2057,7 @@ newEffect{
 
 		-- Find a cooling down summon talent and enable it
 		local list = {}
-		for tid, dur in pairs(self.talents_cd) do
+		for tid, dur in table.stableScalarPairs(self.talents_cd) do
 			local t = self:getTalentFromId(tid)
 			if t.is_summon then
 				list[#list+1] = t

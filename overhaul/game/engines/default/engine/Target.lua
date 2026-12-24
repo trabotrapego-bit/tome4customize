@@ -677,7 +677,7 @@ end
 -- @param t.cone_angle = angle for cone AoE <default: 55°>
 -- @param t.radius = radius for ball/cone AoE
 -- @param t.grid_exclude = {[x1][y1]=true,...[x2][y2]=true...} Grids to exclude - (makes holes in AoE)
--- @param t.act_exclude = {[uid] = true,...} exclude grids containing actor(s) with the matching uid(s)
+-- @param t.act_exclude = {[actor] = true,...} exclude actors by object identity (legacy numeric UIDs also accepted)
 -- @param t.selffire = boolean or % chance to project against grids with self <default: true>
 -- @param t.friendlyfire = boolean or % chance to project against grids with friendly Actors (based on Actor:reactionToward(target)>0) <default: true>
 -- @param t.multiple = boolean t contains multiple indexed targeting tables (interpreted in place)

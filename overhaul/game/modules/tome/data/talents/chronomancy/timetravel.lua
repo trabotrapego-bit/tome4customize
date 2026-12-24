@@ -53,7 +53,7 @@ newTalent{
 			
 			-- Refresh talent
 			local tids = {}
-			for tid, _ in pairs(self.talents_cd) do
+			for tid, _ in table.stableScalarPairs(self.talents_cd) do
 				local tt = self:getTalentFromId(tid)
 				if tt.type[1]:find("^chronomancy/") and not tt.fixed_cooldown then
 					tids[#tids+1] = tt
@@ -85,7 +85,7 @@ newTalent{
 
 						-- Refresh talent
 						local tids = {}
-						for tid, _ in pairs(src.talents_cd) do
+						for tid, _ in table.stableScalarPairs(src.talents_cd) do
 							local tt = src:getTalentFromId(tid)
 							if tt.type[1]:find("^chronomancy/") and not tt.fixed_cooldown then
 								tids[#tids+1] = tt

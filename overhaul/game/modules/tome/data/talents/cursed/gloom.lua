@@ -64,8 +64,8 @@ newTalent{
 		local mindpower = self:combatMindpower()
 
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(tGloom), true)
-		for x, yy in pairs(grids) do
-			for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do
+			for y, _ in table.gridOrderedPairs(grids[x]) do
 				local target = game.level.map(x, y, Map.ACTOR)
 				if target and self:reactionToward(target) < 0 then
 					-- check for hate bonus against tough foes

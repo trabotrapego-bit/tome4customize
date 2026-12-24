@@ -154,7 +154,7 @@ newTalent{
 	
 		local effs = {}
 		-- Go through all spell effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.status == "detrimental" and e.type == "mental" then
 				effs[#effs+1] = {"effect", eff_id}

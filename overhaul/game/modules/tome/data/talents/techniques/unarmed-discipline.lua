@@ -61,7 +61,7 @@ newTalent{
 		for i = 1, t.getStrikes(self, t) do
 			local hit = self:attackTarget(target, nil, t.getDamage(self, t), true)
 			if hit then
-				for tid, active in pairs(target.sustain_talents) do
+				for tid, active in table.stableScalarPairs(target.sustain_talents) do
 					if active then
 						local talent = target:getTalentFromId(tid)
 						if t.checkType(self, t, talent) then talents[tid] = true end
@@ -72,7 +72,7 @@ newTalent{
 
 		local dispeltypes = {}
 		local nb = t.getStrikes(self, t)
-		talents = table.keys(talents)
+		talents = table.stableScalarKeys(talents)
 		while #talents > 0 and nb > 0 do
 			local tid = rng.tableRemove(talents)
 			target:dispel(tid, self)

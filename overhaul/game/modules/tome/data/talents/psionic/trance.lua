@@ -44,7 +44,7 @@ newTalent{
 		local chance = 100
 		
 		-- go through all timed effects
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.type ~= "other" and e.status == "detrimental" then
 				effs[#effs+1] = {"effect", eff_id}

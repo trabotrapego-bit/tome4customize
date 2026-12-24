@@ -251,8 +251,8 @@ newTalent{
 		local grids = self:project(tg, x, y, DamageType.THAUM, dam)
 
 		if self:attr("burning_wake") and grids then
-			for px, ys in pairs(grids) do
-				for py, _ in pairs(ys) do
+			for px, ys in table.gridOrderedPairs(grids) do
+				for py, _ in table.gridOrderedPairs(ys) do
 					game.level.map:addEffect(self, px, py, 4, engine.DamageType.INFERNO, self:attr("burning_wake"), 0, 5, nil, {type="inferno"}, nil, self:spellFriendlyFire())
 				end
 			end

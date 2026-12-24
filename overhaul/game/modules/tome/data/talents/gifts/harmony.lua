@@ -27,7 +27,7 @@ newTalent{
 	tactical = { HEAL=2 },
 	no_energy = true,
 	on_pre_use = function(self, t)
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.subtype.disease or e.subtype.poison then
 				return true
@@ -39,7 +39,7 @@ newTalent{
 	getdur = function(self,t) return math.floor(self:combatTalentLimit(t, 30, 6, 14)) end, -- limit to <30
 	action = function(self, t)
 		local nb = 0
-		for eff_id, p in pairs(self.tmp) do
+		for eff_id, p in table.stableScalarPairs(self.tmp) do
 			local e = self.tempeffect_def[eff_id]
 			if e.subtype.disease or e.subtype.poison then
 				nb = nb + 1
@@ -119,7 +119,7 @@ newTalent{
 		self:removeEffect(self.EFF_INFUSION_COOLDOWN)
 		local tids = {}
 		local nb = t.getNb(self, t)
-		for tid, _ in pairs(self.talents_cd) do
+		for tid, _ in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if tt.type[1] == "inscriptions/infusions" and self:isTalentCoolingDown(tt) then tids[#tids+1] = tid end
 		end

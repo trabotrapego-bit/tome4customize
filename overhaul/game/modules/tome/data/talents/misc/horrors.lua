@@ -140,7 +140,7 @@ newTalent{
 				end
 				if actor_frenzy then
 					-- silence the apply message if the target already has the effect
-					for eff_id, p in pairs(target.tmp) do
+					for eff_id, p in table.stableScalarPairs(target.tmp) do
 						local e = target.tempeffect_def[eff_id]
 						if e.name == "Frenzy" then
 							reapplied = true

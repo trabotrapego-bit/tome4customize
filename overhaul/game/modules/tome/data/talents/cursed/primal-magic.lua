@@ -45,8 +45,8 @@ newTalent{
 		local minDistance = 9999
 		local targets = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do
-			for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do
+			for y, _ in table.gridOrderedPairs(grids[x]) do
 				local actor = game.level.map(x, y, Map.ACTOR)
 				if actor and self:reactionToward(actor) < 0 then
 					local distance = core.fov.distance(self.x, self.y, actor.x, actor.y)

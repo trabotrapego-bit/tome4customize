@@ -533,11 +533,11 @@ newEntity{
 		end,
 		fct=function(self, who, target, type, dam, eff, special)
 			if not target or target:attr("dead") or not target.x or not target.y then return end
-			if who.turn_procs and who.turn_procs.shield_wrathful and who.turn_procs.shield_wrathful[target.uid] then return end
+			if who.turn_procs and who.turn_procs.shield_wrathful and who.turn_procs.shield_wrathful[target] then return end
 
 			-- Set this *before* damage or reflect/martyr avoids the limit
 			if not who.turn_procs.shield_wrathful then who.turn_procs.shield_wrathful = {} end
-			who.turn_procs.shield_wrathful[target.uid] = true
+			who.turn_procs.shield_wrathful[target] = true
 			
 
 			local tg = {type="hit", range=10, friendlyfire=false}

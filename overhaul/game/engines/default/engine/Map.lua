@@ -761,7 +761,7 @@ function _M:checkAllEntitiesNoStop(x, y, what, ...)
 	if tile then
 		-- Collect the keys so we can modify the table while iterating
 		local keys = {}
-		for k, _ in pairs(tile) do
+		for k, _ in table.stableScalarPairs(tile) do
 			table.insert(keys, k)
 		end
 		-- Now iterate over the stored keys, checking if the entry exists
@@ -789,7 +789,7 @@ function _M:checkAllEntitiesLayersNoStop(x, y, what, ...)
 	if tile then
 		-- Collect the keys so we can modify the table while iterating
 		local keys = {}
-		for k, _ in pairs(tile) do
+		for k, _ in table.stableScalarPairs(tile) do
 			table.insert(keys, k)
 		end
 		-- Now iterate over the stored keys, checking if the entry exists
@@ -817,10 +817,8 @@ function _M:checkAllEntitiesCount(x, y, what, ...)
 	local nb = 0
 	if tile then
 		-- Collect the keys so we can modify the table while iterating
-		local k, e = next(tile)
-		while k do
+		for k, e in table.stableScalarPairs(tile) do
 			if e:check(what, x, y, ...) then nb = nb + 1 end
-			k, e = next(tile, k)
 		end
 	end
 	return nb
@@ -1348,8 +1346,8 @@ function _M:processEffects(update_shape_only)
 	for i, e in ipairs(self.effects) do
 		-- Run damage and decrease duration only on certain ticks
 		if not update_shape_only and e.duration > 0 then
-			for lx, ys in pairs(e.grids) do
-				for ly, _ in pairs(ys) do
+			for lx, ys in table.gridOrderedPairs(e.grids) do
+				for ly, _ in table.gridOrderedPairs(ys) do
 					local act = game.level.map(lx, ly, engine.Map.ACTOR)
 					if act and act == e.src and not ((type(e.selffire) == "number" and rng.percent(e.selffire)) or (type(e.selffire) ~= "number" and e.selffire)) then
 					elseif act and e.src and e.src.reactionToward and (e.src:reactionToward(act) >= 0) and not ((type(e.friendlyfire) == "number" and rng.percent(e.friendlyfire)) or (type(e.friendlyfire) ~= "number" and e.friendlyfire)) then

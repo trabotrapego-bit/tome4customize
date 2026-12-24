@@ -410,7 +410,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 	table.mergeAdd(total_ranged_project, weapon_ranged_project, true)
 	table.mergeAdd(total_ranged_project, ammo_ranged_project, true)
 	table.mergeAdd(total_ranged_project, self_ranged_project, true)
-	if hitted and not target.dead then for typ, dam in pairs(total_ranged_project) do
+	if hitted and not target.dead then for typ, dam in table.stableScalarPairs(total_ranged_project) do
 		if not Scaling.simple[typ] and dam>0 then
 			DamageType:get(typ).projector(self, target.x, target.y, typ, dam, tmp)
 		end
@@ -425,7 +425,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 		table.mergeAdd(total_burst_on_hit, weapon_burst_on_hit, true)
 		table.mergeAdd(total_burst_on_hit, ammo_burst_on_hit, true)
 		table.mergeAdd(total_burst_on_hit, self_burst_on_hit, true)
-		if hitted and not target.dead then for typ, dam in pairs(total_burst_on_hit) do
+		if hitted and not target.dead then for typ, dam in table.stableScalarPairs(total_burst_on_hit) do
 			if dam > 0 then
 				self:project({type="ball", radius=1, friendlyfire=false}, target.x, target.y, typ, dam)
 				tg.archery.hit_burst = true
@@ -442,7 +442,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 		table.mergeAdd(total_burst_on_crit, weapon_burst_on_crit, true)
 		table.mergeAdd(total_burst_on_crit, ammo_burst_on_crit, true)
 		table.mergeAdd(total_burst_on_crit, self_burst_on_crit, true)
-		if hitted and crit and not target.dead then for typ, dam in pairs(total_burst_on_crit) do
+		if hitted and crit and not target.dead then for typ, dam in table.stableScalarPairs(total_burst_on_crit) do
 			if dam > 0 then
 				self:project({type="ball", radius=2, friendlyfire=false}, target.x, target.y, typ, dam)
 				tg.archery.crit_burst = true
@@ -452,7 +452,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 
 	-- Talent on hit
 	if hitted and not target.dead and weapon and weapon.talent_on_hit and next(weapon.talent_on_hit) and not self.turn_procs.ranged_talent then
-		for tid, data in pairs(weapon.talent_on_hit) do
+		for tid, data in table.stableScalarPairs(weapon.talent_on_hit) do
 			if rng.percent(data.chance) then
 				self.turn_procs.ranged_talent = true
 				self:forceUseTalent(tid, {ignore_cd=true, ignore_energy=true, force_target=target, force_level=data.level, ignore_ressources=true})
@@ -462,7 +462,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 
 	-- Talent on hit...  AMMO!
 	if hitted and not target.dead and ammo and ammo.talent_on_hit and next(ammo.talent_on_hit) and not self.turn_procs.ranged_talent then
-		for tid, data in pairs(ammo.talent_on_hit) do
+		for tid, data in table.stableScalarPairs(ammo.talent_on_hit) do
 			if rng.percent(data.chance) then
 				self.turn_procs.ranged_talent = true
 				self:forceUseTalent(tid, {ignore_cd=true, ignore_energy=true, force_target=target, force_level=data.level, ignore_ressources=true})
@@ -472,7 +472,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 
 	-- Poison coating
 	if hitted and not target.dead and self.vile_poisons and next(self.vile_poisons) and target:canBe("poison") and weapon and (weapon.talented == "sling" or weapon.talented == "bow") then
-		local tid = rng.table(table.keys(self.vile_poisons))
+		local tid = rng.table(table.stableScalarKeys(self.vile_poisons))
 		if tid then
 			self:callTalent(tid, "proc", target, weapon)
 		end
@@ -553,7 +553,7 @@ local function archery_projectile(tx, ty, tg, self, tmp)
 	if hitted and ammo and ammo.siege_impact then
 		local dam = dam * ammo.siege_impact
 		game.logSeen(target, "The siege arrow creates a shockwave!")
-		self:project({type="ball", radius=1, friendlyfire=false, act_exclude={[target.uid]=true}}, target.x, target.y, DamageType.PHYSICAL, dam)
+		self:project({type="ball", radius=1, friendlyfire=false, act_exclude={[target]=true}}, target.x, target.y, DamageType.PHYSICAL, dam)
 	end
 
 	if self ~= target then

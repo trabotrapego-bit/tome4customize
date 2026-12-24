@@ -2318,7 +2318,7 @@ function _M:applyRandomClass(b, data, instant)
 			force_classes[i] = c_list[i]
 			c_list[i] = nil
 		end
-		table.append(force_classes, table.shuffle(table.keys(c_list)))
+		table.append(force_classes, table.shuffle(table.stableScalarKeys(c_list)))
 		for i, c_name in ipairs(force_classes) do
 			if classes[c_name] then
 				apply_class(table.clone(classes[c_name], true))
@@ -3106,7 +3106,7 @@ function _M:startEvents()
 						local t = table.genrange(start, stop, true)
 						if e.special then table.foreach(t, function(i, v) t[i] = e.special(i) and t[i] or nil end) end
 						t = table.minus_keys(t, forbid)
-						lev = rng.table(table.keys(t))
+						lev = rng.table(table.stableScalarKeys(t))
 					end
 				end
 
@@ -3180,7 +3180,8 @@ function _M:dynamicZoneEntry(g, id, zone_def, zone_lists, zone_alter)
 		end
 	end
 
-	id = id.."-"..game.turn.."-"..core.game.getTime()
+	self.__dynamic_zone_serial=(self.__dynamic_zone_serial or 0)+1
+	id = id.."-"..game.turn.."-s"..self.__dynamic_zone_serial
 
 	local g = g:clone()
 	g.name = zone_def.name

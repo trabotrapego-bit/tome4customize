@@ -85,7 +85,7 @@ newTalent{
 		if hit then
 			local trigger_discharge = false
 			local nb = self:getTalentLevel(t) >= 5 and 2 or 1
-			for tid, cd in pairs(self.talents_cd) do
+			for tid, cd in table.stableScalarPairs(self.talents_cd) do
 				local tt = self:getTalentFromId(tid)
 				if tt.type[1]=="psionic/dream-smith" and nb > 0 then
 					self.talents_cd[tid] = 0

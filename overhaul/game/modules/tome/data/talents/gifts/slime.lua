@@ -162,7 +162,7 @@ newTalent{
 
 		local nb = t.getNbTalents(self, t)
 		local list = {}
-		for tid, cd in pairs(self.talents_cd) do 
+		for tid, cd in table.stableScalarPairs(self.talents_cd) do
 			local tt = self:getTalentFromId(tid)
 			if tt.mode ~= "passive" and not tt.fixed_cooldown and not tt.uber then list[#list+1] = tid end
 		end

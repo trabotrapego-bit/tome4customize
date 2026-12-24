@@ -126,7 +126,7 @@ function _M:defaultSavedFields(t)
 		energy_to_act=true, energy_per_tick=true, turn=true, paused=true, save_name=true,
 		always_target=true, gfxmode=true, uniques=true, object_known_types=true,
 		memory_levels=true, achievement_data=true, factions=true, playing_musics=true,
-		state=true,
+		state=true, __energy_order_next=true, __saved_combat_rng=true,
 		__savefile_version_tokens = true, bad_md5_loaded = true,
 		__persistent_hooks=true,
 	}

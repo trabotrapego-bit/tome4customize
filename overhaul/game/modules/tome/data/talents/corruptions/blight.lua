@@ -77,7 +77,7 @@ newTalent{
 			local effs = {}
 
 			-- Go through all spell effects
-			for eff_id, p in pairs(target.tmp) do
+			for eff_id, p in table.stableScalarPairs(target.tmp) do
 				local e = target.tempeffect_def[eff_id]
 				if e.type == "magical" or e.type == "physical" then
 					effs[#effs+1] = {"effect", eff_id}
@@ -85,7 +85,7 @@ newTalent{
 			end
 
 			-- Go through all sustained spells
-			for tid, act in pairs(target.sustain_talents) do
+			for tid, act in table.stableScalarPairs(target.sustain_talents) do
 				if act then
 					effs[#effs+1] = {"talent", tid}
 				end

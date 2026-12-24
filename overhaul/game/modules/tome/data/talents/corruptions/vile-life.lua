@@ -183,7 +183,7 @@ newTalent{
 
 			local list = {}
 			local nb = t.getNb(self, t)
-			for eff_id, p in pairs(self.tmp) do
+			for eff_id, p in table.stableScalarPairs(self.tmp) do
 				local e = self.tempeffect_def[eff_id]
 				if (e.type == "physical" or e.type == "magical") and e.status == "detrimental" then
 					list[#list+1] = eff_id

@@ -93,7 +93,7 @@ newTalent{
 		if self.turn_procs.stone_skin_cd or dam <= 0 then return end
 		self.turn_procs.stone_skin_cd = true
 		local tids = {}
-		for tid, lev in pairs(self.talents) do
+		for tid, lev in table.stableScalarPairs(self.talents) do
 			local st = self:getTalentFromId(tid)
 			if st.type[1] and (st.type[1] == "spell/earth" or st.type[1] == "spell/stone") and self:isTalentCoolingDown(tid) then
 				tids[#tids+1] = tid

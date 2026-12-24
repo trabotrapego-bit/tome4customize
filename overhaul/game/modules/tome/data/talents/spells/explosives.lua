@@ -74,7 +74,7 @@ newTalent{
 		if self:knowTalent(self.T_EXPLOSION_EXPERT) then
 			local nb = 0
 			local grids = self:project(tg, x, y, function(tx, ty) end)
-			if grids then for px, ys in pairs(grids or {}) do for py, _ in pairs(ys) do nb = nb + 1 end end end
+			if grids then for px, ys in table.gridOrderedPairs(grids or {}) do for py, _ in table.gridOrderedPairs(ys) do nb = nb + 1 end end end
 			if nb > 0 then
 				more[#more+1] = 100 * self:callTalent(self.T_EXPLOSION_EXPERT, "minmax", nb)
 			end

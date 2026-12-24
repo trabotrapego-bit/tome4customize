@@ -31,6 +31,19 @@ module(..., package.seeall, class.inherit(
 	engine.Entity, PartyIngredients, PartyLore
 ))
 
+-- Party.m_list is the persisted membership/formation order. The small
+-- snapshot remains valid even if callbacks remove or add members.
+function _M:stableMembers()
+	local list={}
+	for i,a in ipairs(self.m_list) do list[i]=a end
+	local i=0
+	return function()
+		while i<#list do i=i+1 local a=list[i] local d=self.members[a]
+			if d then return a,d end
+		end
+	end
+end
+
 function _M:init(t, no_default)
 	t.name = t.name or "party"
 	engine.Entity.init(self, t, no_default)

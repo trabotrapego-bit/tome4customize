@@ -22,7 +22,7 @@ local Object = require "mod.class.Object"
 function DistortionCount(self)
 	local distortion_count = 0
 	
-	for tid, lev in pairs(self.talents) do
+	for tid, lev in table.stableScalarPairs(self.talents) do
 		local t = game.player:getTalentFromId(tid)
 		if t.type[1]:find("^psionic/") and t.type[1]:find("^psionic/distortion") then
 			distortion_count = distortion_count + lev
@@ -208,7 +208,7 @@ newTalent{
 				local Map = require "engine.Map"
 				local DamageType = require "engine.DamageType"
 				local grids = core.fov.circle_grids(self.x, self.y, self.radius, true)
-				for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+				for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 					local Map = require "engine.Map"
 					local target = game.level.map(x, y, Map.ACTOR)
 					local friendlyfire = true

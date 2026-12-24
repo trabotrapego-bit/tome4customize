@@ -140,6 +140,10 @@ local function resume(ticks)
     assert(game.save_name=="ArenaObserver","fixture must use the isolated observer")
     local f=assert(game.level.arena_fixture,"fixture metadata missing")
     assert(f.version==1 and game.turn==f.turn,"fixture turn mismatch")
+    if game.__combat_rng_restored then
+        assert(rng.getState()==f.rng,"disk game RNG restore differs from stored pre-save state")
+        log("DISK_RNG_RESTORED",md5.sumhexa(rng.getState()))
+    end
     game.paused=true
     assert(game.player:enoughEnergy(),"observer would auto-unpause")
     arena.registerFactions(f.n)
@@ -194,6 +198,34 @@ local function resume(ticks)
     end
     if __module_extra_info.randboss_fixture_presentation_checks then
         local start_rng=rng.getState()
+        local function sequence(t,fn)
+            local out={}
+            for k,v in fn(t) do out[#out+1]=type(k)..":"..tostring(k).."="..tostring(v) end
+            return table.concat(out,"|")
+        end
+        local pa,pb={},{}
+        for _,k in ipairs({"z",4,false,"a",true,1}) do pa[k]=tostring(k) end
+        for _,k in ipairs({1,true,"a",false,4,"z"}) do pb[k]=tostring(k) end
+        assert(sequence(pa,table.stableScalarPairs)==sequence(pb,table.stableScalarPairs),"scalar order depends on insertion")
+        for i=1,64 do
+            local before=rng.getState()
+            local a=rng.tableIndex(pa); local after=rng.getState()
+            rng.setState(before)
+            assert(rng.tableIndex(pb)==a and rng.getState()==after,"dictionary lottery depends on insertion")
+        end
+        local d1,d2={[7]=1,[3]=4,[5]=2,[4]=false},{[4]=false,[5]=2,[3]=4,[7]=1}
+        assert(sequence(d1,table.gridOrderedPairs)==sequence(d2,table.gridOrderedPairs))
+        assert(sequence(d1,table.gridOrderedPairs)=="number:3=4|number:4=false|number:5=2|number:7=1")
+        local sparse={[1000000]=5,[-10]=2,[0]=3}
+        assert(sequence(sparse,table.gridOrderedPairs)=="number:-10=2|number:0=3|number:1000000=5")
+        local mutation={a=1,b=2,c=3}; local iterated={}
+        for k in table.stableScalarPairs(mutation) do
+            iterated[#iterated+1]=k
+            if k=="a" then mutation.b=nil mutation.d=4 end
+        end
+        assert(table.concat(iterated)=="ac","callback iteration must skip removed and defer new keys")
+        rng.setState(start_rng)
+        log("DETERMINISTIC_ITERATORS",64,"mixed_scalar","dense_sparse_grid","mutation")
         assert(core.particles.visualCall, "native visual scope required")
         local t={"a","b","c"}
         local a,b=rng.visualTable(t)

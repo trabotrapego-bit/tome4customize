@@ -372,7 +372,7 @@ newTalent{
 	end,
 	deactivate = function(self, t, p)
 		-- unsummon the shadows
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.subtype == "shadow" then
 				e.summon_time = 0
 			end
@@ -383,14 +383,14 @@ newTalent{
 	nbShadowsUp = function(self, t)
 		if not game.level then return 0 end
 		local shadowCount = 0
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.subtype == "shadow" then shadowCount = shadowCount + 1 end
 		end
 		return shadowCount
 	end,
 	summonShadow = function(self, t)
 		local shadowCount = 0
-		for _, e in pairs(game.level.entities) do
+		for _, e in game.level:stableEntities() do
 			if e.summoner and e.summoner == self and e.subtype == "shadow" then shadowCount = shadowCount + 1 end
 		end
 
@@ -497,7 +497,7 @@ newTalent{
 	end,
 	on_learn = function(self, t)
 		if game and game.level and game.level.entities then
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self and e.subtype == "shadow" then
 					e:feed(t)
 				end
@@ -508,7 +508,7 @@ newTalent{
 	end,
 	on_unlearn = function(self, t, p)
 		if game and game.level and game.level.entities then
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self and e.subtype == "shadow" then
 					e:feed(t)
 				end
@@ -570,7 +570,7 @@ newTalent{
 	getSpellpowerChange = function(self, t) return math.floor(self:combatTalentScale(t, 3, 15, 0.75)) end,
 	on_learn = function(self, t)
 		if game and game.level and game.level.entities then
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self and e.subtype == "shadow" then
 					e:feed(t)
 				end
@@ -581,7 +581,7 @@ newTalent{
 	end,
 	on_unlearn = function(self, t, p)
 		if game and game.level and game.level.entities then
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self and e.subtype == "shadow" then
 					e:feed(t)
 				end
@@ -634,7 +634,7 @@ newTalent{
 			-- attack the target
 			local blindsideChance = t.getBlindsideChance(self, t)
 			local shadowCount = 0
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self and e.subtype == "shadow" then
 					-- reset target and set to focus
 					e.ai_target.x = nil
@@ -658,7 +658,7 @@ newTalent{
 			-- defend the target
 			local defenseDuration = t.getDefenseDuration(self, t)
 			local shadowCount = 0
-			for _, e in pairs(game.level.entities) do
+			for _, e in game.level:stableEntities() do
 				if e.summoner and e.summoner == self and e.subtype == "shadow" then
 					e.ai_state.shadow_wall = true
 					e.ai_state.shadow_wall_target = target

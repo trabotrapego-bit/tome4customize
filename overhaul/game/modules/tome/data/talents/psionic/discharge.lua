@@ -41,7 +41,7 @@ newTalent{
 		local tgts = {}
 		local tgts_oc = {}
 		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
-		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
+		for x, yy in table.gridOrderedPairs(grids) do for y, _ in table.gridOrderedPairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
 				tgts[#tgts+1] = a
@@ -151,9 +151,9 @@ newTalent{
 		return {type="hit", range=self:getTalentRange(t), talent=t}
 	end,
 	doBacklash = function(self, target, value, t)
-		if self.turn_procs.psi_backlash and self.turn_procs.psi_backlash[target.uid] then return nil end
+		if self.turn_procs.psi_backlash and self.turn_procs.psi_backlash[target] then return nil end
 		self.turn_procs.psi_backlash = self.turn_procs.psi_backlash or {}
-		self.turn_procs.psi_backlash[target.uid] = true
+		self.turn_procs.psi_backlash[target] = true
 		self.no_backlash_loops = true
 		if core.fov.distance(self.x, self.y,target.x, target.y) > self:getTalentRange(t) then return nil end
 		local tg = self:getTalentTarget(t)

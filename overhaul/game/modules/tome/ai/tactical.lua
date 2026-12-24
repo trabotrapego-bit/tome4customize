@@ -70,7 +70,7 @@ newAI("use_tactical", function(self)
 	local has_los = aitarget and self:hasLOS(ax, ay)
 	local self_compassion = (self.ai_state.self_compassion == false and 0) or self.ai_state.self_compassion or 5
 	local ally_compassion = (self.ai_state.ally_compassion == false and 0) or self.ai_state.ally_compassion or 1
-	for tid, lvl in pairs(self.talents) do local t = self:getTalentFromId(tid) if t then
+	for tid, lvl in table.stableScalarPairs(self.talents) do local t = self:getTalentFromId(tid) if t then
 		if t.ai_level then lvl = util.getval(t.ai_level, self, t) end
 		local aitarget = aitarget
 		local ax, ay = ax, ay

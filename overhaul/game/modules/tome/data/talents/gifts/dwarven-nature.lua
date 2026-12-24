@@ -99,7 +99,7 @@ newTalent{
 				name=("Crystaline Half (%s)"):tformat(self:getName()),
 				desc=([[A crystaline structure that has taken the form of %s.]]):tformat(self:getName()),
 			})
-			local tids = table.keys(m.talents)
+			local tids = table.stableScalarKeys(m.talents)
 			for i, tid in ipairs(tids) do
 				if tid ~= m.T_STONESHIELD and tid ~= m.T_ARMOUR_TRAINING then
 					m:unlearnTalentFull(tid)
@@ -142,7 +142,7 @@ newTalent{
 				name=("Stone Half (%s)"):tformat(self:getName()),
 				desc=([[A stone structure that has taken the form of %s.]]):tformat(self:getName()),
 			})
-			local tids = table.keys(m.talents)
+			local tids = table.stableScalarKeys(m.talents)
 			for i, tid in ipairs(tids) do
 				if tid ~= m.T_STONESHIELD and tid ~= m.T_ARMOUR_TRAINING then
 					m:unlearnTalent(tid, m:getTalentLevelRaw(tid))
@@ -289,7 +289,7 @@ newTalent{
 		local target = self
 
 		local effs = {}
-		for eff_id, p in pairs(target.tmp) do
+		for eff_id, p in table.stableScalarPairs(target.tmp) do
 			local e = target.tempeffect_def[eff_id]
 			if (e.type == "magical" or e.type == "mental" or e.type == "physical") and e.status == "detrimental" then
 				effs[#effs+1] = {"effect", eff_id}
